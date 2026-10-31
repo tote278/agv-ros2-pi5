@@ -1,0 +1,209 @@
+# TOTE AGV progress — 2026-10-08
+
+## Session scope and safety
+
+This session completed pre-Nav2 software/startup/RViz/mobile preparation. No
+new map was captured, no AMCL initial pose was published, no navigation goal
+was sent, and no non-zero `/cmd_vel` was published by Codex. The robot remained
+stationary; passive checks observed PWM 0/0 and wheel RPM 0.
+
+No motor, encoder, odometry math, EKF fusion, SLAM tuning, BNO055 firmware,
+LiDAR tuning, OLED/INA219, DDS, or keepout geometry was changed.
+
+## Explicit final-map selection
+
+- Production selection file: `config/final_map_path.txt`.
+- Current state: **not present / no final map selected**.
+- `agv-nav` now refuses startup if the selection is missing or invalid. It no
+  longer falls back to `maps/totet_nav_map.yaml` or any other old map.
+- `agv-set-map MAP.yaml` verifies the YAML, referenced PGM/PNG, resolution,
+  origin, image dimensions, and then atomically stores the canonical absolute
+  YAML path. It never copies or overwrites the source map.
+- `agv-map-selected` prints YAML, image, resolution, dimensions, origin, mtime,
+  and a combined YAML/image SHA-256.
+- Atomic selection was dry-run using a temporary selection file: PASS.
+
+The candidate
+`maps/final_navigation/totet_ekf_test_20261007_095042.yaml` was used only with
+`start_nav2_tmux.sh --test-map ...` for passive software validation. It remains
+a candidate and was **not** selected or promoted.
+
+## Nav startup and sensor consistency
+
+- Nav scan topic is consistently `/scan` in AMCL, both obstacle layers, RViz,
+  and runtime. Nav mode does not require `/scan_filtered`.
+- Startup uses physical USB identity checks already proven by the project:
+  ESP32 `usb-0:1:1.0`, LiDAR `usb-0:2:1.0`; current by-id identities remain
+  distinct (`CP2102 ...0001` and `CP2102N ...c25e...`). No ttyUSB ordering is
+  assumed after identity resolution.
+- Startup now gates on real samples from `/odom`, `/imu/data_raw`, and `/scan`
+  before starting localization/Nav2. Failure aborts cleanly and saves the odom
+  pane log under `logs/nav_startup/`.
+- A short stale USB backlog was observed during the first passive attempt. The
+  firmware stream was read-only checked and contained valid `$R1,TEL` and
+  `$R1,IMU` frames. No parser or firmware change was made. The bounded startup
+  gate prevents Nav2 from starting on missing telemetry.
+- A shell `nounset` bug in `nav2_activate.sh` was fixed; ROS setup scripts can
+  now source correctly.
+
+Passive sensor result with the candidate map:
+
+- `/odom`: 20.01 Hz; timestamps increasing, latest age 0.008 s.
+- `/scan`: 10.03 Hz; timestamps increasing, latest age 0.121 s.
+- `/imu/data_raw`: 19.37 Hz; timestamps increasing, latest age 0.028 s.
+- `/map`: OccupancyGrid received from map_server.
+- `/cmd_vel`: no non-zero sample observed.
+- motor PWM: 0/0.
+- maximum absolute wheel RPM: 0.00.
+
+## Localization and lifecycle architecture
+
+Navigation TF ownership is explicit and conflict-free:
+
+- AMCL owns `map -> odom` after a real initial pose.
+- Original ESP32 bridge owns `odom -> base_link`.
+- Static publisher owns `base_link -> laser`, z=0.150 m.
+- SLAM is OFF in navigation mode.
+- EKF TF publisher is OFF in navigation mode.
+
+Nav lifecycle is intentionally two-phase:
+
+1. `map_server` and `amcl` autostart and become active.
+2. Planner/controller/behavior/BT/smoother/velocity-smoother remain
+   unconfigured while `map -> base_link` is absent.
+3. The monitor-window activation gate waits for the user to set the true AMCL
+   pose in RViz. It activates the navigation servers only after that TF exists.
+
+This avoids the previous deadlock where global costmap activation waited for a
+map transform before AMCL had an initial pose.
+
+Passive result before initial pose:
+
+- map_server: active.
+- AMCL: active.
+- SLAM: absent.
+- `/tf` publishers: AMCL plus original bridge only.
+- `/tf_static`: one static transform publisher only.
+- `odom -> base_link`: available.
+- `base_link -> laser`: available, z=0.150 m.
+- `map -> base_link`: deliberately absent.
+- Final pre-pose classification: `NAV PREFLIGHT: READY_FOR_INITIAL_POSE`.
+
+No initial pose was published, so post-localization activation and autonomous
+navigation remain deliberately untested.
+
+## Nav preflight, goal safety, and RViz
+
+- `agv-nav-preflight` is passive and distinguishes the valid pre-pose state
+  from a failure. With `--require-localized`, missing `map -> base_link` fails.
+- `agv-goal-ready` requires selected map, loaded map, active lifecycle nodes,
+  AMCL localization, live scan/odom, correct TF, and stationary safety data.
+  Its negative test correctly printed `READY FOR FIRST GOAL: NO` because no
+  final map is selected and no initial pose was supplied.
+- `tools/nav_goal.py` provides explicit `--status`, `--cancel`, and
+  `--send --x --y --yaw-deg`. There are no default coordinates. Only import,
+  help, and read-only action availability were tested; no goal was sent.
+- Dedicated `config/agv_nav.rviz` uses Fixed Frame `map` and displays `/map`,
+  `/scan`, TF, `/chassis_outline`, `/amcl_pose`, `/particle_cloud`, global/local
+  costmaps, and paths. It includes Nav2's GoalTool and RViz initial-pose tool.
+- Workflow is documented in `docs/NAV2_STARTUP_RUNBOOK.md`.
+
+## Costmaps
+
+Configuration audit: PASS / unchanged tuning.
+
+- Footprint remains X +/-0.07 m, Y +/-0.13 m; not rotated.
+- Global: StaticLayer, ObstacleLayer (`/scan`), InflationLayer.
+- Local: ObstacleLayer (`/scan`), InflationLayer.
+- Inflation radius remains 0.35 m.
+- Keepout remains OFF; no polygon was fabricated.
+
+## Mobile API
+
+- The service no longer has a hardcoded nonexistent/old map environment path.
+- It follows the same `config/final_map_path.txt` used by `agv-nav`.
+- Status now reports selected map metadata, map-loaded state, localization
+  state, all Nav2 lifecycle states, `nav2_active`, and `navigation_ready`.
+- Goal submission is rejected unless the selected map is valid, map_server data
+  is loaded, AMCL is localized, and all required Nav2 lifecycle nodes are active.
+- Initial-pose submission is rejected unless selected-map/navigation/map-server
+  prerequisites exist. Convergence is never fabricated.
+- Current live result after passive test shutdown: mode IDLE, selected map
+  invalid/missing, map_loaded false, navigation_ready false.
+- Mobile unit tests: 11 passed.
+- `agv-mobile-api.service`: active. OLED service: active.
+
+## Wi-Fi AP and USB audit
+
+- Existing AP preparation is present but inactive. It is named `TOTE_ROBOT`,
+  uses planned address 192.168.50.1, and was not activated or modified because
+  wlan0 is currently the live admin/client link at 192.168.137.52 and Tailscale
+  access must not be disturbed.
+- hostapd, dnsmasq, and `tote-robot-ap.service` remain inactive.
+- Navigation USB discovery remains robust through verified physical ID_PATH
+  matching and fails closed if either device is absent.
+
+## Files created
+
+- `tools/map_selection.py`
+- `tools/set_final_map.sh`
+- `tools/show_selected_map.sh`
+- `tools/nav_preflight.py`
+- `tools/nav_preflight.sh`
+- `tools/goal_ready.sh`
+- `tools/nav_goal.py`
+- `config/agv_nav.rviz`
+- `docs/NAV2_STARTUP_RUNBOOK.md`
+- `AGV_PROGRESS_2026-10-08.md`
+
+## Existing files changed
+
+- `start_nav2_tmux.sh`
+- `nav2_activate.sh`
+- `src/pi_esp32_bridge/launch/nav2_conservative.launch.py`
+- `src/pi_esp32_bridge/config/nav2_conservative.yaml`
+- `tools/start_nav_goal_web.sh`
+- `tools/nav_goal_web.py`
+- `mobile_app/backend/agv_mobile_api.py`
+- `mobile_app/tests/test_mobile_api.py`
+- `mobile_app/docs/API.md`
+- `mobile_app/install/agv-mobile-api.service`
+- `/etc/systemd/system/agv-mobile-api.service`
+- `~/.bashrc`
+- `AGV_STARTUP_STATUS.txt`
+
+Backups use suffix `.bak_pre_nav2_2026_10_08`; no old map/progress file was
+overwritten.
+
+## Validation
+
+- Python compilation: PASS.
+- Shell syntax: PASS.
+- YAML/RViz parsing: PASS.
+- `colcon build --symlink-install --packages-select pi_esp32_bridge`: PASS.
+- Mobile tests: 11/11 PASS.
+- Nav candidate passive startup: PASS to `READY_FOR_INITIAL_POSE`.
+- Production `agv-nav` without selected map: correctly REFUSED and created no
+  tmux session.
+- Hardcoded old production map references: removed from Nav startup, launch,
+  map-server config, mobile service, and goal-UI startup.
+
+## Next session / new map workflow
+
+The final map remains **PENDING NEW MANUAL MAP**. Later, the user should run:
+
+```bash
+agv-map-ekf
+agv-preflight
+# user manually teleops and maps
+~/robot_ws/save_ekf_map.sh
+python3 ~/robot_ws/tools/map_quality_report.py NEW_MAP.yaml
+agv-set-map NEW_MAP.yaml
+agv-map-selected
+agv-nav
+agv-nav-preflight
+```
+
+Then use RViz 2D Pose Estimate, run `agv-nav-preflight` again, and finally
+`agv-goal-ready`. The first autonomous goal remains unsent and must be explicitly
+approved by the user (0.3-0.5 m, clear open area).

@@ -1,0 +1,2363 @@
+{
+  "kind": "SYNTHETIC_NATIVE_BLOCKS_JS_HTTP_APP_NO_ROS_NO_MOTORS",
+  "wire": [
+    {
+      "at": 1000,
+      "web": "WebStatus",
+      "url": "http://fixture.invalid:8765/api/v1/status?v34=2-1",
+      "body": null
+    },
+    {
+      "at": 1000,
+      "web": "WebState",
+      "url": "http://fixture.invalid:8765/api/v1/control/state?v34=2-2",
+      "body": null
+    },
+    {
+      "at": 1000,
+      "web": "WebCaps",
+      "url": "http://fixture.invalid:8765/api/v1/control/capabilities?v34=2-3",
+      "body": null
+    },
+    {
+      "at": 1100,
+      "web": "WebAuth",
+      "url": "http://fixture.invalid:8765/api/v1/control/session?v34=2-4",
+      "body": {
+        "pin": "SYNTHETIC_PIN"
+      }
+    },
+    {
+      "at": 1100,
+      "web": "WebState",
+      "url": "http://fixture.invalid:8765/api/v1/control/state?v34=2-5",
+      "body": null
+    },
+    {
+      "at": 1200,
+      "web": "WebLink",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v34=2-6",
+      "body": {
+        "action": "open",
+        "client_id": "TOTET_MIT_V3_4_3"
+      }
+    },
+    {
+      "at": 1200,
+      "web": "WebAuthority",
+      "url": "http://fixture.invalid:8765/api/v1/control/web_authority?v34=2-7",
+      "body": {
+        "action": "acquire",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "command_profile": "WEB_MAPPING_010_V1"
+      }
+    },
+    {
+      "at": 1300,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-1.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 1.0
+      }
+    },
+    {
+      "at": 1400,
+      "web": "WebState",
+      "url": "http://fixture.invalid:8765/api/v1/control/state?v34=2-8",
+      "body": null
+    },
+    {
+      "at": 1500,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-2.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 2.0
+      }
+    },
+    {
+      "at": 1500,
+      "web": "WebArm",
+      "url": "http://fixture.invalid:8765/api/v1/control/arm?v34=2-9",
+      "body": {
+        "confirmed": true,
+        "physical_stop_released": true,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7
+      }
+    },
+    {
+      "at": 1500,
+      "web": "WebState",
+      "url": "http://fixture.invalid:8765/api/v1/control/state?v34=2-10",
+      "body": null
+    },
+    {
+      "at": 1600,
+      "web": "WebStatus",
+      "url": "http://fixture.invalid:8765/api/v1/status?v34=2-11",
+      "body": null
+    },
+    {
+      "at": 1700,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-3.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 3.0
+      }
+    },
+    {
+      "at": 1800,
+      "web": "WebState",
+      "url": "http://fixture.invalid:8765/api/v1/control/state?v34=2-12",
+      "body": null
+    },
+    {
+      "at": 1900,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-4.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 4.0
+      }
+    },
+    {
+      "at": 2100,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-5.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 5.0
+      }
+    },
+    {
+      "at": 2100,
+      "web": "WebState",
+      "url": "http://fixture.invalid:8765/api/v1/control/state?v34=2-13",
+      "body": null
+    },
+    {
+      "at": 2200,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-14",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 1
+      }
+    },
+    {
+      "at": 2200,
+      "web": "WebStatus",
+      "url": "http://fixture.invalid:8765/api/v1/status?v34=2-15",
+      "body": null
+    },
+    {
+      "at": 2300,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-6.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 6.0
+      }
+    },
+    {
+      "at": 2300,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-16",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 2
+      }
+    },
+    {
+      "at": 2400,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-17",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 3
+      }
+    },
+    {
+      "at": 2400,
+      "web": "WebState",
+      "url": "http://fixture.invalid:8765/api/v1/control/state?v34=2-18",
+      "body": null
+    },
+    {
+      "at": 2500,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-7.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 7.0
+      }
+    },
+    {
+      "at": 2500,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-19",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 4
+      }
+    },
+    {
+      "at": 2600,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-20",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 5
+      }
+    },
+    {
+      "at": 2700,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-8.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 8.0
+      }
+    },
+    {
+      "at": 2700,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-21",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 6
+      }
+    },
+    {
+      "at": 2700,
+      "web": "WebState",
+      "url": "http://fixture.invalid:8765/api/v1/control/state?v34=2-22",
+      "body": null
+    },
+    {
+      "at": 2800,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-23",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 7
+      }
+    },
+    {
+      "at": 2800,
+      "web": "WebStatus",
+      "url": "http://fixture.invalid:8765/api/v1/status?v34=2-24",
+      "body": null
+    },
+    {
+      "at": 2900,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-9.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 9.0
+      }
+    },
+    {
+      "at": 2900,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-25",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 8
+      }
+    },
+    {
+      "at": 3000,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-26",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 9
+      }
+    },
+    {
+      "at": 3000,
+      "web": "WebState",
+      "url": "http://fixture.invalid:8765/api/v1/control/state?v34=2-27",
+      "body": null
+    },
+    {
+      "at": 3100,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-10.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 10.0
+      }
+    },
+    {
+      "at": 3100,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-28",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 10
+      }
+    },
+    {
+      "at": 3200,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-29",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 11
+      }
+    },
+    {
+      "at": 3300,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-11.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 11.0
+      }
+    },
+    {
+      "at": 3300,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-30",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 12
+      }
+    },
+    {
+      "at": 3300,
+      "web": "WebState",
+      "url": "http://fixture.invalid:8765/api/v1/control/state?v34=2-31",
+      "body": null
+    },
+    {
+      "at": 3400,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-32",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 13
+      }
+    },
+    {
+      "at": 3400,
+      "web": "WebStatus",
+      "url": "http://fixture.invalid:8765/api/v1/status?v34=2-33",
+      "body": null
+    },
+    {
+      "at": 3500,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-12.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 12.0
+      }
+    },
+    {
+      "at": 3500,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-34",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 14
+      }
+    },
+    {
+      "at": 3600,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-35",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 15
+      }
+    },
+    {
+      "at": 3600,
+      "web": "WebState",
+      "url": "http://fixture.invalid:8765/api/v1/control/state?v34=2-36",
+      "body": null
+    },
+    {
+      "at": 3700,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-13.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 13.0
+      }
+    },
+    {
+      "at": 3700,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-37",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 16
+      }
+    },
+    {
+      "at": 3800,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-38",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 17
+      }
+    },
+    {
+      "at": 3900,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-14.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 14.0
+      }
+    },
+    {
+      "at": 3900,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-39",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 18
+      }
+    },
+    {
+      "at": 3900,
+      "web": "WebState",
+      "url": "http://fixture.invalid:8765/api/v1/control/state?v34=2-40",
+      "body": null
+    },
+    {
+      "at": 4000,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-41",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 19
+      }
+    },
+    {
+      "at": 4000,
+      "web": "WebStatus",
+      "url": "http://fixture.invalid:8765/api/v1/status?v34=2-42",
+      "body": null
+    },
+    {
+      "at": 4100,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-15.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 15.0
+      }
+    },
+    {
+      "at": 4100,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-43",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 20
+      }
+    },
+    {
+      "at": 4100,
+      "web": "WebZero",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-44",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 21
+      }
+    },
+    {
+      "at": 4200,
+      "web": "WebState",
+      "url": "http://fixture.invalid:8765/api/v1/control/state?v34=2-45",
+      "body": null
+    },
+    {
+      "at": 4300,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-16.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 16.0
+      }
+    },
+    {
+      "at": 4300,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-46",
+      "body": {
+        "linear": 0,
+        "angular": 0.15,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 22
+      }
+    },
+    {
+      "at": 4300,
+      "web": "WebZero",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-47",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 23
+      }
+    },
+    {
+      "at": 4500,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-17.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 17.0
+      }
+    },
+    {
+      "at": 4500,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-48",
+      "body": {
+        "linear": 0,
+        "angular": -0.15,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 24
+      }
+    },
+    {
+      "at": 4500,
+      "web": "WebState",
+      "url": "http://fixture.invalid:8765/api/v1/control/state?v34=2-49",
+      "body": null
+    },
+    {
+      "at": 4500,
+      "web": "WebZero",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-50",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 25
+      }
+    },
+    {
+      "at": 4600,
+      "web": "WebStatus",
+      "url": "http://fixture.invalid:8765/api/v1/status?v34=2-51",
+      "body": null
+    },
+    {
+      "at": 4700,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-18.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 18.0
+      }
+    },
+    {
+      "at": 4700,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-52",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 26
+      }
+    },
+    {
+      "at": 4700,
+      "web": "WebZero",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-53",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 27
+      }
+    },
+    {
+      "at": 4800,
+      "web": "WebState",
+      "url": "http://fixture.invalid:8765/api/v1/control/state?v34=2-54",
+      "body": null
+    },
+    {
+      "at": 4900,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-19.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 19.0
+      }
+    },
+    {
+      "at": 4900,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-55",
+      "body": {
+        "linear": 0,
+        "angular": -0.15,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 28
+      }
+    },
+    {
+      "at": 4900,
+      "web": "WebZero",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-56",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 29
+      }
+    },
+    {
+      "at": 5100,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-20.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 20.0
+      }
+    },
+    {
+      "at": 5100,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-57",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 30
+      }
+    },
+    {
+      "at": 5100,
+      "web": "WebState",
+      "url": "http://fixture.invalid:8765/api/v1/control/state?v34=2-58",
+      "body": null
+    },
+    {
+      "at": 5100,
+      "web": "WebZero",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-59",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 31
+      }
+    },
+    {
+      "at": 5200,
+      "web": "WebStatus",
+      "url": "http://fixture.invalid:8765/api/v1/status?v34=2-60",
+      "body": null
+    },
+    {
+      "at": 5300,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-21.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 21.0
+      }
+    },
+    {
+      "at": 5300,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-61",
+      "body": {
+        "linear": 0,
+        "angular": -0.15,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 32
+      }
+    },
+    {
+      "at": 5300,
+      "web": "WebZero",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-62",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 33
+      }
+    },
+    {
+      "at": 5400,
+      "web": "WebState",
+      "url": "http://fixture.invalid:8765/api/v1/control/state?v34=2-63",
+      "body": null
+    },
+    {
+      "at": 5500,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-22.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 22.0
+      }
+    },
+    {
+      "at": 5500,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-64",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 34
+      }
+    },
+    {
+      "at": 5500,
+      "web": "WebZero",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-65",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 35
+      }
+    },
+    {
+      "at": 5700,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-23.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 23.0
+      }
+    },
+    {
+      "at": 5700,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-66",
+      "body": {
+        "linear": 0,
+        "angular": -0.15,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 36
+      }
+    },
+    {
+      "at": 5700,
+      "web": "WebState",
+      "url": "http://fixture.invalid:8765/api/v1/control/state?v34=2-67",
+      "body": null
+    },
+    {
+      "at": 5700,
+      "web": "WebZero",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-68",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 37
+      }
+    },
+    {
+      "at": 5800,
+      "web": "WebStatus",
+      "url": "http://fixture.invalid:8765/api/v1/status?v34=2-69",
+      "body": null
+    },
+    {
+      "at": 5900,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-24.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 24.0
+      }
+    },
+    {
+      "at": 5900,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-70",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 38
+      }
+    },
+    {
+      "at": 5900,
+      "web": "WebZero",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-71",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 39
+      }
+    },
+    {
+      "at": 6000,
+      "web": "WebState",
+      "url": "http://fixture.invalid:8765/api/v1/control/state?v34=2-72",
+      "body": null
+    },
+    {
+      "at": 6100,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-25.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 25.0
+      }
+    },
+    {
+      "at": 6100,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-73",
+      "body": {
+        "linear": 0,
+        "angular": -0.15,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 40
+      }
+    },
+    {
+      "at": 6100,
+      "web": "WebZero",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-74",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 41
+      }
+    },
+    {
+      "at": 6300,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-26.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 26.0
+      }
+    },
+    {
+      "at": 6300,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-75",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 42
+      }
+    },
+    {
+      "at": 6300,
+      "web": "WebState",
+      "url": "http://fixture.invalid:8765/api/v1/control/state?v34=2-76",
+      "body": null
+    },
+    {
+      "at": 6300,
+      "web": "WebZero",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-77",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 43
+      }
+    },
+    {
+      "at": 6400,
+      "web": "WebStatus",
+      "url": "http://fixture.invalid:8765/api/v1/status?v34=2-78",
+      "body": null
+    },
+    {
+      "at": 6500,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-27.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 27.0
+      }
+    },
+    {
+      "at": 6500,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-79",
+      "body": {
+        "linear": 0,
+        "angular": -0.15,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 44
+      }
+    },
+    {
+      "at": 6500,
+      "web": "WebZero",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-80",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 45
+      }
+    },
+    {
+      "at": 6600,
+      "web": "WebState",
+      "url": "http://fixture.invalid:8765/api/v1/control/state?v34=2-81",
+      "body": null
+    },
+    {
+      "at": 6700,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-28.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 28.0
+      }
+    },
+    {
+      "at": 6700,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-82",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 46
+      }
+    },
+    {
+      "at": 6700,
+      "web": "WebZero",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-83",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 47
+      }
+    },
+    {
+      "at": 6900,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-29.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 29.0
+      }
+    },
+    {
+      "at": 6900,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-84",
+      "body": {
+        "linear": 0,
+        "angular": -0.15,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 48
+      }
+    },
+    {
+      "at": 6900,
+      "web": "WebState",
+      "url": "http://fixture.invalid:8765/api/v1/control/state?v34=2-85",
+      "body": null
+    },
+    {
+      "at": 6900,
+      "web": "WebZero",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-86",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 49
+      }
+    },
+    {
+      "at": 7000,
+      "web": "WebStatus",
+      "url": "http://fixture.invalid:8765/api/v1/status?v34=2-87",
+      "body": null
+    },
+    {
+      "at": 7100,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-30.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 30.0
+      }
+    },
+    {
+      "at": 7100,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-88",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 50
+      }
+    },
+    {
+      "at": 7100,
+      "web": "WebZero",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-89",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 51
+      }
+    },
+    {
+      "at": 7200,
+      "web": "WebState",
+      "url": "http://fixture.invalid:8765/api/v1/control/state?v34=2-90",
+      "body": null
+    },
+    {
+      "at": 7300,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-31.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 31.0
+      }
+    },
+    {
+      "at": 7300,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-91",
+      "body": {
+        "linear": 0,
+        "angular": -0.15,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 52
+      }
+    },
+    {
+      "at": 7300,
+      "web": "WebZero",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-92",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 53
+      }
+    },
+    {
+      "at": 7500,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-32.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 32.0
+      }
+    },
+    {
+      "at": 7500,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-93",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 54
+      }
+    },
+    {
+      "at": 7500,
+      "web": "WebState",
+      "url": "http://fixture.invalid:8765/api/v1/control/state?v34=2-94",
+      "body": null
+    },
+    {
+      "at": 7500,
+      "web": "WebZero",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-95",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 55
+      }
+    },
+    {
+      "at": 7600,
+      "web": "WebStatus",
+      "url": "http://fixture.invalid:8765/api/v1/status?v34=2-96",
+      "body": null
+    },
+    {
+      "at": 7700,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-33.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 33.0
+      }
+    },
+    {
+      "at": 7700,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-97",
+      "body": {
+        "linear": 0,
+        "angular": -0.15,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 56
+      }
+    },
+    {
+      "at": 7700,
+      "web": "WebZero",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-98",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 57
+      }
+    },
+    {
+      "at": 7800,
+      "web": "WebState",
+      "url": "http://fixture.invalid:8765/api/v1/control/state?v34=2-99",
+      "body": null
+    },
+    {
+      "at": 7900,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-34.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 34.0
+      }
+    },
+    {
+      "at": 7900,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-100",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 58
+      }
+    },
+    {
+      "at": 7900,
+      "web": "WebZero",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-101",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 59
+      }
+    },
+    {
+      "at": 8100,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-35.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 35.0
+      }
+    },
+    {
+      "at": 8100,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-102",
+      "body": {
+        "linear": 0,
+        "angular": -0.15,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 60
+      }
+    },
+    {
+      "at": 8100,
+      "web": "WebState",
+      "url": "http://fixture.invalid:8765/api/v1/control/state?v34=2-103",
+      "body": null
+    },
+    {
+      "at": 8100,
+      "web": "WebZero",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-104",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 61
+      }
+    },
+    {
+      "at": 8200,
+      "web": "WebStatus",
+      "url": "http://fixture.invalid:8765/api/v1/status?v34=2-105",
+      "body": null
+    },
+    {
+      "at": 8300,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-36.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 36.0
+      }
+    },
+    {
+      "at": 8300,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-106",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 62
+      }
+    },
+    {
+      "at": 8300,
+      "web": "WebZero",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-107",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 63
+      }
+    },
+    {
+      "at": 8400,
+      "web": "WebState",
+      "url": "http://fixture.invalid:8765/api/v1/control/state?v34=2-108",
+      "body": null
+    },
+    {
+      "at": 8500,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-37.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 37.0
+      }
+    },
+    {
+      "at": 8500,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-109",
+      "body": {
+        "linear": 0,
+        "angular": -0.15,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 64
+      }
+    },
+    {
+      "at": 8500,
+      "web": "WebZero",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-110",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 65
+      }
+    },
+    {
+      "at": 8700,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-38.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 38.0
+      }
+    },
+    {
+      "at": 8700,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-111",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 66
+      }
+    },
+    {
+      "at": 8700,
+      "web": "WebState",
+      "url": "http://fixture.invalid:8765/api/v1/control/state?v34=2-112",
+      "body": null
+    },
+    {
+      "at": 8700,
+      "web": "WebZero",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-113",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 67
+      }
+    },
+    {
+      "at": 8800,
+      "web": "WebStatus",
+      "url": "http://fixture.invalid:8765/api/v1/status?v34=2-114",
+      "body": null
+    },
+    {
+      "at": 8900,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-39.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 39.0
+      }
+    },
+    {
+      "at": 8900,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-115",
+      "body": {
+        "linear": 0,
+        "angular": -0.15,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 68
+      }
+    },
+    {
+      "at": 8900,
+      "web": "WebZero",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-116",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 69
+      }
+    },
+    {
+      "at": 9000,
+      "web": "WebState",
+      "url": "http://fixture.invalid:8765/api/v1/control/state?v34=2-117",
+      "body": null
+    },
+    {
+      "at": 9100,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-40.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 40.0
+      }
+    },
+    {
+      "at": 9100,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-118",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 70
+      }
+    },
+    {
+      "at": 9100,
+      "web": "WebZero",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-119",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 71
+      }
+    },
+    {
+      "at": 9300,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-41.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 41.0
+      }
+    },
+    {
+      "at": 9300,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-120",
+      "body": {
+        "linear": 0,
+        "angular": -0.15,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 72
+      }
+    },
+    {
+      "at": 9300,
+      "web": "WebState",
+      "url": "http://fixture.invalid:8765/api/v1/control/state?v34=2-121",
+      "body": null
+    },
+    {
+      "at": 9300,
+      "web": "WebZero",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-122",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 73
+      }
+    },
+    {
+      "at": 9400,
+      "web": "WebStatus",
+      "url": "http://fixture.invalid:8765/api/v1/status?v34=2-123",
+      "body": null
+    },
+    {
+      "at": 9500,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-42.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 42.0
+      }
+    },
+    {
+      "at": 9500,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-124",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 74
+      }
+    },
+    {
+      "at": 9500,
+      "web": "WebZero",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-125",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 75
+      }
+    },
+    {
+      "at": 9600,
+      "web": "WebState",
+      "url": "http://fixture.invalid:8765/api/v1/control/state?v34=2-126",
+      "body": null
+    },
+    {
+      "at": 9700,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-43.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 43.0
+      }
+    },
+    {
+      "at": 9700,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-127",
+      "body": {
+        "linear": 0,
+        "angular": -0.15,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 76
+      }
+    },
+    {
+      "at": 9700,
+      "web": "WebZero",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-128",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 77
+      }
+    },
+    {
+      "at": 9900,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-44.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 44.0
+      }
+    },
+    {
+      "at": 9900,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-129",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 78
+      }
+    },
+    {
+      "at": 9900,
+      "web": "WebState",
+      "url": "http://fixture.invalid:8765/api/v1/control/state?v34=2-130",
+      "body": null
+    },
+    {
+      "at": 9900,
+      "web": "WebZero",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-131",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 79
+      }
+    },
+    {
+      "at": 10000,
+      "web": "WebStatus",
+      "url": "http://fixture.invalid:8765/api/v1/status?v34=2-132",
+      "body": null
+    },
+    {
+      "at": 10100,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-45.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 45.0
+      }
+    },
+    {
+      "at": 10100,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-133",
+      "body": {
+        "linear": 0,
+        "angular": -0.15,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 80
+      }
+    },
+    {
+      "at": 10100,
+      "web": "WebZero",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-134",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 81
+      }
+    },
+    {
+      "at": 10200,
+      "web": "WebState",
+      "url": "http://fixture.invalid:8765/api/v1/control/state?v34=2-135",
+      "body": null
+    },
+    {
+      "at": 10300,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-46.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 46.0
+      }
+    },
+    {
+      "at": 10300,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-136",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 82
+      }
+    },
+    {
+      "at": 10300,
+      "web": "WebZero",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-137",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 83
+      }
+    },
+    {
+      "at": 10500,
+      "web": "WebHeartbeat",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v341hb=c9d9a6843061fd3f6c156ab4cab4ce7f-47.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "sequence": 47.0
+      }
+    },
+    {
+      "at": 10500,
+      "web": "WebMotion",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-138",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 84
+      }
+    },
+    {
+      "at": 10500,
+      "web": "WebState",
+      "url": "http://fixture.invalid:8765/api/v1/control/state?v34=2-139",
+      "body": null
+    },
+    {
+      "at": 10500,
+      "web": "WebZero",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-140",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "command_epoch": 7,
+        "sequence": 85
+      }
+    }
+  ],
+  "events": [
+    [
+      "INFO",
+      "AUTH",
+      "WEB_HANDSHAKE {\"at_mono\": 1.3, \"event\": \"PHASE\", \"phase\": \"READY\", \"connection_id\": \"c9d9a6843061fd3f6c156ab4cab4ce7f\", \"command_epoch\": 7, \"deadline_mono\": 6.2, \"expires_mono\": 301.2, \"context_matches\": true, \"stop_baseline\": null, \"stop_sent_mono\": null, \"stop_ack_mono\": null, \"ack_age_sec\": null, \"stop_pending\": null, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": null, \"mux_generation\": \"FAKE_MUX\", \"lease_id\": \"FAKE_SIGNED_LEASE\", \"mux_reason\": null, \"heartbeat_age_sec\": 0.10000000000000009, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+    ]
+  ],
+  "state": {
+    "connection": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+    "token": true,
+    "armed": true,
+    "owned": true,
+    "canDrive": true,
+    "held": null,
+    "online": true,
+    "blocked": false,
+    "message": "Ch\u1edd server x\u00e1c nh\u1eadn ARM/owner; ch\u01b0a ph\u00e1t v\u1eadn t\u1ed1c.",
+    "permission": "",
+    "motionSeq": 85,
+    "channels": [],
+    "diagnostics": [
+      {
+        "at_ms": 10300,
+        "wall_ms": 1700000010300,
+        "event": "HTTP_REQUEST",
+        "channel": "motion",
+        "endpoint": "/api/v1/teleop",
+        "request_id": "2-136",
+        "sequence": 82,
+        "request_command_epoch": 7,
+        "native_trip": 0,
+        "input_generation": 31,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "generation": 31,
+        "command_epoch": 7,
+        "held": "forward",
+        "phase": "READY",
+        "owner_self": true,
+        "armed": true,
+        "source": "WEB",
+        "mux_phase": "SELECTED",
+        "lease_id": "FAKE_SIGNED_LEASE",
+        "mux_generation": "FAKE_MUX",
+        "heartbeat_age_sec": 0.09999999999999964,
+        "grant_authorized": true,
+        "grant_profile": "WEB_MAPPING_010_V1",
+        "uart_epoch": "FAKE_connection_epoch_nonce",
+        "authorization_epoch": "FAKE_epoch_nonce"
+      },
+      {
+        "at_ms": 10300,
+        "wall_ms": 1700000010300,
+        "event": "HTTP_APP_HEARTBEAT",
+        "code": 200,
+        "age_ms": 0,
+        "native_trip": 0,
+        "input_generation": 31,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "generation": 31,
+        "command_epoch": 7,
+        "held": "forward",
+        "phase": "READY",
+        "owner_self": true,
+        "armed": true,
+        "source": "WEB",
+        "mux_phase": "SELECTED",
+        "lease_id": "FAKE_SIGNED_LEASE",
+        "mux_generation": "FAKE_MUX",
+        "heartbeat_age_sec": 0.09999999999999964,
+        "grant_authorized": true,
+        "grant_profile": "WEB_MAPPING_010_V1",
+        "uart_epoch": "FAKE_connection_epoch_nonce",
+        "authorization_epoch": "FAKE_epoch_nonce"
+      },
+      {
+        "at_ms": 10300,
+        "wall_ms": 1700000010300,
+        "event": "HTTP_RESULT",
+        "channel": "motion",
+        "endpoint": "/api/v1/teleop",
+        "code": 200,
+        "sequence": 82,
+        "request_id": "2-136",
+        "request_command_epoch": 7,
+        "native_trip": 0,
+        "input_generation": 31,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "generation": 31,
+        "command_epoch": 7,
+        "held": "forward",
+        "phase": "READY",
+        "owner_self": true,
+        "armed": true,
+        "source": "WEB",
+        "mux_phase": "SELECTED",
+        "lease_id": "FAKE_SIGNED_LEASE",
+        "mux_generation": "FAKE_MUX",
+        "heartbeat_age_sec": 0.09999999999999964,
+        "grant_authorized": true,
+        "grant_profile": "WEB_MAPPING_010_V1",
+        "uart_epoch": "FAKE_connection_epoch_nonce",
+        "authorization_epoch": "FAKE_epoch_nonce"
+      },
+      {
+        "at_ms": 10300,
+        "wall_ms": 1700000010300,
+        "event": "HTTP_REQUEST",
+        "channel": "zero",
+        "endpoint": "/api/v1/teleop",
+        "request_id": "2-137",
+        "sequence": 83,
+        "request_command_epoch": 7,
+        "native_trip": 0,
+        "input_generation": 32,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "generation": 32,
+        "command_epoch": 7,
+        "held": null,
+        "phase": "READY",
+        "owner_self": true,
+        "armed": true,
+        "source": "WEB",
+        "mux_phase": "SELECTED",
+        "lease_id": "FAKE_SIGNED_LEASE",
+        "mux_generation": "FAKE_MUX",
+        "heartbeat_age_sec": 0.09999999999999964,
+        "grant_authorized": true,
+        "grant_profile": "WEB_MAPPING_010_V1",
+        "uart_epoch": "FAKE_connection_epoch_nonce",
+        "authorization_epoch": "FAKE_epoch_nonce"
+      },
+      {
+        "at_ms": 10300,
+        "wall_ms": 1700000010300,
+        "event": "TOUCH_ZERO",
+        "sequence": 83,
+        "native_trip": 0,
+        "input_generation": 32,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "generation": 32,
+        "command_epoch": 7,
+        "held": null,
+        "phase": "READY",
+        "owner_self": true,
+        "armed": true,
+        "source": "WEB",
+        "mux_phase": "SELECTED",
+        "lease_id": "FAKE_SIGNED_LEASE",
+        "mux_generation": "FAKE_MUX",
+        "heartbeat_age_sec": 0.09999999999999964,
+        "grant_authorized": true,
+        "grant_profile": "WEB_MAPPING_010_V1",
+        "uart_epoch": "FAKE_connection_epoch_nonce",
+        "authorization_epoch": "FAKE_epoch_nonce"
+      },
+      {
+        "at_ms": 10300,
+        "wall_ms": 1700000010300,
+        "event": "HTTP_RESULT",
+        "channel": "zero",
+        "endpoint": "/api/v1/teleop",
+        "code": 200,
+        "sequence": 83,
+        "request_id": "2-137",
+        "request_command_epoch": 7,
+        "native_trip": 0,
+        "input_generation": 32,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "generation": 32,
+        "command_epoch": 7,
+        "held": null,
+        "phase": "READY",
+        "owner_self": true,
+        "armed": true,
+        "source": "WEB",
+        "mux_phase": "SELECTED",
+        "lease_id": "FAKE_SIGNED_LEASE",
+        "mux_generation": "FAKE_MUX",
+        "heartbeat_age_sec": 0.09999999999999964,
+        "grant_authorized": true,
+        "grant_profile": "WEB_MAPPING_010_V1",
+        "uart_epoch": "FAKE_connection_epoch_nonce",
+        "authorization_epoch": "FAKE_epoch_nonce"
+      },
+      {
+        "at_ms": 10500,
+        "wall_ms": 1700000010500,
+        "event": "HTTP_REQUEST",
+        "channel": "motion",
+        "endpoint": "/api/v1/teleop",
+        "request_id": "2-138",
+        "sequence": 84,
+        "request_command_epoch": 7,
+        "native_trip": 0,
+        "input_generation": 32,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "generation": 32,
+        "command_epoch": 7,
+        "held": "forward",
+        "phase": "READY",
+        "owner_self": true,
+        "armed": true,
+        "source": "WEB",
+        "mux_phase": "SELECTED",
+        "lease_id": "FAKE_SIGNED_LEASE",
+        "mux_generation": "FAKE_MUX",
+        "heartbeat_age_sec": 0.09999999999999964,
+        "grant_authorized": true,
+        "grant_profile": "WEB_MAPPING_010_V1",
+        "uart_epoch": "FAKE_connection_epoch_nonce",
+        "authorization_epoch": "FAKE_epoch_nonce"
+      },
+      {
+        "at_ms": 10500,
+        "wall_ms": 1700000010500,
+        "event": "HTTP_APP_HEARTBEAT",
+        "code": 200,
+        "age_ms": 0,
+        "native_trip": 0,
+        "input_generation": 32,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "generation": 32,
+        "command_epoch": 7,
+        "held": "forward",
+        "phase": "READY",
+        "owner_self": true,
+        "armed": true,
+        "source": "WEB",
+        "mux_phase": "SELECTED",
+        "lease_id": "FAKE_SIGNED_LEASE",
+        "mux_generation": "FAKE_MUX",
+        "heartbeat_age_sec": 0.09999999999999964,
+        "grant_authorized": true,
+        "grant_profile": "WEB_MAPPING_010_V1",
+        "uart_epoch": "FAKE_connection_epoch_nonce",
+        "authorization_epoch": "FAKE_epoch_nonce"
+      },
+      {
+        "at_ms": 10500,
+        "wall_ms": 1700000010500,
+        "event": "HTTP_RESULT",
+        "channel": "motion",
+        "endpoint": "/api/v1/teleop",
+        "code": 200,
+        "sequence": 84,
+        "request_id": "2-138",
+        "request_command_epoch": 7,
+        "native_trip": 0,
+        "input_generation": 32,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "generation": 32,
+        "command_epoch": 7,
+        "held": "forward",
+        "phase": "READY",
+        "owner_self": true,
+        "armed": true,
+        "source": "WEB",
+        "mux_phase": "SELECTED",
+        "lease_id": "FAKE_SIGNED_LEASE",
+        "mux_generation": "FAKE_MUX",
+        "heartbeat_age_sec": 0.09999999999999964,
+        "grant_authorized": true,
+        "grant_profile": "WEB_MAPPING_010_V1",
+        "uart_epoch": "FAKE_connection_epoch_nonce",
+        "authorization_epoch": "FAKE_epoch_nonce"
+      },
+      {
+        "at_ms": 10500,
+        "wall_ms": 1700000010500,
+        "event": "HTTP_REQUEST",
+        "channel": "zero",
+        "endpoint": "/api/v1/teleop",
+        "request_id": "2-140",
+        "sequence": 85,
+        "request_command_epoch": 7,
+        "native_trip": 0,
+        "input_generation": 33,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "generation": 33,
+        "command_epoch": 7,
+        "held": null,
+        "phase": "READY",
+        "owner_self": true,
+        "armed": true,
+        "source": "WEB",
+        "mux_phase": "SELECTED",
+        "lease_id": "FAKE_SIGNED_LEASE",
+        "mux_generation": "FAKE_MUX",
+        "heartbeat_age_sec": 0,
+        "grant_authorized": true,
+        "grant_profile": "WEB_MAPPING_010_V1",
+        "uart_epoch": "FAKE_connection_epoch_nonce",
+        "authorization_epoch": "FAKE_epoch_nonce"
+      },
+      {
+        "at_ms": 10500,
+        "wall_ms": 1700000010500,
+        "event": "TOUCH_ZERO",
+        "sequence": 85,
+        "native_trip": 0,
+        "input_generation": 33,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "generation": 33,
+        "command_epoch": 7,
+        "held": null,
+        "phase": "READY",
+        "owner_self": true,
+        "armed": true,
+        "source": "WEB",
+        "mux_phase": "SELECTED",
+        "lease_id": "FAKE_SIGNED_LEASE",
+        "mux_generation": "FAKE_MUX",
+        "heartbeat_age_sec": 0,
+        "grant_authorized": true,
+        "grant_profile": "WEB_MAPPING_010_V1",
+        "uart_epoch": "FAKE_connection_epoch_nonce",
+        "authorization_epoch": "FAKE_epoch_nonce"
+      },
+      {
+        "at_ms": 10500,
+        "wall_ms": 1700000010500,
+        "event": "HTTP_RESULT",
+        "channel": "zero",
+        "endpoint": "/api/v1/teleop",
+        "code": 200,
+        "sequence": 85,
+        "request_id": "2-140",
+        "request_command_epoch": 7,
+        "native_trip": 0,
+        "input_generation": 33,
+        "connection_id": "c9d9a6843061fd3f6c156ab4cab4ce7f",
+        "generation": 33,
+        "command_epoch": 7,
+        "held": null,
+        "phase": "READY",
+        "owner_self": true,
+        "armed": true,
+        "source": "WEB",
+        "mux_phase": "SELECTED",
+        "lease_id": "FAKE_SIGNED_LEASE",
+        "mux_generation": "FAKE_MUX",
+        "heartbeat_age_sec": 0,
+        "grant_authorized": true,
+        "grant_profile": "WEB_MAPPING_010_V1",
+        "uart_epoch": "FAKE_connection_epoch_nonce",
+        "authorization_epoch": "FAKE_epoch_nonce"
+      }
+    ]
+  },
+  "output": [
+    0.0,
+    0.0
+  ]
+}

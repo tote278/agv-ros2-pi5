@@ -1,0 +1,188 @@
+"""Versioned, checksummed wire protocol shared by the Pi-side programs."""
+
+from dataclasses import dataclass
+import math
+import re
+from typing import Iterable, Union
+
+
+PROTOCOL_VERSION = 'R1'
+MAX_LINE_BYTES = 256
+_TYPE_RE = re.compile(r'^[A-Z][A-Z0-9_]{0,15}$')
+_CHECKSUM_RE = re.compile(r'^[0-9A-Fa-f]{2}$')
+
+
+class ProtocolError(ValueError):
+    """Raised when a serial frame is malformed or fails its checksum."""
+
+
+@dataclass(frozen=True)
+class Frame:
+    version: str
+    frame_type: str
+    sequence: int
+    fields: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class Telemetry:
+    sequence: int
+    uptime_ms: int
+    encoder_left: int
+    encoder_right: int
+    rpm_left: float
+    rpm_right: float
+    ultrasonic_left_mm: float
+    ultrasonic_center_mm: float
+    ultrasonic_right_mm: float
+    safety_stop: bool
+    command_age_ms: int
+
+
+def xor_checksum(payload: Union[str, bytes]) -> int:
+    raw = payload.encode('ascii') if isinstance(payload, str) else payload
+    value = 0
+    for byte in raw:
+        value ^= byte
+    return value
+
+
+def _wire_field(value: object) -> str:
+    if isinstance(value, bool):
+        text = '1' if value else '0'
+    elif isinstance(value, float):
+        if not math.isfinite(value):
+            raise ProtocolError('non-finite floats are not allowed')
+        text = f'{value:.4f}'
+    else:
+        text = str(value)
+    if not text or any(character in text for character in ',*$\r\n'):
+        raise ProtocolError(f'invalid field: {text!r}')
+    try:
+        text.encode('ascii')
+    except UnicodeEncodeError as error:
+        raise ProtocolError('fields must contain ASCII only') from error
+    return text
+
+
+def encode_frame(frame_type: str, sequence: int,
+                 fields: Iterable[object] = ()) -> bytes:
+    if not _TYPE_RE.fullmatch(frame_type):
+        raise ProtocolError(f'invalid frame type: {frame_type!r}')
+    if not 0 <= sequence <= 0xFFFF:
+        raise ProtocolError('sequence must be between 0 and 65535')
+    parts = [PROTOCOL_VERSION, frame_type, str(sequence)]
+    parts.extend(_wire_field(field) for field in fields)
+    payload = ','.join(parts)
+    frame = f'${payload}*{xor_checksum(payload):02X}\n'.encode('ascii')
+    if len(frame) > MAX_LINE_BYTES:
+        raise ProtocolError('encoded frame is too long')
+    return frame
+
+
+def decode_frame(line: Union[str, bytes]) -> Frame:
+    if isinstance(line, bytes):
+        if len(line) > MAX_LINE_BYTES:
+            raise ProtocolError('frame is too long')
+        try:
+            text = line.decode('ascii')
+        except UnicodeDecodeError as error:
+            raise ProtocolError('frame is not ASCII') from error
+    else:
+        text = line
+        if len(text.encode('utf-8')) > MAX_LINE_BYTES:
+            raise ProtocolError('frame is too long')
+
+    text = text.rstrip('\r\n')
+    if not text.startswith('$') or text.count('*') != 1:
+        raise ProtocolError('missing frame delimiters')
+    payload, received_text = text[1:].split('*', 1)
+    if not _CHECKSUM_RE.fullmatch(received_text):
+        raise ProtocolError('checksum must contain exactly two hex digits')
+    received = int(received_text, 16)
+    expected = xor_checksum(payload)
+    if received != expected:
+        raise ProtocolError(
+            f'checksum mismatch: received {received:02X}, expected {expected:02X}'
+        )
+
+    parts = payload.split(',')
+    if len(parts) < 3 or parts[0] != PROTOCOL_VERSION:
+        raise ProtocolError('unsupported protocol version')
+    if not _TYPE_RE.fullmatch(parts[1]):
+        raise ProtocolError('invalid frame type')
+    try:
+        sequence = int(parts[2], 10)
+    except ValueError as error:
+        raise ProtocolError('invalid sequence') from error
+    if not 0 <= sequence <= 0xFFFF:
+        raise ProtocolError('sequence is out of range')
+    return Frame(parts[0], parts[1], sequence, tuple(parts[3:]))
+
+
+def parse_telemetry(frame: Frame) -> Telemetry:
+    if frame.frame_type != 'TEL':
+        raise ProtocolError(f'expected TEL, got {frame.frame_type}')
+    if len(frame.fields) != 10:
+        raise ProtocolError(
+            f'TEL must contain 10 fields, got {len(frame.fields)}'
+        )
+    try:
+        uptime_ms = int(frame.fields[0])
+        encoder_left = int(frame.fields[1])
+        encoder_right = int(frame.fields[2])
+        rpm_left = float(frame.fields[3])
+        rpm_right = float(frame.fields[4])
+        ultrasonic_left = float(frame.fields[5])
+        ultrasonic_center = float(frame.fields[6])
+        ultrasonic_right = float(frame.fields[7])
+        safety_value = int(frame.fields[8])
+        command_age_ms = int(frame.fields[9])
+    except ValueError as error:
+        raise ProtocolError('TEL contains an invalid number') from error
+    floats = (
+        rpm_left, rpm_right, ultrasonic_left, ultrasonic_center,
+        ultrasonic_right,
+    )
+    if not all(math.isfinite(value) for value in floats):
+        raise ProtocolError('TEL contains a non-finite value')
+    if uptime_ms < 0 or command_age_ms < 0:
+        raise ProtocolError('TEL timestamps must be unsigned')
+    if safety_value not in (0, 1):
+        raise ProtocolError('TEL safety flag must be 0 or 1')
+    return Telemetry(
+        sequence=frame.sequence,
+        uptime_ms=uptime_ms,
+        encoder_left=encoder_left,
+        encoder_right=encoder_right,
+        rpm_left=rpm_left,
+        rpm_right=rpm_right,
+        ultrasonic_left_mm=ultrasonic_left,
+        ultrasonic_center_mm=ultrasonic_center,
+        ultrasonic_right_mm=ultrasonic_right,
+        safety_stop=bool(safety_value),
+        command_age_ms=command_age_ms,
+    )
+
+
+class LineFramer:
+    """Turn arbitrary serial chunks into bounded newline-terminated records."""
+
+    def __init__(self, maximum=MAX_LINE_BYTES):
+        self.maximum = maximum
+        self.buffer = bytearray()
+
+    def feed(self, chunk: bytes) -> list[bytes]:
+        self.buffer.extend(chunk)
+        if len(self.buffer) > self.maximum and b'\n' not in self.buffer:
+            self.buffer.clear()
+            raise ProtocolError('unterminated serial input is too long')
+        lines = []
+        while b'\n' in self.buffer:
+            raw, _, remainder = self.buffer.partition(b'\n')
+            self.buffer = bytearray(remainder)
+            if len(raw) + 1 > self.maximum:
+                raise ProtocolError('serial line is too long')
+            if raw:
+                lines.append(bytes(raw) + b'\n')
+        return lines

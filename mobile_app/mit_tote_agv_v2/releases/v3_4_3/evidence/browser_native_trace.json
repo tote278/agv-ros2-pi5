@@ -1,0 +1,2610 @@
+{
+  "kind": "SYNTHETIC_NATIVE_BLOCKS_JS_HTTP_APP_NO_ROS_NO_MOTORS",
+  "wire": [
+    {
+      "at": 1721,
+      "web": "WebStatus",
+      "url": "http://100.109.41.107:8765/api/v1/status?v34=2-1",
+      "body": null
+    },
+    {
+      "at": 1721,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-2",
+      "body": null
+    },
+    {
+      "at": 1721,
+      "web": "WebCaps",
+      "url": "http://100.109.41.107:8765/api/v1/control/capabilities?v34=2-3",
+      "body": null
+    },
+    {
+      "at": 1802,
+      "web": "WebAuth",
+      "url": "http://100.109.41.107:8765/api/v1/control/session?v34=2-4",
+      "body": {
+        "pin": "SYNTHETIC_PIN"
+      }
+    },
+    {
+      "at": 1827,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-5",
+      "body": null
+    },
+    {
+      "at": 1875,
+      "web": "WebLink",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v34=2-6",
+      "body": {
+        "action": "open",
+        "client_id": "TOTET_MIT_V3_4_3"
+      }
+    },
+    {
+      "at": 1936,
+      "web": "WebAuthority",
+      "url": "http://100.109.41.107:8765/api/v1/control/web_authority?v34=2-7",
+      "body": {
+        "action": "acquire",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "command_profile": "WEB_MAPPING_010_V1"
+      }
+    },
+    {
+      "at": 1944,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-1.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 1.0
+      }
+    },
+    {
+      "at": 2076,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-8",
+      "body": null
+    },
+    {
+      "at": 2154,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-2.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 2.0
+      }
+    },
+    {
+      "at": 2162,
+      "web": "WebArm",
+      "url": "http://100.109.41.107:8765/api/v1/control/arm?v34=2-9",
+      "body": {
+        "confirmed": true,
+        "physical_stop_released": true,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7
+      }
+    },
+    {
+      "at": 2179,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-10",
+      "body": null
+    },
+    {
+      "at": 2363,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-3.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 3.0
+      }
+    },
+    {
+      "at": 2396,
+      "web": "WebStatus",
+      "url": "http://100.109.41.107:8765/api/v1/status?v34=2-11",
+      "body": null
+    },
+    {
+      "at": 2559,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-12",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 1
+      }
+    },
+    {
+      "at": 2559,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-13",
+      "body": null
+    },
+    {
+      "at": 2571,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-4.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 4.0
+      }
+    },
+    {
+      "at": 2595,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-14",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 2
+      }
+    },
+    {
+      "at": 2623,
+      "web": "WebZero",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-15",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 3
+      }
+    },
+    {
+      "at": 2782,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-5.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 5.0
+      }
+    },
+    {
+      "at": 2916,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-16",
+      "body": null
+    },
+    {
+      "at": 2989,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-6.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 6.0
+      }
+    },
+    {
+      "at": 3016,
+      "web": "WebStatus",
+      "url": "http://100.109.41.107:8765/api/v1/status?v34=2-17",
+      "body": null
+    },
+    {
+      "at": 3176,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-18",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 4
+      }
+    },
+    {
+      "at": 3176,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-19",
+      "body": null
+    },
+    {
+      "at": 3201,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-7.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 7.0
+      }
+    },
+    {
+      "at": 3236,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-20",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 5
+      }
+    },
+    {
+      "at": 3335,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-21",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 6
+      }
+    },
+    {
+      "at": 3409,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-8.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 8.0
+      }
+    },
+    {
+      "at": 3436,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-22",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 7
+      }
+    },
+    {
+      "at": 3436,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-23",
+      "body": null
+    },
+    {
+      "at": 3535,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-24",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 8
+      }
+    },
+    {
+      "at": 3616,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-9.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 9.0
+      }
+    },
+    {
+      "at": 3636,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-25",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 9
+      }
+    },
+    {
+      "at": 3636,
+      "web": "WebStatus",
+      "url": "http://100.109.41.107:8765/api/v1/status?v34=2-26",
+      "body": null
+    },
+    {
+      "at": 3756,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-27",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 10
+      }
+    },
+    {
+      "at": 3756,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-28",
+      "body": null
+    },
+    {
+      "at": 3824,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-10.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 10.0
+      }
+    },
+    {
+      "at": 3855,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-29",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 11
+      }
+    },
+    {
+      "at": 3955,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-30",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 12
+      }
+    },
+    {
+      "at": 4032,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-11.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 11.0
+      }
+    },
+    {
+      "at": 4055,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-31",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 13
+      }
+    },
+    {
+      "at": 4055,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-32",
+      "body": null
+    },
+    {
+      "at": 4175,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-33",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 14
+      }
+    },
+    {
+      "at": 4242,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-12.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 12.0
+      }
+    },
+    {
+      "at": 4275,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-34",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 15
+      }
+    },
+    {
+      "at": 4275,
+      "web": "WebStatus",
+      "url": "http://100.109.41.107:8765/api/v1/status?v34=2-35",
+      "body": null
+    },
+    {
+      "at": 4376,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-36",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 16
+      }
+    },
+    {
+      "at": 4376,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-37",
+      "body": null
+    },
+    {
+      "at": 4448,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-13.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 13.0
+      }
+    },
+    {
+      "at": 4476,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-38",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 17
+      }
+    },
+    {
+      "at": 4576,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-39",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 18
+      }
+    },
+    {
+      "at": 4655,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-14.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 14.0
+      }
+    },
+    {
+      "at": 4677,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-40",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 19
+      }
+    },
+    {
+      "at": 4677,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-41",
+      "body": null
+    },
+    {
+      "at": 4796,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-42",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 20
+      }
+    },
+    {
+      "at": 4865,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-15.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 15.0
+      }
+    },
+    {
+      "at": 4896,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-43",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 21
+      }
+    },
+    {
+      "at": 4896,
+      "web": "WebStatus",
+      "url": "http://100.109.41.107:8765/api/v1/status?v34=2-44",
+      "body": null
+    },
+    {
+      "at": 4996,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-45",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 22
+      }
+    },
+    {
+      "at": 4996,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-46",
+      "body": null
+    },
+    {
+      "at": 5072,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-16.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 16.0
+      }
+    },
+    {
+      "at": 5136,
+      "web": "WebZero",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-47",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 23
+      }
+    },
+    {
+      "at": 5293,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-17.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 17.0
+      }
+    },
+    {
+      "at": 5375,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-48",
+      "body": {
+        "linear": 0,
+        "angular": 0.15,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 24
+      }
+    },
+    {
+      "at": 5375,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-49",
+      "body": null
+    },
+    {
+      "at": 5436,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-50",
+      "body": {
+        "linear": 0,
+        "angular": 0.15,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 25
+      }
+    },
+    {
+      "at": 5485,
+      "web": "WebZero",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-51",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 26
+      }
+    },
+    {
+      "at": 5501,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-18.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 18.0
+      }
+    },
+    {
+      "at": 5536,
+      "web": "WebStatus",
+      "url": "http://100.109.41.107:8765/api/v1/status?v34=2-52",
+      "body": null
+    },
+    {
+      "at": 5712,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-19.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 19.0
+      }
+    },
+    {
+      "at": 5739,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-53",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 27
+      }
+    },
+    {
+      "at": 5739,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-54",
+      "body": null
+    },
+    {
+      "at": 5841,
+      "web": "WebZero",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-55",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 28
+      }
+    },
+    {
+      "at": 5922,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-20.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 20.0
+      }
+    },
+    {
+      "at": 6076,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-56",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 29
+      }
+    },
+    {
+      "at": 6076,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-57",
+      "body": null
+    },
+    {
+      "at": 6128,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-21.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 21.0
+      }
+    },
+    {
+      "at": 6142,
+      "web": "WebZero",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-58",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 30
+      }
+    },
+    {
+      "at": 6155,
+      "web": "WebStatus",
+      "url": "http://100.109.41.107:8765/api/v1/status?v34=2-59",
+      "body": null
+    },
+    {
+      "at": 6343,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-22.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 22.0
+      }
+    },
+    {
+      "at": 6357,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-60",
+      "body": {
+        "linear": 0,
+        "angular": 0.15,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 31
+      }
+    },
+    {
+      "at": 6357,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-61",
+      "body": null
+    },
+    {
+      "at": 6404,
+      "web": "WebZero",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-62",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 32
+      }
+    },
+    {
+      "at": 6550,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-23.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 23.0
+      }
+    },
+    {
+      "at": 6671,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-63",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 33
+      }
+    },
+    {
+      "at": 6671,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-64",
+      "body": null
+    },
+    {
+      "at": 6671,
+      "web": "WebZero",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-65",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 34
+      }
+    },
+    {
+      "at": 6759,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-24.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 24.0
+      }
+    },
+    {
+      "at": 6796,
+      "web": "WebStatus",
+      "url": "http://100.109.41.107:8765/api/v1/status?v34=2-66",
+      "body": null
+    },
+    {
+      "at": 6939,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-67",
+      "body": {
+        "linear": 0,
+        "angular": 0.15,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 35
+      }
+    },
+    {
+      "at": 6939,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-68",
+      "body": null
+    },
+    {
+      "at": 6970,
+      "web": "WebZero",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-69",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 36
+      }
+    },
+    {
+      "at": 6973,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-25.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 25.0
+      }
+    },
+    {
+      "at": 7186,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-26.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 26.0
+      }
+    },
+    {
+      "at": 7218,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-70",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 37
+      }
+    },
+    {
+      "at": 7218,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-71",
+      "body": null
+    },
+    {
+      "at": 7258,
+      "web": "WebZero",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-72",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 38
+      }
+    },
+    {
+      "at": 7396,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-27.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 27.0
+      }
+    },
+    {
+      "at": 7496,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-73",
+      "body": {
+        "linear": 0,
+        "angular": 0.15,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 39
+      }
+    },
+    {
+      "at": 7496,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-74",
+      "body": null
+    },
+    {
+      "at": 7496,
+      "web": "WebStatus",
+      "url": "http://100.109.41.107:8765/api/v1/status?v34=2-75",
+      "body": null
+    },
+    {
+      "at": 7539,
+      "web": "WebZero",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-76",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 40
+      }
+    },
+    {
+      "at": 7608,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-28.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 28.0
+      }
+    },
+    {
+      "at": 7776,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-77",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 41
+      }
+    },
+    {
+      "at": 7776,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-78",
+      "body": null
+    },
+    {
+      "at": 7815,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-29.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 29.0
+      }
+    },
+    {
+      "at": 7836,
+      "web": "WebZero",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-79",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 42
+      }
+    },
+    {
+      "at": 8029,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-30.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 30.0
+      }
+    },
+    {
+      "at": 8076,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-80",
+      "body": {
+        "linear": 0,
+        "angular": 0.15,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 43
+      }
+    },
+    {
+      "at": 8076,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-81",
+      "body": null
+    },
+    {
+      "at": 8122,
+      "web": "WebZero",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-82",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 44
+      }
+    },
+    {
+      "at": 8158,
+      "web": "WebStatus",
+      "url": "http://100.109.41.107:8765/api/v1/status?v34=2-83",
+      "body": null
+    },
+    {
+      "at": 8240,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-31.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 31.0
+      }
+    },
+    {
+      "at": 8397,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-84",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 45
+      }
+    },
+    {
+      "at": 8397,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-85",
+      "body": null
+    },
+    {
+      "at": 8436,
+      "web": "WebZero",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-86",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 46
+      }
+    },
+    {
+      "at": 8450,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-32.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 32.0
+      }
+    },
+    {
+      "at": 8658,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-33.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 33.0
+      }
+    },
+    {
+      "at": 8676,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-87",
+      "body": {
+        "linear": 0,
+        "angular": 0.15,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 47
+      }
+    },
+    {
+      "at": 8676,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-88",
+      "body": null
+    },
+    {
+      "at": 8720,
+      "web": "WebZero",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-89",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 48
+      }
+    },
+    {
+      "at": 8796,
+      "web": "WebStatus",
+      "url": "http://100.109.41.107:8765/api/v1/status?v34=2-90",
+      "body": null
+    },
+    {
+      "at": 8867,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-34.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 34.0
+      }
+    },
+    {
+      "at": 8956,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-91",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 49
+      }
+    },
+    {
+      "at": 8956,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-92",
+      "body": null
+    },
+    {
+      "at": 9005,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-93",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 50
+      }
+    },
+    {
+      "at": 9005,
+      "web": "WebZero",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-94",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 51
+      }
+    },
+    {
+      "at": 9076,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-35.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 35.0
+      }
+    },
+    {
+      "at": 9276,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-95",
+      "body": {
+        "linear": 0,
+        "angular": 0.15,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 52
+      }
+    },
+    {
+      "at": 9276,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-96",
+      "body": null
+    },
+    {
+      "at": 9284,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-36.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 36.0
+      }
+    },
+    {
+      "at": 9320,
+      "web": "WebZero",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-97",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 53
+      }
+    },
+    {
+      "at": 9418,
+      "web": "WebStatus",
+      "url": "http://100.109.41.107:8765/api/v1/status?v34=2-98",
+      "body": null
+    },
+    {
+      "at": 9491,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-37.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 37.0
+      }
+    },
+    {
+      "at": 9556,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-99",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 54
+      }
+    },
+    {
+      "at": 9556,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-100",
+      "body": null
+    },
+    {
+      "at": 9585,
+      "web": "WebZero",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-101",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 55
+      }
+    },
+    {
+      "at": 9700,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-38.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 38.0
+      }
+    },
+    {
+      "at": 9840,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-102",
+      "body": {
+        "linear": 0,
+        "angular": 0.15,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 56
+      }
+    },
+    {
+      "at": 9840,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-103",
+      "body": null
+    },
+    {
+      "at": 9870,
+      "web": "WebZero",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-104",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 57
+      }
+    },
+    {
+      "at": 9908,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-39.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 39.0
+      }
+    },
+    {
+      "at": 10117,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-40.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 40.0
+      }
+    },
+    {
+      "at": 10152,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-105",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 58
+      }
+    },
+    {
+      "at": 10152,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-106",
+      "body": null
+    },
+    {
+      "at": 10152,
+      "web": "WebStatus",
+      "url": "http://100.109.41.107:8765/api/v1/status?v34=2-107",
+      "body": null
+    },
+    {
+      "at": 10152,
+      "web": "WebZero",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-108",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 59
+      }
+    },
+    {
+      "at": 10327,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-41.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 41.0
+      }
+    },
+    {
+      "at": 10396,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-109",
+      "body": {
+        "linear": 0,
+        "angular": 0.15,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 60
+      }
+    },
+    {
+      "at": 10396,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-110",
+      "body": null
+    },
+    {
+      "at": 10440,
+      "web": "WebZero",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-111",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 61
+      }
+    },
+    {
+      "at": 10535,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-42.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 42.0
+      }
+    },
+    {
+      "at": 10656,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-112",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 62
+      }
+    },
+    {
+      "at": 10656,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-113",
+      "body": null
+    },
+    {
+      "at": 10704,
+      "web": "WebZero",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-114",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 63
+      }
+    },
+    {
+      "at": 10750,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-43.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 43.0
+      }
+    },
+    {
+      "at": 10776,
+      "web": "WebStatus",
+      "url": "http://100.109.41.107:8765/api/v1/status?v34=2-115",
+      "body": null
+    },
+    {
+      "at": 10959,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-44.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 44.0
+      }
+    },
+    {
+      "at": 10978,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-116",
+      "body": {
+        "linear": 0,
+        "angular": 0.15,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 64
+      }
+    },
+    {
+      "at": 10978,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-117",
+      "body": null
+    },
+    {
+      "at": 10978,
+      "web": "WebZero",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-118",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 65
+      }
+    },
+    {
+      "at": 11168,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-45.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 45.0
+      }
+    },
+    {
+      "at": 11221,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-119",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 66
+      }
+    },
+    {
+      "at": 11221,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-120",
+      "body": null
+    },
+    {
+      "at": 11257,
+      "web": "WebZero",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-121",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 67
+      }
+    },
+    {
+      "at": 11376,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-46.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 46.0
+      }
+    },
+    {
+      "at": 11518,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-122",
+      "body": {
+        "linear": 0,
+        "angular": 0.15,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 68
+      }
+    },
+    {
+      "at": 11518,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-123",
+      "body": null
+    },
+    {
+      "at": 11518,
+      "web": "WebStatus",
+      "url": "http://100.109.41.107:8765/api/v1/status?v34=2-124",
+      "body": null
+    },
+    {
+      "at": 11556,
+      "web": "WebZero",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-125",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 69
+      }
+    },
+    {
+      "at": 11583,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-47.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 47.0
+      }
+    },
+    {
+      "at": 11791,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-48.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 48.0
+      }
+    },
+    {
+      "at": 11817,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-126",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 70
+      }
+    },
+    {
+      "at": 11817,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-127",
+      "body": null
+    },
+    {
+      "at": 11858,
+      "web": "WebZero",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-128",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 71
+      }
+    },
+    {
+      "at": 12000,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-49.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 49.0
+      }
+    },
+    {
+      "at": 12120,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-129",
+      "body": {
+        "linear": 0,
+        "angular": 0.15,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 72
+      }
+    },
+    {
+      "at": 12120,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-130",
+      "body": null
+    },
+    {
+      "at": 12120,
+      "web": "WebStatus",
+      "url": "http://100.109.41.107:8765/api/v1/status?v34=2-131",
+      "body": null
+    },
+    {
+      "at": 12156,
+      "web": "WebZero",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-132",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 73
+      }
+    },
+    {
+      "at": 12207,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-50.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 50.0
+      }
+    },
+    {
+      "at": 12396,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-133",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 74
+      }
+    },
+    {
+      "at": 12396,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-134",
+      "body": null
+    },
+    {
+      "at": 12414,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-51.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 51.0
+      }
+    },
+    {
+      "at": 12437,
+      "web": "WebZero",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-135",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 75
+      }
+    },
+    {
+      "at": 12624,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-52.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 52.0
+      }
+    },
+    {
+      "at": 12685,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-136",
+      "body": {
+        "linear": 0,
+        "angular": 0.15,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 76
+      }
+    },
+    {
+      "at": 12685,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-137",
+      "body": null
+    },
+    {
+      "at": 12685,
+      "web": "WebZero",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-138",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 77
+      }
+    },
+    {
+      "at": 12755,
+      "web": "WebStatus",
+      "url": "http://100.109.41.107:8765/api/v1/status?v34=2-139",
+      "body": null
+    },
+    {
+      "at": 12832,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-53.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 53.0
+      }
+    },
+    {
+      "at": 12954,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-140",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 78
+      }
+    },
+    {
+      "at": 12954,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-141",
+      "body": null
+    },
+    {
+      "at": 12954,
+      "web": "WebZero",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-142",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 79
+      }
+    },
+    {
+      "at": 13043,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-54.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 54.0
+      }
+    },
+    {
+      "at": 13241,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-143",
+      "body": {
+        "linear": 0,
+        "angular": 0.15,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 80
+      }
+    },
+    {
+      "at": 13241,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-144",
+      "body": null
+    },
+    {
+      "at": 13251,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-55.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 55.0
+      }
+    },
+    {
+      "at": 13276,
+      "web": "WebZero",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-145",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 81
+      }
+    },
+    {
+      "at": 13396,
+      "web": "WebStatus",
+      "url": "http://100.109.41.107:8765/api/v1/status?v34=2-146",
+      "body": null
+    },
+    {
+      "at": 13458,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-56.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 56.0
+      }
+    },
+    {
+      "at": 13540,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-147",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 82
+      }
+    },
+    {
+      "at": 13540,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-148",
+      "body": null
+    },
+    {
+      "at": 13577,
+      "web": "WebZero",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-149",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 83
+      }
+    },
+    {
+      "at": 13666,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-57.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 57.0
+      }
+    },
+    {
+      "at": 13838,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-150",
+      "body": {
+        "linear": 0,
+        "angular": 0.15,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 84
+      }
+    },
+    {
+      "at": 13838,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-151",
+      "body": null
+    },
+    {
+      "at": 13870,
+      "web": "WebZero",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-152",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 85
+      }
+    },
+    {
+      "at": 13875,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-58.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 58.0
+      }
+    },
+    {
+      "at": 14084,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-59.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 59.0
+      }
+    },
+    {
+      "at": 14123,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-153",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 86
+      }
+    },
+    {
+      "at": 14123,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-154",
+      "body": null
+    },
+    {
+      "at": 14123,
+      "web": "WebStatus",
+      "url": "http://100.109.41.107:8765/api/v1/status?v34=2-155",
+      "body": null
+    },
+    {
+      "at": 14176,
+      "web": "WebZero",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-156",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 87
+      }
+    },
+    {
+      "at": 14293,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-60.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 60.0
+      }
+    },
+    {
+      "at": 14420,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-157",
+      "body": {
+        "linear": 0,
+        "angular": 0.15,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 88
+      }
+    },
+    {
+      "at": 14420,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-158",
+      "body": null
+    },
+    {
+      "at": 14456,
+      "web": "WebZero",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-159",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 89
+      }
+    },
+    {
+      "at": 14503,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-61.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 61.0
+      }
+    },
+    {
+      "at": 14696,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-160",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 90
+      }
+    },
+    {
+      "at": 14696,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-161",
+      "body": null
+    },
+    {
+      "at": 14709,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-62.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 62.0
+      }
+    },
+    {
+      "at": 14737,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-162",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 91
+      }
+    },
+    {
+      "at": 14737,
+      "web": "WebStatus",
+      "url": "http://100.109.41.107:8765/api/v1/status?v34=2-163",
+      "body": null
+    },
+    {
+      "at": 14756,
+      "web": "WebZero",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-164",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 92
+      }
+    },
+    {
+      "at": 14917,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-63.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 63.0
+      }
+    },
+    {
+      "at": 15124,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-64.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 64.0
+      }
+    },
+    {
+      "at": 15341,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-65.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 65.0
+      }
+    },
+    {
+      "at": 15549,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-66.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 66.0
+      }
+    },
+    {
+      "at": 15730,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-165",
+      "body": null
+    },
+    {
+      "at": 15730,
+      "web": "WebStatus",
+      "url": "http://100.109.41.107:8765/api/v1/status?v34=2-166",
+      "body": null
+    },
+    {
+      "at": 15756,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-67.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 67.0
+      }
+    },
+    {
+      "at": 15968,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-68.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 68.0
+      }
+    },
+    {
+      "at": 15996,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-167",
+      "body": null
+    },
+    {
+      "at": 16176,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-168",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 93
+      }
+    },
+    {
+      "at": 16180,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-69.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 69.0
+      }
+    },
+    {
+      "at": 16219,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-169",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 94
+      }
+    },
+    {
+      "at": 16316,
+      "web": "WebMotion",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-170",
+      "body": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 95
+      }
+    },
+    {
+      "at": 16316,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-171",
+      "body": null
+    },
+    {
+      "at": 16391,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-70.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 70.0
+      }
+    },
+    {
+      "at": 16416,
+      "web": "WebStatus",
+      "url": "http://100.109.41.107:8765/api/v1/status?v34=2-172",
+      "body": null
+    },
+    {
+      "at": 16601,
+      "web": "WebHeartbeat",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v341hb=fcf8ca3caea6efc3514a6934e6f858dd-71.0",
+      "body": {
+        "action": "ping",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 71.0
+      }
+    },
+    {
+      "at": 16636,
+      "web": "WebZero",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-173",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 96
+      }
+    },
+    {
+      "at": 16636,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-174",
+      "body": null
+    },
+    {
+      "at": 16796,
+      "web": "WebZero",
+      "url": "http://100.109.41.107:8765/api/v1/teleop?v34=2-175",
+      "body": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7,
+        "sequence": 97
+      }
+    },
+    {
+      "at": 16796,
+      "web": "WebRelease",
+      "url": "http://100.109.41.107:8765/api/v1/control/web_authority?v34=2-176",
+      "body": {
+        "action": "release",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "command_epoch": 7
+      }
+    },
+    {
+      "at": 16796,
+      "web": "WebClose",
+      "url": "http://100.109.41.107:8765/api/v1/control/connection?v34=2-177",
+      "body": {
+        "action": "close",
+        "connection_id": "fcf8ca3caea6efc3514a6934e6f858dd",
+        "sequence": 72.0
+      }
+    },
+    {
+      "at": 16956,
+      "web": "WebState",
+      "url": "http://100.109.41.107:8765/api/v1/control/state?v34=2-178",
+      "body": null
+    },
+    {
+      "at": 17056,
+      "web": "WebStatus",
+      "url": "http://100.109.41.107:8765/api/v1/status?v34=2-179",
+      "body": null
+    }
+  ],
+  "events": [
+    [
+      "INFO",
+      "AUTH",
+      "WEB_HANDSHAKE {\"at_mono\": 1.944, \"event\": \"PHASE\", \"phase\": \"READY\", \"connection_id\": \"fcf8ca3caea6efc3514a6934e6f858dd\", \"command_epoch\": 7, \"deadline_mono\": 6.936, \"expires_mono\": 301.936, \"context_matches\": true, \"stop_baseline\": null, \"stop_sent_mono\": null, \"stop_ack_mono\": null, \"ack_age_sec\": null, \"stop_pending\": null, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": null, \"mux_generation\": \"FAKE_MUX\", \"lease_id\": \"FAKE_SIGNED_LEASE\", \"mux_reason\": null, \"heartbeat_age_sec\": 0.06899999999999995, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+    ],
+    [
+      "WARN",
+      "AUTH",
+      "WEB_RELEASE {\"reason\": \"OPERATOR_RELEASE\", \"at_mono\": 16.796, \"idle_age_sec\": 0.17999999999999972, \"ttl_remaining_sec\": 285.14, \"heartbeat_age_sec\": 0.19500000000000028, \"connection_id\": \"fcf8ca3caea6efc3514a6934e6f858dd\", \"source\": \"WEB\", \"from_phase\": \"READY\", \"pin_valid\": true, \"armed\": true, \"lease_id\": \"FAKE_SIGNED_LEASE\", \"mux_phase\": \"SELECTED\", \"mux_reason\": null, \"mux_generation\": \"FAKE_MUX\", \"command_epoch\": 7, \"stop_sent_mono\": null, \"stop_ack_mono\": null}"
+    ],
+    [
+      "INFO",
+      "AUTH",
+      "WEB_HANDSHAKE {\"at_mono\": 16.825, \"event\": \"PHASE\", \"phase\": \"RELEASING\", \"connection_id\": \"fcf8ca3caea6efc3514a6934e6f858dd\", \"command_epoch\": 9, \"deadline_mono\": 6.936, \"expires_mono\": 301.936, \"context_matches\": true, \"stop_baseline\": null, \"stop_sent_mono\": null, \"stop_ack_mono\": null, \"ack_age_sec\": null, \"stop_pending\": null, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"FAKE_MUX\", \"lease_id\": null, \"mux_reason\": null, \"heartbeat_age_sec\": 16.825, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+    ]
+  ],
+  "state": {},
+  "output": [
+    0.0,
+    0.0
+  ]
+}

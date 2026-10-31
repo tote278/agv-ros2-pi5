@@ -1,0 +1,154 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SESSION="agv-nav"
+MAPPING_SESSION="agv"
+WS="$HOME/robot_ws"
+LIDAR_WS="$HOME/sllidar_ws"
+MAP_FILE="$WS/maps/totet_nav_map.yaml"
+
+FULL_ENV="source /opt/ros/jazzy/setup.bash; \
+export ROS_DOMAIN_ID=7; \
+export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp; \
+source $LIDAR_WS/install/setup.bash; \
+source $WS/install/setup.bash"
+
+echo "======================================"
+echo " TOTE AGV NAV2 STARTUP"
+echo "======================================"
+
+if tmux has-session -t "$SESSION" 2>/dev/null; then
+    echo "[AGV-NAV] Session '$SESSION' already exists."
+    if [ -n "${TMUX:-}" ]; then
+        tmux switch-client -t "$SESSION"
+    else
+        tmux attach -t "$SESSION"
+    fi
+    exit 0
+fi
+
+# Never start a second hardware/navigation stack beside mapping.
+if tmux has-session -t "$MAPPING_SESSION" 2>/dev/null; then
+    echo "[ERROR] Mapping session '$MAPPING_SESSION' is still running."
+    echo "Stop it cleanly before starting '$SESSION' so SLAM and AMCL cannot both publish map -> odom."
+    exit 1
+fi
+
+if [ ! -f "$MAP_FILE" ]; then
+    echo "[ERROR] Nav2 map not found: $MAP_FILE"
+    exit 1
+fi
+
+# Resolve serial devices only from the verified physical USB paths.
+# This does not open or probe either serial port.
+find_usb_by_path() {
+    local wanted="$1"
+    local p
+    local path
+
+    for p in /dev/ttyUSB*; do
+        [ -e "$p" ] || continue
+        path="$(
+            udevadm info -q property -n "$p" 2>/dev/null |
+            awk -F= '$1=="ID_PATH"{print $2}'
+        )"
+        if [[ "$path" == *"$wanted"* ]]; then
+            echo "$p"
+            return 0
+        fi
+    done
+    return 1
+}
+
+ESP32_PORT="$(find_usb_by_path 'usb-0:1:1.0' || true)"
+LIDAR_PORT="$(find_usb_by_path 'usb-0:2:1.0' || true)"
+
+[ -n "$ESP32_PORT" ] || ESP32_PORT="/dev/ttyUSB0"
+[ -n "$LIDAR_PORT" ] || LIDAR_PORT="/dev/ttyUSB1"
+
+if [ ! -e "$ESP32_PORT" ]; then
+    echo "[ERROR] ESP32 port not found: $ESP32_PORT"
+    exit 1
+fi
+if [ ! -e "$LIDAR_PORT" ]; then
+    echo "[ERROR] LiDAR port not found: $LIDAR_PORT"
+    exit 1
+fi
+
+echo "[OK] ESP32 = $ESP32_PORT"
+echo "[OK] C1    = $LIDAR_PORT"
+echo "[OK] Map   = $MAP_FILE"
+
+tmux new-session -d -s "$SESSION" -n status -c "$WS"
+tmux new-window -d -t "$SESSION:1" -n odom -c "$WS"
+tmux new-window -d -t "$SESSION:2" -n lidar -c "$WS"
+tmux new-window -d -t "$SESSION:3" -n nav2 -c "$WS"
+tmux new-window -d -t "$SESSION:4" -n monitor -c "$WS"
+tmux new-window -d -t "$SESSION:5" -n tf -c "$WS"
+
+tmux set-option -t "$SESSION" mouse on
+tmux set-option -t "$SESSION" remain-on-exit on
+
+tmux send-keys -t "$SESSION:0" \
+"$FULL_ENV; cd $WS; clear; \
+echo '[AGV-NAV STATUS]'; \
+echo 'No goal has been sent. Use RViz 2D Pose Estimate first.'; \
+echo ROS_DOMAIN_ID=\$ROS_DOMAIN_ID; \
+echo RMW=\$RMW_IMPLEMENTATION" C-m
+
+tmux send-keys -t "$SESSION:1" \
+"$FULL_ENV; cd $WS; \
+echo '[ODOM START] ESP32=$ESP32_PORT'; \
+ros2 launch pi_esp32_bridge usb_serial_bridge.launch.py \
+serial_port:=$ESP32_PORT" C-m
+
+sleep 2
+
+tmux send-keys -t "$SESSION:2" \
+"$FULL_ENV; cd $WS; \
+echo '[LIDAR START] C1=$LIDAR_PORT'; \
+ros2 launch sllidar_ros2 sllidar_c1_launch.py \
+serial_port:=$LIDAR_PORT" C-m
+
+sleep 3
+
+tmux send-keys -t "$SESSION:5" \
+"$FULL_ENV; cd $WS; \
+echo '[TF START] base_link -> laser (temporary zero offset)'; \
+ros2 run tf2_ros static_transform_publisher \
+--x 0 --y 0 --z 0 \
+--roll 0 --pitch 0 --yaw 0 \
+--frame-id base_link \
+--child-frame-id laser" C-m
+
+sleep 2
+
+tmux send-keys -t "$SESSION:3" \
+"$FULL_ENV; cd $WS; \
+echo '[NAV2 START] map=$MAP_FILE'; \
+ros2 launch pi_esp32_bridge nav2_conservative.launch.py \
+use_sim_time:=false \
+map:=$MAP_FILE" C-m
+
+sleep 5
+
+tmux send-keys -t "$SESSION:4" \
+"$FULL_ENV; cd $WS; clear; \
+echo '[NAV2 MONITOR]'; \
+echo 'No teleop is started in navigation mode.'; \
+echo; ros2 node list; \
+echo; ros2 topic list | grep -E '^/(amcl_pose|cmd_vel|map|odom|scan|tf|tf_static)$' || true" C-m
+
+echo
+echo "======================================"
+echo " AGV NAV2 STACK STARTED"
+echo "======================================"
+tmux list-windows -t "$SESSION"
+echo
+echo "Set the initial pose manually in RViz before sending any goal."
+
+if [ -n "${TMUX:-}" ]; then
+    tmux switch-client -t "$SESSION"
+else
+    tmux attach -t "$SESSION"
+fi

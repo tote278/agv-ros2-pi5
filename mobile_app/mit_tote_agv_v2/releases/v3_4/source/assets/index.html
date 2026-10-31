@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' http: https: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>TOTET AGV · 3.4</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="coordinates.js"></script>
+  <script defer src="control.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+  <symbol id="i-robot" viewBox="0 0 24 24"><path d="M9 4h6m-3 0V2M5 10H3v6h2m14-6h2v6h-2M7 7h10a2 2 0 0 1 2 2v10H5V9a2 2 0 0 1 2-2Z"/><path d="M8 12h1m6 0h1m-7 4h6"/></symbol>
+  <symbol id="i-drive" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="m4 8 6 3m10-3-6 3m-2 3v7"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 5 6-2 6 3 6-2v15l-6 2-6-3-6 2V5Zm6-2v15m6-12v15"/></symbol>
+  <symbol id="i-nav" viewBox="0 0 24 24"><path d="m12 3 8 17-8-4-8 4 8-17Z"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="m9 3-1 3-3 1-2 4 2 3v3l4 3 3-1 3 1 4-3v-3l2-3-2-4-3-1-1-3H9Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m6 11 6-6 6 6m-6-6v14"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="m9 15 6-6m-7 2-2 2a4 4 0 0 0 6 6l2-2m-4-10 2-2a4 4 0 0 1 6 6l-2 2"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V4h4m8 0h4v4m0 8v4h-4m-8 0H4v-4M3 12h18"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-battery" viewBox="0 0 24 24"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 10v4M6 10v4m4-4v4m4-4v4"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5m-11 5v-5h5m10-5A8 8 0 0 0 5 7m0 10a8 8 0 0 0 14 0"/></symbol>
+</defs></svg>
+
+<div class="shell">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark"><svg><use href="#i-robot"/></svg></span><div><b>TOTET <span>AGV</span></b><small>ROBOT CONTROL</small></div></div>
+    <div class="top-actions"><span id="httpBadge" class="badge muted"><i></i>OFFLINE</span><button id="themeQuick" class="icon-button" aria-label="Đổi giao diện sáng tối"><svg><use id="themeIcon" href="#i-sun"/></svg></button></div>
+  </header>
+
+  <main id="content">
+    <section id="page-robot" class="page active" aria-labelledby="title-robot">
+      <div class="page-heading"><div><p class="eyebrow">TRUNG TÂM ĐIỀU KHIỂN</p><h1 id="title-robot">Xin chào, totet<span class="blue">.</span></h1></div><span class="version">V3.4</span></div>
+      <article class="hero">
+        <div class="hero-copy"><span class="hero-kicker"><i></i>TOTET MOBILE</span><h2>Robot của bạn.<br>Trong tầm tay.</h2><p id="heroStatus">Kết nối để xem trạng thái thật.</p><button id="heroConnect" class="hero-button">Kết nối robot <span>↗</span></button></div>
+        <svg class="robot-art" viewBox="0 0 150 175" aria-hidden="true"><defs><linearGradient id="chassis" x2=".8" y2="1"><stop stop-color="#e7f0ff"/><stop offset="1" stop-color="#9ab7dc"/></linearGradient></defs><ellipse cx="77" cy="147" rx="55" ry="16" fill="#081b4a" opacity=".4"/><path d="M20 75 77 44l56 31-56 33Z" fill="#3a86f5" opacity=".14"/><g fill="none" stroke="#75b4ff" opacity=".35"><ellipse cx="77" cy="113" rx="65" ry="29"/><ellipse cx="77" cy="113" rx="47" ry="20"/></g><g transform="translate(0 -5)"><rect x="30" y="73" width="18" height="56" rx="7" fill="#0a1e41"/><rect x="105" y="73" width="18" height="56" rx="7" fill="#0a1e41"/><path d="m42 63 35-19 34 19v65l-34 19-35-19Z" fill="url(#chassis)"/><path d="m42 63 35 20 34-20-34-19Z" fill="#f3f7ff"/><path d="M77 83v64l34-19V63Z" fill="#82a8d6"/><path d="m53 67 24 13 23-13-23-13Z" fill="#194c9c"/><ellipse cx="77" cy="58" rx="14" ry="8" fill="#0a2146"/><path d="M63 53v6c0 10 28 10 28 0v-6" fill="#13386a"/><ellipse cx="77" cy="52" rx="14" ry="8" fill="#2676dc"/><ellipse cx="77" cy="51" rx="7" ry="3" fill="#83d7ff"/><path d="m50 105 18 10v7l-18-10Z" fill="#eff6ff"/><path d="m86 109 15-8v5l-15 8Z" fill="#a5edee"/><path d="m73 134 4 2 4-2" fill="none" stroke="#497aa9" stroke-width="2"/></g></svg>
+      </article>
+
+      <div class="section-title"><h2>Tổng quan</h2><span id="updatedAt">Chưa có dữ liệu</span></div>
+      <div class="metric-grid">
+        <article class="card metric"><span class="metric-icon"><svg><use href="#i-battery"/></svg></span><span class="caption">PIN ROBOT</span><strong id="batteryValue">—<small>%</small></strong><div class="meter"><i id="batteryMeter"></i></div><span id="batteryDetail" class="muted-text">Chưa có dữ liệu</span></article>
+        <article class="card metric"><span class="metric-icon teal"><svg><use href="#i-drive"/></svg></span><span class="caption">TỐC ĐỘ ĐO</span><strong id="velocityValue">—<small>m/s</small></strong><span id="velocityDetail" class="muted-text">Chờ odometry</span><span id="modeBadge" class="mini-badge">CHƯA KẾT NỐI</span></article>
+      </div>
+      <article class="card system-card"><div class="card-title"><svg><use href="#i-shield"/></svg><h2>Trạng thái hệ thống</h2><span id="systemSummary" class="mini-badge">CHƯA BIẾT</span></div><div id="healthRows" class="health-grid"></div></article>
+      <button class="drive-shortcut" id="openDrive"><span class="shortcut-icon"><svg><use href="#i-drive"/></svg></span><span><b>Lái xe thủ công</b><small>Giữ để lái · Thả để dừng</small></span><span>→</span></button>
+      <p class="footnote">Hiển thị dữ liệu API. Trạng thái HTTP không cấp quyền chuyển động.</p>
+    </section>
+
+    <section id="page-drive" class="page" aria-labelledby="title-drive" hidden>
+      <div class="page-heading"><div><p class="eyebrow">MANUAL CONTROL</p><h1 id="title-drive">Lái xe</h1></div><span id="driveBadge" class="badge warning">ĐANG KHÓA</span></div>
+      <article class="card authority-card"><div class="owner-line"><svg><use href="#i-shield"/></svg><div><b id="authorityTitle">Chưa có quyền điều khiển</b><p id="authorityHint">Kết nối API và đăng nhập PIN trong Cài đặt.</p></div></div><div class="button-row"><button id="acquire" class="primary" disabled>Nhận quyền</button><button id="release" class="secondary" disabled>Trả quyền</button></div></article>
+      <article class="card drive-card"><div class="drive-meta"><span><i id="driveDot"></i><span id="holdHint">GIỮ NÚT ĐỂ LÁI</span></span><span id="actualSpeed">Đo: — m/s</span></div>
+        <div class="dpad" role="group" aria-label="Điều khiển giữ và thả">
+          <button id="forward" class="direction forward" data-dir="forward" disabled><svg><use href="#i-arrow"/></svg><span>TIẾN</span></button>
+          <button id="left" class="direction left" data-dir="left" disabled><svg><use href="#i-arrow"/></svg><span>TRÁI</span></button>
+          <button id="padStop" class="pad-stop" aria-label="DỪNG"><span class="stop-square"></span><b>DỪNG</b></button>
+          <button id="right" class="direction right" data-dir="right" disabled><svg><use href="#i-arrow"/></svg><span>PHẢI</span></button>
+          <button id="reverse" class="direction reverse" data-dir="reverse" disabled><svg><use href="#i-arrow"/></svg><span>LÙI</span></button>
+        </div>
+        <div class="speed-control"><button id="slower" class="step-button" aria-label="Giảm tốc">−</button><div><span>TỐC ĐỘ CHỌN</span><strong id="selectedSpeed">0.10 <small>m/s</small></strong></div><button id="faster" class="step-button" aria-label="Tăng tốc">+</button></div>
+        <p id="speedLimit" class="footnote">Profile mặc định tối đa 0,10 m/s · Lùi tối đa 0,03 m/s</p>
+      </article>
+      <article class="card arm-card"><label class="check-line"><input id="physicalCheck" type="checkbox"><span>Tôi đã kiểm tra STOP/cutoff và vùng thử an toàn.</span></label><div class="button-row"><button id="prepare" class="secondary" disabled>Làm mới STOP ACK</button><button id="arm" class="primary" disabled>ARM · Mở lái</button></div><p class="footnote">ARM là thao tác riêng. Sau STOP hoặc gián đoạn, cần nhận quyền/ARM và nhấn lại.</p></article>
+      <details class="card diagnostics"><summary>Chi tiết quyền &amp; an toàn</summary><dl id="authorityDetails"></dl><p id="gateReasons">Chưa có trạng thái từ API.</p></details>
+    </section>
+
+    <section id="page-map" class="page" aria-labelledby="title-map" hidden>
+      <div class="page-heading"><div><p class="eyebrow">MAP VIEW</p><h1 id="title-map">Bản đồ</h1></div><button id="refreshMap" class="icon-button" aria-label="Tải bản đồ"><svg><use href="#i-refresh"/></svg></button></div>
+      <article class="card map-card"><div class="map-top"><span id="mapSource" class="mini-badge">CHƯA CÓ BẢN ĐỒ</span><span id="mapResolution">—</span></div><div class="map-stage"><canvas id="mapCanvas" width="600" height="600" hidden aria-label="Bản đồ occupancy thật từ API"></canvas><div id="mapPlaceholder" class="placeholder"><svg><use href="#i-map"/></svg><h2>Chưa có dữ liệu bản đồ</h2><p>Kết nối robot rồi bấm tải bản đồ.<br>Chỉ hiển thị dữ liệu API cung cấp.</p></div></div><div class="map-legend"><span><i class="legend-wall"></i>Occupancy</span><span><i class="legend-pose"></i>Pose hợp lệ</span></div></article>
+      <article class="card pose-card"><h2>Vị trí robot</h2><div class="pose-grid"><div><small>X · m</small><b id="poseX">—</b></div><div><small>Y · m</small><b id="poseY">—</b></div><div><small>GÓC · °</small><b id="poseYaw">—</b></div></div><p id="poseHint" class="footnote">Chưa có pose map hợp lệ. Không suy diễn từ odometry.</p></article>
+      <p class="footnote">Bản đồ chỉ để quan sát. Chưa hỗ trợ đặt vị trí hoặc gửi Goal.</p>
+    </section>
+
+    <section id="page-nav" class="page" aria-labelledby="title-nav" hidden>
+      <div class="page-heading"><div><p class="eyebrow">NAVIGATION</p><h1 id="title-nav">Điều hướng</h1></div><span class="mini-badge">SẮP PHÁT TRIỂN</span></div>
+      <article class="card coming-soon"><div class="nav-orbit"><svg><use href="#i-nav"/></svg></div><p class="eyebrow">GIAI ĐOẠN TIẾP THEO</p><h2>Sẵn sàng cho<br>hành trình mới.</h2><p>Điều hướng Nav2 sẽ được bổ sung sau.<br>Hiện tại, hãy dùng chế độ lái thủ công.</p><div class="nav-state"><span>Nav2 readiness từ API</span><b id="navReady">CHƯA CÓ DỮ LIỆU</b></div><p id="navDetail" class="footnote">Không gửi Goal, waypoint hoặc initial pose.</p></article>
+    </section>
+
+    <section id="page-settings" class="page" aria-labelledby="title-settings" hidden>
+      <div class="page-heading"><div><p class="eyebrow">PREFERENCES</p><h1 id="title-settings">Cài đặt</h1></div><svg class="heading-icon"><use href="#i-settings"/></svg></div>
+      <article class="card settings-card"><div class="card-title"><svg><use href="#i-link"/></svg><h2>Kết nối robot</h2></div><label class="input-label" for="apiUrl">Địa chỉ API</label><input id="apiUrl" type="url" value="http://100.109.41.107:8765" autocomplete="off" spellcheck="false" inputmode="url"><p id="apiDetail" class="field-hint">HTTP chưa kết nối</p><div class="button-row"><button id="saveApi" class="secondary">Lưu địa chỉ</button><button id="connect" class="primary">Kết nối</button></div><button id="disconnect" class="text-button" disabled>Ngắt kết nối</button></article>
+      <article class="card settings-card"><div class="card-title"><svg><use href="#i-shield"/></svg><h2>Phiên điều khiển</h2><span id="pinBadge" class="mini-badge">CHƯA ĐĂNG NHẬP</span></div><label class="input-label" for="pin">PIN robot</label><div class="pin-row"><input id="pin" type="password" autocomplete="off" placeholder="Nhập PIN của robot" maxlength="128"><button id="login" class="primary" disabled>Đăng nhập</button></div><p id="pinDetail" class="field-hint">PIN không được lưu. Đăng nhập chưa cấp quyền lái.</p><button id="logout" class="text-button" disabled>Đăng xuất phiên PIN</button></article>
+      <article class="card settings-card"><div class="card-title"><svg><use href="#i-sun"/></svg><h2>Giao diện</h2></div><div class="theme-options" role="group" aria-label="Giao diện"><button id="lightTheme" data-theme-choice="light"><svg><use href="#i-sun"/></svg>Sáng<span>LIGHT</span></button><button id="darkTheme" data-theme-choice="dark" class="selected"><svg><use href="#i-moon"/></svg>Tối<span>DARK</span></button></div><p class="field-hint">Địa chỉ API và theme được lưu bằng TinyDB trên thiết bị.</p></article>
+      <article class="card about-card"><span class="brand-mark"><svg><use href="#i-robot"/></svg></span><div><b>TOTET AGV</b><p>MIT V3.4 · Manual first</p><small>HTTP_APP · WEB_MANUAL_SESSION</small></div></article>
+      <details class="card diagnostics"><summary>Thông tin kết nối</summary><p id="contractDetail">Chưa kiểm tra API contract.</p><p>Không lưu PIN/token. Không chiếm quyền Web/Pi. Mất mạng: STOP có thể không đến được robot; watchdog/lease backend vẫn bắt buộc.</p></details>
+    </section>
+  </main>
+  <div id="notice" class="notice" role="status" hidden></div>
+  <nav class="bottom-nav" aria-label="Điều hướng chính">
+    <button data-tab="robot" class="active" aria-current="page"><svg><use href="#i-robot"/></svg><span>ROBOT</span></button>
+    <button data-tab="drive"><svg><use href="#i-drive"/></svg><span>LÁI XE</span></button>
+    <button data-tab="map"><svg><use href="#i-map"/></svg><span>BẢN ĐỒ</span></button>
+    <button data-tab="nav"><svg><use href="#i-nav"/></svg><span>ĐIỀU HƯỚNG</span></button>
+    <button data-tab="settings"><svg><use href="#i-settings"/></svg><span>CÀI ĐẶT</span></button>
+  </nav>
+</div>
+</body>
+</html>

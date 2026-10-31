@@ -1,0 +1,22 @@
+{
+  "utc": "2026-10-21T02:23:50.654320+00:00",
+  "status": "APP_ONLY_OFFLINE_VERIFIED",
+  "aia": "mobile_app/mit_tote_agv_v2/releases/v3_4/TOTET_AGV_MIT_V3_4.aia",
+  "aia_sha256": "4918a22221d65fbf6e1c6f00c043c2368a0fea0c13f2508d1969d5a0f1836329",
+  "aia_bytes": 34057,
+  "blocks": 972,
+  "tests": {
+    "controller": 27,
+    "native_blocks_structure": 10,
+    "current_backend_contract_fake_transport": 6,
+    "browser": 81
+  },
+  "protected_count": 36,
+  "protected_changed": [],
+  "official_MIT_import": "NOT_TESTED",
+  "APK": "NOT_BUILT",
+  "Android_lifecycle": "NOT_TESTED",
+  "physical_motion": "NOT_TESTED",
+  "production_POST": "NONE",
+  "native_interruption": "Fence + token-bound ZERO/release; anonymous STOP only on explicit emergency"
+}

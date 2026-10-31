@@ -1,0 +1,92 @@
+{
+  "viewport_tests": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "overflow": false,
+      "stop_visible": true,
+      "map_height": 731.640625,
+      "theme": "light",
+      "result": "PASS"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "overflow": false,
+      "stop_visible": true,
+      "map_height": 513.640625,
+      "theme": "light",
+      "result": "PASS"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "overflow": false,
+      "stop_visible": true,
+      "map_height": 381.640625,
+      "theme": "light",
+      "result": "PASS"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "overflow": false,
+      "stop_visible": true,
+      "map_height": 318.71875,
+      "theme": "light",
+      "toolbar_touch_targets": "PASS",
+      "result": "PASS"
+    },
+    {
+      "width": 412,
+      "height": 915,
+      "overflow": false,
+      "stop_visible": true,
+      "map_height": 345.6875,
+      "theme": "light",
+      "toolbar_touch_targets": "PASS",
+      "result": "PASS"
+    }
+  ],
+  "javascript_errors": [],
+  "click_does_not_send_goal": "PASS",
+  "drag_yaw_keeps_target_xy": "PASS",
+  "no_pose_when_tf_absent": "PASS",
+  "production_commands_sent": "NONE",
+  "fixture_control_posts_only": true,
+  "selected_click_xy": [
+    0.5,
+    0
+  ],
+  "lost_navigation_telemetry": "PASS: UNKNOWN, no stopped claim",
+  "pose_workflow": {
+    "initial_single_and_second_click": "PASS",
+    "initial_drag_and_exclusive_modes": "PASS",
+    "initial_publish_confirmation_no_fake_convergence": "PASS",
+    "fresh_tf_before_amcl_draw_ms": 9.800000000046566,
+    "amcl_pending_does_not_block_render_or_unlock_goal": "PASS",
+    "latency_browser": "Server t\u1eeb T2 (ms): {\"T2_RECEIVED\":0,\"T2_AUTHORIZED\":5.982,\"T3_PUBLISHED\":6.795,\"T5_TF\":408.397,\"WS_SNAPSHOT\":742.824}\nBrowser t\u1eeb T1 (ms): {\"HTTP\":19.6,\"T7\":453.2,\"WS_to_draw\":9.8,\"T8\":null}\nHai mi\u1ec1n monotonic ri\u00eang; kh\u00f4ng tr\u1eeb clock browser v\u00e0 Pi.",
+    "actual_amcl_fixture_and_tf_required": "PASS",
+    "server_latency_fixture": {
+      "request_id": "web-4a44b2bc-1d4c-4e84-8108-821d3b345a82",
+      "clock": "server_monotonic",
+      "elapsed_ms": {
+        "T2_RECEIVED": 0.0,
+        "T2_AUTHORIZED": 5.982,
+        "T3_PUBLISHED": 6.795,
+        "T5_TF": 408.397,
+        "T4_AMCL": 770.773,
+        "T6_LOCALIZED": 770.874
+      }
+    },
+    "laser_visible_over_costmaps": "PASS",
+    "laser_size_brightness_contrast": "PASS",
+    "laser_toggle_sync_and_stale_points_removed": "PASS",
+    "live_yaw_chassis": "PASS",
+    "mobile_pinch_and_fit": "PASS",
+    "tf_loss_goal_locked": "PASS",
+    "refresh_never_republishes_initial_pose": "PASS"
+  },
+  "arm_workflow": {},
+  "mock_initial_messages": 1
+}

@@ -1,0 +1,166 @@
+markers:
+- header:
+    stamp:
+      sec: 1791565306
+      nanosec: 504741974
+    frame_id: map
+  ns: agv_heading
+  id: 0
+  type: 0
+  action: 0
+  pose:
+    position:
+      x: -0.1610746467389958
+      y: -0.14445097510975735
+      z: 0.06
+    orientation:
+      x: 0.0
+      y: 0.0
+      z: -0.9760619325328145
+      w: 0.21749276737470474
+  scale:
+    x: 0.23
+    y: 0.04
+    z: 0.055
+  color:
+    r: 1.0
+    g: 0.15000000596046448
+    b: 0.10000000149011612
+    a: 0.949999988079071
+  lifetime:
+    sec: 0
+    nanosec: 400000000
+  frame_locked: false
+  points: []
+  colors: []
+  texture_resource: ''
+  texture:
+    header:
+      stamp:
+        sec: 0
+        nanosec: 0
+      frame_id: ''
+    format: ''
+    data: []
+  uv_coordinates: []
+  text: ''
+  mesh_resource: ''
+  mesh_file:
+    filename: ''
+    data: []
+  mesh_use_embedded_materials: false
+- header:
+    stamp:
+      sec: 1791565306
+      nanosec: 504741974
+    frame_id: map
+  ns: agv_heading
+  id: 1
+  type: 0
+  action: 0
+  pose:
+    position:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    orientation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+      w: 1.0
+  scale:
+    x: 0.018
+    y: 0.04
+    z: 0.055
+  color:
+    r: 0.15000000596046448
+    g: 1.0
+    b: 0.20000000298023224
+    a: 0.949999988079071
+  lifetime:
+    sec: 0
+    nanosec: 400000000
+  frame_locked: false
+  points:
+  - x: -0.1610746467389958
+    y: -0.14445097510975735
+    z: 0.06
+  - x: -0.06342289775459029
+    y: -0.352691547334016
+    z: 0.06
+  colors: []
+  texture_resource: ''
+  texture:
+    header:
+      stamp:
+        sec: 0
+        nanosec: 0
+      frame_id: ''
+    format: ''
+    data: []
+  uv_coordinates: []
+  text: ''
+  mesh_resource: ''
+  mesh_file:
+    filename: ''
+    data: []
+  mesh_use_embedded_materials: false
+- header:
+    stamp:
+      sec: 1791565306
+      nanosec: 504741974
+    frame_id: map
+  ns: agv_heading
+  id: 3
+  type: 9
+  action: 0
+  pose:
+    position:
+      x: -0.1610746467389958
+      y: -0.14445097510975735
+      z: 0.36
+    orientation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+      w: 1.0
+  scale:
+    x: 0.0
+    y: 0.0
+    z: 0.075
+  color:
+    r: 1.0
+    g: 1.0
+    b: 1.0
+    a: 1.0
+  lifetime:
+    sec: 0
+    nanosec: 400000000
+  frame_locked: false
+  points: []
+  colors: []
+  texture_resource: ''
+  texture:
+    header:
+      stamp:
+        sec: 0
+        nanosec: 0
+      frame_id: ''
+    format: ''
+    data: []
+  uv_coordinates: []
+  text: 'FRONT (VISUAL): 205.1 deg [+180]
+
+    VISUAL LEFT: 295.1 deg
+
+    TF +X (RAW): +25.1 deg
+
+    TO TF +Y (RAW): +64.9 deg
+
+    DELTA (RAW): -0.1 deg'
+  mesh_resource: ''
+  mesh_file:
+    filename: ''
+    data: []
+  mesh_use_embedded_materials: false
+---

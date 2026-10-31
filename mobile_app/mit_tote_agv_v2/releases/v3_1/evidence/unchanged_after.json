@@ -1,0 +1,8 @@
+{
+  "mobile_app/backend/agv_mobile_api.py": true,
+  "mobile_app/backend/mit_sessions.py": true,
+  "mobile_app/backend/command_mux_client.py": true,
+  "AGV_MASTER_PROGRESS_LATEST.md": true,
+  "mobile_app/mit_tote_agv_v2/releases/public/TOTET_AGV_MIT_V3_PUBLIC.aia": true,
+  "mobile_app/mit_tote_agv_v2/releases/coursework/TOTET_AGV_MIT_V3_COURSEWORK.aia": true
+}

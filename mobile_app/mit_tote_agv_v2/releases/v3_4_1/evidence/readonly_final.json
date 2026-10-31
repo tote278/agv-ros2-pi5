@@ -1,0 +1,991 @@
+{
+  "at_utc": "2026-10-21T03:17:25.864318+00:00",
+  "method": "GET_ONLY",
+  "data": {
+    "/api/v1/health": {
+      "ok": true,
+      "api": "TOTE AGV Mobile API",
+      "version": "1.0",
+      "ros_ready": true,
+      "mock": false
+    },
+    "/api/v1/control/state": {
+      "web_authority": {
+        "phase": "NONE",
+        "owned": false,
+        "ready": false,
+        "reason": "WEB_CONNECTION_LOST"
+      },
+      "session_valid": false,
+      "armed": false,
+      "command_epoch": 19,
+      "connection_id": null,
+      "arm_owned": false,
+      "reason": "WEB_CONNECTION_LOST",
+      "arm_gate": {
+        "ready": false,
+        "operation_mode": "MONITOR_ONLY",
+        "control_mode": "MONITOR_ONLY",
+        "odometry_validation": "UNKNOWN",
+        "reasons": [
+          "PIN/phiên điều khiển chưa hợp lệ hoặc hết hạn",
+          "SOURCE_NOT_SELECTED: chưa có nguồn được cấp quyền; giữ STOP",
+          "Cần MUX/sole owner/key và lease SELECTED trước ARM",
+          "STOP ACK/stationary chưa có chứng cứ hợp lệ",
+          "Cần AMCL/TF/map và toàn bộ lifecycle Nav2 READY"
+        ],
+        "checks": [
+          {
+            "code": "SOURCE_AUTHORITY",
+            "state": "FAIL",
+            "reason": "SOURCE_NOT_SELECTED: chưa có nguồn được cấp quyền; giữ STOP"
+          },
+          {
+            "code": "COMMANDS_ENABLED",
+            "state": "PASS",
+            "reason": ""
+          },
+          {
+            "code": "MUX_OWNER",
+            "state": "FAIL",
+            "reason": "Cần MUX/sole owner/key và lease SELECTED trước ARM"
+          },
+          {
+            "code": "MODE_SOURCE",
+            "state": "PASS",
+            "reason": ""
+          },
+          {
+            "code": "UART_R1",
+            "state": "PASS",
+            "reason": ""
+          },
+          {
+            "code": "UART_STOP_PROOF",
+            "state": "FAIL",
+            "reason": "STOP ACK/stationary chưa có chứng cứ hợp lệ"
+          },
+          {
+            "code": "STRICT_BOUNDARY",
+            "state": "PASS",
+            "reason": ""
+          },
+          {
+            "code": "ESP32_SAFETY",
+            "state": "PASS",
+            "reason": ""
+          },
+          {
+            "code": "ROS_TELEMETRY",
+            "state": "PASS",
+            "reason": ""
+          },
+          {
+            "code": "NAV2_LOCALIZATION",
+            "state": "FAIL",
+            "reason": "Cần AMCL/TF/map và toàn bộ lifecycle Nav2 READY"
+          },
+          {
+            "code": "STOP_SERVER",
+            "state": "PASS",
+            "reason": ""
+          },
+          {
+            "code": "STOP_LATCH",
+            "state": "PASS",
+            "reason": ""
+          },
+          {
+            "code": "PHYSICAL_FAULT",
+            "state": "PASS",
+            "reason": ""
+          },
+          {
+            "code": "ZERO_TELEMETRY",
+            "state": "PASS",
+            "reason": ""
+          },
+          {
+            "code": "COMMAND_IDLE",
+            "state": "PASS",
+            "reason": ""
+          },
+          {
+            "code": "ARBITER_FAULT",
+            "state": "PASS",
+            "reason": ""
+          }
+        ],
+        "physical_stop_feedback": "NOT_AVAILABLE: operator must check physical cutoff",
+        "esp32_stop_semantics": "command watchdog; STOP at idle is expected, not an ARM latch"
+      },
+      "source_selection_gate": {
+        "ready": false,
+        "transport_available": true,
+        "pin_valid": false,
+        "requires_arm": false,
+        "grants_motion": false,
+        "owner_connection_live": false,
+        "reasons": [
+          "Đăng nhập phiên PIN để chọn nguồn",
+          "Cần một kết nối của phiên PIN có heartbeat để giữ lease"
+        ]
+      },
+      "session": {
+        "valid": false,
+        "expires_in_sec": 0.0
+      }
+    },
+    "/api/v1/status": {
+      "connected": true,
+      "ros_ready": true,
+      "mock": false,
+      "mode": "MAPPING",
+      "pose": {
+        "available": true,
+        "frame": "map",
+        "x": 0.10004022596352694,
+        "y": 0.04572396199537911,
+        "yaw_deg": -153.3779851366937,
+        "timestamp": 1792552645.8285809,
+        "source": "TF map->base_link"
+      },
+      "heading": {
+        "yaw_from_x_deg": -153.3779851366937,
+        "angle_to_y_deg": -116.62201486330628,
+        "relative_yaw_deg": -154.52110019492656
+      },
+      "velocity": {
+        "linear": 0.0,
+        "angular": 0.0,
+        "available": true
+      },
+      "nav_state": "NOT_READY",
+      "navigation_ready": false,
+      "localization_state": "NAVIGATION_NOT_ACTIVE",
+      "map_loaded": true,
+      "selected_map": {
+        "selected": true,
+        "valid": true,
+        "yaml": "/home/nhomtote/robot_ws/maps/totet_20261010_102243.yaml",
+        "image": "/home/nhomtote/robot_ws/maps/totet_20261010_102243.pgm",
+        "resolution": 0.05,
+        "width": 104,
+        "height": 105,
+        "origin": [
+          -1.457,
+          -3.192,
+          0.0
+        ]
+      },
+      "nav_feedback": {
+        "message": "NavigateToPose action server is not ready",
+        "error_code": null,
+        "error_message": null,
+        "distance_remaining": null,
+        "navigation_time_sec": null,
+        "estimated_time_remaining_sec": null
+      },
+      "active_goal": null,
+      "safety_stop": true,
+      "rates": {
+        "odom_hz": 19.91963207686049,
+        "scan_hz": 9.989586431406497,
+        "scan_filtered_hz": 9.991348894092368,
+        "imu_hz": 18.562129109634373,
+        "filtered_odom_hz": 19.32307121316804,
+        "map_hz": 0.0
+      },
+      "sensors": {
+        "lidar": true,
+        "imu": true,
+        "encoder": true,
+        "ina219": true
+      },
+      "system": {
+        "pi_temp_c": 57.3,
+        "cpu_percent": 40.0,
+        "ram_percent": 23.9,
+        "disk_percent": 48.1,
+        "uptime_sec": 7141.77,
+        "network_ips": {
+          "lo": [
+            "127.0.0.1"
+          ],
+          "wlan0": [
+            "192.168.137.219"
+          ],
+          "tailscale0": [
+            "100.109.41.107"
+          ]
+        },
+        "wifi_ap_state": "OFF"
+      },
+      "battery": {
+        "available": true,
+        "voltage": 10.764149877793074,
+        "percent": 49.00416327202983,
+        "current": -0.0604,
+        "power": 0.648,
+        "detail": "INA219 bus=1 address=0x41",
+        "age_sec": 0.8084603269999207
+      },
+      "goal_id": null,
+      "lifecycle_states": {
+        "map_server": "unavailable",
+        "amcl": "unavailable",
+        "planner_server": "unavailable",
+        "controller_server": "unavailable",
+        "behavior_server": "unavailable",
+        "bt_navigator": "unavailable",
+        "smoother_server": "unavailable",
+        "velocity_smoother": "unavailable"
+      },
+      "action_server_available": false,
+      "topic_publishers": {
+        "/map": 1,
+        "/scan": 1,
+        "/odom": 1,
+        "/imu/data_raw": 1,
+        "/odometry/filtered": 1,
+        "/amcl_pose": 0
+      },
+      "cancel_pending": false,
+      "action_phase": "IDLE",
+      "stop_status": {
+        "state": "STOPPED",
+        "confirmed": true,
+        "message": "MUX STOP/ACK và ZERO đã xác nhận; không chứng nhận dừng dưới tải"
+      },
+      "nav_parameters": {},
+      "localization_required": false,
+      "localization_confirmation": {
+        "state": "WAITING_FOR_INITIAL_POSE",
+        "reason": "Chưa có vị trí AMCL và TF map hợp lệ"
+      },
+      "initial_pose_comparison": {
+        "available": false,
+        "requested": null
+      },
+      "localization_timing": {},
+      "localization_request_candidate": false,
+      "localization_age_sec": null,
+      "amcl_observed": false,
+      "amcl_diagnostics": null,
+      "tf_health": {
+        "map_to_odom": {
+          "available": true,
+          "status": "OK",
+          "timestamp": 1792552645.675755,
+          "age_sec": 0.006128549575805664,
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg": 0.0
+        },
+        "odom_to_base_link": {
+          "available": true,
+          "status": "OK",
+          "timestamp": 1792552645.6289914,
+          "age_sec": 0.052962541580200195,
+          "translation": [
+            0.10004022596352694,
+            0.04572396199537911,
+            0.0
+          ],
+          "yaw_deg": -153.361882340115
+        },
+        "base_link_to_laser": {
+          "available": true,
+          "status": "OK",
+          "timestamp": 0.0,
+          "age_sec": null,
+          "translation": [
+            0.0,
+            0.0,
+            0.15
+          ],
+          "yaw_deg": 180.0
+        }
+      },
+      "odom": {
+        "available": true,
+        "age_sec": 0.03182323799956066,
+        "frame": "odom",
+        "x": 0.09603683440191885,
+        "y": 0.05795625543759273,
+        "yaw_deg": 62.27735168544271,
+        "timestamp": 1792552645.8895936,
+        "source": "/odom"
+      },
+      "filtered_odom": {
+        "available": true,
+        "age_sec": 0.03157594299955235,
+        "frame": "odom",
+        "x": 0.10004022596352694,
+        "y": 0.04572396199537911,
+        "yaw_deg": -153.3777170039145,
+        "timestamp": 1792552645.847543,
+        "source": "/odometry/filtered"
+      },
+      "amcl_pose": {
+        "available": false,
+        "age_sec": null
+      },
+      "imu": {
+        "available": true,
+        "age_sec": 0.011438315999839688,
+        "timestamp": 1792552645.9077857,
+        "frame": "imu_link",
+        "angular_velocity": [
+          -0.003272492347489368,
+          0.0,
+          -0.001090830782496456
+        ],
+        "linear_acceleration": [
+          0.17,
+          -0.22,
+          9.84
+        ]
+      },
+      "esp32": {
+        "available": true,
+        "telemetry": {
+          "safety_stop": {
+            "available": true,
+            "value": true,
+            "timestamp": 1792552645.894344,
+            "age_sec": 0.03148653599964746
+          },
+          "encoder_left": {
+            "available": true,
+            "value": 14,
+            "timestamp": 1792552645.891232,
+            "age_sec": 0.03459861400006048
+          },
+          "encoder_right": {
+            "available": true,
+            "value": -740,
+            "timestamp": 1792552645.8912838,
+            "age_sec": 0.03454624299956777
+          },
+          "rpm_left": {
+            "available": true,
+            "value": 0.0,
+            "timestamp": 1792552645.8913324,
+            "age_sec": 0.034497724999710044
+          },
+          "rpm_right": {
+            "available": true,
+            "value": 0.0,
+            "timestamp": 1792552645.8913774,
+            "age_sec": 0.034452724999937345
+          },
+          "pwm_left": {
+            "available": true,
+            "value": 0,
+            "timestamp": 1792552645.8943992,
+            "age_sec": 0.03143081399957737
+          },
+          "pwm_right": {
+            "available": true,
+            "value": 0,
+            "timestamp": 1792552645.8944404,
+            "age_sec": 0.031389517999741656
+          },
+          "ultrasonic_left_mm": {
+            "available": true,
+            "value": -1.0,
+            "timestamp": 1792552645.8914192,
+            "age_sec": 0.034410780999678536
+          },
+          "ultrasonic_center_mm": {
+            "available": true,
+            "value": 330.29998779296875,
+            "timestamp": 1792552645.8914652,
+            "age_sec": 0.034364706999440386
+          },
+          "ultrasonic_right_mm": {
+            "available": true,
+            "value": 1320.300048828125,
+            "timestamp": 1792552645.8915122,
+            "age_sec": 0.03431785599968862
+          }
+        }
+      },
+      "ultrasonic": {
+        "channels": {
+          "left": {
+            "distance_m": null,
+            "state": "INVALID",
+            "age_sec": 0.2635774170009232,
+            "source_state": "TIMEOUT",
+            "sampled_uptime_ms": 7157503,
+            "transport_delay_sec": 0.00047309500040010333,
+            "age_source": "ESP32 measurement + monotonic receive age + relative UART lag",
+            "mounting": "UNVERIFIED",
+            "unit": "m"
+          },
+          "center": {
+            "distance_m": 0.33030000000000004,
+            "state": "VALID",
+            "age_sec": 0.20057741700092319,
+            "source_state": "VALID",
+            "sampled_uptime_ms": 7157566,
+            "transport_delay_sec": 0.00047309500040010333,
+            "age_source": "ESP32 measurement + monotonic receive age + relative UART lag",
+            "mounting": "UNVERIFIED",
+            "unit": "m"
+          },
+          "right": {
+            "distance_m": 1.3203,
+            "state": "VALID",
+            "age_sec": 0.1315774170009232,
+            "source_state": "VALID",
+            "sampled_uptime_ms": 7157635,
+            "transport_delay_sec": 0.00047309500040010333,
+            "age_source": "ESP32 measurement + monotonic receive age + relative UART lag",
+            "mounting": "UNVERIFIED",
+            "unit": "m"
+          }
+        },
+        "guard": {
+          "sensor_reason_codes": [
+            "SENSOR_INVALID"
+          ],
+          "reason_codes": [
+            "SENSOR_INVALID",
+            "COMMISSIONING_PENDING",
+            "STOP_LATCHED"
+          ],
+          "measurement_release_ready": false,
+          "channels": {
+            "left": {
+              "distance_m": null,
+              "state": "INVALID",
+              "age_sec": 0.19856763300111072,
+              "source_state": "TIMEOUT",
+              "sampled_uptime_ms": 7157503,
+              "transport_delay_sec": 0.00047309500040010333,
+              "age_source": "ESP32 measurement + monotonic receive age + relative UART lag",
+              "mounting": "UNVERIFIED",
+              "unit": "m"
+            },
+            "center": {
+              "distance_m": 0.33030000000000004,
+              "state": "VALID",
+              "age_sec": 0.1355676330011107,
+              "source_state": "VALID",
+              "sampled_uptime_ms": 7157566,
+              "transport_delay_sec": 0.00047309500040010333,
+              "age_source": "ESP32 measurement + monotonic receive age + relative UART lag",
+              "mounting": "UNVERIFIED",
+              "unit": "m"
+            },
+            "right": {
+              "distance_m": 1.3203,
+              "state": "VALID",
+              "age_sec": 0.06656763300111071,
+              "source_state": "VALID",
+              "sampled_uptime_ms": 7157635,
+              "transport_delay_sec": 0.00047309500040010333,
+              "age_source": "ESP32 measurement + monotonic receive age + relative UART lag",
+              "mounting": "UNVERIFIED",
+              "unit": "m"
+            }
+          },
+          "blocked": true,
+          "latched": true,
+          "hazard": "HARDWARE_UNVERIFIED; left:INVALID",
+          "reason": "HARDWARE_UNVERIFIED; left:INVALID",
+          "releasable": false,
+          "critical_m": 0.05,
+          "early_stop_m": 0.2,
+          "release_m": 0.22,
+          "hardware_verified": false,
+          "measurement_age_verified": true,
+          "transport_delay_sec": 0.00047309500040010333,
+          "measurement_sequence": 12080,
+          "esp32_uptime_ms": 7157674,
+          "telemetry_diagnostics": {
+            "firmware_hello": null,
+            "hello_age_sec": null,
+            "hello_error": null,
+            "telemetry_samples": 41083,
+            "tel_age_sec": 0.028661049000220373,
+            "last_sequence": 12080,
+            "last_uptime_ms": 7157674,
+            "uptime_decreases": 0,
+            "sequence_repeats": 0,
+            "sequence_discontinuous_pairs": 0,
+            "channels": {
+              "left": {
+                "samples": 41083,
+                "valid_samples": 34047,
+                "sentinel_minus_one": 7036,
+                "invalid_samples": 7036,
+                "last_mm": -1.0,
+                "min_valid_mm": 22.9,
+                "max_valid_mm": 3779.8
+              },
+              "center": {
+                "samples": 41083,
+                "valid_samples": 25750,
+                "sentinel_minus_one": 15333,
+                "invalid_samples": 15333,
+                "last_mm": 330.3,
+                "min_valid_mm": 68.0,
+                "max_valid_mm": 1941.5
+              },
+              "right": {
+                "samples": 41083,
+                "valid_samples": 40673,
+                "sentinel_minus_one": 410,
+                "invalid_samples": 410,
+                "last_mm": 1320.3,
+                "min_valid_mm": 21.0,
+                "max_valid_mm": 3852.4
+              }
+            },
+            "evidence": "PARTIAL_OR_INVALID_CHANNELS",
+            "raw_unit": "mm",
+            "measurement_age_verified": false,
+            "motion_permission_changed": false
+          },
+          "ultrasonic_role": "OPTIONAL_TELEMETRY",
+          "commissioning": {
+            "required": false,
+            "commissioned": false,
+            "motion_authorized": false,
+            "context": {
+              "host_boot_id": "bfb8a20d-340c-4e10-a9d4-6c1e3894083d",
+              "source_sha256": "2bbeadd6d24c8caf2ffe894aabe736de96f6527746d29fed7235c2f3ab1aa1af",
+              "epoch_nonce": "c4349b6e24b046f798db7eebf8e3501c",
+              "connection_epoch_nonce": "7e2ce04dfde1499eb340f367e7bb6f78",
+              "measurement_sequence": null,
+              "esp32_uptime_ms": null
+            },
+            "reason": "NOT_REQUIRED_FOR_OPTIONAL_TELEMETRY",
+            "arm_action_sent": false
+          },
+          "uart": {
+            "command_protocol": "R1",
+            "esp32_error_count": 1,
+            "last_error": "BAD_FRAME",
+            "last_error_sequence": 0,
+            "last_error_age_sec": 2053.960139586,
+            "stop_retry_period_sec": 0.5,
+            "stop_confirmation_pending": false
+          },
+          "stop_transaction": {
+            "last_stop_sent_mono": 5677.551905147,
+            "last_stop_ack_mono": 5677.576766005,
+            "stationary_verified": true
+          },
+          "command_boundary": {
+            "require_arbiter": true,
+            "owner_fault": false
+          }
+        },
+        "guard_fresh": true,
+        "measurement_age_verified": true,
+        "blocker_details": {
+          "codes": [
+            "SENSOR_INVALID"
+          ],
+          "details": [
+            {
+              "code": "SENSOR_INVALID",
+              "reason": "left: INVALID; nguồn đo TIMEOUT; tuổi 0.2635774170009232",
+              "channel": "left"
+            }
+          ],
+          "measurement_release_ready": false,
+          "hardware_commissioned": false,
+          "commissioning_state": "NOT_REQUIRED",
+          "runtime_hardware_enabled": false,
+          "gpio_verification": "NOT_SEPARATELY_REPORTED",
+          "restriction_scope": "MOTION",
+          "independent_operations": [
+            "WEB_MONITOR",
+            "MUX_SOURCE_SELECTION",
+            "SLAM_OBSERVATION"
+          ],
+          "grants_motion": false
+        }
+      },
+      "robot_safety": {
+        "status": {
+          "version": 1,
+          "ultrasonic_role": "OPTIONAL_TELEMETRY",
+          "context": {
+            "host_boot_id": "bfb8a20d-340c-4e10-a9d4-6c1e3894083d",
+            "source_sha256": "2bbeadd6d24c8caf2ffe894aabe736de96f6527746d29fed7235c2f3ab1aa1af",
+            "epoch_nonce": "c4349b6e24b046f798db7eebf8e3501c",
+            "connection_epoch_nonce": "7e2ce04dfde1499eb340f367e7bb6f78",
+            "measurement_sequence": null,
+            "esp32_uptime_ms": null
+          },
+          "motion_permitted": false,
+          "motion_blocker": "MANUAL_APPROVAL_OR_TRANSPORT_PENDING",
+          "manual_approval": {
+            "scope": "MANUAL_SUPERVISED",
+            "operation_mode": "MAPPING_MANUAL",
+            "authorized": false,
+            "allowed_sources": [],
+            "acceptance_stage": "FULL_ACCEPTANCE",
+            "command_profile": null,
+            "control_mode": null,
+            "operator_stationary_observed": false,
+            "local_session_id": null,
+            "web_session_id": null,
+            "physical_verification": "SIGNED_OPERATOR_REVIEW",
+            "odometry_trusted": null,
+            "limits": null,
+            "reason": "OPERATOR_REVOKE",
+            "arm_action_sent": false,
+            "expires_at_unix": null
+          },
+          "core_telemetry_fresh": true,
+          "uart": {
+            "command_protocol": "R1",
+            "stop_confirmation_pending": false
+          },
+          "stop_transaction": {
+            "last_stop_sent_mono": 5677.551905147,
+            "last_stop_ack_mono": 5677.576766005,
+            "stationary_verified": true,
+            "manual_start_ready": false,
+            "navigation_start_ready": false,
+            "motion_zero_pending": false,
+            "last_motion_stop": null
+          },
+          "odometry_validation": "UNKNOWN",
+          "command_boundary": {
+            "require_arbiter": true,
+            "owner_fault": false
+          }
+        },
+        "fresh": true
+      },
+      "topic_age_sec": {
+        "odom": 0.03182323799956066,
+        "scan": 0.041430376999414875,
+        "scan_filtered": 0.041310988999612164,
+        "imu": 0.011438315999839688,
+        "filtered_odom": 0.03157594299955235,
+        "map": 1.57342128900018,
+        "encoder": 0.034600983999553137,
+        "amcl": null,
+        "safety": 0.03148864699960541
+      },
+      "safety_available": true,
+      "ros_error": null,
+      "backend_id": "a0ae80906d7f1356da693bbb",
+      "map_revision": 977,
+      "map_load": {
+        "state": "IDLE"
+      },
+      "selected_map_matches_live": false,
+      "loaded_map_yaml": null,
+      "map_identity_verified": false,
+      "nav2_active": false,
+      "localization_readiness": {
+        "ready": false,
+        "reasons": [
+          "Cần chế độ định vị AMCL, không phải SLAM mapping",
+          "Bản đồ đang nạp chưa khớp lựa chọn",
+          "Map Server chưa active",
+          "AMCL chưa active"
+        ]
+      },
+      "localization_phase": "PREVIEW",
+      "control": {
+        "commands_enabled": true,
+        "command_epoch": 19,
+        "armed": false,
+        "arm_required": true,
+        "arm_reason": "WEB_CONNECTION_LOST",
+        "live_locked": false,
+        "sequence_count": 0,
+        "sequence_index": 0,
+        "sequence_paused": false,
+        "command_mux": {
+          "version": 1,
+          "phase": "STOPPED",
+          "active_source": null,
+          "requested_source": null,
+          "pending_lease_id": null,
+          "lease_id": null,
+          "armed": false,
+          "lease_age_remaining_sec": 0.0,
+          "reason": "Priority STOP",
+          "healthy": false,
+          "guard_age_sec": 0.09330157499971392,
+          "graph_errors": [],
+          "key_available": true,
+          "last_output": [
+            0.0,
+            0.0
+          ],
+          "output_age_sec": 1464.7402068579995,
+          "invalid_messages": 0,
+          "generation": "d78cbc6a8dd2442ca213a044d32a21d0",
+          "armed_at_unix": 1792550910.0728934,
+          "issued_at": 1792552645.8780503,
+          "command_profile": null,
+          "control_mode": null,
+          "odometry_trusted": null,
+          "acceptance_stage": null,
+          "motion_authorized": false,
+          "command_limits": {
+            "linear_m_s": 0.0,
+            "reverse_m_s": 0.0,
+            "angular_rad_s": 0.0
+          },
+          "available": true,
+          "operator_key_configured": true
+        },
+        "source_selection_gate": {
+          "ready": false,
+          "transport_available": true,
+          "pin_valid": false,
+          "requires_arm": false,
+          "grants_motion": false,
+          "owner_connection_live": false,
+          "reasons": [
+            "Đăng nhập phiên PIN để chọn nguồn",
+            "Cần một kết nối của phiên PIN có heartbeat để giữ lease"
+          ]
+        },
+        "arm_gate": {
+          "ready": false,
+          "operation_mode": "MONITOR_ONLY",
+          "control_mode": "MONITOR_ONLY",
+          "odometry_validation": "UNKNOWN",
+          "reasons": [
+            "SOURCE_NOT_SELECTED: chưa có nguồn được cấp quyền; giữ STOP",
+            "Cần MUX/sole owner/key và lease SELECTED trước ARM",
+            "STOP ACK/stationary chưa có chứng cứ hợp lệ",
+            "Cần AMCL/TF/map và toàn bộ lifecycle Nav2 READY"
+          ],
+          "checks": [
+            {
+              "code": "SOURCE_AUTHORITY",
+              "state": "FAIL",
+              "reason": "SOURCE_NOT_SELECTED: chưa có nguồn được cấp quyền; giữ STOP"
+            },
+            {
+              "code": "COMMANDS_ENABLED",
+              "state": "PASS",
+              "reason": ""
+            },
+            {
+              "code": "MUX_OWNER",
+              "state": "FAIL",
+              "reason": "Cần MUX/sole owner/key và lease SELECTED trước ARM"
+            },
+            {
+              "code": "MODE_SOURCE",
+              "state": "PASS",
+              "reason": ""
+            },
+            {
+              "code": "UART_R1",
+              "state": "PASS",
+              "reason": ""
+            },
+            {
+              "code": "UART_STOP_PROOF",
+              "state": "FAIL",
+              "reason": "STOP ACK/stationary chưa có chứng cứ hợp lệ"
+            },
+            {
+              "code": "STRICT_BOUNDARY",
+              "state": "PASS",
+              "reason": ""
+            },
+            {
+              "code": "ESP32_SAFETY",
+              "state": "PASS",
+              "reason": ""
+            },
+            {
+              "code": "ROS_TELEMETRY",
+              "state": "PASS",
+              "reason": ""
+            },
+            {
+              "code": "NAV2_LOCALIZATION",
+              "state": "FAIL",
+              "reason": "Cần AMCL/TF/map và toàn bộ lifecycle Nav2 READY"
+            },
+            {
+              "code": "STOP_SERVER",
+              "state": "PASS",
+              "reason": ""
+            },
+            {
+              "code": "STOP_LATCH",
+              "state": "PASS",
+              "reason": ""
+            },
+            {
+              "code": "PHYSICAL_FAULT",
+              "state": "PASS",
+              "reason": ""
+            },
+            {
+              "code": "ZERO_TELEMETRY",
+              "state": "PASS",
+              "reason": ""
+            },
+            {
+              "code": "COMMAND_IDLE",
+              "state": "PASS",
+              "reason": ""
+            },
+            {
+              "code": "ARBITER_FAULT",
+              "state": "PASS",
+              "reason": ""
+            }
+          ],
+          "physical_stop_feedback": "NOT_AVAILABLE: operator must check physical cutoff",
+          "esp32_stop_semantics": "command watchdog; STOP at idle is expected, not an ARM latch"
+        },
+        "operation_mode": "MONITOR_ONLY",
+        "conditions": [
+          {
+            "code": "WEB_ACCESS",
+            "label": "Truy cập Web / phiên PIN",
+            "state": "PASS",
+            "pin_state": "PENDING",
+            "reason": "Giám sát: PASS; PIN chọn nguồn: PENDING",
+            "expires_in_sec": 0.0
+          },
+          {
+            "code": "SOURCE_SELECTION",
+            "label": "Chọn nguồn WEB / KEYBOARD",
+            "state": "PENDING",
+            "reasons": [
+              "Đăng nhập phiên PIN để chọn nguồn",
+              "Cần một kết nối của phiên PIN có heartbeat để giữ lease"
+            ],
+            "requires_arm": false
+          },
+          {
+            "code": "STOP_DEADMAN",
+            "label": "STOP ACK / watchdog / deadman",
+            "state": "START_PROOF_REQUIRED",
+            "details": [
+              {
+                "code": "UART_R1",
+                "state": "PASS",
+                "reason": ""
+              },
+              {
+                "code": "UART_STOP_PROOF",
+                "state": "FAIL",
+                "reason": "STOP ACK/stationary chưa có chứng cứ hợp lệ"
+              },
+              {
+                "code": "STOP_SERVER",
+                "state": "PASS",
+                "reason": ""
+              },
+              {
+                "code": "STOP_LATCH",
+                "state": "PASS",
+                "reason": ""
+              },
+              {
+                "code": "ZERO_TELEMETRY",
+                "state": "PASS",
+                "reason": ""
+              }
+            ],
+            "reason": "Đang ZERO; cần STOP/ACK mới trước lệnh mới, không phải lỗi phiên PIN/STOP."
+          },
+          {
+            "code": "HARDWARE_SAFETY",
+            "label": "Commissioning / cảm biến / safety",
+            "state": "PASS",
+            "details": [
+              {
+                "code": "STRICT_BOUNDARY",
+                "state": "PASS",
+                "reason": ""
+              },
+              {
+                "code": "ESP32_SAFETY",
+                "state": "PASS",
+                "reason": ""
+              },
+              {
+                "code": "ROS_TELEMETRY",
+                "state": "PASS",
+                "reason": ""
+              },
+              {
+                "code": "PHYSICAL_FAULT",
+                "state": "PASS",
+                "reason": ""
+              }
+            ]
+          },
+          {
+            "code": "ARM_MOTION",
+            "label": "Quyền ARM / chuyển động",
+            "state": "NOT_REQUIRED_IN_MONITOR",
+            "reasons": [
+              "SOURCE_NOT_SELECTED: chưa có nguồn được cấp quyền; giữ STOP",
+              "Cần MUX/sole owner/key và lease SELECTED trước ARM",
+              "STOP ACK/stationary chưa có chứng cứ hợp lệ",
+              "Cần AMCL/TF/map và toàn bộ lifecycle Nav2 READY"
+            ],
+            "armed": false
+          },
+          {
+            "code": "NAVIGATION_AUTO",
+            "label": "Nav2 tự động / AMCL",
+            "state": "NOT_REQUIRED_IN_MAPPING",
+            "reason": "Giữ đầy đủ gate cho Goal/Nav2; không áp dụng cho mapping manual"
+          }
+        ]
+      },
+      "navigation_message": "NAVIGATION NOT READY",
+      "command_state": "STOPPED",
+      "auth": {
+        "enabled": true,
+        "configured": true
+      },
+      "health": {
+        "api": "OK",
+        "esp32": "OK",
+        "lidar": "OK",
+        "imu": "OK",
+        "odometry": "OK",
+        "ekf": "OK",
+        "map": "OK",
+        "amcl": "OFF",
+        "nav2": "OFF",
+        "safety": "WARN",
+        "pi": "OK",
+        "battery": "OK",
+        "wifi": "OK"
+      },
+      "pose_text": "POSE: X 0.100 · Y 0.046 · YAW -153.4°",
+      "rates_text": "ROS: ODOM 19.9 Hz · LiDAR 10.0 · Filtered 10.0 · IMU 18.6 · EKF 19.3 · MAP 0.0",
+      "system_text": "SYSTEM: Pi 57.3 °C · CPU 40.0% · RAM 23.9%",
+      "battery_text": "BATTERY: 10.76 V · 49.0% · -0.060 A · 0.65 W",
+      "map_state": "SELECTED",
+      "localization_display": "WAITING",
+      "navigation_display": "NOT READY",
+      "last_update_ms": 1792552645926,
+      "safety_text": "SAFETY: STOP"
+    }
+  }
+}

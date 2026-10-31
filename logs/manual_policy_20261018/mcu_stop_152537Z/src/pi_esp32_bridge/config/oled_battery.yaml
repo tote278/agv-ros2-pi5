@@ -1,0 +1,30 @@
+battery:
+  # Confirmed Waveshare UPS Module 3S with onboard INA219.
+  enabled: true
+
+  # Supported values: ina219, ina226.
+  type: "ina219"
+  bus: 1
+
+  # Confirmed on this robot with i2cdetect; OLED remains at 0x3C.
+  # INA226 also supports "auto" because its chip ID can be verified.
+  # INA219 has no reliable chip ID, so its address must be explicit.
+  address: 0x41
+
+  # Voltage-derived state of charge estimate for three series Li-ion cells.
+  battery_cells: 3
+  battery_full_voltage: 12.6
+  battery_empty_voltage: 9.0
+
+  # Official Waveshare 32 V / 2 A profile: 0.1-ohm shunt,
+  # calibration=0x1000, current LSB=0.1 mA, power LSB=2 mW.
+  ina219_calibration_profile: "waveshare_ups_3s"
+  shunt_resistance_ohms: 0.1
+
+  # Reject byte-order/configuration mistakes instead of displaying nonsense.
+  plausible_min_voltage: 8.0
+  plausible_max_voltage: 13.2
+
+  # Exponential voltage smoothing; 0 < alpha <= 1.
+  smoothing_alpha: 0.15
+  retry_seconds: 10.0

@@ -1,0 +1,371 @@
+========================================
+
+MAPPING STATUS — 2026-09-29
+  Mode           : MAPPING ONLY
+  Nav2           : OFF
+  AMCL/map_server: OFF
+  SLAM Toolbox   : ACTIVE
+  Scan           : /scan ~10.01 Hz, frame laser
+  Odom           : /odom ~20.0 Hz, odom -> base_link
+  Laser TF       : base_link -> laser, z=0.150 m
+  Map            : /map valid, slam_toolbox sole publisher, ~0.500 Hz
+  TF chain       : map -> odom -> base_link -> laser
+  SLAM errors    : 0 Failed to compute odom pose; no continuing queue spam
+  Robot state    : STOPPED, PWM 0/0, RPM 0.0/0.0, safety true
+  cmd_vel source : 0 publishers during stationary acceptance
+
+  Root cause     : first bridge start received corrupt/unterminated serial
+                   bytes, so /odom and odom -> base_link were absent.
+                   Startup now gates SLAM on real odom/scan/TF health and
+                   retries the bridge once before failing safely.
+
+  Start mapping  : agv-map
+  Save demo map  : ~/robot_ws/save_demo_map.sh
+  Save target    : maps/demo_home/home_demo_baseline.yaml/.pgm
+  Manual demo    : READY; only the user may start teleop and move the robot
+  Final map save : PENDING manual coverage and RViz quality check
+
+  Report         : ~/robot_ws/AGV_MAPPING_FIX_2026-09-29.md
+
+        TOTE AGV CURRENT STATUS
+========================================
+
+ROBOT
+  Chassis        : 260 x 140 mm
+  RViz geometry  : X=140 mm, Y=260 mm
+  base_link      : center robot
+  wheel radius   : 0.034 m
+  wheel track    : 0.218 m
+
+LIDAR C1
+  Position       : center robot
+  Height         : 0.150 m
+  TF             : base_link -> laser
+  Translation    : [0, 0, 0.150]
+
+TF
+  map -> odom -> base_link -> laser
+
+RVIZ
+  Fixed Frame    : map
+  Map            : /map
+  LaserScan      : /scan
+  Odometry       : /odom
+  Chassis        : /chassis_outline
+  Config Ubuntu  : ~/.rviz2/agv_nav.rviz
+
+NAV2
+  map_server
+  AMCL
+  planner_server
+  controller_server
+  bt_navigator
+
+NETWORK
+  ROS_DOMAIN_ID  : 7
+  DDS            : CycloneDDS
+  Transport      : Tailscale
+  Pi config      : ~/cyclonedds_wsl.xml
+
+TMUX
+  0 shell
+  1 odom
+  2 lidar
+  3 nav2
+  4 monitor
+  5 tf
+  6 safety
+  7 chassis
+
+TODO NEXT
+  - Scan filtering
+  - EKF/Kalman
+  - MPU6050 integration later
+  - Create cleaner map later
+  - Measure total width including wheels before final Nav2 footprint
+
+DO NOT REDO
+  - LiDAR height already corrected to 0.150 m
+  - Chassis orientation already confirmed
+  - ROS2 over Tailscale already working
+  - map_server + AMCL lifecycle already fixed
+
+========================================
+
+SLAM QUALITY / A-B STATUS — 2026-09-29
+  Current mode   : RAW baseline mapping, SLAM active
+  Current filter : OFF (FILTERED/TUNED modes start it automatically)
+  Runtime rates  : /odom 20.0 Hz, /scan 10.0 Hz, /map 0.500 Hz
+  TF chain       : map -> odom -> base_link -> laser (z=0.150 m)
+  Nav2 / AMCL    : OFF / OFF
+  Teleop         : OFF; /cmd_vel publisher count 0
+  Mapping PWM    : runtime parameter restored to 130; config/firmware unchanged
+  Odom stamp     : valid; mean message age ~1.12 ms; no stale/future stamp
+  Odom covariance: parameterized; no zero diagonal for unobserved axes
+  Laser filter   : light range + speckle; optional /scan_filtered
+  Profiles       : slam_baseline.yaml, slam_filtered.yaml, slam_tuned.yaml
+  Profile smoke  : all active, /map valid, 0 Failed to compute odom pose
+  Wheel EKF      : TEST ONLY, publish_tf=false, NOT PROMOTED
+  EKF result     : 20 Hz but ~44.6 ms mean age; no independent yaw source
+  Mapping aliases: agv-map-raw | agv-map-filtered | agv-map-tuned
+  Save map       : ~/robot_ws/save_demo_map.sh home_demo_{raw|filtered|tuned}
+  Metrics        : ~/robot_ws/tools/map_quality_report.py
+  Rotation test  : ~/robot_ws/tools/odom_rotation_test.py (observer only)
+  Manual A/B run : PENDING; only the user may teleop/move the robot
+  IMU needed     : YES for further yaw-observability improvement
+  Report         : ~/robot_ws/AGV_SLAM_TUNING_2026-09-29.md
+
+========================================
+
+IMU / OLED / IMU-TUNED STATUS — 2026-10-06
+  GPIO16/17      : FREE from Pi runtime; assigned to BNO055 UART
+  Pi <-> ESP32   : USB CP2102, physical path usb-0:1:1.0
+  BNO055         : UART 115200 8N1, CHIP_ID 0xA0, IMUPLUS
+  IMU ROS        : /imu/data_raw, imu_link, ~19.3 Hz long-run
+  IMU covariance : conservative provisional values; orientation unavailable
+  Stationary B   : gyro_z mean 0.000164, std 0.001266 rad/s (LiDAR ON)
+  TEL / odom     : TEL preserved; /odom ~20.0 Hz; PWM 0/0 during tests
+  LiDAR          : /scan ~10.0 Hz; base_link -> laser z=0.150 m
+  EKF            : SHADOW, /odometry/filtered 20 Hz, publish_tf=false
+  TF owner       : original bridge still owns odom -> base_link
+  Mapping mode   : agv-map-imu-tuned READY, existing profiles preserved
+  Mapping rates  : /map 0.500 Hz; no Failed to compute odom pose
+  Nav2 / AMCL    : OFF in current mapping session
+  OLED           : /dev/i2c-1 0x3C; agv-oled.service active/enabled
+  Battery        : N/A (no verified battery monitor)
+  Costmap        : confirmed X +/-0.07, Y +/-0.13 footprint, padding 0.02
+  Keepout        : OPTIONAL, disabled until measured zones are supplied
+  Current tmux   : agv-map-imu-tuned (robot motion remains manual only)
+  Report         : ~/robot_ws/AGV_PROGRESS_2026-10-06.md
+
+  Commands:
+    agv-map-imu-tuned
+    agv-ekf-test
+    ~/robot_ws/save_demo_map.sh home_demo_imu_tuned
+    systemctl status agv-oled
+
+  Remaining      : IMU Test A/C; manual straight/90/180/360; map A/B;
+                   wheel/attachment footprint check; measured keepout zones
+  EKF promotion  : NOT AUTHORIZED / NOT PROMOTED
+
+VALIDATION CHECKPOINT — 2026-10-06
+  TMUX SESSION    : agv-map-imu-tuned (reused, not recreated)
+  TELEOP WINDOW  : 10
+  EKF TEST WINDOW: 11
+  Idle command   : /cmd_vel publisher count 0
+  Motor idle     : PWM left/right 0/0
+  Runtime        : odom 20.0, scan 10.0, filtered scan 10.0 Hz
+  IMU Test B     : LiDAR ON, 60 s, 1163 samples, 19.399 Hz
+  Gyro Z         : mean 0.000212, std 0.001377, p-p 0.020726 rad/s
+  Accel norm     : mean 10.26964, std 0.02117 m/s^2
+  Logs           : logs/imu_tests/imu_stationary_lidar_on_20261006_024038.*
+  EKF            : SHADOW / NOT PROMOTED, external output 20.001 Hz
+  EKF note       : transient external 10 Hz resolved by restarting only
+                   the EKF process in window 11; configuration unchanged
+  TF OWNER       : ORIGINAL BRIDGE owns odom -> base_link
+  SLAM TF SOURCE : ORIGINAL BRIDGE ODOM
+  IMU-TUNED      : IMU/EKF shadow; SLAM does NOT use filtered odom TF
+  Next stop point: TEST A requires user approval before LiDAR is stopped
+
+LIDAR-OFF VALIDATION — 2026-10-06
+  TMUX SESSION    : agv-map-imu-tuned RESTORED
+  TELEOP WINDOW  : 10
+  EKF TEST WINDOW: 11
+  Restart changes: NONE; existing runtime commands/config reused
+  LiDAR OFF log  : logs/imu_tests/imu_stationary_lidar_off_20261006_074604.*
+  IMU LiDAR OFF  : 1162 samples, 19.382 Hz
+  Gyro Z OFF     : mean 0.000101, std 0.001260, p-p 0.007636 rad/s
+  ON vs OFF std  : -8.480% with LiDAR OFF
+  Interference   : SMALL (classification based primarily on gyro Z std)
+  LiDAR restored : YES, /scan and /scan_filtered ~10.02 Hz
+  Runtime restored: odom 20.0, IMU 19.7, EKF 20.0, map 0.5 Hz
+  SLAM           : ACTIVE; Nav2 OFF; AMCL OFF
+  EKF            : SHADOW / NOT PROMOTED; publish_tf=false
+  TF OWNER       : ORIGINAL BRIDGE owns odom -> base_link
+  Motion recorder: tools/start_motion_test.sh (PASSIVE ONLY)
+  Motion analyzer: tools/analyze_motion_test.py
+  Tool smoke bag : logs/motion_tests/20261006_074850_tool_smoke_stationary/
+  Robot movement : NONE
+
+FINAL NAVIGATION PREPARATION — 2026-10-06
+  EKF STARTUP     : PASS; persistent helper in window 11
+  EKF OUTPUT      : SHADOW / NOT PROMOTED; currently measured 10.0 Hz
+  EKF CONFIG      : unchanged, frequency=20, publish_tf=false
+  TF OWNER        : ORIGINAL BRIDGE owns odom -> base_link
+  TELEOP WINDOW   : 10
+  EKF TEST WINDOW : 11
+  MAPPING MODE    : PASS; SLAM active, Nav2/AMCL OFF
+  Mapping runtime : odom 20.0, scan 10.0, filtered 10.0, IMU 20.0, map 0.5 Hz
+  Saved map audit : NO existing map qualifies as FINAL NAV2 MAP
+  NAV STARTUP     : ownership guard + correct esp32_port argument prepared
+  NAV LOCALIZATION: NOT RUNTIME VALIDATED; waiting clean final map + initial pose
+  GOAL X/Y/YAW    : READY in optional Web UI; no goal sent
+  GOAL MAP CLICK  : READY in Web UI; RViz 2D Goal Pose remains supported
+  CANCEL          : READY in Web UI via NavigateToPose cancel service
+  Goal UI command : agv-goal-ui [optional_absolute_map_yaml]
+  Goal UI URL     : http://<pi-ip>:8088
+  FIRST AUTO GOAL : NOT SENT
+  ROBOT BY CODEX  : NONE
+  Keepout         : OFF; no fabricated polygons
+  Next action     : manual short_straight bag, then turns; manually make final map
+
+MOTION VALIDATION RESULT — 2026-10-06
+  TELEOP WINDOW   : 10
+  EKF TEST WINDOW : 11
+  Straight segment: wheel -37.400 deg; EKF -8.570; gyro -8.864
+  Pure 90 attempt : wheel 84.296; EKF 104.538; gyro 104.545 deg
+  180 near-attempt: wheel 148.268; EKF 167.803; gyro 171.332 deg
+  Clean 360 test  : wheel 323.854; EKF 342.161; gyro 342.226 deg
+  Encoder guard   : 100 ticks/sample; clean 360 had no rejected jumps
+  EKF RESULT      : IMPROVED / CANDIDATE FOR PROMOTION
+  EKF STATUS      : SHADOW / publish_tf=false / NOT PROMOTED
+  TF OWNER        : ORIGINAL BRIDGE owns odom -> base_link
+  SLAM TF SOURCE  : ORIGINAL BRIDGE ODOM
+  Motor idle      : PWM left/right 0/0 after test
+  Robot by Codex  : NONE
+  First Nav2 goal : NOT SENT
+  Next action     : user approval required before any EKF TF promotion;
+                    then manual clean-map run and final-map review
+
+EXPERIMENTAL EKF-TF MAPPING — 2026-10-06
+  Command          : agv-map-ekf
+  Session          : agv-map-ekf
+  Layout           : windows 0..11 unchanged; teleop=10, EKF=11
+  Bridge /odom     : ON, 19.95 Hz
+  Bridge odom TF   : OFF (publish_odom_tf=false in this mode only)
+  EKF output       : /odometry/filtered 20.00 Hz
+  EKF odom TF      : ON (publish_tf=true)
+  SLAM map TF      : ON; slam_toolbox active
+  Dynamic TF pairs : map->odom, odom->base_link only
+  Static TF        : base_link->laser z=0.150 m
+  TF duplicates    : NONE; bridge has no /tf endpoint
+  Scan raw/filtered: 10.02 / 10.03 Hz
+  IMU              : 19.16 Hz
+  Map              : 0.523 Hz with transient-local QoS
+  Nav2 / AMCL      : OFF / OFF
+  /cmd_vel pub     : 0
+  Motor idle       : PWM 0/0
+  Runtime status   : READY FOR MANUAL EKF MAPPING
+  Save command     : ~/robot_ws/save_ekf_map.sh
+  Rollback         : ~/robot_ws/stop_agv_map_ekf.sh ; agv-map-imu-tuned
+  Stable modes     : preserved; bridge TF default remains true
+  Robot by Codex   : NONE
+  EKF global status: EXPERIMENTAL ONLY; map quality not yet validated
+
+BATTERY / OLED — 2026-10-06
+  UPS              : Waveshare UPS Module 3S, 3 x 18650 series
+  Sensor           : INA219 AVAILABLE
+  I2C              : bus 1, OLED 0x3C, INA219 0x41
+  INA calibration  : official Waveshare 32V/2A profile, 0x1000
+  Live voltage     : 11.032 V at final validation
+  Estimated SOC    : ~56% (9.0V empty / 12.6V full, EMA 0.15)
+  Live current     : 0.132 A at final validation
+  Live power       : 1.454 W at final validation
+  OLED display     : BAT voltage + estimated percent; I/P on battery page
+  Fail-safe        : sensor/read failure -> BAT N/A; OLED service stays alive
+  Service          : agv-oled.service active/enabled, failure restarts 0
+  Diagnostic       : python3 src/pi_esp32_bridge/tools/battery_provider.py --bus 1 --address 0x41 --once
+  ROS stack restart: NO
+  Robot movement   : NONE
+
+FINAL EKF MAPPING PREFLIGHT — 2026-10-06
+  Command          : agv-preflight
+  Heading topic    : /agv_heading_markers, 5.0 Hz, frame map
+  Heading axes     : +X forward, +Y left; relative wrap test PASS
+  Chassis          : PASS, base_link X +/-0.07, Y +/-0.13
+  SLAM config      : VALID / UNCHANGED
+  Runtime rates    : odom 20.00, scan 10.01, filtered 10.01 Hz
+  IMU / EKF / map  : 19.48 / 20.03 / 0.544 Hz
+  Timestamps       : PASS; increasing/fresh, no timing error spam
+  TF owners        : SLAM map->odom, EKF odom->base_link, static laser
+  TF frame pairs   : dynamic map->odom + odom->base_link; static base_link->laser
+  TF duplicates    : NONE
+  Nav2 / AMCL      : OFF / OFF
+  /cmd_vel pub     : 0
+  Safety current   : STOP; ultrasonic L/C/R all -1
+  Encoder current  : FAIL; stationary left span 13757 ticks, right span 0
+  RPM current      : FAIL; left spike max 1504.41 RPM while idle
+  Odom pane        : 107 repeated encoder-discontinuity warnings
+  PREFLIGHT RESULT : FAIL — DO NOT TELEOP OR MAP YET
+  Required action  : inspect physical left encoder signal/connector and
+                     restore ultrasonic/safety input; then rerun agv-preflight
+  Parameters changed: NONE
+  Robot movement   : NONE
+
+CURRENT EKF MAPPING READY STATE — 2026-10-07
+  Startup command  : agv-map-ekf (includes automatic passive preflight)
+  Existing session : command rechecks preflight; no duplicate nodes/windows
+  Preflight command: agv-preflight
+  PREFLIGHT RESULT : PASS
+  Runtime rates    : odom 20.02, scan 10.01, filtered 10.01 Hz
+  IMU / EKF / map  : 19.50 / 19.83 / 0.531 Hz
+  Heading markers  : 5.00 Hz, frame map, +X forward / +Y left
+  Timestamps       : PASS; increasing and fresh
+  TF owners        : SLAM map->odom, EKF odom->base_link, static laser
+  TF duplicates    : NONE
+  Safety idle      : watchdog STOP expected with /cmd_vel publishers 0
+  Wheel RPM        : L=0.00, R=0.00
+  Encoder span     : L=0, R=0 ticks during 12-second stationary check
+  Error spam       : NONE
+  SLAM             : active; tuned config VALID / UNCHANGED
+  Nav2 / AMCL      : OFF / OFF
+  Parameters changed: NONE
+  Robot movement   : NONE
+  Mapping ready    : YES; user movement remains manual only
+
+MOBILE API CURRENT STATE — 2026-10-07
+  Service          : agv-mobile-api.service active/enabled
+  Restart policy   : on-failure; independent of bridge/SLAM/Nav2/OLED
+  API hostname     : http://tote-pi.local:8765
+  API LAN address  : http://192.168.137.122:8765
+  Health           : PASS, mock=false, ros_ready=false
+  ROS node         : /agv_mobile_api present
+  Robot stack now  : OFF; odom/scan/IMU publisher counts 0
+  Mode / nav state : IDLE / NOT_READY
+  Nav2 action      : client 1, server 0; no goal sent
+  Live map now     : unavailable because stack is off
+  Saved final map  : maps/final_nav2_map.yaml not designated yet
+  Temporary map    : not selected as final by mobile backend
+  Map mock/web     : PASS, clearly marked mock=true
+  INA219 API       : PASS via existing provider, bus 1 address 0x41
+  Battery sample   : ~12.47 V, ~96.3%, -0.015 A, 0.18 W (live/changeable)
+  Zero Twist test  : PASS; linear x=0.0, angular z=0.0 observed
+  Deadman tests    : PASS; expiry publishes zero exactly once in unit test
+  STOP             : PASS; repeated zero + clean no-active-goal cancel
+  AIA archive      : mobile_app/mit_app/TOTE_AGV_Controller.aia
+  AIA structure    : PASS; 379 blocks, 76 components, 11 assets
+  Backend tests    : 10 passed
+  Mode switching   : disabled / explicit NOT_READY
+  Robot movement   : NONE
+  Final map        : PENDING MANUAL CLASSROOM MAPPING
+  Auto navigation  : NOT LIVE TESTED
+PRE-NAV2 SOFTWARE STATUS — 2026-10-08
+  Final map       : PENDING NEW MANUAL MAP; no production map selected
+  Map selector    : agv-set-map <yaml> | agv-map-selected
+  agv-nav         : refuses startup without a valid explicit selection
+  Old map fallback: REMOVED
+  Nav scan        : /scan (AMCL + global/local obstacle layers)
+  Nav TF owners   : AMCL map->odom; original bridge odom->base_link;
+                    static base_link->laser z=0.150 m
+  Mapping/SLAM    : OFF in nav; EKF TF OFF in nav; no duplicate TF
+  Lifecycle       : map_server+AMCL active first; navigation servers activate
+                    only after real RViz initial pose creates map->base_link
+  Nav preflight   : agv-nav-preflight; passive candidate test returned
+                    READY_FOR_INITIAL_POSE
+  Goal gate       : agv-goal-ready; current result NO (correct: no final map,
+                    no AMCL initial pose); no goal sent
+  Goal CLI        : tools/nav_goal.py (status/cancel/explicit send; no defaults)
+  Nav RViz        : config/agv_nav.rviz | agv-nav-rviz
+  Mobile API      : selected map + map/localization/lifecycle/nav readiness;
+                    active, 11/11 unit tests PASS
+  Costmaps        : global static+obstacle+inflation; local obstacle+inflation;
+                    /scan, footprint X +/-0.07 Y +/-0.13, inflation 0.35 m
+  Keepout         : OFF; waiting real polygons
+  USB nav detect  : physical ID_PATH based, fail-closed; current devices distinct
+  Passive rates   : odom 20.01, scan 10.03, IMU 19.37 Hz; PWM 0/0; RPM 0
+  Current runtime : no robot tmux stack; mobile API and OLED services only
+  New map capture : NOT PERFORMED
+  Initial pose    : NOT SENT
+  Autonomous goal : NOT SENT
+  Robot by Codex  : NONE
+  Report          : ~/robot_ws/AGV_PROGRESS_2026-10-08.md

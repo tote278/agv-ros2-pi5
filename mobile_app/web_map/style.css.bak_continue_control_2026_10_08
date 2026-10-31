@@ -1,0 +1,62 @@
+:root {
+  color-scheme: dark;
+  --bg: #06101a;
+  --panel: rgba(9, 25, 40, .88);
+  --line: rgba(93, 190, 255, .24);
+  --cyan: #27d4ff;
+  --blue: #3787ff;
+  --green: #36df8b;
+  --amber: #ffbd46;
+  --red: #ff4e64;
+  --text: #edf7ff;
+  --muted: #88a6ba;
+}
+* { box-sizing: border-box; }
+html, body, #mapShell { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+body { background: var(--bg); color: var(--text); font: 500 13px/1.35 system-ui, sans-serif; }
+#mapShell {
+  position: relative;
+  background: radial-gradient(circle at 60% 45%, #102a3d 0, #06101a 68%);
+  touch-action: none;
+}
+#mapCanvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.glass {
+  position: absolute;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--panel);
+  box-shadow: 0 12px 30px rgba(0,0,0,.32);
+  backdrop-filter: blur(8px);
+}
+#statusCard { top: 10px; left: 10px; min-width: 172px; padding: 10px 12px; }
+#statusCard > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 3px 0; }
+#statusCard > div:first-child { justify-content: flex-start; color: var(--amber); margin-bottom: 7px; }
+#statusCard span:not(.dot) { color: var(--muted); font-size: 10px; letter-spacing: .08em; }
+#statusCard b { font-variant-numeric: tabular-nums; font-size: 11px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 9px currentColor; }
+.dot.online { color: var(--green); background: var(--green); }
+.dot.offline { color: var(--red); background: var(--red); }
+#selectionCard { left: 10px; bottom: 10px; width: min(275px, calc(100% - 76px)); padding: 10px 12px 8px; }
+.cardTitle { color: var(--cyan); font-size: 10px; letter-spacing: .12em; margin-bottom: 5px; }
+.coords { display: flex; gap: 16px; font-variant-numeric: tabular-nums; margin-bottom: 4px; }
+#selectionCard label { display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; }
+#selectionCard output { color: var(--text); font-weight: 700; }
+#yawRange { width: 100%; accent-color: var(--cyan); height: 16px; margin: 0; }
+.yawTicks { display: flex; justify-content: space-between; color: #557488; font-size: 8px; }
+#mapActions { position: absolute; right: 10px; bottom: 10px; display: grid; gap: 7px; }
+#mapActions button {
+  width: 46px; height: 46px; border: 1px solid var(--line); border-radius: 12px;
+  color: var(--text); background: rgba(9, 25, 40, .92); font: 700 24px system-ui;
+  box-shadow: 0 7px 20px rgba(0,0,0,.28);
+}
+#mapActions button:active { transform: scale(.95); background: #12334d; }
+#mapActions svg { width: 23px; fill: none; stroke: var(--cyan); stroke-width: 1.8; }
+#mapMessage {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
+  padding: 8px 12px; border-radius: 9px; background: rgba(3,9,15,.78); color: var(--muted);
+  pointer-events: none;
+}
+@media (max-width: 440px) {
+  #statusCard { min-width: 150px; }
+  #selectionCard { width: calc(100% - 76px); }
+}

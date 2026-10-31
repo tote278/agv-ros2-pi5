@@ -1,0 +1,2 @@
+{"unix_sec": 1791813650.6533327, "wall_elapsed_sec": 3.51070437999806, "epoch": 1, "epochs": 1, "loss": 1.247107982635498, "accuracy": 0.7956989407539368, "progress": 0.6666666666666666, "kind": "DL"}
+{"unix_sec": 1791813650.6661513, "wall_elapsed_sec": 3.523847914999351, "epoch": 1, "epochs": 1, "loss": 0.9675602912902832, "accuracy": 0.8958333134651184, "progress": 1.0, "kind": "DL"}

@@ -1,0 +1,198 @@
+# TOTE AGV Control Center — tiếp tục công việc Codex
+
+## Audit và phạm vi
+
+Workspace không có Git. Đã đọc AGENTS.md, progress/startup, README, API docs,
+backend, web_map, tests và backup `.bak_control_center_2026_10_08`.
+
+Codex đã thêm backend WebSocket/visual telemetry, event log bounded, auth PIN,
+arbiter và route `/control`; chưa tạo `web_control/` hoặc config. Mount thư mục
+chưa tồn tại khiến source không thể import/restart. Báo cáo cũ chưa ghi công
+việc Control Center này; diff với backup là bằng chứng phần đang dở.
+
+Tiếp tục đúng backend đó; không tạo API/ROS bridge thứ hai. Giữ API v1, `/map`
+và bridge App Inventor. Không sửa MIT .aia, motor/encoder/PWM, geometry,
+firmware, IMU, EKF/SLAM/TF, Nav tuning, OLED/INA219 hoặc DDS/Tailscale.
+
+## URL và trạng thái an toàn
+
+- Mục tiêu: `http://tote-pi.local:8765/control`.
+- LAN hiện audit: `http://192.168.137.52:8765/control`.
+- AP tương lai: `http://192.168.50.1:8765/control` (chưa kích hoạt).
+- Demo browser: `/control?demo=1` — **DEMO DATA**, không WebSocket/HTTP API robot.
+- Mock backend: `--mock` — không import/start ROS, không đọc hardware INA219.
+
+`mobile_app/config/control_center.yaml` mặc định `live_commands_enabled: false`.
+Lệnh thật nonzero teleop, navigation và initial pose trả `503 NOT_READY`, kể cả
+khi có PIN đúng. STOP/cancel chỉ có thể dừng và luôn truy cập được. Không bật
+lệnh thật trong phiên acceptance này. Không test robot vật lý.
+
+Service cần reload source đã kiểm thử; service cũ không tự nạp Python mới.
+Xem checkpoint cuối trong AGV_STARTUP_STATUS.txt để biết reload đã verify hay
+còn cần operator. Chỉ restart API riêng, không restart robot stack:
+
+```bash
+sudo systemctl restart agv-mobile-api.service
+curl -s http://127.0.0.1:8765/api/v1/status
+```
+
+Trước vận hành thật sau này phải được người dùng phê duyệt, chọn final map,
+đặt AMCL pose thật, chạy `agv-goal-ready`, xác minh stationary telemetry và
+kiểm tra an toàn trong vùng trống. Software/mock PASS không phải physical PASS.
+
+## UI
+
+HTML/CSS/JavaScript thuần, Canvas 2D. Không icon, emoji, SVG, icon font hoặc
+framework/npm runtime. Năm khu vực: ĐIỀU KHIỂN, BẢN ĐỒ, TRẠNG THÁI, CHẨN ĐOÁN,
+CÀI ĐẶT. Header sticky giữ DỪNG KHẨN và status badges khi cuộn.
+Desktop map lớn + side panels; phone map phía trên, controls/panels bên dưới;
+media queries 900/480 px, nút ít nhất 44 px. Browser acceptance kiểm tra
+320/375/390/768/1280/1440 px, không horizontal overflow.
+
+## Bản đồ và tọa độ
+
+`web_map/coordinates.js` là module dùng chung: chuyển nguyên công thức đã
+pass từ `web_map/app.js`, giữ pixel-center `+.5`, đảo Y và origin yaw.
+`/map` và `/control` gọi module này, không có phép đổi pixel/map thứ hai.
+
+Canvas vẽ occupancy PNG cache, robot outline X ±.07/Y ±.13, heading +X,
+scan, goal/preview, global/local path, global/local costmap và trajectory
+bounded 1000 points. requestAnimationFrame; không DOM node cho mỗi điểm scan.
+Map image chỉ tải lại theo revision; PNG không khớp meta revision trả 409 và
+browser tải lại, tránh ghép ảnh với tọa độ sai. Có zoom, drag pan, fit, center robot,
+coordinate cursor và toggle layers. Costmap mặc định tắt để bớt rối.
+
+- `/scan`: downsample tối đa 360 điểm mặc định, loại NaN/Inf/out-of-range.
+- `/plan`, `/local_plan`: tối đa 500 điểm/lớp.
+- Costmaps: tối đa 4000 điểm/lớp mặc định.
+- ROS scan/path/costmap dùng QoS best-effort/volatile phù hợp nhận publisher
+  reliable hoặc best-effort. Occupancy map giữ transient-local.
+- Backend chuyển layer ROS sang map bằng TF tại timestamp của dữ liệu.
+  Không giả định `odom == map` hay `laser == base_link`. Thiếu TF thì ẩn layer.
+  Demo/mock có scan robot frame và biến đổi qua pose trong module tọa độ chung.
+- TF pose cũ >1 s không được coi là localized; odom-only không vẽ trên map.
+- Browser ẩn scan >.7 s, costmap >3 s, path >15 s hoặc telemetry stale.
+
+Preview kiểm tra finite/schema, map bounds và toàn footprint against
+occupied/unknown raster. Đây không phải chứng nhận toàn đường đi; Nav2 vẫn
+phải lập đường và tránh chướng ngại vật.
+
+## Workflow và arbitration
+
+Mọi kiểu đích: chọn -> xem trước -> validation -> nút xác nhận -> dialog
+xác nhận lần hai -> readiness -> API hiện có. Click map không gửi lệnh.
+
+- Tọa độ X/Y/Yaw; click map chọn điểm rồi chỉnh yaw.
+- Đi theo mét hoặc bước: `steps * step_size_m`, không encoder count/PWM-time.
+- Relative ΔX/ΔY/ΔYaw trong robot frame, dùng pose map mới:
+  `target_x = x + cos(yaw)*dx - sin(yaw)*dy`,
+  `target_y = y + sin(yaw)*dx + cos(yaw)*dy`.
+- Rotate +90/-90/180 và absolute yaw là pose target tại vị trí hiện tại.
+- Không đảm bảo robot chạy lùi hoặc trượt ngang trực tiếp: Nav2 chọn đường đến pose.
+- Saved locations lưu tối đa 50 trên browser; gắn với map YAML, tên HOME,
+  TRẠM SẠC, VỊ TRÍ 1. Đổi map thì từ chối vị trí thuộc map khác.
+- Waypoints tối đa 50, X/Y/Yaw/wait 0–3600 s, thêm/xóa/đổi thứ tự;
+  preview cả chuỗi, xác nhận cả chuỗi, pause/resume/cancel, abort nếu failed
+  hoặc mất readiness. Mock tự hoàn tất từng goal sau ~1 s để test sequencer.
+  Vận hành thật vẫn khóa; cached agv-goal-ready PASS chỉ có hiệu lực 5 s,
+  nên chuỗi thật dài sẽ fail-safe nếu gate không được revalidate. Chưa chứng
+  nhận autonomous waypoint vận hành thật.
+
+Arbiter IDLE/MANUAL/NAVIGATING/PAUSED/STOPPED/FAULT; serializes command endpoints.
+Nav đang chạy không nhận manual dù `takeover=true`; phải cancel/STOP và đợi
+Nav acknowledgment. Manual đang giữ không nhận goal; STOP rồi xác nhận lại.
+Không ghi đè goal đang chạy hoặc manual của phiên PIN khác. STOP/deadman
+release manual owner; STOP xác nhận software fault nhưng không thay safety
+hardware. Pending cancel không được hiểu là đã dừng Nav. Relative pose được
+kiểm tra lại ở cả mở dialog và xác nhận cuối, input thay đổi hủy preview.
+
+Initial pose tách riêng chế độ ĐẶT VỊ TRÍ ROBOT: click vị trí, click hướng,
+preview riêng, xác nhận riêng. Live còn cần map_server/AMCL active và selected
+map; API không giả lập convergence. Phiên này không gửi initial pose thật.
+
+## Realtime và deadman
+
+`/ws/realtime`: telemetry 10 Hz mặc định, clamp 2–20 Hz, ping/pong RTT.
+Scan/pose 10 Hz; paths/costmaps gửi 2 Hz; system/battery sampling giữ cache
+1 Hz/0.5 Hz hiện có; HUD DOM 2 Hz, map redraw theo rAF. Browser hiển thị
+CONNECTED/DEGRADED/DISCONNECTED, telemetry/pose age, API/WS latency.
+Auto reconnect backoff tối đa 10 s, không tự replay lệnh chuyển động. Aging dùng server timestamp + monotonic
+elapsed, không phụ thuộc clock skew của điện thoại.
+
+Manual mặc định .10 m/s, .30 rad/s. Pointer-down heartbeat, pointer-up/leave/
+cancel, lost capture, blur, hidden, pagehide và mất kết nối đều stop.
+Heartbeat không chồng request; gửi STOP lập tức và sau heartbeat in-flight để
+request đến muộn không khởi động lại. Server giữ clamp .30/.80 và TTL 100–1000
+ms, mặc định 350 ms. Worker deadman vẫn chạy khi không có client/ROS, hỗ trợ mock;
+ROS safety timer hiện có giữ nguyên. Disconnect một socket có thể dừng manual
+an toàn (không dùng socket để phát lệnh robot).
+
+## Auth/security
+
+PIN chỉ lấy từ `AGV_CONTROL_PIN` trên server, không hardcode frontend, không
+lưu localStorage. Session token ở RAM browser/server, tối đa 16 sessions,
+hết hạn mặc định 1800 s và có logout revoke. PIN login giới hạn 10 lần/phút
+(global fail-safe). Lệnh thật còn yêu cầu auth enabled/configured; tắt auth
+không thể mở live_commands. Read endpoints/telemetry không yêu cầu PIN.
+
+Không có shell input/eval/subprocess tùy ý. Readiness chỉ chạy script cố định
+`tools/goal_ready.sh` hiện có với timeout 20 s; không bật sensor/node.
+Preview token 60 s, one-use, bounded 32, ràng buộc kind/points/session/map
+revision. Lệnh navigation cần PASS từ `agv-goal-ready` gần đây và fresh state.
+Token/PIN không bảo vệ khỏi sniffing HTTP: dùng LAN tin cậy; chuẩn bị HTTPS
+reverse proxy trong phiên security riêng trước expose mạng không tin cậy.
+MIT client sau này phải gửi X-AGV-Token và preview_id cho lệnh thật; endpoint
+paths/base payload vẫn tương thích, không sửa AIA trong phiên này.
+
+## Chẩn đoán/pin/events
+
+Reuse BatterySampler/provider INA219 hiện có. Hiển thị V, percent estimate,
+A, W; unavailable là BATTERY DATA UNAVAILABLE, không fake SOC.
+Pi/API/ESP32/LiDAR/IMU/Odom/EKF/Map/AMCL/Nav2/Safety/Battery/Wi-Fi chỉ OK/WARN/
+FAIL/OFF; CPU/RAM/disk/temp/uptime/IP/WLAN/AP, ROS rates, lifecycle, selected
+map, last error và latencies. Event deque tối đa 200, log file rotation giữ
+implementation hiện có. Các giá trị demo luôn được đánh dấu DEMO DATA.
+
+## Wi-Fi audit: PREPARED, chưa cấu hình active
+
+Audit hiện tại: wlan0 192.168.137.52, tailscale0 100.109.41.107; không thấy
+`/etc/hostapd`, `/etc/dnsmasq.d`, hoặc `tote-robot-ap.service` được ghi ở lịch
+sử cũ. Không coi lịch sử là chứng cứ AP đang cấu hình trên máy này.
+
+Chỉ thêm templates trong `mobile_app/config/network/*.example`, không copy
+vào /etc, không install hostapd/dnsmasq, không bật AP và không đổi resolver/
+route/interface. SSID mục tiêu TOTE_AGV; 192.168.50.1/24. Passphrase template
+là placeholder, không phải mật khẩu dùng được. Cần link admin khác đã verify
+(ethernet hoặc radio phụ), backup mạng, rollback plan và phê duyệt riêng trước
+khi wlan0 đổi từ client sang AP. Tailscale phải được giữ qua uplink đang chạy.
+
+## Tests (không cần LiDAR)
+
+```bash
+mobile_app/.venv/bin/python -m py_compile mobile_app/backend/agv_mobile_api.py
+mobile_app/.venv/bin/python -m pytest -q mobile_app/tests
+node --check mobile_app/web_control/app.js
+node mobile_app/tests/test_coordinates.cjs
+```
+
+Browser dev test dùng Playwright cài ngoài workspace ở `/tmp`, không thêm
+npm runtime/framework vào project. Bắt buộc server loopback `--mock`; test
+script từ chối API `mock=false` trước khi gửi POST.
+
+```bash
+mobile_app/.venv/bin/python mobile_app/backend/agv_mobile_api.py \
+  --mock --host 127.0.0.1 --port 18765
+PLAYWRIGHT_BROWSERS_PATH=/tmp/tote-control-browser/browsers \
+NODE_PATH=/tmp/tote-control-browser/node_modules \
+node mobile_app/tests/browser_control.cjs
+```
+
+Acceptance: **39 Python tests PASS**, JS coordinate/syntax PASS, Chromium mock
+workflow/deadman/reconnect/responsive PASS và production read-only smoke PASS.
+`browser_readonly.cjs` chặn mọi API POST trước khi kiểm tra service thật.
+Screenshots/results acceptance ở `/tmp/tote-control-browser/`. Python unit/
+API/WebSocket tests dùng `start_runtime=False` hoặc mock, không nối ROS/hardware.
+Uvicorn cần `websockets==15.0.1`, đã thêm requirements và cài trong .venv;
+không cài package hệ thống. Không đổi ROS package nên không cần colcon build.
+
+Backups mới `.bak_continue_control_2026_10_08`; backup Codex giữ nguyên.

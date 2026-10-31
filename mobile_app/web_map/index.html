@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#07131f">
+  <title>TOTE AGV — Bản đồ</title>
+  <link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+  <main id="mapShell">
+    <canvas id="mapCanvas" aria-label="Bản đồ robot; chạm để chọn điểm"></canvas>
+    <section id="statusCard" class="glass">
+      <div><span id="onlineDot" hidden></span><strong id="connectionText">ĐANG KẾT NỐI</strong></div>
+      <div><span>CHẾ ĐỘ</span><b id="modeText">—</b></div>
+      <div><span>NAV</span><b id="navText">—</b></div>
+      <div><span>ROBOT</span><b id="poseText">—</b></div>
+      <div><span>YAW</span><b id="yawText">—</b></div>
+    </section>
+    <section id="selectionCard" class="glass">
+      <div class="cardTitle">ĐIỂM ĐÃ CHỌN</div>
+      <div class="coords"><b id="selectedX">X —</b><b id="selectedY">Y —</b></div>
+      <label for="yawRange">Yaw <output id="yawOutput">0°</output></label>
+      <input id="yawRange" type="range" min="-180" max="180" step="1" value="0">
+      <div class="yawTicks"><span>-180</span><span>-90</span><span>0</span><span>90</span><span>180</span></div>
+    </section>
+    <div id="mapActions">
+      <button id="zoomIn" title="Phóng to" aria-label="Phóng to">PHÓNG TO</button>
+      <button id="zoomOut" title="Thu nhỏ" aria-label="Thu nhỏ">THU NHỎ</button>
+      <button id="centerRobot" title="Về robot" aria-label="Căn giữa robot">
+        VỀ ROBOT
+      </button>
+    </div>
+    <div id="mapMessage">Đang tải bản đồ…</div>
+  </main>
+  <script src="/web/coordinates.js"></script>
+  <script src="/web/app.js"></script>
+</body>
+</html>

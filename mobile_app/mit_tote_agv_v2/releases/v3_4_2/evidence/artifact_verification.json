@@ -1,0 +1,36 @@
+{
+  "at_utc": "2026-10-21T07:10:23.124436+00:00",
+  "aia_sha256": "a6f7f7e95a7b4ab9fb11909b2387683787f855299931e0de07c1794848ebbe27",
+  "bytes": 44089,
+  "blocks": 1709,
+  "archive_files": 8,
+  "archive_crc": "PASS",
+  "source_equals_archive": true,
+  "reproducible_rebuild": true,
+  "syntax_files": [
+    "mobile_app/mit_tote_agv_v2/build_v342.py",
+    "mobile_app/mit_tote_agv_v2/tests/browser_v342.py",
+    "mobile_app/mit_tote_agv_v2/tests/test_v342_bridge.py",
+    "mobile_app/mit_tote_agv_v2/tests/test_v342_native.py",
+    "mobile_app/mit_tote_agv_v2/releases/v3_4_2/source/assets/control.js",
+    "mobile_app/mit_tote_agv_v2/releases/v3_4_2/source/assets/app.js",
+    "mobile_app/mit_tote_agv_v2/releases/v3_4_2/source/assets/coordinates.js",
+    "mobile_app/mit_tote_agv_v2/tests/test_v342_control.cjs",
+    "mobile_app/mit_tote_agv_v2/tests/v342_js_worker.cjs"
+  ],
+  "js_pass": 20,
+  "native_bridge_pass": 24,
+  "chromium_pass": 11,
+  "protected_files_unchanged": 110,
+  "android": "NOT_VERIFIED",
+  "official_mit_import": "NOT_VERIFIED",
+  "apk": "NOT_BUILT",
+  "production_posts": 0,
+  "tools": {
+    "adb": null,
+    "java": null,
+    "ant": null,
+    "emulator": null,
+    "aapt": null
+  }
+}

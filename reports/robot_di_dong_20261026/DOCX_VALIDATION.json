@@ -1,0 +1,20 @@
+{
+  "zip_crc_ok": true,
+  "docx_reopened": true,
+  "paragraphs": 342,
+  "tables": 18,
+  "math_objects": 30,
+  "expected_math_objects": 30,
+  "numbered_equations": 30,
+  "embedded_images": 11,
+  "expected_images": 11,
+  "content_sections": 33,
+  "explicit_page_breaks": 12,
+  "a4": true,
+  "body_font": "Times New Roman13",
+  "body_spacing": 1.5,
+  "rendered_docx": true,
+  "limitation": "DOCX requests Times New Roman/Cambria Math; local render uses Liberation Serif and private TeX Gyre Termes Math fallback. Word with original fonts can repaginate.",
+  "output_docx": "BAO_CAO_ROBOT_DI_DONG_TOTET_DA_SUA.docx",
+  "rendered_pages": 42
+}

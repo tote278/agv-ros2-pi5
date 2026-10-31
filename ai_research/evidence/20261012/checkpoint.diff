@@ -1,0 +1,33 @@
+--- ai_research/evidence/20261012/checkpoint.before_ai_final	2026-10-12 13:51:33.677765842 +0000
++++ AGV_MASTER_PROGRESS_LATEST.md	2026-10-12 14:17:26.824600258 +0000
+@@ -1,5 +1,30 @@
+ # TOTET AGV V2 — checkpoint 2026-10-12
+ 
++## TOTET AI V1 / Training Dashboard bàn giao — 2026-10-12 21:12 UTC+7
++
++Chỉoperator tựtrain chínhthức. Codexkhông chạytrainingdài hoặcmodeloperator.
++Đãhoànthiệnai_research độc lập: bagpipeline/CNN/PPO/Gym/registry/SHA/ONNX/
++CPUinference/shadowoffline/TrainingDashboardStart/Pause/Stop/Resume/checkpoint/
++plots/comparison/exportbundle. Dashboardlocalhost8785, không robotWeb8765,
++khôngservice/autostart/trainingtựđộng. Source/readme/progress/evaluationtrongAI.
++
++Audit18bags/433009indexedmessages;1phiênLiDAR1489raw+1489filtered/cap1000sample,
++realtrain/validation/testBLOCKEDthiếu≥3sessions/groundtruth. Khôngfakesensor.
++54AItestsPASS/syntax/strictdesktopmobileChromiumPASS,khôngrerunoldultra/Nav2tests.
++TinyTECHNICAL_SMOKE36SIMsamples1epochDL/PPO64steps;pause/stop/checkpoint/resume/
++ONNXCPU verified. AuthorCODEX_TECHNICAL_SMOKE,notofficialoperatortraining.
++DLprecision~.188/báoRISKmọisector, PPOtinytimeout; khôngmodelquality hoặcrobotPASS.
++Replayfile1000scans thật chỉweaklabelagreement, khôngrealcollisiongroundtruth.
++
++ProductionBridge87039/API52194giữnguyên/PIDsreadonlyverified; khôngrestartROS,
++flash/motion/Goal/InitialPose/ARM/serial hoặc sửaproductionWeb/Nav2/Guard.
++Dashboard khôngcótrainingjob lúcbàn giao;liveROSshadow NOT_DEPLOYED.
++NEXT: totetcopyAI source/dataset sangPC,tạo venvPC vàmởDashboard→tựTRAIN.
++KhôngcopyvenvPi/GPUchưa kiểmthử. GiữrobotARMfalse/guardBLOCKEDtheocheckpoint trước;
++khôngtựcommission hoặc suy luậnAI làmrobotready. AI hỗ trợofflinekhôngchữa
++blockerultrasonic/Range/physicalbraking. Khôngmởlại phầnPASSngoàiAI.
++Evidence ai_research/evidence/20261012,progress/modelmetrics/rollback README.
++
+ ## TOTET AI V1 — IN_PROGRESS (2026-10-12, chỉ offline)
+ 
+ Operator cập nhật: OPERATOR tự train chính thức qua Training Dashboard;

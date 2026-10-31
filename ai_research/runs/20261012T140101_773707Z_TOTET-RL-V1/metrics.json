@@ -1,0 +1,108 @@
+{
+  "source": "SIMULATION_ONLY",
+  "paired_seeds": true,
+  "seed_start": 10000,
+  "sim_sonar_geometry": "ASSUMED_NOT_ACTUAL_HARDWARE",
+  "real_robot_validated": false,
+  "PPO": {
+    "episodes": [
+      {
+        "source": "SIMULATION",
+        "scene": "open",
+        "collision": false,
+        "success": false,
+        "path_length_m": 0.0768366849422455,
+        "rotation_rad": 0.17115758568048475,
+        "spin_steps": 0,
+        "steps": 20,
+        "distance_to_goal_m": 1.1265819953706746,
+        "linear_mps": 0.018980515003204346,
+        "angular_radps": 0.042165988683700556,
+        "seed": 10000,
+        "reward": 2.6657888847846904,
+        "timeout": true,
+        "compute_sec": 0.039058948001184035
+      },
+      {
+        "source": "SIMULATION",
+        "scene": "corridor",
+        "collision": false,
+        "success": false,
+        "path_length_m": 0.06952100813388823,
+        "rotation_rad": 0.15257967442274098,
+        "spin_steps": 0,
+        "steps": 20,
+        "distance_to_goal_m": 1.2011495501364773,
+        "linear_mps": 0.017604435980319976,
+        "angular_radps": 0.03813013583421706,
+        "seed": 10001,
+        "reward": 2.441981043842098,
+        "timeout": true,
+        "compute_sec": 0.08082949800154893
+      }
+    ],
+    "success_rate": 0.0,
+    "collision_rate": 0.0,
+    "timeout_rate": 1.0,
+    "mean_path_m": 0.07317884653806686,
+    "mean_spin_steps": 0.0,
+    "mean_reward": 2.5538849643133945
+  },
+  "reactive_baseline": {
+    "episodes": [
+      {
+        "source": "SIMULATION",
+        "scene": "open",
+        "collision": false,
+        "success": false,
+        "path_length_m": 0.39915688395500193,
+        "rotation_rad": 0.13390469782054423,
+        "spin_steps": 0,
+        "steps": 20,
+        "distance_to_goal_m": 0.8030844165917268,
+        "linear_mps": 0.099985271692276,
+        "angular_radps": -0.010298843309283223,
+        "seed": 10000,
+        "reward": 15.5962471698237,
+        "timeout": true,
+        "compute_sec": 0.026358257000538288
+      },
+      {
+        "source": "SIMULATION",
+        "scene": "corridor",
+        "collision": false,
+        "success": false,
+        "path_length_m": 0.399768899679184,
+        "rotation_rad": 0.09272675156593306,
+        "spin_steps": 0,
+        "steps": 20,
+        "distance_to_goal_m": 0.8708211237876698,
+        "linear_mps": 0.09998446106910706,
+        "angular_radps": 0.010447793081402704,
+        "seed": 10001,
+        "reward": 15.64682309941806,
+        "timeout": true,
+        "compute_sec": 0.09584154000185663
+      }
+    ],
+    "success_rate": 0.0,
+    "collision_rate": 0.0,
+    "timeout_rate": 1.0,
+    "mean_path_m": 0.39946289181709294,
+    "mean_spin_steps": 0.0,
+    "mean_reward": 15.621535134620881
+  },
+  "training_sec": 0.6246539330022642,
+  "training_requested_steps": 64,
+  "actual_total_timesteps": 65,
+  "purpose": "TECHNICAL_SMOKE",
+  "author": "CODEX_TECHNICAL_SMOKE",
+  "onnx": {
+    "status": "PASS",
+    "latency_ms_p95": 0.03509255,
+    "parity_max_abs": 1.4901161193847656e-08,
+    "threads": 1,
+    "scope": "SIM_ACTOR_MODEL_ONLY",
+    "warning": "Observations use simulated/assumed geometry; not approved for real robot control"
+  }
+}

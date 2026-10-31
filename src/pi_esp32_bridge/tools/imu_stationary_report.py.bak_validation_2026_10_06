@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""Collect passive IMU statistics. This program never publishes motion commands."""
+import argparse
+import math
+import statistics
+import time
+
+import rclpy
+from rclpy.node import Node
+from sensor_msgs.msg import Imu
+
+
+class Collector(Node):
+    def __init__(self, duration):
+        super().__init__('imu_stationary_report')
+        self.duration = duration
+        self.started = time.monotonic()
+        self.receive_times = []
+        self.stamps = []
+        self.gyro_z = []
+        self.accel_norm = []
+        self.ages = []
+        self.create_subscription(Imu, '/imu/data_raw', self.accept, 50)
+
+    def accept(self, msg):
+        now = self.get_clock().now().nanoseconds / 1e9
+        stamp = msg.header.stamp.sec + msg.header.stamp.nanosec / 1e9
+        self.receive_times.append(time.monotonic())
+        self.stamps.append(stamp)
+        self.gyro_z.append(msg.angular_velocity.z)
+        self.accel_norm.append(math.sqrt(
+            msg.linear_acceleration.x ** 2 +
+            msg.linear_acceleration.y ** 2 +
+            msg.linear_acceleration.z ** 2))
+        self.ages.append(now - stamp)
+
+    @property
+    def done(self):
+        return time.monotonic() - self.started >= self.duration
+
+
+def describe(label, values, unit):
+    if not values:
+        print(f'{label}: NO DATA')
+        return
+    mean = statistics.fmean(values)
+    std = statistics.stdev(values) if len(values) > 1 else 0.0
+    print(f'{label}: mean={mean:.8f} {unit}, std={std:.8f} {unit}, '
+          f'peak-to-peak={max(values)-min(values):.8f} {unit}')
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--duration', type=float, default=60.0)
+    parser.add_argument('--label', default='stationary')
+    args = parser.parse_args()
+    if args.duration < 5:
+        parser.error('--duration must be at least 5 seconds')
+
+    print('PASSIVE IMU TEST - ROBOT MUST REMAIN STATIONARY')
+    print(f'label={args.label} duration={args.duration:.1f}s topic=/imu/data_raw')
+    rclpy.init()
+    node = Collector(args.duration)
+    try:
+        while rclpy.ok() and not node.done:
+            rclpy.spin_once(node, timeout_sec=0.2)
+    finally:
+        node.destroy_node()
+        rclpy.shutdown()
+
+    count = len(node.gyro_z)
+    elapsed = (node.receive_times[-1] - node.receive_times[0]) if count > 1 else 0.0
+    intervals = [b - a for a, b in zip(node.stamps, node.stamps[1:]) if b > a]
+    rate = (count - 1) / elapsed if elapsed > 0 else 0.0
+    print(f'samples={count} receive_rate={rate:.3f} Hz')
+    describe('gyro_z', node.gyro_z, 'rad/s')
+    describe('accel_norm', node.accel_norm, 'm/s^2')
+    if intervals:
+        print(f'message_dt: mean={statistics.fmean(intervals):.6f}s '
+              f'std={statistics.stdev(intervals) if len(intervals)>1 else 0.0:.6f}s '
+              f'min={min(intervals):.6f}s max={max(intervals):.6f}s')
+    if node.ages:
+        print(f'message_age: mean={statistics.fmean(node.ages):.6f}s '
+              f'max={max(node.ages):.6f}s')
+    print('heading_std: N/A (orientation intentionally not published/fused)')
+    if count < args.duration * 10:
+        raise SystemExit('FAIL: insufficient IMU samples')
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,1410 @@
+{
+  "at_utc": "2026-10-21T07:32:08.853132+00:00",
+  "method": "GET_ONLY",
+  "data": {
+    "/api/v1/health": {
+      "ok": true,
+      "api": "TOTE AGV Mobile API",
+      "version": "1.0",
+      "ros_ready": true,
+      "mock": false
+    },
+    "/api/v1/control/state": {
+      "web_authority": {
+        "phase": "NONE",
+        "owned": false,
+        "ready": false,
+        "reason": "WEB_CONNECTION_LOST"
+      },
+      "session_valid": false,
+      "armed": false,
+      "command_epoch": 8,
+      "connection_id": null,
+      "arm_owned": false,
+      "reason": "WEB_CONNECTION_LOST",
+      "arm_gate": {
+        "ready": false,
+        "operation_mode": "MONITOR_ONLY",
+        "control_mode": "MONITOR_ONLY",
+        "odometry_validation": "UNKNOWN",
+        "reasons": [
+          "PIN/phiên điều khiển chưa hợp lệ hoặc hết hạn",
+          "SOURCE_NOT_SELECTED: chưa có nguồn được cấp quyền; giữ STOP",
+          "Cần MUX/sole owner/key và lease SELECTED trước ARM",
+          "STOP ACK/stationary chưa có chứng cứ hợp lệ",
+          "Cần AMCL/TF/map và toàn bộ lifecycle Nav2 READY"
+        ],
+        "checks": [
+          {
+            "code": "SOURCE_AUTHORITY",
+            "state": "FAIL",
+            "reason": "SOURCE_NOT_SELECTED: chưa có nguồn được cấp quyền; giữ STOP"
+          },
+          {
+            "code": "COMMANDS_ENABLED",
+            "state": "PASS",
+            "reason": ""
+          },
+          {
+            "code": "MUX_OWNER",
+            "state": "FAIL",
+            "reason": "Cần MUX/sole owner/key và lease SELECTED trước ARM"
+          },
+          {
+            "code": "MODE_SOURCE",
+            "state": "PASS",
+            "reason": ""
+          },
+          {
+            "code": "UART_R1",
+            "state": "PASS",
+            "reason": ""
+          },
+          {
+            "code": "UART_STOP_PROOF",
+            "state": "FAIL",
+            "reason": "STOP ACK/stationary chưa có chứng cứ hợp lệ"
+          },
+          {
+            "code": "STRICT_BOUNDARY",
+            "state": "PASS",
+            "reason": ""
+          },
+          {
+            "code": "ESP32_SAFETY",
+            "state": "PASS",
+            "reason": ""
+          },
+          {
+            "code": "ROS_TELEMETRY",
+            "state": "PASS",
+            "reason": ""
+          },
+          {
+            "code": "NAV2_LOCALIZATION",
+            "state": "FAIL",
+            "reason": "Cần AMCL/TF/map và toàn bộ lifecycle Nav2 READY"
+          },
+          {
+            "code": "STOP_SERVER",
+            "state": "PASS",
+            "reason": ""
+          },
+          {
+            "code": "STOP_LATCH",
+            "state": "PASS",
+            "reason": ""
+          },
+          {
+            "code": "PHYSICAL_FAULT",
+            "state": "PASS",
+            "reason": ""
+          },
+          {
+            "code": "ZERO_TELEMETRY",
+            "state": "PASS",
+            "reason": ""
+          },
+          {
+            "code": "COMMAND_IDLE",
+            "state": "PASS",
+            "reason": ""
+          },
+          {
+            "code": "ARBITER_FAULT",
+            "state": "PASS",
+            "reason": ""
+          }
+        ],
+        "physical_stop_feedback": "NOT_AVAILABLE: operator must check physical cutoff",
+        "esp32_stop_semantics": "command watchdog; STOP at idle is expected, not an ARM latch"
+      },
+      "source_selection_gate": {
+        "ready": false,
+        "transport_available": true,
+        "pin_valid": false,
+        "requires_arm": false,
+        "grants_motion": false,
+        "owner_connection_live": false,
+        "reasons": [
+          "Đăng nhập phiên PIN để chọn nguồn",
+          "Cần một kết nối của phiên PIN có heartbeat để giữ lease"
+        ]
+      },
+      "session": {
+        "valid": false,
+        "expires_in_sec": 0.0
+      }
+    },
+    "/api/v1/status": {
+      "connected": true,
+      "ros_ready": true,
+      "mock": false,
+      "mode": "MAPPING",
+      "pose": {
+        "available": true,
+        "frame": "map",
+        "x": 0.041875781981099654,
+        "y": 0.0027997920900313046,
+        "yaw_deg": 7.479360755845278,
+        "timestamp": 1792567928.869629,
+        "source": "TF map->base_link"
+      },
+      "heading": {
+        "yaw_from_x_deg": 7.479360755845278,
+        "angle_to_y_deg": 82.52063924415472,
+        "relative_yaw_deg": 5.0499758107536366
+      },
+      "velocity": {
+        "linear": 0.0,
+        "angular": 0.0,
+        "available": true
+      },
+      "nav_state": "NOT_READY",
+      "navigation_ready": false,
+      "localization_state": "NAVIGATION_NOT_ACTIVE",
+      "map_loaded": true,
+      "selected_map": {
+        "selected": true,
+        "valid": true,
+        "yaml": "/home/nhomtote/robot_ws/maps/totet_20261010_102243.yaml",
+        "image": "/home/nhomtote/robot_ws/maps/totet_20261010_102243.pgm",
+        "resolution": 0.05,
+        "width": 104,
+        "height": 105,
+        "origin": [
+          -1.457,
+          -3.192,
+          0.0
+        ]
+      },
+      "nav_feedback": {
+        "message": "NavigateToPose action server is not ready",
+        "error_code": null,
+        "error_message": null,
+        "distance_remaining": null,
+        "navigation_time_sec": null,
+        "estimated_time_remaining_sec": null
+      },
+      "active_goal": null,
+      "safety_stop": true,
+      "rates": {
+        "odom_hz": 20.028083208544338,
+        "scan_hz": 9.988300180474063,
+        "scan_filtered_hz": 9.9920308833352,
+        "imu_hz": 20.03681868673701,
+        "filtered_odom_hz": 20.009530247590654,
+        "map_hz": 0.0
+      },
+      "sensors": {
+        "lidar": true,
+        "imu": true,
+        "encoder": true,
+        "ina219": true
+      },
+      "system": {
+        "pi_temp_c": 56.75,
+        "cpu_percent": 42.4,
+        "ram_percent": 22.0,
+        "disk_percent": 48.1,
+        "uptime_sec": 6949.85,
+        "network_ips": {
+          "lo": [
+            "127.0.0.1"
+          ],
+          "wlan0": [
+            "192.168.137.139"
+          ],
+          "tailscale0": [
+            "100.109.41.107"
+          ]
+        },
+        "wifi_ap_state": "OFF"
+      },
+      "battery": {
+        "available": true,
+        "voltage": 12.13760856977396,
+        "percent": 87.15579360483223,
+        "current": -0.0523,
+        "power": 0.636,
+        "detail": "INA219 bus=1 address=0x41",
+        "age_sec": 0.8200485620000109
+      },
+      "goal_id": null,
+      "lifecycle_states": {
+        "map_server": "unavailable",
+        "amcl": "unavailable",
+        "planner_server": "unavailable",
+        "controller_server": "unavailable",
+        "behavior_server": "unavailable",
+        "bt_navigator": "unavailable",
+        "smoother_server": "unavailable",
+        "velocity_smoother": "unavailable"
+      },
+      "action_server_available": false,
+      "topic_publishers": {
+        "/map": 1,
+        "/scan": 1,
+        "/odom": 1,
+        "/imu/data_raw": 1,
+        "/odometry/filtered": 1,
+        "/amcl_pose": 0
+      },
+      "cancel_pending": false,
+      "action_phase": "IDLE",
+      "stop_status": {
+        "state": "IDLE",
+        "confirmed": false,
+        "message": "Đã ARM cho lệnh tiếp theo; robot vẫn đứng yên"
+      },
+      "nav_parameters": {},
+      "localization_required": false,
+      "localization_confirmation": {
+        "state": "WAITING_FOR_INITIAL_POSE",
+        "reason": "Chưa có vị trí AMCL và TF map hợp lệ"
+      },
+      "initial_pose_comparison": {
+        "available": false,
+        "requested": null
+      },
+      "localization_timing": {},
+      "localization_request_candidate": false,
+      "localization_age_sec": null,
+      "amcl_observed": false,
+      "amcl_diagnostics": null,
+      "tf_health": {
+        "map_to_odom": {
+          "available": true,
+          "status": "OK",
+          "timestamp": 1792567928.5671477,
+          "age_sec": -0.034773826599121094,
+          "translation": [
+            -7.346695435167308e-39,
+            2.117582368135751e-21,
+            0.0
+          ],
+          "yaw_deg": 0.0
+        },
+        "odom_to_base_link": {
+          "available": true,
+          "status": "OK",
+          "timestamp": 1792567928.5093489,
+          "age_sec": 0.023079633712768555,
+          "translation": [
+            0.041875781981099654,
+            0.0027997920900313046,
+            0.0
+          ],
+          "yaw_deg": 7.4733757257792774
+        },
+        "base_link_to_laser": {
+          "available": true,
+          "status": "OK",
+          "timestamp": 0.0,
+          "age_sec": null,
+          "translation": [
+            0.0,
+            0.0,
+            0.15
+          ],
+          "yaw_deg": 180.0
+        }
+      },
+      "odom": {
+        "available": true,
+        "age_sec": 0.03308608799943613,
+        "frame": "odom",
+        "x": 0.04010768353241089,
+        "y": 0.008182222966583049,
+        "yaw_deg": 23.308606044598633,
+        "timestamp": 1792567928.9501858,
+        "source": "/odom"
+      },
+      "filtered_odom": {
+        "available": true,
+        "age_sec": 0.010258004999741388,
+        "frame": "odom",
+        "x": 0.041875781981099654,
+        "y": 0.0027997920900313046,
+        "yaw_deg": 7.479758533131616,
+        "timestamp": 1792567928.9711473,
+        "source": "/odometry/filtered"
+      },
+      "amcl_pose": {
+        "available": false,
+        "age_sec": null
+      },
+      "imu": {
+        "available": true,
+        "age_sec": 0.014083462999224139,
+        "timestamp": 1792567928.9711473,
+        "frame": "imu_link",
+        "angular_velocity": [
+          -0.002181661564992912,
+          0.002181661564992912,
+          0.0
+        ],
+        "linear_acceleration": [
+          0.28,
+          -0.28,
+          10.23
+        ]
+      },
+      "esp32": {
+        "available": true,
+        "telemetry": {
+          "safety_stop": {
+            "available": true,
+            "value": true,
+            "timestamp": 1792567928.9685583,
+            "age_sec": 0.02334535899990442
+          },
+          "encoder_left": {
+            "available": true,
+            "value": -11,
+            "timestamp": 1792567928.9686723,
+            "age_sec": 0.023230914999658125
+          },
+          "encoder_right": {
+            "available": true,
+            "value": -295,
+            "timestamp": 1792567928.9687386,
+            "age_sec": 0.0231645079993541
+          },
+          "rpm_left": {
+            "available": true,
+            "value": 0.0,
+            "timestamp": 1792567928.9688032,
+            "age_sec": 0.023100229999727162
+          },
+          "rpm_right": {
+            "available": true,
+            "value": 0.0,
+            "timestamp": 1792567928.9688692,
+            "age_sec": 0.02303398899948661
+          },
+          "pwm_left": {
+            "available": true,
+            "value": 0,
+            "timestamp": 1792567928.9689178,
+            "age_sec": 0.02298548899943853
+          },
+          "pwm_right": {
+            "available": true,
+            "value": 0,
+            "timestamp": 1792567928.9689574,
+            "age_sec": 0.022945618999983708
+          },
+          "ultrasonic_left_mm": {
+            "available": true,
+            "value": 252.10000610351562,
+            "timestamp": 1792567928.9689965,
+            "age_sec": 0.02290658199945028
+          },
+          "ultrasonic_center_mm": {
+            "available": true,
+            "value": 821.4000244140625,
+            "timestamp": 1792567928.9690547,
+            "age_sec": 0.02284863799923187
+          },
+          "ultrasonic_right_mm": {
+            "available": true,
+            "value": 380.0,
+            "timestamp": 1792567928.9691365,
+            "age_sec": 0.022766785999920103
+          }
+        }
+      },
+      "ultrasonic": {
+        "channels": {
+          "left": {
+            "distance_m": 0.2521,
+            "state": "VALID",
+            "age_sec": 0.21569357399980063,
+            "source_state": "VALID",
+            "sampled_uptime_ms": 6966289,
+            "transport_delay_sec": 0.014627416999777682,
+            "age_source": "ESP32 measurement + monotonic receive age + relative UART lag",
+            "mounting": "UNVERIFIED",
+            "unit": "m"
+          },
+          "center": {
+            "distance_m": 0.8214,
+            "state": "VALID",
+            "age_sec": 0.14869357399980063,
+            "source_state": "VALID",
+            "sampled_uptime_ms": 6966356,
+            "transport_delay_sec": 0.014627416999777682,
+            "age_source": "ESP32 measurement + monotonic receive age + relative UART lag",
+            "mounting": "UNVERIFIED",
+            "unit": "m"
+          },
+          "right": {
+            "distance_m": 0.38,
+            "state": "VALID",
+            "age_sec": 0.08469357399980063,
+            "source_state": "VALID",
+            "sampled_uptime_ms": 6966420,
+            "transport_delay_sec": 0.014627416999777682,
+            "age_source": "ESP32 measurement + monotonic receive age + relative UART lag",
+            "mounting": "UNVERIFIED",
+            "unit": "m"
+          }
+        },
+        "guard": {
+          "sensor_reason_codes": [],
+          "reason_codes": [
+            "COMMISSIONING_PENDING",
+            "STOP_LATCHED"
+          ],
+          "measurement_release_ready": true,
+          "channels": {
+            "left": {
+              "distance_m": 0.2521,
+              "state": "VALID",
+              "age_sec": 0.15379618900018968,
+              "source_state": "VALID",
+              "sampled_uptime_ms": 6966289,
+              "transport_delay_sec": 0.014627416999777682,
+              "age_source": "ESP32 measurement + monotonic receive age + relative UART lag",
+              "mounting": "UNVERIFIED",
+              "unit": "m"
+            },
+            "center": {
+              "distance_m": 0.8214,
+              "state": "VALID",
+              "age_sec": 0.08679618900018968,
+              "source_state": "VALID",
+              "sampled_uptime_ms": 6966356,
+              "transport_delay_sec": 0.014627416999777682,
+              "age_source": "ESP32 measurement + monotonic receive age + relative UART lag",
+              "mounting": "UNVERIFIED",
+              "unit": "m"
+            },
+            "right": {
+              "distance_m": 0.38,
+              "state": "VALID",
+              "age_sec": 0.022796189000189673,
+              "source_state": "VALID",
+              "sampled_uptime_ms": 6966420,
+              "transport_delay_sec": 0.014627416999777682,
+              "age_source": "ESP32 measurement + monotonic receive age + relative UART lag",
+              "mounting": "UNVERIFIED",
+              "unit": "m"
+            }
+          },
+          "blocked": true,
+          "latched": true,
+          "hazard": "HARDWARE_UNVERIFIED; ",
+          "reason": "HARDWARE_UNVERIFIED; ",
+          "releasable": false,
+          "critical_m": 0.05,
+          "early_stop_m": 0.2,
+          "release_m": 0.22,
+          "hardware_verified": false,
+          "measurement_age_verified": true,
+          "transport_delay_sec": 0.014627416999777682,
+          "measurement_sequence": 8255,
+          "esp32_uptime_ms": 6966424,
+          "telemetry_diagnostics": {
+            "firmware_hello": null,
+            "hello_age_sec": null,
+            "hello_error": null,
+            "telemetry_samples": 11373,
+            "tel_age_sec": 0.007248934999552148,
+            "last_sequence": 8255,
+            "last_uptime_ms": 6966424,
+            "uptime_decreases": 0,
+            "sequence_repeats": 0,
+            "sequence_discontinuous_pairs": 0,
+            "channels": {
+              "left": {
+                "samples": 11373,
+                "valid_samples": 11373,
+                "sentinel_minus_one": 0,
+                "invalid_samples": 0,
+                "last_mm": 252.1,
+                "min_valid_mm": 170.6,
+                "max_valid_mm": 566.9
+              },
+              "center": {
+                "samples": 11373,
+                "valid_samples": 5374,
+                "sentinel_minus_one": 5999,
+                "invalid_samples": 5999,
+                "last_mm": 821.4,
+                "min_valid_mm": 64.3,
+                "max_valid_mm": 2673.1
+              },
+              "right": {
+                "samples": 11373,
+                "valid_samples": 11303,
+                "sentinel_minus_one": 70,
+                "invalid_samples": 70,
+                "last_mm": 380.0,
+                "min_valid_mm": 274.7,
+                "max_valid_mm": 3828.3
+              }
+            },
+            "evidence": "THREE_VALUES_RECEIVED: not measurement-age/commissioning proof",
+            "raw_unit": "mm",
+            "measurement_age_verified": false,
+            "motion_permission_changed": false
+          },
+          "ultrasonic_role": "OPTIONAL_TELEMETRY",
+          "commissioning": {
+            "required": false,
+            "commissioned": false,
+            "motion_authorized": false,
+            "context": {
+              "host_boot_id": "11ee4b46-9ad8-4629-bafc-3a18e427f1c2",
+              "source_sha256": "2bbeadd6d24c8caf2ffe894aabe736de96f6527746d29fed7235c2f3ab1aa1af",
+              "epoch_nonce": "2d801df0c1864a5fbfe11ef073603d5c",
+              "connection_epoch_nonce": "42f6ae58646745359799c0a0486badb7",
+              "measurement_sequence": null,
+              "esp32_uptime_ms": null
+            },
+            "reason": "NOT_REQUIRED_FOR_OPTIONAL_TELEMETRY",
+            "arm_action_sent": false
+          },
+          "uart": {
+            "command_protocol": "R1",
+            "esp32_error_count": 1,
+            "last_error": "BAD_FRAME",
+            "last_error_sequence": 0,
+            "last_error_age_sec": 568.5952231649999,
+            "stop_retry_period_sec": 0.5,
+            "stop_confirmation_pending": false
+          },
+          "stop_transaction": {
+            "last_stop_sent_mono": 6874.586420797,
+            "last_stop_ack_mono": 6874.603594747,
+            "stationary_verified": true
+          },
+          "command_boundary": {
+            "require_arbiter": true,
+            "owner_fault": false
+          }
+        },
+        "guard_fresh": true,
+        "measurement_age_verified": true,
+        "blocker_details": {
+          "codes": [],
+          "details": [],
+          "measurement_release_ready": true,
+          "hardware_commissioned": false,
+          "commissioning_state": "NOT_REQUIRED",
+          "runtime_hardware_enabled": false,
+          "gpio_verification": "NOT_SEPARATELY_REPORTED",
+          "restriction_scope": "MOTION",
+          "independent_operations": [
+            "WEB_MONITOR",
+            "MUX_SOURCE_SELECTION",
+            "SLAM_OBSERVATION"
+          ],
+          "grants_motion": false
+        }
+      },
+      "robot_safety": {
+        "status": {
+          "version": 1,
+          "ultrasonic_role": "OPTIONAL_TELEMETRY",
+          "context": {
+            "host_boot_id": "11ee4b46-9ad8-4629-bafc-3a18e427f1c2",
+            "source_sha256": "2bbeadd6d24c8caf2ffe894aabe736de96f6527746d29fed7235c2f3ab1aa1af",
+            "epoch_nonce": "2d801df0c1864a5fbfe11ef073603d5c",
+            "connection_epoch_nonce": "42f6ae58646745359799c0a0486badb7",
+            "measurement_sequence": null,
+            "esp32_uptime_ms": null
+          },
+          "motion_permitted": false,
+          "motion_blocker": "MANUAL_APPROVAL_OR_TRANSPORT_PENDING",
+          "manual_approval": {
+            "scope": "MANUAL_SUPERVISED",
+            "operation_mode": "MAPPING_MANUAL",
+            "authorized": false,
+            "allowed_sources": [],
+            "acceptance_stage": "FULL_ACCEPTANCE",
+            "command_profile": null,
+            "control_mode": null,
+            "operator_stationary_observed": false,
+            "local_session_id": null,
+            "web_session_id": null,
+            "physical_verification": "SIGNED_OPERATOR_REVIEW",
+            "odometry_trusted": null,
+            "limits": null,
+            "reason": "OPERATOR_REVOKE",
+            "arm_action_sent": false,
+            "expires_at_unix": null
+          },
+          "core_telemetry_fresh": true,
+          "uart": {
+            "command_protocol": "R1",
+            "stop_confirmation_pending": false
+          },
+          "stop_transaction": {
+            "last_stop_sent_mono": 6874.586420797,
+            "last_stop_ack_mono": 6874.603594747,
+            "stationary_verified": true,
+            "manual_start_ready": false,
+            "navigation_start_ready": false,
+            "motion_zero_pending": false,
+            "last_motion_stop": null
+          },
+          "odometry_validation": "UNKNOWN",
+          "command_boundary": {
+            "require_arbiter": true,
+            "owner_fault": false
+          }
+        },
+        "fresh": true
+      },
+      "topic_age_sec": {
+        "odom": 0.03308608799943613,
+        "scan": 0.015131129000110377,
+        "scan_filtered": 0.014999443999840878,
+        "imu": 0.014083462999224139,
+        "filtered_odom": 0.010258004999741388,
+        "map": 1.3875078639994172,
+        "encoder": 0.02323346999946807,
+        "amcl": null,
+        "safety": 0.02335030399990501
+      },
+      "safety_available": true,
+      "ros_error": null,
+      "backend_id": "aa60af5a375d89b0e34ffebd",
+      "map_revision": 143,
+      "map_load": {
+        "state": "IDLE"
+      },
+      "selected_map_matches_live": false,
+      "loaded_map_yaml": null,
+      "map_identity_verified": false,
+      "nav2_active": false,
+      "localization_readiness": {
+        "ready": false,
+        "reasons": [
+          "Cần chế độ định vị AMCL, không phải SLAM mapping",
+          "Bản đồ đang nạp chưa khớp lựa chọn",
+          "Map Server chưa active",
+          "AMCL chưa active"
+        ]
+      },
+      "localization_phase": "PREVIEW",
+      "control": {
+        "commands_enabled": true,
+        "command_epoch": 8,
+        "armed": false,
+        "arm_required": true,
+        "arm_reason": "WEB_CONNECTION_LOST",
+        "live_locked": false,
+        "sequence_count": 0,
+        "sequence_index": 0,
+        "sequence_paused": false,
+        "command_mux": {
+          "version": 1,
+          "phase": "STOPPED",
+          "active_source": null,
+          "requested_source": null,
+          "pending_lease_id": null,
+          "lease_id": null,
+          "armed": false,
+          "lease_age_remaining_sec": 0.0,
+          "reason": "Priority STOP",
+          "healthy": false,
+          "guard_age_sec": 0.09798654399946827,
+          "graph_errors": [],
+          "key_available": true,
+          "last_output": [
+            0.0,
+            0.0
+          ],
+          "output_age_sec": 76.45408934900024,
+          "invalid_messages": 0,
+          "generation": "9160daf97db546d682fb042b67a1e6bd",
+          "armed_at_unix": 1792567847.6631966,
+          "issued_at": 1792567928.9554412,
+          "command_profile": null,
+          "control_mode": null,
+          "odometry_trusted": null,
+          "acceptance_stage": null,
+          "motion_authorized": false,
+          "command_limits": {
+            "linear_m_s": 0.0,
+            "reverse_m_s": 0.0,
+            "angular_rad_s": 0.0
+          },
+          "available": true,
+          "operator_key_configured": true
+        },
+        "source_selection_gate": {
+          "ready": false,
+          "transport_available": true,
+          "pin_valid": false,
+          "requires_arm": false,
+          "grants_motion": false,
+          "owner_connection_live": false,
+          "reasons": [
+            "Đăng nhập phiên PIN để chọn nguồn",
+            "Cần một kết nối của phiên PIN có heartbeat để giữ lease"
+          ]
+        },
+        "arm_gate": {
+          "ready": false,
+          "operation_mode": "MONITOR_ONLY",
+          "control_mode": "MONITOR_ONLY",
+          "odometry_validation": "UNKNOWN",
+          "reasons": [
+            "SOURCE_NOT_SELECTED: chưa có nguồn được cấp quyền; giữ STOP",
+            "Cần MUX/sole owner/key và lease SELECTED trước ARM",
+            "STOP ACK/stationary chưa có chứng cứ hợp lệ",
+            "Cần AMCL/TF/map và toàn bộ lifecycle Nav2 READY"
+          ],
+          "checks": [
+            {
+              "code": "SOURCE_AUTHORITY",
+              "state": "FAIL",
+              "reason": "SOURCE_NOT_SELECTED: chưa có nguồn được cấp quyền; giữ STOP"
+            },
+            {
+              "code": "COMMANDS_ENABLED",
+              "state": "PASS",
+              "reason": ""
+            },
+            {
+              "code": "MUX_OWNER",
+              "state": "FAIL",
+              "reason": "Cần MUX/sole owner/key và lease SELECTED trước ARM"
+            },
+            {
+              "code": "MODE_SOURCE",
+              "state": "PASS",
+              "reason": ""
+            },
+            {
+              "code": "UART_R1",
+              "state": "PASS",
+              "reason": ""
+            },
+            {
+              "code": "UART_STOP_PROOF",
+              "state": "FAIL",
+              "reason": "STOP ACK/stationary chưa có chứng cứ hợp lệ"
+            },
+            {
+              "code": "STRICT_BOUNDARY",
+              "state": "PASS",
+              "reason": ""
+            },
+            {
+              "code": "ESP32_SAFETY",
+              "state": "PASS",
+              "reason": ""
+            },
+            {
+              "code": "ROS_TELEMETRY",
+              "state": "PASS",
+              "reason": ""
+            },
+            {
+              "code": "NAV2_LOCALIZATION",
+              "state": "FAIL",
+              "reason": "Cần AMCL/TF/map và toàn bộ lifecycle Nav2 READY"
+            },
+            {
+              "code": "STOP_SERVER",
+              "state": "PASS",
+              "reason": ""
+            },
+            {
+              "code": "STOP_LATCH",
+              "state": "PASS",
+              "reason": ""
+            },
+            {
+              "code": "PHYSICAL_FAULT",
+              "state": "PASS",
+              "reason": ""
+            },
+            {
+              "code": "ZERO_TELEMETRY",
+              "state": "PASS",
+              "reason": ""
+            },
+            {
+              "code": "COMMAND_IDLE",
+              "state": "PASS",
+              "reason": ""
+            },
+            {
+              "code": "ARBITER_FAULT",
+              "state": "PASS",
+              "reason": ""
+            }
+          ],
+          "physical_stop_feedback": "NOT_AVAILABLE: operator must check physical cutoff",
+          "esp32_stop_semantics": "command watchdog; STOP at idle is expected, not an ARM latch"
+        },
+        "operation_mode": "MONITOR_ONLY",
+        "conditions": [
+          {
+            "code": "WEB_ACCESS",
+            "label": "Truy cập Web / phiên PIN",
+            "state": "PASS",
+            "pin_state": "PENDING",
+            "reason": "Giám sát: PASS; PIN chọn nguồn: PENDING",
+            "expires_in_sec": 0.0
+          },
+          {
+            "code": "SOURCE_SELECTION",
+            "label": "Chọn nguồn WEB / KEYBOARD",
+            "state": "PENDING",
+            "reasons": [
+              "Đăng nhập phiên PIN để chọn nguồn",
+              "Cần một kết nối của phiên PIN có heartbeat để giữ lease"
+            ],
+            "requires_arm": false
+          },
+          {
+            "code": "STOP_DEADMAN",
+            "label": "STOP ACK / watchdog / deadman",
+            "state": "START_PROOF_REQUIRED",
+            "details": [
+              {
+                "code": "UART_R1",
+                "state": "PASS",
+                "reason": ""
+              },
+              {
+                "code": "UART_STOP_PROOF",
+                "state": "FAIL",
+                "reason": "STOP ACK/stationary chưa có chứng cứ hợp lệ"
+              },
+              {
+                "code": "STOP_SERVER",
+                "state": "PASS",
+                "reason": ""
+              },
+              {
+                "code": "STOP_LATCH",
+                "state": "PASS",
+                "reason": ""
+              },
+              {
+                "code": "ZERO_TELEMETRY",
+                "state": "PASS",
+                "reason": ""
+              }
+            ],
+            "reason": "Đang ZERO; cần STOP/ACK mới trước lệnh mới, không phải lỗi phiên PIN/STOP."
+          },
+          {
+            "code": "HARDWARE_SAFETY",
+            "label": "Commissioning / cảm biến / safety",
+            "state": "PASS",
+            "details": [
+              {
+                "code": "STRICT_BOUNDARY",
+                "state": "PASS",
+                "reason": ""
+              },
+              {
+                "code": "ESP32_SAFETY",
+                "state": "PASS",
+                "reason": ""
+              },
+              {
+                "code": "ROS_TELEMETRY",
+                "state": "PASS",
+                "reason": ""
+              },
+              {
+                "code": "PHYSICAL_FAULT",
+                "state": "PASS",
+                "reason": ""
+              }
+            ]
+          },
+          {
+            "code": "ARM_MOTION",
+            "label": "Quyền ARM / chuyển động",
+            "state": "NOT_REQUIRED_IN_MONITOR",
+            "reasons": [
+              "SOURCE_NOT_SELECTED: chưa có nguồn được cấp quyền; giữ STOP",
+              "Cần MUX/sole owner/key và lease SELECTED trước ARM",
+              "STOP ACK/stationary chưa có chứng cứ hợp lệ",
+              "Cần AMCL/TF/map và toàn bộ lifecycle Nav2 READY"
+            ],
+            "armed": false
+          },
+          {
+            "code": "NAVIGATION_AUTO",
+            "label": "Nav2 tự động / AMCL",
+            "state": "NOT_REQUIRED_IN_MAPPING",
+            "reason": "Giữ đầy đủ gate cho Goal/Nav2; không áp dụng cho mapping manual"
+          }
+        ]
+      },
+      "navigation_message": "NAVIGATION NOT READY",
+      "command_state": "IDLE",
+      "auth": {
+        "enabled": true,
+        "configured": true
+      },
+      "health": {
+        "api": "OK",
+        "esp32": "OK",
+        "lidar": "OK",
+        "imu": "OK",
+        "odometry": "OK",
+        "ekf": "OK",
+        "map": "OK",
+        "amcl": "OFF",
+        "nav2": "OFF",
+        "safety": "WARN",
+        "pi": "OK",
+        "battery": "OK",
+        "wifi": "OK"
+      },
+      "pose_text": "POSE: X 0.042 · Y 0.003 · YAW 7.5°",
+      "rates_text": "ROS: ODOM 20.0 Hz · LiDAR 10.0 · Filtered 10.0 · IMU 20.0 · EKF 20.0 · MAP 0.0",
+      "system_text": "SYSTEM: Pi 56.8 °C · CPU 42.4% · RAM 22.0%",
+      "battery_text": "BATTERY: 12.14 V · 87.2% · -0.052 A · 0.64 W",
+      "map_state": "SELECTED",
+      "localization_display": "WAITING",
+      "navigation_display": "NOT READY",
+      "last_update_ms": 1792567928992,
+      "safety_text": "SAFETY: STOP"
+    },
+    "/api/v1/events?limit=1000": {
+      "events": [
+        {
+          "timestamp": 1792567645.0334675,
+          "level": "INFO",
+          "source": "API",
+          "message": "Control Center backend started"
+        },
+        {
+          "timestamp": 1792567645.4390457,
+          "level": "INFO",
+          "source": "WEBSOCKET",
+          "message": "Realtime client connected"
+        },
+        {
+          "timestamp": 1792567645.4444442,
+          "level": "INFO",
+          "source": "STATE",
+          "message": "IDLE / NAVIGATION_NOT_ACTIVE / NOT_READY"
+        },
+        {
+          "timestamp": 1792567646.1413167,
+          "level": "INFO",
+          "source": "STATE",
+          "message": "MAPPING / NAVIGATION_NOT_ACTIVE / NOT_READY"
+        },
+        {
+          "timestamp": 1792567777.5952446,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 6799.11013678, \"event\": \"PHASE\", \"phase\": \"WAIT_STOP\", \"connection_id\": \"b8df1803ca220a4c854e0d8a7a143de7\", \"command_epoch\": 0, \"deadline_mono\": 6804.092474195, \"expires_mono\": 7099.092474195, \"context_matches\": null, \"stop_baseline\": 6382.30325305, \"stop_sent_mono\": 6382.293403989, \"stop_ack_mono\": 6382.30325305, \"ack_age_sec\": 416.80688372999975, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"9226b6766cac4f8b855c2fb3e67f8ea6\", \"lease_id\": null, \"mux_reason\": \"Command graph ownership invalid\", \"heartbeat_age_sec\": 0.018805452000378864, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792567778.2165937,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 6799.731477712, \"event\": \"PHASE\", \"phase\": \"WAIT_AUTH\", \"connection_id\": \"b8df1803ca220a4c854e0d8a7a143de7\", \"command_epoch\": 0, \"deadline_mono\": 6804.092474195, \"expires_mono\": 7099.092474195, \"context_matches\": true, \"stop_baseline\": 6382.30325305, \"stop_sent_mono\": 6799.094920689, \"stop_ack_mono\": 6799.103202168, \"ack_age_sec\": 0.6282755439997345, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"bed4ce168ae64f1280620e602ffb6437\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.01883337900017068, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792567778.776512,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 6800.291408524, \"event\": \"PHASE\", \"phase\": \"WAIT_SELECT\", \"connection_id\": \"b8df1803ca220a4c854e0d8a7a143de7\", \"command_epoch\": 0, \"deadline_mono\": 6804.092474195, \"expires_mono\": 7099.092474195, \"context_matches\": true, \"stop_baseline\": 6382.30325305, \"stop_sent_mono\": 6799.68251615, \"stop_ack_mono\": 6799.703255653, \"ack_age_sec\": 0.5881528709996928, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": \"WEB\", \"mux_generation\": \"bed4ce168ae64f1280620e602ffb6437\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.1460278169997764, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792567779.9466147,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_READY {\"at_mono\": 6801.461253681, \"source\": \"WEB\", \"connection_id\": \"b8df1803ca220a4c854e0d8a7a143de7\", \"profile\": \"WEB_MAPPING_010_V1\", \"expires_mono\": 7099.092474195, \"activity_mono\": 6799.092474195, \"stop_sent_mono\": 6800.845119892, \"stop_ack_mono\": 6800.86502175}"
+        },
+        {
+          "timestamp": 1792567779.9972734,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 6801.512150775, \"event\": \"PHASE\", \"phase\": \"READY\", \"connection_id\": \"b8df1803ca220a4c854e0d8a7a143de7\", \"command_epoch\": 0, \"deadline_mono\": 6804.092474195, \"expires_mono\": 7099.092474195, \"context_matches\": true, \"stop_baseline\": 6382.30325305, \"stop_sent_mono\": 6800.845119892, \"stop_ack_mono\": 6800.86502175, \"ack_age_sec\": 0.6471290250001402, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"bed4ce168ae64f1280620e602ffb6437\", \"lease_id\": \"66a5b37a3a604f3683378760aa0c9923\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.15929010000036214, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792567780.6782143,
+          "level": "INFO",
+          "source": "SAFETY",
+          "message": "ARM accepted; no goal or velocity sent"
+        },
+        {
+          "timestamp": 1792567782.5705512,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 6804.08541383, \"event\": \"NEW_MANUAL_INPUT\", \"phase\": \"READY\", \"connection_id\": \"b8df1803ca220a4c854e0d8a7a143de7\", \"command_epoch\": 0, \"deadline_mono\": 6804.092474195, \"expires_mono\": 7099.092474195, \"context_matches\": true, \"stop_baseline\": 6382.30325305, \"stop_sent_mono\": 6800.845119892, \"stop_ack_mono\": 6800.86502175, \"ack_age_sec\": 3.220392080000238, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"bed4ce168ae64f1280620e602ffb6437\", \"lease_id\": \"66a5b37a3a604f3683378760aa0c9923\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.12372574900018662, \"armed\": true, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792567782.5705597,
+          "level": "INFO",
+          "source": "MANUAL",
+          "message": "Manual drive heartbeat active"
+        },
+        {
+          "timestamp": 1792567782.9668996,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 6804.481810884, \"event\": \"NORMAL_ZERO\", \"phase\": \"READY\", \"connection_id\": \"b8df1803ca220a4c854e0d8a7a143de7\", \"command_epoch\": 0, \"deadline_mono\": 6804.092474195, \"expires_mono\": 7099.092474195, \"context_matches\": true, \"stop_baseline\": 6382.30325305, \"stop_sent_mono\": 6804.122382312, \"stop_ack_mono\": 6804.14367763, \"ack_age_sec\": 0.3381332540002404, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"bed4ce168ae64f1280620e602ffb6437\", \"lease_id\": \"66a5b37a3a604f3683378760aa0c9923\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.10984244999963266, \"armed\": true, \"output\": [0.1, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792567784.2779825,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 6805.792896074, \"event\": \"NEW_MANUAL_INPUT\", \"phase\": \"READY\", \"connection_id\": \"b8df1803ca220a4c854e0d8a7a143de7\", \"command_epoch\": 0, \"deadline_mono\": 6804.092474195, \"expires_mono\": 7099.092474195, \"context_matches\": true, \"stop_baseline\": 6382.30325305, \"stop_sent_mono\": 6804.993396157, \"stop_ack_mono\": 6805.003184633, \"ack_age_sec\": 0.7897114409997812, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"bed4ce168ae64f1280620e602ffb6437\", \"lease_id\": \"66a5b37a3a604f3683378760aa0c9923\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.011794396999903256, \"armed\": true, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792567784.277989,
+          "level": "INFO",
+          "source": "MANUAL",
+          "message": "Manual drive heartbeat active"
+        },
+        {
+          "timestamp": 1792567784.7436705,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 6806.258576744, \"event\": \"NORMAL_ZERO\", \"phase\": \"READY\", \"connection_id\": \"b8df1803ca220a4c854e0d8a7a143de7\", \"command_epoch\": 0, \"deadline_mono\": 6804.092474195, \"expires_mono\": 7099.092474195, \"context_matches\": true, \"stop_baseline\": 6382.30325305, \"stop_sent_mono\": 6805.82291526, \"stop_ack_mono\": 6805.843713783, \"ack_age_sec\": 0.41486296099992614, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"bed4ce168ae64f1280620e602ffb6437\", \"lease_id\": \"66a5b37a3a604f3683378760aa0c9923\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.06612326399954327, \"armed\": true, \"output\": [0.1, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792567785.6781936,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 6807.193092525, \"event\": \"NORMAL_ZERO\", \"phase\": \"READY\", \"connection_id\": \"b8df1803ca220a4c854e0d8a7a143de7\", \"command_epoch\": 0, \"deadline_mono\": 6804.092474195, \"expires_mono\": 7099.092474195, \"context_matches\": true, \"stop_baseline\": 6382.30325305, \"stop_sent_mono\": 6806.793309635, \"stop_ack_mono\": 6806.80320461, \"ack_age_sec\": 0.38988791500014486, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"bed4ce168ae64f1280620e602ffb6437\", \"lease_id\": \"66a5b37a3a604f3683378760aa0c9923\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.17455386799974804, \"armed\": true, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792567795.2318134,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 6816.746695991, \"event\": \"NORMAL_ZERO\", \"phase\": \"READY\", \"connection_id\": \"b8df1803ca220a4c854e0d8a7a143de7\", \"command_epoch\": 0, \"deadline_mono\": 6804.092474195, \"expires_mono\": 7099.092474195, \"context_matches\": true, \"stop_baseline\": 6382.30325305, \"stop_sent_mono\": 6807.744540713, \"stop_ack_mono\": 6807.763163927, \"ack_age_sec\": 8.983532063999519, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"bed4ce168ae64f1280620e602ffb6437\", \"lease_id\": \"66a5b37a3a604f3683378760aa0c9923\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.40476887800014083, \"armed\": true, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792567795.2510803,
+          "level": "WARN",
+          "source": "AUTH",
+          "message": "WEB_RELEASE {\"reason\": \"OPERATOR_RELEASE\", \"at_mono\": 6816.761070254, \"idle_age_sec\": 10.568732087999706, \"ttl_remaining_sec\": 282.33140394100064, \"heartbeat_age_sec\": 0.41914314099994954, \"connection_id\": \"b8df1803ca220a4c854e0d8a7a143de7\", \"source\": \"WEB\", \"from_phase\": \"READY\", \"pin_valid\": true, \"armed\": true, \"lease_id\": \"66a5b37a3a604f3683378760aa0c9923\", \"mux_phase\": \"SELECTED\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"mux_generation\": \"bed4ce168ae64f1280620e602ffb6437\", \"command_epoch\": 0, \"stop_sent_mono\": 6807.744540713, \"stop_ack_mono\": 6807.763163927}"
+        },
+        {
+          "timestamp": 1792567795.2510903,
+          "level": "WARN",
+          "source": "SAFETY",
+          "message": "DISARM: OPERATOR_RELEASE"
+        },
+        {
+          "timestamp": 1792567795.290629,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 6816.805517353, \"event\": \"PHASE\", \"phase\": \"RELEASING\", \"connection_id\": \"b8df1803ca220a4c854e0d8a7a143de7\", \"command_epoch\": 2, \"deadline_mono\": 6804.092474195, \"expires_mono\": 7099.092474195, \"context_matches\": true, \"stop_baseline\": 6807.763163927, \"stop_sent_mono\": 6807.744540713, \"stop_ack_mono\": 6807.763163927, \"ack_age_sec\": 9.042353425999863, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"149f89e3a09a4f0cb826ee2c9ea8b6d0\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 6816.805517353, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792567796.3645313,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 6817.879436215, \"event\": \"PHASE\", \"phase\": \"WAIT_REVOKE\", \"connection_id\": \"b8df1803ca220a4c854e0d8a7a143de7\", \"command_epoch\": 2, \"deadline_mono\": 6804.092474195, \"expires_mono\": 7099.092474195, \"context_matches\": false, \"stop_baseline\": 6807.763163927, \"stop_sent_mono\": 6817.829480073, \"stop_ack_mono\": 6817.304294974, \"ack_age_sec\": 0.575141240999983, \"stop_pending\": true, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"149f89e3a09a4f0cb826ee2c9ea8b6d0\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 6817.879436215, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792567796.8733642,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_RELEASED {\"at_mono\": 6818.387838023, \"reason\": \"OPERATOR_RELEASE\", \"phase\": \"NONE\", \"connection_id\": \"b8df1803ca220a4c854e0d8a7a143de7\", \"stop_ack_mono\": 6817.843642485}"
+        },
+        {
+          "timestamp": 1792567813.5591626,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 6835.074069776, \"event\": \"PHASE\", \"phase\": \"WAIT_STOP\", \"connection_id\": \"2505a68a2cae4e88d20ce1bab9f95e9c\", \"command_epoch\": 2, \"deadline_mono\": 6840.060596416, \"expires_mono\": 7135.060596416, \"context_matches\": null, \"stop_baseline\": 6817.843642485, \"stop_sent_mono\": 6817.829480073, \"stop_ack_mono\": 6817.843642485, \"ack_age_sec\": 17.230427291000524, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"149f89e3a09a4f0cb826ee2c9ea8b6d0\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.08615157100030046, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792567814.6983109,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 6836.213214047, \"event\": \"PHASE\", \"phase\": \"WAIT_AUTH\", \"connection_id\": \"2505a68a2cae4e88d20ce1bab9f95e9c\", \"command_epoch\": 2, \"deadline_mono\": 6840.060596416, \"expires_mono\": 7135.060596416, \"context_matches\": true, \"stop_baseline\": 6817.843642485, \"stop_sent_mono\": 6835.593476935, \"stop_ack_mono\": 6835.603687302, \"ack_age_sec\": 0.6095267450000392, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"d2eb9b9f0f294d3d9cfde523a48d9928\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.02700144100072066, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792567815.3137743,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 6836.828665708, \"event\": \"PHASE\", \"phase\": \"WAIT_SELECT\", \"connection_id\": \"2505a68a2cae4e88d20ce1bab9f95e9c\", \"command_epoch\": 2, \"deadline_mono\": 6840.060596416, \"expires_mono\": 7135.060596416, \"context_matches\": true, \"stop_baseline\": 6817.843642485, \"stop_sent_mono\": 6836.163721247, \"stop_ack_mono\": 6836.183174909, \"ack_age_sec\": 0.645490799000072, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": \"WEB\", \"mux_generation\": \"d2eb9b9f0f294d3d9cfde523a48d9928\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.2144205159993362, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792567815.3259451,
+          "level": "WARN",
+          "source": "AUTH",
+          "message": "WEB_RELEASE {\"reason\": \"OPERATOR_RELEASE\", \"at_mono\": 6836.840838292, \"idle_age_sec\": 1.7802418759993088, \"ttl_remaining_sec\": 298.2197581240007, \"heartbeat_age_sec\": 0.22659309999926336, \"connection_id\": \"2505a68a2cae4e88d20ce1bab9f95e9c\", \"source\": \"WEB\", \"from_phase\": \"WAIT_SELECT\", \"pin_valid\": true, \"armed\": false, \"lease_id\": null, \"mux_phase\": \"STOPPED\", \"mux_reason\": \"Priority STOP\", \"mux_generation\": \"d2eb9b9f0f294d3d9cfde523a48d9928\", \"command_epoch\": 2, \"stop_sent_mono\": 6836.163721247, \"stop_ack_mono\": 6836.183174909}"
+        },
+        {
+          "timestamp": 1792567815.3652043,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 6836.880101596, \"event\": \"PHASE\", \"phase\": \"RELEASING\", \"connection_id\": \"2505a68a2cae4e88d20ce1bab9f95e9c\", \"command_epoch\": 3, \"deadline_mono\": 6840.060596416, \"expires_mono\": 7135.060596416, \"context_matches\": true, \"stop_baseline\": 6836.183174909, \"stop_sent_mono\": 6836.163721247, \"stop_ack_mono\": 6836.183174909, \"ack_age_sec\": 0.6969266870000865, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"4bbfeba8186a4d83aef45c7b51a92a93\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.26585640399935073, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792567816.4950318,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 6838.009919054, \"event\": \"PHASE\", \"phase\": \"WAIT_REVOKE\", \"connection_id\": \"2505a68a2cae4e88d20ce1bab9f95e9c\", \"command_epoch\": 3, \"deadline_mono\": 6840.060596416, \"expires_mono\": 7135.060596416, \"context_matches\": true, \"stop_baseline\": 6836.183174909, \"stop_sent_mono\": 6837.34385883, \"stop_ack_mono\": 6837.363193825, \"ack_age_sec\": 0.6467252290003671, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"4bbfeba8186a4d83aef45c7b51a92a93\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 6838.009919054, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792567817.0595849,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_RELEASED {\"at_mono\": 6838.574065353, \"reason\": \"OPERATOR_RELEASE\", \"phase\": \"NONE\", \"connection_id\": \"2505a68a2cae4e88d20ce1bab9f95e9c\", \"stop_ack_mono\": 6837.983138816}"
+        },
+        {
+          "timestamp": 1792567827.2287827,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 6848.743678411, \"event\": \"PHASE\", \"phase\": \"WAIT_STOP\", \"connection_id\": \"044a73b74d95a25012e94c1be68ae6fe\", \"command_epoch\": 3, \"deadline_mono\": 6853.709057168, \"expires_mono\": 7148.709057168, \"context_matches\": null, \"stop_baseline\": 6837.983138816, \"stop_sent_mono\": 6848.710618572, \"stop_ack_mono\": 6848.725101172, \"ack_age_sec\": 0.01857723899956909, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"ffed319e82d84df8a26713ff4bb70827\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.032912153999859584, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792567827.2882621,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 6848.803151529, \"event\": \"PHASE\", \"phase\": \"WAIT_AUTH\", \"connection_id\": \"044a73b74d95a25012e94c1be68ae6fe\", \"command_epoch\": 3, \"deadline_mono\": 6853.709057168, \"expires_mono\": 7148.709057168, \"context_matches\": true, \"stop_baseline\": 6837.983138816, \"stop_sent_mono\": 6848.710618572, \"stop_ack_mono\": 6848.725101172, \"ack_age_sec\": 0.07805035700039298, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"ffed319e82d84df8a26713ff4bb70827\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.09238527200068347, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792567827.9030533,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 6849.417939001, \"event\": \"PHASE\", \"phase\": \"WAIT_SELECT\", \"connection_id\": \"044a73b74d95a25012e94c1be68ae6fe\", \"command_epoch\": 3, \"deadline_mono\": 6853.709057168, \"expires_mono\": 7148.709057168, \"context_matches\": true, \"stop_baseline\": 6837.983138816, \"stop_sent_mono\": 6848.753804465, \"stop_ack_mono\": 6848.764838757, \"ack_age_sec\": 0.6531002440005977, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": \"WEB\", \"mux_generation\": \"ffed319e82d84df8a26713ff4bb70827\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.10654465100014932, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792567828.0975156,
+          "level": "WARN",
+          "source": "AUTH",
+          "message": "WEB_RELEASE {\"reason\": \"OPERATOR_RELEASE\", \"at_mono\": 6849.61241673, \"idle_age_sec\": 0.9033595620003325, \"ttl_remaining_sec\": 299.09664043799967, \"heartbeat_age_sec\": 0.3010223800001768, \"connection_id\": \"044a73b74d95a25012e94c1be68ae6fe\", \"source\": \"WEB\", \"from_phase\": \"WAIT_SELECT\", \"pin_valid\": true, \"armed\": false, \"lease_id\": \"7f6b2467ca6b4a13bdb872437f0df91d\", \"mux_phase\": \"SELECTED\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"mux_generation\": \"ffed319e82d84df8a26713ff4bb70827\", \"command_epoch\": 3, \"stop_sent_mono\": 6849.435759112, \"stop_ack_mono\": 6849.443674429}"
+        },
+        {
+          "timestamp": 1792567828.1092792,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 6849.624156798, \"event\": \"PHASE\", \"phase\": \"RELEASING\", \"connection_id\": \"044a73b74d95a25012e94c1be68ae6fe\", \"command_epoch\": 4, \"deadline_mono\": 6853.709057168, \"expires_mono\": 7148.709057168, \"context_matches\": true, \"stop_baseline\": 6849.443674429, \"stop_sent_mono\": 6849.435759112, \"stop_ack_mono\": 6849.443674429, \"ack_age_sec\": 0.18048236899994663, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"5d0baa9777d445f5ad5b8d2eba87fb60\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 6849.624156798, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792567828.7251315,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 6850.239998791, \"event\": \"PHASE\", \"phase\": \"WAIT_REVOKE\", \"connection_id\": \"044a73b74d95a25012e94c1be68ae6fe\", \"command_epoch\": 4, \"deadline_mono\": 6853.709057168, \"expires_mono\": 7148.709057168, \"context_matches\": false, \"stop_baseline\": 6849.443674429, \"stop_sent_mono\": 6850.189434136, \"stop_ack_mono\": 6850.203601311, \"ack_age_sec\": 0.03639748000023246, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"5d0baa9777d445f5ad5b8d2eba87fb60\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 6850.239998791, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792567829.2370257,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_RELEASED {\"at_mono\": 6850.75157852, \"reason\": \"OPERATOR_RELEASE\", \"phase\": \"NONE\", \"connection_id\": \"044a73b74d95a25012e94c1be68ae6fe\", \"stop_ack_mono\": 6850.203601311}"
+        },
+        {
+          "timestamp": 1792567831.9203486,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 6853.435259051, \"event\": \"PHASE\", \"phase\": \"WAIT_STOP\", \"connection_id\": \"2d627a110e480c5869d2cab85999eabd\", \"command_epoch\": 4, \"deadline_mono\": 6858.40864029, \"expires_mono\": 7153.40864029, \"context_matches\": null, \"stop_baseline\": 6850.203601311, \"stop_sent_mono\": 6850.189434136, \"stop_ack_mono\": 6850.203601311, \"ack_age_sec\": 3.2316577399997186, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"e23a1a1a390b4e04ad23274ae69e69ab\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.11182595799982664, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792567832.5397263,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 6854.054627058, \"event\": \"PHASE\", \"phase\": \"WAIT_AUTH\", \"connection_id\": \"2d627a110e480c5869d2cab85999eabd\", \"command_epoch\": 4, \"deadline_mono\": 6858.40864029, \"expires_mono\": 7153.40864029, \"context_matches\": true, \"stop_baseline\": 6850.203601311, \"stop_sent_mono\": 6854.005597305, \"stop_ack_mono\": 6854.025088821, \"ack_age_sec\": 0.029538236999542278, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"e23a1a1a390b4e04ad23274ae69e69ab\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.11165914499997598, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792567833.105735,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 6854.620627008, \"event\": \"PHASE\", \"phase\": \"WAIT_SELECT\", \"connection_id\": \"2d627a110e480c5869d2cab85999eabd\", \"command_epoch\": 4, \"deadline_mono\": 6858.40864029, \"expires_mono\": 7153.40864029, \"context_matches\": true, \"stop_baseline\": 6850.203601311, \"stop_sent_mono\": 6854.005597305, \"stop_ack_mono\": 6854.025088821, \"ack_age_sec\": 0.5955381869998746, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": \"WEB\", \"mux_generation\": \"e23a1a1a390b4e04ad23274ae69e69ab\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.11684367199995904, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792567833.210061,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_READY {\"at_mono\": 6854.724653076, \"source\": \"WEB\", \"connection_id\": \"2d627a110e480c5869d2cab85999eabd\", \"profile\": \"WEB_MAPPING_010_V1\", \"expires_mono\": 7153.40864029, \"activity_mono\": 6853.40864029, \"stop_sent_mono\": 6854.005597305, \"stop_ack_mono\": 6854.025088821}"
+        },
+        {
+          "timestamp": 1792567833.261993,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 6854.776883693, \"event\": \"PHASE\", \"phase\": \"READY\", \"connection_id\": \"2d627a110e480c5869d2cab85999eabd\", \"command_epoch\": 4, \"deadline_mono\": 6858.40864029, \"expires_mono\": 7153.40864029, \"context_matches\": true, \"stop_baseline\": 6850.203601311, \"stop_sent_mono\": 6854.635156553, \"stop_ack_mono\": 6854.643804943, \"ack_age_sec\": 0.13307875000009517, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"e23a1a1a390b4e04ad23274ae69e69ab\", \"lease_id\": \"10dc052f2fa24faaaff3c929c3a69b6d\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.02539617099955649, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792567834.7684858,
+          "level": "INFO",
+          "source": "SAFETY",
+          "message": "ARM accepted; no goal or velocity sent"
+        },
+        {
+          "timestamp": 1792567836.5972536,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 6858.112167895, \"event\": \"NEW_MANUAL_INPUT\", \"phase\": \"READY\", \"connection_id\": \"2d627a110e480c5869d2cab85999eabd\", \"command_epoch\": 4, \"deadline_mono\": 6858.40864029, \"expires_mono\": 7153.40864029, \"context_matches\": true, \"stop_baseline\": 6850.203601311, \"stop_sent_mono\": 6855.143733344, \"stop_ack_mono\": 6855.163195175, \"ack_age_sec\": 2.948972720000711, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"e23a1a1a390b4e04ad23274ae69e69ab\", \"lease_id\": \"10dc052f2fa24faaaff3c929c3a69b6d\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.21366009400026087, \"armed\": true, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792567836.597259,
+          "level": "INFO",
+          "source": "MANUAL",
+          "message": "Manual drive heartbeat active"
+        },
+        {
+          "timestamp": 1792567837.016751,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 6858.531657562, \"event\": \"NORMAL_ZERO\", \"phase\": \"READY\", \"connection_id\": \"2d627a110e480c5869d2cab85999eabd\", \"command_epoch\": 4, \"deadline_mono\": 6858.40864029, \"expires_mono\": 7153.40864029, \"context_matches\": true, \"stop_baseline\": 6850.203601311, \"stop_sent_mono\": 6858.122585004, \"stop_ack_mono\": 6858.143176407, \"ack_age_sec\": 0.38848115499968117, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"e23a1a1a390b4e04ad23274ae69e69ab\", \"lease_id\": \"10dc052f2fa24faaaff3c929c3a69b6d\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.0023832549995859154, \"armed\": true, \"output\": [0.0, 0.15], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792567840.0908506,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 6861.605748919, \"event\": \"NORMAL_ZERO\", \"phase\": \"READY\", \"connection_id\": \"2d627a110e480c5869d2cab85999eabd\", \"command_epoch\": 4, \"deadline_mono\": 6858.40864029, \"expires_mono\": 7153.40864029, \"context_matches\": true, \"stop_baseline\": 6850.203601311, \"stop_sent_mono\": 6859.044075086, \"stop_ack_mono\": 6859.063261325, \"ack_age_sec\": 2.5424875939997946, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"e23a1a1a390b4e04ad23274ae69e69ab\", \"lease_id\": \"10dc052f2fa24faaaff3c929c3a69b6d\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.09498125899972365, \"armed\": true, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792567840.2720613,
+          "level": "WARN",
+          "source": "AUTH",
+          "message": "WEB_RELEASE {\"reason\": \"WEB_CONNECTION_LOST\", \"at_mono\": 6861.786743418, \"idle_age_sec\": 3.445986050999636, \"ttl_remaining_sec\": 291.62189687200043, \"heartbeat_age_sec\": 0.2759757579997313, \"connection_id\": \"2d627a110e480c5869d2cab85999eabd\", \"source\": \"WEB\", \"from_phase\": \"READY\", \"pin_valid\": true, \"armed\": true, \"lease_id\": \"10dc052f2fa24faaaff3c929c3a69b6d\", \"mux_phase\": \"SELECTED\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"mux_generation\": \"e23a1a1a390b4e04ad23274ae69e69ab\", \"command_epoch\": 4, \"stop_sent_mono\": 6861.607388897, \"stop_ack_mono\": 6861.625200788}"
+        },
+        {
+          "timestamp": 1792567840.272071,
+          "level": "WARN",
+          "source": "SAFETY",
+          "message": "DISARM: WEB_CONNECTION_LOST"
+        },
+        {
+          "timestamp": 1792567840.3238187,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 6861.83872402, \"event\": \"PHASE\", \"phase\": \"RELEASING\", \"connection_id\": \"2d627a110e480c5869d2cab85999eabd\", \"command_epoch\": 6, \"deadline_mono\": 6858.40864029, \"expires_mono\": 7153.40864029, \"context_matches\": true, \"stop_baseline\": 6861.625200788, \"stop_sent_mono\": 6861.79072791, \"stop_ack_mono\": 6861.803589625, \"ack_age_sec\": 0.03513439499965898, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"6349cfdfc75e4787ad4237b840f81046\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 6861.83872402, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792567841.3916345,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 6862.90652131, \"event\": \"PHASE\", \"phase\": \"WAIT_REVOKE\", \"connection_id\": \"2d627a110e480c5869d2cab85999eabd\", \"command_epoch\": 6, \"deadline_mono\": 6858.40864029, \"expires_mono\": 7153.40864029, \"context_matches\": true, \"stop_baseline\": 6861.625200788, \"stop_sent_mono\": 6862.293377429, \"stop_ack_mono\": 6862.303774964, \"ack_age_sec\": 0.6027463460004583, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"6349cfdfc75e4787ad4237b840f81046\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 6862.90652131, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792567841.9489753,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_RELEASED {\"at_mono\": 6863.463421469, \"reason\": \"WEB_CONNECTION_LOST\", \"phase\": \"NONE\", \"connection_id\": \"2d627a110e480c5869d2cab85999eabd\", \"stop_ack_mono\": 6862.865136761}"
+        },
+        {
+          "timestamp": 1792567843.6762815,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 6865.191189224, \"event\": \"PHASE\", \"phase\": \"WAIT_STOP\", \"connection_id\": \"400d724d576f66b622d42140c4fbad11\", \"command_epoch\": 6, \"deadline_mono\": 6870.16417348, \"expires_mono\": 7165.16417348, \"context_matches\": null, \"stop_baseline\": 6862.865136761, \"stop_sent_mono\": 6865.168430102, \"stop_ack_mono\": 6862.865136761, \"ack_age_sec\": 2.3260524629995416, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"7b0634c17abd4313ad5c557f1efc73e0\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.02649346699945454, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792567844.8180099,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 6866.332900533, \"event\": \"PHASE\", \"phase\": \"WAIT_AUTH\", \"connection_id\": \"400d724d576f66b622d42140c4fbad11\", \"command_epoch\": 6, \"deadline_mono\": 6870.16417348, \"expires_mono\": 7165.16417348, \"context_matches\": true, \"stop_baseline\": 6862.865136761, \"stop_sent_mono\": 6865.693455666, \"stop_ack_mono\": 6865.703719017, \"ack_age_sec\": 0.6291815159993348, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"7b0634c17abd4313ad5c557f1efc73e0\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.1461959049993311, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792567845.377359,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 6866.892258112, \"event\": \"PHASE\", \"phase\": \"WAIT_SELECT\", \"connection_id\": \"400d724d576f66b622d42140c4fbad11\", \"command_epoch\": 6, \"deadline_mono\": 6870.16417348, \"expires_mono\": 7165.16417348, \"context_matches\": true, \"stop_baseline\": 6862.865136761, \"stop_sent_mono\": 6866.282565351, \"stop_ack_mono\": 6866.303229515, \"ack_age_sec\": 0.589028596999924, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": \"WEB\", \"mux_generation\": \"7b0634c17abd4313ad5c557f1efc73e0\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.1132594139999128, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792567846.5661366,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_READY {\"at_mono\": 6868.080788422, \"source\": \"WEB\", \"connection_id\": \"400d724d576f66b622d42140c4fbad11\", \"profile\": \"WEB_MAPPING_010_V1\", \"expires_mono\": 7165.16417348, \"activity_mono\": 6865.16417348, \"stop_sent_mono\": 6867.444083077, \"stop_ack_mono\": 6867.46322117}"
+        },
+        {
+          "timestamp": 1792567846.617396,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 6868.13229338, \"event\": \"PHASE\", \"phase\": \"READY\", \"connection_id\": \"400d724d576f66b622d42140c4fbad11\", \"command_epoch\": 6, \"deadline_mono\": 6870.16417348, \"expires_mono\": 7165.16417348, \"context_matches\": true, \"stop_baseline\": 6862.865136761, \"stop_sent_mono\": 6867.444083077, \"stop_ack_mono\": 6867.46322117, \"ack_age_sec\": 0.6690722100001949, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"7b0634c17abd4313ad5c557f1efc73e0\", \"lease_id\": \"99faf5063afa467e81b184c05511164f\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.027832409999973606, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792567847.5685327,
+          "level": "INFO",
+          "source": "SAFETY",
+          "message": "ARM accepted; no goal or velocity sent"
+        },
+        {
+          "timestamp": 1792567848.2687614,
+          "level": "INFO",
+          "source": "SAFETY",
+          "message": "ARM accepted; no goal or velocity sent"
+        },
+        {
+          "timestamp": 1792567849.0203807,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 6870.535296895, \"event\": \"NEW_MANUAL_INPUT\", \"phase\": \"READY\", \"connection_id\": \"400d724d576f66b622d42140c4fbad11\", \"command_epoch\": 6, \"deadline_mono\": 6870.16417348, \"expires_mono\": 7165.16417348, \"context_matches\": true, \"stop_baseline\": 6862.865136761, \"stop_sent_mono\": 6867.444083077, \"stop_ack_mono\": 6867.46322117, \"ack_age_sec\": 3.0720757250001043, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"7b0634c17abd4313ad5c557f1efc73e0\", \"lease_id\": \"99faf5063afa467e81b184c05511164f\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.22504942799969285, \"armed\": true, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792567849.0203855,
+          "level": "INFO",
+          "source": "MANUAL",
+          "message": "Manual drive heartbeat active"
+        },
+        {
+          "timestamp": 1792567849.4889963,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 6871.00389459, \"event\": \"NORMAL_ZERO\", \"phase\": \"READY\", \"connection_id\": \"400d724d576f66b622d42140c4fbad11\", \"command_epoch\": 6, \"deadline_mono\": 6870.16417348, \"expires_mono\": 7165.16417348, \"context_matches\": true, \"stop_baseline\": 6862.865136761, \"stop_sent_mono\": 6870.572163789, \"stop_ack_mono\": 6870.583270009, \"ack_age_sec\": 0.4206245809991742, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"7b0634c17abd4313ad5c557f1efc73e0\", \"lease_id\": \"99faf5063afa467e81b184c05511164f\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.08046816399928503, \"armed\": true, \"output\": [0.0, -0.15], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792567850.4436114,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 6871.958520749, \"event\": \"NORMAL_ZERO\", \"phase\": \"READY\", \"connection_id\": \"400d724d576f66b622d42140c4fbad11\", \"command_epoch\": 6, \"deadline_mono\": 6870.16417348, \"expires_mono\": 7165.16417348, \"context_matches\": true, \"stop_baseline\": 6862.865136761, \"stop_sent_mono\": 6871.54535939, \"stop_ack_mono\": 6871.565043483, \"ack_age_sec\": 0.39347726599953603, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"7b0634c17abd4313ad5c557f1efc73e0\", \"lease_id\": \"99faf5063afa467e81b184c05511164f\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.0007120540003597853, \"armed\": true, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792567852.4986172,
+          "level": "WARN",
+          "source": "AUTH",
+          "message": "WEB_RELEASE {\"reason\": \"WEB_CONNECTION_LOST\", \"at_mono\": 6874.013291023, \"idle_age_sec\": 3.0685078400001657, \"ttl_remaining_sec\": 291.15088245699917, \"heartbeat_age_sec\": 0.03449343600004795, \"connection_id\": \"400d724d576f66b622d42140c4fbad11\", \"source\": \"WEB\", \"from_phase\": \"READY\", \"pin_valid\": true, \"armed\": true, \"lease_id\": \"99faf5063afa467e81b184c05511164f\", \"mux_phase\": \"SELECTED\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"mux_generation\": \"7b0634c17abd4313ad5c557f1efc73e0\", \"command_epoch\": 6, \"stop_sent_mono\": 6872.493221806, \"stop_ack_mono\": 6872.503766657}"
+        },
+        {
+          "timestamp": 1792567852.4986231,
+          "level": "WARN",
+          "source": "SAFETY",
+          "message": "DISARM: WEB_CONNECTION_LOST"
+        },
+        {
+          "timestamp": 1792567852.5054564,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 6874.02034514, \"event\": \"PHASE\", \"phase\": \"RELEASING\", \"connection_id\": \"400d724d576f66b622d42140c4fbad11\", \"command_epoch\": 8, \"deadline_mono\": 6870.16417348, \"expires_mono\": 7165.16417348, \"context_matches\": true, \"stop_baseline\": 6872.503766657, \"stop_sent_mono\": 6872.493221806, \"stop_ack_mono\": 6872.503766657, \"ack_age_sec\": 1.5165784830005578, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": null, \"mux_generation\": \"7b0634c17abd4313ad5c557f1efc73e0\", \"lease_id\": \"99faf5063afa467e81b184c05511164f\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 6874.02034514, \"armed\": true, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792567853.1222725,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 6874.637174278, \"event\": \"PHASE\", \"phase\": \"WAIT_REVOKE\", \"connection_id\": \"400d724d576f66b622d42140c4fbad11\", \"command_epoch\": 8, \"deadline_mono\": 6870.16417348, \"expires_mono\": 7165.16417348, \"context_matches\": false, \"stop_baseline\": 6872.503766657, \"stop_sent_mono\": 6874.586420797, \"stop_ack_mono\": 6874.603594747, \"ack_age_sec\": 0.03357953100021405, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"9160daf97db546d682fb042b67a1e6bd\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 6874.637174278, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792567853.6807008,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_RELEASED {\"at_mono\": 6875.195260287, \"reason\": \"WEB_CONNECTION_LOST\", \"phase\": \"NONE\", \"connection_id\": \"400d724d576f66b622d42140c4fbad11\", \"stop_ack_mono\": 6874.603594747}"
+        }
+      ]
+    },
+    "/api/v1/control/capabilities": {
+      "manual_drive": true,
+      "navigate_to_pose": true,
+      "live_commands_locked": false,
+      "relative_goal_preview": true,
+      "reverse_nav_validated": false,
+      "direct_lateral_motion": false,
+      "waypoint_execution": true,
+      "mapping_remote_start": false,
+      "auth_enabled": true,
+      "limits": {
+        "linear_mps": 0.2,
+        "angular_radps": 0.15
+      },
+      "target_profile": "WEB_MAPPING_020_V1",
+      "requires_signed_speed_review": true,
+      "authorized_limits": null
+    }
+  }
+}

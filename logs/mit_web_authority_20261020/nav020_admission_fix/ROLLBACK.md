@@ -1,0 +1,2 @@
+# API-only rollback
+Only mobile_app/backend/mit_sessions.py changed. With operator-controlled motorOFF and current STOP/ZERO/noowner/freshACK gate, restore backup/mobile_app/backend/mit_sessions.py to workspace path, verify before_sha.json, restart only agv-mobile-api.service once, verify ROS/solepublishers/ZERO and fresh prioritySTOPACK. Do not restart Bridge/MUX/Nav2 or restore other files. Backup previous SHA80d0da1294bc60e8b39ba9eff17cd1ebe18ffeaf1392cc9efad9fc2b433fba8d. Rollback NOT EXECUTED.

@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.16)
+project(totet_inflation_memory_trial)
+find_package(ament_cmake REQUIRED)
+find_package(dwb_critics REQUIRED)
+find_package(nav2_costmap_2d REQUIRED)
+find_package(nav2_navfn_planner REQUIRED)
+add_executable(inflation_probe main.cpp)
+ament_target_dependencies(inflation_probe dwb_critics nav2_costmap_2d nav2_navfn_planner)

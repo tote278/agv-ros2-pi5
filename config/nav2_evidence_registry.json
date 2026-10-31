@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "policy_id": "NAV2_010_FUNCTIONAL_STOP_20261024",
+  "common": {
+    "supervised_navigation_trial": {
+      "classification": "VALID",
+      "path": "/home/nhomtote/robot_ws/logs/nav2_review_evidence_20261023/operator_readiness_confirmation.json",
+      "sha256": "0718532c6ed0b88049ef02b85252785eafca25d8f51cde24116516e7d47b4e73",
+      "meaning": "Direct operator readiness only; not permission for Codex motion or completed Goal.",
+      "missing_required_facts": [],
+      "ready_for_operator_attestation": true,
+      "web_path_input": "navPath_supervised_navigation_trial",
+      "web_sha_input": "navSha_supervised_navigation_trial",
+      "web_checkbox": "navCheck_supervised_navigation_trial"
+    },
+    "physical_cutoff_verified": {
+      "classification": "REUSABLE",
+      "path": "/home/nhomtote/robot_ws/logs/manual_policy_20261018/local_keyboard_113555Z/approved_operator_review/review.json",
+      "sha256": "fba7c892b4b04a065f53f4c2a64a8e7f99fc5f96af58e48ff444e898ad9d6b5a",
+      "meaning": "Original approved18Oct proof + explicit current continuity confirmed; no repeat test needed.",
+      "missing_required_facts": [],
+      "ready_for_operator_attestation": true,
+      "web_path_input": "navPath_physical_cutoff_verified",
+      "web_sha_input": "navSha_physical_cutoff_verified",
+      "web_checkbox": "navCheck_physical_cutoff_verified"
+    },
+    "odometry_validated": {
+      "classification": "VALID_OPERATOR_ACCEPTED_RELATIVE_ODOMETRY",
+      "path": "/home/nhomtote/robot_ws/logs/nav2_odom_acceptance_20261024/odometry_accepted_evidence.json",
+      "sha256": "ac359854ce2120112757fbf90a08079ae93f130598eb0377faf4058ac5a244e2",
+      "meaning": "TOTET xác nhận mốc ngoài ROS≈90° và chấp nhận độ chính xác tương đối. EKF95.23°/IMU94.81°; wheel56.36° vẫn công khai.58/65cm giữ giới hạn đồng bộ; không chứng nhận sai số đo chính xác.",
+      "may_mark_true": true,
+      "missing_required_facts": [],
+      "ready_for_operator_attestation": true,
+      "web_path_input": "navPath_odometry_validated",
+      "web_sha_input": "navSha_odometry_validated",
+      "web_checkbox": "navCheck_odometry_validated"
+    },
+    "stop_under_load_verified": {
+      "classification": "EVIDENCE_SUFFICIENT_UNDER_REVISED_010_POLICY",
+      "path": "/home/nhomtote/robot_ws/logs/nav2_functional_stop_policy_20261024/functional_stop_evidence.json",
+      "sha256": "d8dc134d537722d3e99d9e0888c1ad14c16bbf5159b6aa8f9f01eb1e1c87840f",
+      "meaning": "Đủ evidence để operator xem xét xác nhận theo chính sách010 mới; không phải signedPASS. Chỉ dùng sau triển khai đồng bộ, không tick thay operator hoặc coi policy cũ đãPASS.",
+      "may_mark_true": true,
+      "missing_required_facts": [],
+      "ready_for_operator_attestation": true,
+      "web_path_input": "navPath_stop_under_load_verified",
+      "web_sha_input": "navSha_stop_under_load_verified",
+      "web_checkbox": "navCheck_stop_under_load_verified",
+      "acceptance_policy": "NAV2_010_FUNCTIONAL_STOP_20261024",
+      "deployment_status": "DEPLOYED_API_20531"
+    },
+    "costmap_obstacle_verified": {
+      "classification": "EVIDENCE_SUFFICIENT_UNDER_REVISED_010_POLICY",
+      "path": "/home/nhomtote/robot_ws/logs/nav2_functional_stop_policy_20261024/costmap_review_evidence.json",
+      "sha256": "e6f78a5cdd66735a8fb3d417ab2577ccdc9aa2249a582db09857f30828a280cb",
+      "meaning": "Đủ evidence để operator xem xét xác nhận theo chính sách010 mới; không phải signedPASS. Chỉ dùng sau triển khai đồng bộ, không tick thay operator hoặc coi policy cũ đãPASS.",
+      "may_mark_true": true,
+      "missing_required_facts": [],
+      "ready_for_operator_attestation": true,
+      "web_path_input": "navPath_costmap_obstacle_verified",
+      "web_sha_input": "navSha_costmap_obstacle_verified",
+      "web_checkbox": "navCheck_costmap_obstacle_verified",
+      "completed_subcheck": "LiDAR/costmap placement-removal verified by operator + bag; do not repeat.",
+      "acceptance_policy": "NAV2_010_FUNCTIONAL_STOP_20261024",
+      "deployment_status": "DEPLOYED_API_20531"
+    }
+  },
+  "maps": {
+    "023bf021cc5207477217d5121ca83a973fb4b070c9f4623bd8eb54c5554264ec": {
+      "classification": "RESTORED_HISTORICAL_MAP_CURRENT_POSE_PENDING",
+      "path": "/home/nhomtote/robot_ws/logs/nav2_evidence_registry_20261024/current_map_evidence.json",
+      "sha256": "d2b804823e7140fec4150d0420c70a904bba452928e25a97a8e58b867d61a2eb",
+      "meaning": "Map10/10: acceptance lịch sử + yêu cầu khôi phục + operator báo LOCALIZED hiện tại. Operator tự xác nhận còn khớp.",
+      "missing_required_facts": [],
+      "ready_for_operator_attestation": true,
+      "web_path_input": "navPath_map_environment_verified",
+      "web_sha_input": "navSha_map_environment_verified",
+      "web_checkbox": "navCheck_map_environment_verified",
+      "may_mark_true": false,
+      "map_sha256": "023bf021cc5207477217d5121ca83a973fb4b070c9f4623bd8eb54c5554264ec"
+    },
+    "2a95d2dd853949e73cb408718a20b8f17e074f89ef5628e43a4b9c4e1b1b3106": {
+      "path": "/home/nhomtote/robot_ws/logs/totet_map_review_fix_20261027/provisioning/apply_20261027T053900Z_holdxbvy/operator_map_reacceptance.json",
+      "sha256": "4846bebd631104c03df0b8bc69eca37c333c6859e99e71363f2a1963ac026f6d",
+      "map_sha256": "2a95d2dd853949e73cb408718a20b8f17e074f89ef5628e43a4b9c4e1b1b3106",
+      "ready_for_operator_attestation": true,
+      "missing_required_facts": [],
+      "meaning": "Map23/10 đã được totet xác nhận lại trực tiếp trên Terminal cho vị trí hiện tại; operator vẫn tự ký review trên Web. Chưa cấp motion authority.",
+      "classification": "DIRECT_OPERATOR_REACCEPTED_CURRENT_LOCATION"
+    }
+  }
+}

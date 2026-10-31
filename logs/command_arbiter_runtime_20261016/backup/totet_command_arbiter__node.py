@@ -1,0 +1,137 @@
+"""Single output ROS arbiter. Launch only during approved migration or isolated tests."""
+import json
+import time
+import uuid
+import rclpy
+from rclpy.node import Node
+from rcl_interfaces.msg import ParameterDescriptor
+from geometry_msgs.msg import Twist
+from std_msgs.msg import String, Bool
+from std_srvs.srv import Trigger
+from .core import LeaseMux, finite
+from .protocol import (INPUTS, CONTROL, STOP, STATUS, OUTPUT, private_key,
+                       decode_control, decode_input, graph_errors)
+
+
+class CommandArbiter(Node):
+    def __init__(self, **kwargs):
+        super().__init__('totet_command_arbiter', **kwargs)
+        if self.get_namespace()!='/' or any(self.resolve_topic_name(t)!=t for t in (OUTPUT,CONTROL,STOP,STATUS,*INPUTS.values())):
+            raise ValueError('Command interfaces/namespace cannot be remapped; migrate upstream sources')
+        self.key=private_key(self.declare_parameter('operator_key_path','',ParameterDescriptor(read_only=True)).value)
+        self.mux=LeaseMux(time.monotonic)
+        self.guard=None;self.guard_at=0.;self.pending=None;self.sent_at=0.
+        self.authority_context=None;self.invalid_messages=0;self.arm_wall=0.
+        self.generation=uuid.uuid4().hex
+        self.output=self.create_publisher(Twist,OUTPUT,1)
+        self.status_pub=self.create_publisher(String,STATUS,1)
+        self.client=self.create_client(Trigger,'/ultrasonic/status')
+        self.create_subscription(String,CONTROL,self.control,1)
+        self.create_subscription(Bool,STOP,self.stop,1)
+        for source,topic in INPUTS.items():self.create_subscription(String,topic,self.input_callback(source),1)
+        self.create_timer(.05,self.tick)
+        self.create_timer(.1,self.observe_guard)
+
+    @staticmethod
+    def owner(endpoint):
+        ns=endpoint.node_namespace.rstrip('/')
+        return ns+'/'+endpoint.node_name if ns else endpoint.node_name
+
+    def graph(self):
+        source=self.mux.source or (self.mux.pending[0] if self.mux.pending else None)
+        pubs={t:[self.owner(p) for p in self.get_publishers_info_by_topic(t)] for t in (OUTPUT,CONTROL,*([INPUTS[source]] if source else []))}
+        subs={OUTPUT:[self.owner(p) for p in self.get_subscriptions_info_by_topic(OUTPUT)]}
+        return graph_errors(pubs,subs,source if self.mux.armed or pubs.get(INPUTS.get(source,'')) else None)
+
+    def observe_guard(self):
+        if self.pending is not None:
+            if time.monotonic()-self.sent_at>.5:self.pending.cancel();self.pending=None
+            else:return
+        if not self.client.service_is_ready():return
+        f=self.client.call_async(Trigger.Request());self.pending=f;self.sent_at=time.monotonic()
+        def complete(future):
+            if future is not self.pending:return
+            self.pending=None
+            try:
+                response=future.result()
+                if response.success and len(response.message.encode())<=131072:
+                    value=json.loads(response.message,parse_constant=lambda x:(_ for _ in ()).throw(ValueError(x)))
+                    if isinstance(value,dict):self.guard=value;self.guard_at=time.monotonic()
+            except (ValueError,TypeError,AttributeError,RuntimeError,RecursionError):pass
+        f.add_done_callback(complete)
+
+    def health(self):
+        g=self.guard or {}
+        if not isinstance(g,dict):return False,False,None
+        comm=g.get('commissioning',{});tx=g.get('stop_transaction',{});boundary=g.get('command_boundary',{})
+        if not all(isinstance(v,dict) for v in (comm,tx,boundary)):return False,False,None
+        fresh=0<=time.monotonic()-self.guard_at<=.5
+        context=comm.get('context')
+        context_ok=isinstance(context,dict) and self.authority_context=={k:context.get(k) for k in ('host_boot_id','source_sha256','epoch_nonce','connection_epoch_nonce')}
+        healthy=bool(fresh and self.key and context_ok and comm.get('commissioned') is True
+                     and comm.get('motion_authorized') is True and g.get('hardware_verified') is True
+                     and boundary.get('require_arbiter') is True
+                     and boundary.get('owner_fault') is False
+                     and g.get('latched') is False and g.get('blocked') is False and g.get('measurement_age_verified') is True
+                     and not self.graph())
+        return healthy, bool(fresh and tx.get('stationary_verified') is True), tx.get('last_stop_ack_mono') if fresh else None
+
+    def zero(self):self.output.publish(Twist())
+
+    def revoke(self,reason):
+        self.mux.stop(reason);self.authority_context=None
+        self.generation=uuid.uuid4().hex;self.zero()
+
+    def stop(self,message):
+        if message.data is True:self.revoke('Priority STOP')
+
+    def control(self,message):
+        d=decode_control(message.data,self.key,time.time())
+        if d is None or d['generation']!=self.generation:
+            self.invalid_messages=min(2**31-1,self.invalid_messages+1)
+            return
+        if self.graph():self.revoke('Command graph ownership invalid');return
+        if d['action']=='select':
+            if d['armed'] is not False:return  # Source changes disarm before requesting a lease.
+            if self.mux.select(d['source'],d['lease_id'],d['sequence']):
+                self.authority_context=d['context'];self.zero()
+        else:
+            if d['context']!=self.authority_context:return
+            was_armed=self.mux.armed
+            self.mux.renew(d['source'],d['lease_id'],d['sequence'],armed=d['armed'])
+            if not was_armed and self.mux.armed:self.arm_wall=time.time()
+            if self.mux.phase=='STOPPED':self.revoke(self.mux.reason)
+
+    def input_callback(self,source):
+        def receive(message):
+            d=decode_input(message.data,time.time())
+            if d is None or d['source']!=source:
+                if self.mux.source==source:self.revoke('Invalid selected command')
+                self.invalid_messages=min(2**31-1,self.invalid_messages+1);return
+            healthy,stationary,ack=self.health()
+            phase=self.mux.phase
+            self.mux.tick(healthy=healthy,stationary=stationary,stop_ack_at=ack)
+            sent=time.monotonic()-(time.time()-d['issued_at'])
+            self.mux.ingest(source,d['lease_id'],d['sequence'],sent,d['linear'],d['angular'])
+            if phase!='STOPPED' and self.mux.phase=='STOPPED':self.revoke(self.mux.reason)
+        return receive
+
+    def tick(self):
+        healthy,stationary,ack=self.health()
+        if self.graph() and self.mux.phase!='STOPPED':self.revoke('Command graph ownership invalid')
+        phase=self.mux.phase
+        linear,angular=self.mux.tick(healthy=healthy,stationary=stationary,stop_ack_at=ack)
+        if phase!='STOPPED' and self.mux.phase=='STOPPED':self.revoke(self.mux.reason)
+        message=Twist();message.linear.x=linear;message.angular.z=angular
+        self.output.publish(message)
+        s=self.mux.snapshot();s.update(healthy=healthy,guard_age_sec=max(0.,time.monotonic()-self.guard_at),
+                                     graph_errors=self.graph(),key_available=self.key is not None,
+                                     invalid_messages=self.invalid_messages,generation=self.generation,armed_at_unix=self.arm_wall,issued_at=time.time())
+        self.status_pub.publish(String(data=json.dumps(s,allow_nan=False)))
+
+
+def main(args=None):
+    rclpy.init(args=args);node=CommandArbiter()
+    try:rclpy.spin(node)
+    finally:
+        node.mux.stop('Shutdown');node.zero();node.destroy_node();rclpy.shutdown()

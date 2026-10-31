@@ -1,0 +1,1170 @@
+--- mobile_app/backups/navigation_web_20261010_1452/mobile_app/backend/agv_mobile_api.py	2026-10-10 14:50:57.289720648 +0000
++++ mobile_app/backend/agv_mobile_api.py	2026-10-10 15:12:11.748632223 +0000
+@@ -14,6 +14,8 @@
+ from contextlib import asynccontextmanager
+ from functools import wraps
+ import hmac
++import hashlib
++import getpass
+ import io
+ import json
+ import logging
+@@ -109,7 +111,13 @@
+         self._lock = threading.Lock()
+ 
+     def configured(self) -> bool:
+-        return bool(os.getenv(self.pin_env, ""))
++        return bool(os.getenv(self.pin_env, "") or self._stored_pin())
++
++    def _stored_pin(self) -> dict[str, str] | None:
++        try:
++            return json.loads((MOBILE_ROOT / 'config/control_pin.json').read_text())
++        except (OSError, ValueError):
++            return None
+ 
+     def login(self, pin: str) -> str | None:
+         expected = os.getenv(self.pin_env, "")
+@@ -120,7 +128,15 @@
+             self._attempts.append(now)
+         if not self.enabled:
+             return "AUTH_DISABLED"
+-        if not expected or not hmac.compare_digest(str(pin).encode("utf-8"), expected.encode("utf-8")):
++        stored = self._stored_pin() if not expected else None
++        match = bool(expected and hmac.compare_digest(str(pin).encode(), expected.encode()))
++        if stored:
++            try:
++                digest = hashlib.pbkdf2_hmac('sha256', pin.encode(), bytes.fromhex(stored['salt']), 200000).hex()
++                match = hmac.compare_digest(digest, stored['digest'])
++            except (KeyError, ValueError):
++                match = False
++        if not match:
+             return None
+         token = secrets.token_urlsafe(32)
+         with self._lock:
+@@ -152,7 +168,7 @@
+ 
+     def request_manual(self, nav_state: str, takeover: bool = False) -> tuple[bool, str]:
+         with self.lock:
+-            if nav_state == "NAVIGATING" or self.state == "NAVIGATING":
++            if nav_state in ('NAVIGATING', 'UNKNOWN') or self.state == "NAVIGATING":
+                 return False, "Navigation is active; cancel or explicitly take over first"
+             if self.state in ("FAULT", "PAUSED"):
+                 return False, f"Command conflict: {self.state}"
+@@ -179,7 +195,7 @@
+         with self.lock:
+             if manual_active:
+                 self.state = "MANUAL"
+-            elif nav_state == "NAVIGATING":
++            elif nav_state in ('NAVIGATING', 'UNKNOWN'):
+                 self.state = "NAVIGATING"
+             elif nav_state == "FAILED" and self.state != "STOPPED":
+                 self.state = "FAULT"
+@@ -516,6 +532,7 @@
+                 "origin_yaw": origin_yaw,
+                 "timestamp": stamp,
+                 "revision": self.revision,
++                "grid_digest": hashlib.sha256(bytes(int(v)+1 for v in message.data)).hexdigest(),
+             }
+             self.png = output.getvalue()
+ 
+@@ -677,6 +694,15 @@
+         self.topic_publishers: dict[str, int] = {}
+         self.cancel_pending = False
+         self.lifecycle_states: dict[str, str] = {}
++        self.action_phase = 'IDLE'
++        self.nav_error_code = None
++        self.nav_error_msg = None
++        self.localization_required = False
++        self.initial_pose_requested_at = None
++        self.stop_status = {'state': 'IDLE', 'confirmed': False}
++        self.nav_parameters = {}
++        self._parameter_pending = {}
++        self._parameter_sent = {}
+         self.lifecycle_pending: dict[str, bool] = {}
+         self.lifecycle_sent: dict[str, float] = {}
+         self.lifecycle_seen: dict[str, float] = {}
+@@ -715,6 +741,9 @@
+             from geometry_msgs.msg import PoseWithCovarianceStamped, Twist
+             from lifecycle_msgs.srv import GetState
+             from nav2_msgs.action import NavigateToPose
++            from nav2_msgs.srv import LoadMap
++            from rcl_interfaces.msg import Log
++            from rcl_interfaces.srv import GetParameters
+             from nav_msgs.msg import OccupancyGrid, Odometry, Path as NavPath
+             from rclpy.action import ActionClient
+             from rclpy.executors import MultiThreadedExecutor
+@@ -728,6 +757,7 @@
+                 "PoseWithCovarianceStamped": PoseWithCovarianceStamped,
+                 "NavigateToPose": NavigateToPose, "CancelGoal": CancelGoal,
+                 "GetState": GetState,
++                "LoadMap": LoadMap, "GetParameters": GetParameters,
+             }
+             if not rclpy.ok():
+                 rclpy.init(args=None)
+@@ -739,6 +769,11 @@
+                 self.node, NavigateToPose, "/navigate_to_pose")
+             self.cancel_client = self.node.create_client(
+                 CancelGoal, "/navigate_to_pose/_action/cancel_goal")
++            self.load_map_client = self.node.create_client(LoadMap, '/map_server/load_map')
++            self.parameter_clients = {name: self.node.create_client(GetParameters, f'/{name}/get_parameters')
++                                      for name in ('bt_navigator', 'controller_server', 'map_server')}
++            self.node.create_timer(5.0, self._parameter_timer)
++            self.node.create_subscription(Log, '/rosout', self._navigation_log, QoSProfile(depth=20))
+             regular = QoSProfile(depth=20)
+             sensor_qos = QoSProfile(depth=5, reliability=ReliabilityPolicy.BEST_EFFORT)
+             visual_qos = QoSProfile(depth=1, reliability=ReliabilityPolicy.BEST_EFFORT)
+@@ -823,6 +858,64 @@
+             self.ros_error = str(error)
+             self.logger.exception("ROS 2 unavailable; HTTP API remains active")
+ 
++    def _navigation_log(self, message: Any) -> None:
++        if message.level < 30 or not any(n in message.name for n in ('controller_server', 'planner_server', 'bt_navigator', 'behavior_server')):
++            return
++        text = message.msg[:600]
++        with self.lock:
++            self.nav_error_msg = text
++
++    def _parameter_timer(self) -> None:
++        checkers = self.nav_parameters.get('goal_checker_plugins', []) or []
++        controller_keys = ['goal_checker_plugins'] + [f'{name}.{key}' for name in checkers[:8]
++                          for key in ('xy_goal_tolerance','yaw_goal_tolerance')]
++        requests = {'bt_navigator': ['default_nav_to_pose_bt_xml'],
++                    'controller_server': controller_keys,
++                    'map_server': ['yaml_filename']}
++        for name, keys in requests.items():
++            previous = self._parameter_pending.get(name)
++            if previous is not None:
++                if time.monotonic()-self._parameter_sent.get(name,0) > 4:
++                    previous.cancel()
++                    self._parameter_pending.pop(name, None)
++                else:
++                    continue
++            if name == 'controller_server' and self.lifecycle_states.get(name) != 'active':
++                continue
++            if not self.parameter_clients[name].service_is_ready():
++                continue
++            request = self.types['GetParameters'].Request(); request.names = keys
++            future = self.parameter_clients[name].call_async(request)
++            self._parameter_pending[name] = future
++            self._parameter_sent[name] = time.monotonic()
++            def received(done, owner=name, names=keys):
++                if self._parameter_pending.get(owner) is not done:
++                    return
++                try:
++                    values = done.result().values
++                    with self.lock:
++                        for key, value in zip(names, values):
++                            self.nav_parameters[key] = (value.double_value if value.type == 3 else
++                                                        value.string_value if value.type == 4 else
++                                                        list(value.string_array_value) if value.type == 9 else None)
++                except Exception:
++                    pass
++                finally:
++                    self._parameter_pending.pop(owner, None)
++            future.add_done_callback(received)
++
++    def require_relocalization(self) -> None:
++        with self.lock:
++            self.localization_required = True
++            self.initial_pose_requested_at = None
++            self.amcl_pose = None
++
++    def load_map(self, yaml_path: str) -> Any:
++        if not self.load_map_client.service_is_ready():
++            raise RuntimeError('Service /map_server/load_map chưa sẵn sàng')
++        request = self.types['LoadMap'].Request(); request.map_url = yaml_path
++        return self.load_map_client.call_async(request)
++
+     def _rate(self, name: str) -> None:
+         with self.lock:
+             self.rates[name].add()
+@@ -937,6 +1030,10 @@
+             self.rates["amcl"].add()
+             self.amcl_pose = self._pose_from_ros(message.pose.pose, message.header.frame_id)
+             self.amcl_pose.update(timestamp=self._stamp(message), source="/amcl_pose")
++            if (self.localization_required and self.initial_pose_requested_at is not None
++                    and self._stamp(message) >= self.initial_pose_requested_at
++                    and message.header.frame_id == 'map'):
++                self.localization_required = False
+ 
+     def _imu_callback(self, message: Any) -> None:
+         def vector(value: Any) -> list[float | None]:
+@@ -1031,9 +1128,7 @@
+             with self.lock:
+                 # Odom coordinates are exposed for diagnostics but are not drawn
+                 # over a map as if they were map coordinates.
+-                self.pose = dict(self.odom_pose) if (
+-                    self.rates["odom"].fresh(age=1.0) and self._ros_stamp_fresh(self.odom_pose)
+-                ) else {
++                self.pose = {
+                     "available": False, "frame": "map", "x": None,
+                     "y": None, "yaw_deg": None,
+                 }
+@@ -1054,7 +1149,7 @@
+             ready = bool(self.action_client.server_is_ready())
+             self.action_server_available = ready
+             if not ready:
+-                self.nav_state = "FAILED" if self.nav_state == "NAVIGATING" else "NOT_READY"
++                self.nav_state = "UNKNOWN" if self.nav_state in ('NAVIGATING', 'UNKNOWN') else "NOT_READY"
+                 self.nav_message = "NavigateToPose action server is not ready"
+             elif self.nav_state == "NOT_READY":
+                 self.nav_state = "IDLE"
+@@ -1101,8 +1196,8 @@
+     def _safety_timer(self) -> None:
+         self.teleop.tick()
+         with self.lock:
+-            repeats = self.stop_repeats
+-            if repeats:
++            repeats = self.stop_repeats or self.stop_status['state'] in ('STOPPING','UNCONFIRMED')
++            if self.stop_repeats:
+                 self.stop_repeats -= 1
+         if repeats:
+             self._publish_twist(0.0, 0.0)
+@@ -1138,15 +1233,21 @@
+             if status in (1, 2, 3):
+                 self.nav_state = "NAVIGATING"
+                 self.nav_message = "NavigateToPose goal active"
++                self.action_phase = 'CANCELING' if status == 3 else 'EXECUTING'
+             elif status == 4:
+                 self.nav_state = "SUCCEEDED"
+                 self.nav_message = "NavigateToPose succeeded"
++                self.action_phase = 'SUCCEEDED'
+             elif status == 5:
+                 self.nav_state = "CANCELED"
+                 self.nav_message = "NavigateToPose canceled"
++                self.cancel_pending = False
++                self.action_phase = 'CANCELED'
+             elif status == 6:
+                 self.nav_state = "FAILED"
+                 self.nav_message = "NavigateToPose aborted"
++                self.cancel_pending = False
++                self.action_phase = 'ABORTED'
+ 
+     def mode(self) -> str:
+         with self.lock:
+@@ -1213,6 +1314,8 @@
+                 "nav_state": self.nav_state,
+                 "nav_feedback": {
+                     "message": self.nav_message,
++                    "error_code": self.nav_error_code,
++                    "error_message": self.nav_error_msg,
+                     "distance_remaining": self.distance_remaining,
+                     "navigation_time_sec": self.navigation_time,
+                 },
+@@ -1221,6 +1324,10 @@
+                 "action_server_available": self.action_server_available,
+                 "topic_publishers": dict(self.topic_publishers),
+                 "cancel_pending": self.cancel_pending,
++                "action_phase": self.action_phase,
++                "stop_status": dict(self.stop_status),
++                "nav_parameters": dict(self.nav_parameters),
++                "localization_required": self.localization_required,
+                 "tf_health": {key: dict(value) for key, value in self.tf_health.items()},
+                 "odom": odom, "filtered_odom": filtered, "amcl_pose": amcl, "imu": imu,
+                 "esp32": {"available": any(v["available"] for v in telemetry.values()),
+@@ -1287,6 +1394,9 @@
+             if self.nav_state == "NAVIGATING":
+                 return False, "A navigation goal is already active"
+             self.nav_state = "NAVIGATING"
++            self.action_phase = 'SENDING'
++            self.nav_error_code = None
++            self.nav_error_msg = None
+             self.cancel_pending = False
+             self.nav_message = "Submitting goal"
+             self.active_goal = {"x": x, "y": y, "yaw_deg": yaw_deg}
+@@ -1311,6 +1421,7 @@
+         with self.lock:
+             self.distance_remaining = float(feedback.distance_remaining)
+             self.navigation_time = duration.sec + duration.nanosec / 1e9
++            self.action_phase = 'CANCELING' if self.cancel_pending else 'EXECUTING'
+ 
+     def _goal_response(self, future: Any) -> None:
+         try:
+@@ -1320,9 +1431,12 @@
+                     self.nav_state = "FAILED"
+                     self.nav_message = "Goal rejected by Nav2"
+                     self.active_goal = None
++                    self.cancel_pending = False
++                    self.action_phase = 'REJECTED'
+                 return
+             with self.lock:
+                 self.goal_handle = handle
++                self.action_phase = 'CANCELING' if self.cancel_pending else 'ACCEPTED'
+                 self.nav_message = "Goal accepted by Nav2"
+                 if self.cancel_pending:
+                     handle.cancel_goal_async()  # STOP arrived before the acceptance reply.
+@@ -1333,16 +1447,22 @@
+                 self.nav_state = "FAILED"
+                 self.nav_message = f"Goal request failed: {error}"
+                 self.active_goal = None
++                self.cancel_pending = False
++                self.action_phase = 'FAILED'
+ 
+     def _goal_result(self, future: Any) -> None:
+         try:
+-            status = int(future.result().status)
++            response = future.result()
++            status = int(response.status)
+             state = {4: "SUCCEEDED", 5: "CANCELED", 6: "FAILED"}.get(
+                 status, "FAILED")
++            self.nav_error_code = getattr(getattr(response, 'result', None), 'error_code', None)
++            self.nav_error_msg = getattr(getattr(response, 'result', None), 'error_msg', '') or self.nav_error_msg
+         except Exception:
+             state = "FAILED"
+         with self.lock:
+             self.nav_state = state
++            self.action_phase = {4:'SUCCEEDED',5:'CANCELED',6:'ABORTED'}.get(locals().get('status'), 'FAILED')
+             self.nav_message = f"NavigateToPose result: {state}"
+             self.goal_handle = None
+             self.active_goal = None
+@@ -1350,7 +1470,7 @@
+ 
+     def cancel(self) -> tuple[bool, str]:
+         with self.lock:
+-            active = self.nav_state == "NAVIGATING" or self.goal_handle is not None
++            active = self.nav_state in ('NAVIGATING','UNKNOWN') or self.goal_handle is not None
+             if active:
+                 self.cancel_pending = True
+         if not active:
+@@ -1367,6 +1487,7 @@
+             return False, "Nav2 cancel service is not ready"
+         with self.lock:
+             self.nav_message = "Cancel requested"
++            self.action_phase = 'CANCELING'
+         return True, "Cancel requested"
+ 
+     def stop(self) -> dict[str, Any]:
+@@ -1374,16 +1495,43 @@
+         with self.lock:
+             self.stop_repeats = 5
+         canceled, message = self.cancel()
+-        return {"ok": True, "stopped": True,
++        with self.lock:
++            if self.stop_status['state'] != 'STOPPING':
++                self.stop_status = {'state':'STOPPING','confirmed':False,'message':'Đang dừng nguồn lệnh Nav2'}
++                threading.Thread(target=self._safe_stop_worker, name='web-safe-stop', daemon=True).start()
++        return {"ok": True, "stopped": False, 'state':'STOPPING',
+                 "cancel_requested": canceled and message == "Cancel requested",
+                 "message": message}
+ 
++    def _safe_stop_worker(self) -> None:
++        try:
++            result = subprocess.run([str(WORKSPACE/'agv_stop.sh')], capture_output=True, text=True, timeout=90)
++            deadline = time.monotonic()+5
++            confirmed = False
++            while time.monotonic() < deadline:
++                s = self.snapshot()
++                t = s.get('esp32',{}).get('telemetry',{})
++                wheels = all(t.get(k,{}).get('available') and abs(t[k]['value']) <= .1 for k in ('rpm_left','rpm_right'))
++                output_off = all(s['lifecycle_states'].get(n) == 'inactive' for n in
++                                 ('bt_navigator','controller_server','velocity_smoother','behavior_server'))
++                if wheels and output_off and result.returncode == 0:
++                    confirmed = True; break
++                time.sleep(.1)
++            with self.lock:
++                self.stop_status = {'state':'STOPPED' if confirmed else 'UNCONFIRMED',
++                    'confirmed':confirmed,'message':'Nguồn lệnh Nav2 đã tắt, RPM bằng 0' if confirmed else
++                    'Đã yêu cầu STOP; chưa xác nhận đủ lifecycle/RPM. Dùng công tắc vật lý nếu cần.'}
++        except Exception as error:
++            with self.lock:
++                self.stop_status = {'state':'UNCONFIRMED','confirmed':False,'message':str(error)}
++
+     def set_initial_pose(self, x: float, y: float, yaw_deg: float) -> bool:
+         if not self.commands_allowed() or self.node is None:
+             return False
+         message = self.types["PoseWithCovarianceStamped"]()
+         message.header.frame_id = "map"
+-        message.header.stamp = self.node.get_clock().now().to_msg()
++        requested_time = self.node.get_clock().now()
++        message.header.stamp = requested_time.to_msg()
+         message.pose.pose.position.x = x
+         message.pose.pose.position.y = y
+         _, _, message.pose.pose.orientation.z, message.pose.pose.orientation.w = (
+@@ -1392,6 +1540,9 @@
+         message.pose.covariance[0] = 0.25
+         message.pose.covariance[7] = 0.25
+         message.pose.covariance[35] = math.radians(15.0) ** 2
++        with self.lock:
++            self.localization_required = True
++            self.initial_pose_requested_at = requested_time.nanoseconds * 1e-9
+         self.initial_pose_pub.publish(message)
+         return True
+ 
+@@ -1583,6 +1734,7 @@
+ 
+ 
+ class GoalRequest(PoseRequest):
++    confirmed: bool = False
+     preview_id: str | None = None
+     waypoints: list[Waypoint] = Field(default_factory=list, max_length=50)
+ 
+@@ -1630,6 +1782,7 @@
+         self._visual_slow_time = 0.0
+         self._goal_gate_pass_time = 0.0
+         self._goal_gate_selection: str | None = None
++        self.loaded_map_yaml: str | None = None
+         self._system_cache: dict[str, Any] = system_status()
+         self._system_cache_time = time.monotonic()
+         self._last_observed: tuple[str, str, str] | None = None
+@@ -1663,6 +1816,7 @@
+         for passed, reason in (
+             (value["selected_map"]["valid"], "Chưa chọn bản đồ cuối"),
+             (value["map_loaded"], "Chưa có map_server/map"),
++            (value.get('map_identity_verified', False), 'Bản đồ /map chưa được xác nhận khớp lựa chọn'),
+             (value["localization_state"] == "LOCALIZED", "Chưa định vị AMCL"),
+             (value["nav2_active"], "Nav2 lifecycle chưa active"),
+             (value["ros_ready"] or self.mock, "Odom/scan chưa sẵn sàng"),
+@@ -1856,7 +2010,23 @@
+         status["selected_map"] = selection
+         map_meta, _ = self.map_cache.snapshot()
+         status["map_revision"] = (map_meta or {}).get("revision")
++        status['map_load'] = getattr(self, 'map_load_status', {'state':'IDLE'})
++        map_matches = bool(self.mock or (map_meta and selection.get('valid') and
++            map_meta['width'] == selection.get('width') and map_meta['height'] == selection.get('height')
++            and abs(map_meta['resolution']-selection['resolution']) < 1e-6
++            and abs(map_meta['origin_x']-selection['origin'][0]) < 1e-5
++            and abs(map_meta['origin_y']-selection['origin'][1]) < 1e-5
++            and abs(map_meta['origin_yaw']-selection['origin'][2]) < 1e-5))
++        status['selected_map_matches_live'] = map_matches
++        loaded_yaml = self.loaded_map_yaml or status.get('nav_parameters', {}).get('yaml_filename')
++        identity = bool(self.mock or (loaded_yaml and selection.get('yaml')
++                         and Path(loaded_yaml).resolve() == Path(selection['yaml']).resolve()))
++        status['loaded_map_yaml'] = loaded_yaml
++        status['map_identity_verified'] = identity and map_matches
+         navigation_mode = status["mode"] == "NAVIGATION"
++        if navigation_mode and (status.get('localization_required') or getattr(self, 'map_loading', False)):
++            status['raw_tf_pose'] = status['pose']
++            status['pose'] = {'available':False,'frame':'map','x':None,'y':None,'yaw_deg':None}
+         status["map_loaded"] = bool(
+             map_meta is not None and map_meta.get("available", True)
+             and map_meta.get("source") in ("live", "mock")
+@@ -1864,7 +2034,9 @@
+             and status["mode"] in ("MAPPING", "NAVIGATION"))
+         localized = bool(
+             navigation_mode and status["pose"].get("available")
+-            and status["pose"].get("frame") == "map")
++            and status["pose"].get("frame") == "map"
++            and not status.get('localization_required', False)
++            and not getattr(self, 'map_loading', False))
+         if not navigation_mode:
+             status["localization_state"] = "NAVIGATION_NOT_ACTIVE"
+         elif localized:
+@@ -1882,9 +2054,10 @@
+             lifecycle and all(lifecycle.get(name) == "active"
+                               for name in required_lifecycle))
+         status["navigation_ready"] = bool(
+-            selection["valid"] and navigation_mode and status["map_loaded"]
++            selection["valid"] and identity and map_matches and navigation_mode and status["map_loaded"]
+             and localized and action_ready and status["nav2_active"]
+-            and (self.mock or status["ros_ready"]))
++            and (self.mock or status["ros_ready"]) and not getattr(self, 'map_loading', False)
++            and status.get('stop_status',{}).get('state') not in ('STOPPING','UNCONFIRMED'))
+         status["control"] = {"commands_enabled": self.commands_enabled,
+                              "live_locked": not self.mock and not self.commands_enabled,
+                              "sequence_count": len(self.sequence),
+@@ -1919,6 +2092,9 @@
+         }
+         observed = (status["mode"], status["localization_state"], status["nav_state"])
+         if observed != self._last_observed:
++            if self._last_observed and observed[2] != self._last_observed[2]:
++                self.events.add('WARN' if observed[2] in ('FAILED','UNKNOWN') else 'INFO', 'NAV',
++                                status.get('nav_feedback', {}).get('error_message') or observed[2])
+             self.events.add("INFO", "STATE", " / ".join(observed))
+             self._last_observed = observed
+         def number(value: Any, digits: int = 1) -> str:
+@@ -2158,6 +2334,9 @@
+             return {"ok": True, "linear": 0.0, "angular": 0.0,
+                     "ttl_ms": request.ttl_ms, "deadman": True, "command_state": state}
+         require_auth(x_agv_token)
++        if (getattr(runtime, 'map_loading', False) or snapshot.get('cancel_pending') or snapshot['nav_state'] == 'UNKNOWN'
++                or snapshot.get('stop_status',{}).get('state') in ('STOPPING','UNCONFIRMED')):
++            raise HTTPException(409, detail='Đang đổi map/hủy lệnh hoặc chưa biết trạng thái Nav2')
+         if runtime.sequence and (request.linear or request.angular):
+             raise HTTPException(409, detail={"code": "COMMAND_CONFLICT", "message": "Cancel waypoint sequence first"})
+         if not runtime.mock and (not snapshot["ros_ready"] or not snapshot.get("safety_available")):
+@@ -2225,6 +2404,8 @@
+         x_agv_token: str | None = Header(default=None),
+     ) -> dict[str, Any]:
+         require_auth(x_agv_token)
++        if not runtime.mock and not request.confirmed:
++            raise HTTPException(409, detail='Cần xác nhận hành trình trước khi gửi Goal')
+         readiness = runtime.status()
+         # Require a recent PASS from the existing passive agv-goal-ready gate,
+         # then recheck current state without blocking emergency STOP for 8 seconds.
+@@ -2235,7 +2416,8 @@
+                 "code": "NOT_READY",
+                 "message": "Selected map, active Nav2, and converged AMCL localization are required",
+             })
+-        if runtime.bridge.teleop.active or runtime.sequence or readiness["nav_state"] == "NAVIGATING":
++        if (runtime.bridge.teleop.active or runtime.sequence or readiness["nav_state"] in ('NAVIGATING','UNKNOWN')
++                or readiness.get('active_goal') or readiness.get('cancel_pending') or getattr(runtime, 'map_loading', False)):
+             raise HTTPException(409, detail={"code": "COMMAND_CONFLICT",
+                                            "message": "Stop/cancel current command and wait first"})
+         points = [point.model_dump() for point in request.waypoints] or [
+@@ -2274,7 +2456,6 @@
+         if not ok:
+             raise HTTPException(status_code=503, detail={
+                 "code": "NOT_READY", "message": message})
+-        runtime.arbiter.canceled()
+         runtime.events.add("INFO", "NAV", "Goal cancel requested")
+         return {"ok": True, "state": runtime.bridge.snapshot()["nav_state"],
+                 "message": message}
+@@ -2286,9 +2467,18 @@
+         x_agv_token: str | None = Header(default=None),
+     ) -> dict[str, Any]:
+         require_auth(x_agv_token)
++        if not runtime.mock and not request.confirmed:
++            raise HTTPException(409, detail='Cần xác nhận vị trí ban đầu')
+         readiness = runtime.status()
+-        if runtime.bridge.teleop.active or runtime.sequence or readiness["nav_state"] == "NAVIGATING":
++        if (runtime.bridge.teleop.active or runtime.sequence or readiness["nav_state"] in ('NAVIGATING','UNKNOWN')
++                or readiness.get('cancel_pending') or getattr(runtime, 'map_loading', False)):
+             raise HTTPException(409, detail="Stop/cancel before initial pose")
++        if not runtime.mock:
++            telemetry = readiness.get('esp32',{}).get('telemetry',{})
++            if (readiness.get('stop_status',{}).get('state') in ('STOPPING','UNCONFIRMED') or
++                    not all(telemetry.get(k,{}).get('available') and abs(telemetry[k]['value']) <= .1
++                            for k in ('rpm_left','rpm_right'))):
++                raise HTTPException(409, detail='Chưa xác nhận bánh xe đã dừng để đặt vị trí ban đầu')
+         with runtime.command_lock:
+             runtime.consume_preview(request.preview_id, [{"x": request.x, "y": request.y,
+                 "yaw_deg": request.yaw_deg, "wait_sec": 0.0}], "initial_pose", x_agv_token)
+@@ -2351,7 +2541,9 @@
+         return FileResponse(WEB_ROOT / "index.html")
+ 
+     @app.get("/control", include_in_schema=False)
+-    def control_center() -> FileResponse:
++    def control_center(demo: int = 0) -> FileResponse:
++        if demo:
++            raise HTTPException(410, detail='Control Center vận hành chỉ dùng dữ liệu ROS thật')
+         return FileResponse(CONTROL_ROOT / "index.html")
+ 
+     @app.websocket("/ws/realtime")
+@@ -2394,6 +2586,8 @@
+         finally:
+             runtime.transport_lost()
+ 
++    from web_maps import attach_maps
++    attach_maps(app, runtime, require_auth)
+     app.mount("/web", StaticFiles(directory=WEB_ROOT), name="web")
+     app.mount("/control-assets", StaticFiles(directory=CONTROL_ROOT), name="control-assets")
+     return app
+@@ -2408,10 +2602,27 @@
+     parser.add_argument("--port", type=int, default=8765)
+     parser.add_argument("--mock", action="store_true",
+                         help="serve clearly labeled fake data; never connect to ROS")
++    parser.add_argument('--set-control-pin', action='store_true', help='Configure server PIN interactively; does not start ROS')
+     parser.add_argument(
+         "--map-yaml", default=None,
+         help="explicit test override; production defaults to config/final_map_path.txt")
+     args = parser.parse_args()
++    if args.set_control_pin:
++        pin = getpass.getpass('PIN điều khiển (ít nhất 6 ký tự): ')
++        if len(pin) < 6 or pin != getpass.getpass('Nhập lại PIN: '):
++            parser.error('PIN quá ngắn hoặc không khớp')
++        salt = secrets.token_bytes(16)
++        target = MOBILE_ROOT/'config/control_pin.json'
++        temporary = target.with_suffix('.tmp')
++        descriptor = os.open(temporary, os.O_CREAT|os.O_EXCL|os.O_WRONLY, 0o600)
++        with os.fdopen(descriptor, 'w') as stream:
++            json.dump({'salt':salt.hex(), 'digest':hashlib.pbkdf2_hmac('sha256',pin.encode(),salt,200000).hex()},stream)
++        os.replace(temporary,target)
++        config = load_control_config()
++        config['safety']['live_commands_enabled'] = True
++        CONTROL_CONFIG_PATH.write_text(yaml.safe_dump(config, sort_keys=False))
++        print('Đã lưu PIN server và cho phép lệnh được xác nhận qua phiên PIN. Restart riêng API để áp dụng; chưa gửi lệnh robot.')
++        return
+     import uvicorn
+     uvicorn.run(create_app(mock=args.mock, map_yaml=args.map_yaml),
+                 host=args.host, port=args.port, log_level="info")
+--- mobile_app/backups/navigation_web_20261010_1452/mobile_app/web_control/index.html	2026-10-10 14:50:57.289720648 +0000
++++ mobile_app/web_control/index.html	2026-10-10 15:03:43.328092049 +0000
+@@ -4,17 +4,17 @@
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+   <meta name="theme-color" content="#0d1720">
+-  <title>TOTE AGV Control Center</title>
++  <title>TOTET AGV — Navigation Control Center</title>
+   <link rel="stylesheet" href="/control-assets/style.css">
+ </head>
+-<body data-density="operator" data-theme="dark">
++<body data-density="operator" data-theme="light">
+ <header class="topbar">
+-  <div class="brand-block"><strong>TOTE AGV</strong><span>CONTROL CENTER</span></div>
++  <div class="brand-block"><strong>TOTET AGV</strong><span>NAVIGATION CONTROL CENTER</span><time id="systemClock">—</time></div>
+   <div class="status-rail" aria-live="polite">
+     <div class="rail-cell"><span>KẾT NỐI</span><b id="connection" class="badge" data-state="DISCONNECTED">DISCONNECTED</b></div>
+     <div id="statusStrip" class="status-strip"></div>
+   </div>
+-  <button id="emergency" class="danger emergency">DỪNG KHẨN</button>
++  <button id="emergency" class="danger emergency">DỪNG ROBOT (STOP)</button>
+ </header>
+ 
+ <div id="demoBanner" class="demo-banner" hidden>
+@@ -42,6 +42,7 @@
+   </section>
+ 
+   <aside class="side-panel">
++    <section class="panel map-management"><span class="eyebrow">BẢN ĐỒ THỰC TẾ</span><h2>QUẢN LÝ BẢN ĐỒ</h2><button id="refreshLibrary">LÀM MỚI DANH SÁCH</button><select id="mapLibrary" aria-label="Bản đồ đã lưu"></select><img id="libraryPreview" alt="Ảnh xem trước bản đồ đã lưu" hidden><p id="libraryMetadata">Đang đọc danh sách trên Pi…</p><button id="loadManagedMap" class="primary">NẠP BẢN ĐỒ ĐÃ CHỌN</button><details><summary>TẢI LÊN CẶP BẢN ĐỒ</summary><label>YAML<input id="uploadYaml" type="file" accept=".yaml,.yml"></label><label>PGM / PNG<input id="uploadImage" type="file" accept=".pgm,.png"></label><button id="uploadManagedMap">TẢI LÊN, KHÔNG TỰ NẠP</button></details><p id="mapOperation" role="status">Nạp map sẽ yêu cầu đặt lại vị trí AMCL.</p></section>
+     <section id="controls" class="tab-panel panel controls-panel">
+       <header class="section-header"><div><span class="eyebrow">VẬN HÀNH</span><h2>ĐIỀU KHIỂN ROBOT</h2></div><b id="commandLock" class="state-badge bad">LỆNH ROBOT THẬT: KHÓA</b></header>
+       <div class="control-grid">
+@@ -55,10 +56,10 @@
+         <section class="subpanel target-card">
+           <div class="subpanel-title"><h3>MỤC TIÊU TỌA ĐỘ</h3><span id="currentPoseCompact">HIỆN TẠI X — · Y — · YAW —</span></div>
+           <div class="fields three"><label>X<input id="goalX" type="number" value="0" step="0.01"><small>m</small></label><label>Y<input id="goalY" type="number" value="0" step="0.01"><small>m</small></label><label>YAW<input id="goalYaw" type="number" value="0" step="1"><small>độ</small></label></div>
+-          <div class="command-row"><button id="previewGoal">XEM TRƯỚC</button><button id="previewInitial">ĐẶT VỊ TRÍ</button><button id="cancelGoal">HỦY LỆNH</button></div><p id="selectionHint">Click bản đồ chỉ chọn đích. Không gửi lệnh khi chưa xác nhận.</p>
++          <div class="command-row"><button id="previewGoal">XEM TRƯỚC ĐÍCH</button><button id="previewInitial">ĐẶT LẠI VỊ TRÍ</button><button id="cancelGoal">HỦY HÀNH TRÌNH</button></div><p id="selectionHint">Click bản đồ chỉ chọn đích. Không gửi lệnh khi chưa xác nhận.</p>
+         </section>
+       </div>
+-      <details open class="subpanel motion-panel">
++      <details class="subpanel motion-panel">
+         <summary>DI CHUYỂN TƯƠNG ĐỐI</summary>
+         <div class="motion-grid"><div><label>ĐI TỚI<input id="meters" type="number" value="0.50" min="0" step="0.05"><small>m</small></label><button id="previewMeters">XEM TRƯỚC</button></div><div><label>LÙI<input id="backMeters" type="number" value="0.20" min="0" step="0.05"><small>m</small></label><button id="previewBackMeters">XEM TRƯỚC</button></div><div><label>1 BƯỚC<input id="stepSize" type="number" value="0.10" min="0.001" max="10" step="0.01"><small>m</small></label><span id="stepDistance">DỰ KIẾN 0.10 m</span></div></div>
+         <div class="command-row equal"><button data-steps="-5">-5 BƯỚC</button><button data-steps="-1">-1 BƯỚC</button><button data-steps="1">+1 BƯỚC</button><button data-steps="5">+5 BƯỚC</button></div>
+@@ -78,12 +79,13 @@
+ 
+     <section id="diagnostics" class="tab-panel panel" hidden><header class="section-header"><div><span class="eyebrow">KỸ THUẬT</span><h2>CHẨN ĐOÁN</h2></div></header><h3>ROS HEALTH</h3><div id="health" class="key-values"></div><h3>TOPIC RATE</h3><div id="rates" class="key-values"></div><h3>TF</h3><div class="key-values static-kv"><div><span>map đến odom</span><b id="tfMapOdom">—</b></div><div><span>odom đến base_link</span><b id="tfOdomBase">—</b></div><div><span>base_link đến laser</span><b id="tfBaseLaser">—</b></div></div><h3>PI VÀ MẠNG</h3><div id="system" class="key-values"></div><h3>NAV2 LIFECYCLE</h3><div id="lifecycle" class="key-values"></div><h3>SELECTED MAP</h3><pre id="mapDiagnostics">CHƯA CHỌN MAP</pre><p id="lastError">LAST ERROR —</p></section>
+ 
+-    <section id="settings" class="tab-panel panel" hidden><header class="section-header"><div><span class="eyebrow">GIAO DIỆN</span><h2>CÀI ĐẶT CONTROL CENTER</h2></div></header><div class="settings-grid"><div><h3>MẬT ĐỘ HIỂN THỊ</h3><div class="segmented"><button id="operatorView" aria-pressed="true">VẬN HÀNH</button><button id="engineeringView" aria-pressed="false">KỸ THUẬT</button></div></div><div><h3>GIAO DIỆN</h3><div class="segmented"><button id="darkTheme" aria-pressed="true">TỐI</button><button id="lightTheme" aria-pressed="false">SÁNG</button></div></div></div><h3>PHIÊN ĐIỀU KHIỂN</h3><label>PIN PHIÊN CỤC BỘ<input id="pin" type="password" autocomplete="current-password" maxlength="128"></label><div class="command-row"><button id="login">MỞ PHIÊN</button><button id="logout">ĐÓNG PHIÊN</button></div><p id="authStatus">CHƯA ĐĂNG NHẬP</p><h3>SAFE DEMO</h3><p>DEMO chạy hoàn toàn trong browser và không mở WebSocket/API robot.</p><a href="/control?demo=1">MỞ DỮ LIỆU MÔ PHỎNG</a><a href="/control">VỀ DỮ LIỆU ROBOT THẬT</a><h3>WIFI AP</h3><p>SSID TOTE_AGV · 192.168.50.1 · cổng 8765. Control Center không tự đổi cấu hình mạng.</p></section>
++    <section id="settings" class="tab-panel panel" hidden><header class="section-header"><div><span class="eyebrow">GIAO DIỆN</span><h2>CÀI ĐẶT CONTROL CENTER</h2></div></header><div class="settings-grid"><div><h3>MẬT ĐỘ HIỂN THỊ</h3><div class="segmented"><button id="operatorView" aria-pressed="true">VẬN HÀNH</button><button id="engineeringView" aria-pressed="false">KỸ THUẬT</button></div></div><div><h3>GIAO DIỆN</h3><div class="segmented"><button id="darkTheme" aria-pressed="false">TỐI</button><button id="lightTheme" aria-pressed="true">SÁNG</button></div></div></div><h3>PHIÊN ĐIỀU KHIỂN</h3><label>PIN PHIÊN CỤC BỘ<input id="pin" type="password" autocomplete="current-password" maxlength="128"></label><div class="command-row"><button id="login">MỞ PHIÊN</button><button id="logout">ĐÓNG PHIÊN</button></div><p id="authStatus">CHƯA ĐĂNG NHẬP</p><p>Web sử dụng dữ liệu ROS thật. PIN được cấu hình trên server; không lưu mật khẩu vào trình duyệt.</p><h3>MẠNG</h3><p>Port 8765 · kết nối cùng mạng với Pi. Không thay đổi mạng từ Web.</p></section>
+ 
+-    <section class="panel preview-panel"><div class="subpanel-title"><h3>XEM TRƯỚC LỆNH</h3><span>CHƯA GỬI</span></div><pre id="previewText">CHƯA CHỌN LỆNH. CLICK BẢN ĐỒ KHÔNG LÀM ROBOT CHẠY.</pre><button id="confirmPreview" disabled>XÁC NHẬN LỆNH ĐÃ XEM TRƯỚC</button><p id="commandMessage" role="status">CHỈ QUAN SÁT</p></section>
++    <section class="panel preview-panel"><div class="subpanel-title"><h3>XEM TRƯỚC LỆNH</h3><span>CHƯA GỬI</span></div><pre id="previewText">CHƯA CHỌN LỆNH. CLICK BẢN ĐỒ KHÔNG LÀM ROBOT CHẠY.</pre><button id="confirmPreview" class="primary" disabled>XÁC NHẬN HÀNH TRÌNH</button><p id="commandMessage" role="status">CHỈ QUAN SÁT</p></section>
+ 
+     <section class="panel event-dock"><div class="event-head"><h3>NHẬT KÝ SỰ KIỆN</h3><button id="clearEvents">XÓA LOG HIỂN THỊ</button></div><div class="event-filters" role="group" aria-label="Lọc sự kiện"><button data-event-filter="ALL" aria-pressed="true">TẤT CẢ</button><button data-event-filter="INFO">INFO</button><button data-event-filter="WARN">WARN</button><button data-event-filter="ERROR">ERROR</button><button data-event-filter="NAV">NAV</button><button data-event-filter="SAFETY">SAFETY</button></div><div id="eventLog" class="event-log"></div></section>
+   </aside>
++  <aside class="live-panel panel"><span class="eyebrow">TELEMETRY THỰC TẾ</span><h2>ROBOT & HÀNH TRÌNH</h2><b id="journeyLabel" class="state-badge">CHƯA CÓ HÀNH TRÌNH</b><div id="liveTelemetry" class="key-values"></div><h3>PHẢN HỒI NAV2</h3><p id="journeyMessage">Chờ dữ liệu ROS</p><div id="actionDetails" class="key-values"></div><p id="stopAcknowledgement">STOP phần mềm; công tắc vật lý là lớp độc lập.</p><details><summary>THÔNG SỐ ĐIỀU HƯỚNG THỰC TẾ</summary><pre id="runtimeNavConfig">Chưa nhận parameters</pre></details><h3>LỚP BẢN ĐỒ</h3><div id="operatorLayers" class="layers"></div><label>ĐỘ ĐẬM COSTMAP<input id="costmapOpacity" type="range" min="0" max="80" value="28"><small>% — vùng inflation không phải kích thước vật cản</small></label></aside>
+ </main>
+ 
+ <dialog id="confirmation"><span class="eyebrow">XÁC NHẬN AN TOÀN</span><h2 id="confirmationTitle">XÁC NHẬN LỆNH</h2><pre id="confirmationText"></pre><p>Kiểm tra vùng trống, tọa độ, hướng và trạng thái hệ thống trước khi tiếp tục.</p><div class="command-row"><button id="executeConfirmed" class="primary">XÁC NHẬN THỰC HIỆN</button><button id="dismissConfirmation">QUAY LẠI</button></div></dialog>
+--- mobile_app/backups/navigation_web_20261010_1452/mobile_app/web_control/style.css	2026-10-10 14:50:57.289720648 +0000
++++ mobile_app/web_control/style.css	2026-10-10 15:03:43.343092241 +0000
+@@ -21,24 +21,33 @@
+ 
+ body[data-theme="light"] {
+   color-scheme: light;
+-  --background: #e9eef1;
+-  --surface: #f9fbfc;
++  --background: #eff3f8;
++  --surface: #ffffff;
+   --surface-alt: #eef3f5;
+   --surface-raised: #ffffff;
+   --border: #bdcbd2;
+   --border-strong: #879ca8;
+   --text: #17232c;
+   --text-muted: #526873;
+-  --accent: #247b96;
+-  --accent-strong: #165e76;
++  --accent: #226bd0;
++  --accent-strong: #174b98;
+   --good: #20794c;
+   --warning: #90691d;
+   --danger: #b72e35;
+   --danger-strong: #9a2027;
+-  --map-bg: #15212a;
++  --map-bg: #e5ebf0;
+   --shadow: 0 8px 24px rgba(27, 44, 54, .12);
+ }
+ 
++/* Real navigation workspace, preserving existing panels and interactions. */
++.brand-block time { font-size: 10px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
++.live-panel { padding: 16px; align-self: start; position: sticky; top: 120px; min-width: 0; }
++.map-management { padding: 16px; }
++.map-management select, .map-management button { width: 100%; margin-top: 8px; }
++.map-management img { width: 100%; max-height: 160px; object-fit: contain; background: #e2e8ec; margin-top: 10px; }
++.map-management p, .live-panel p { overflow-wrap: anywhere; }
++.live-panel pre { white-space: pre-wrap; overflow-wrap: anywhere; }
++
+ * { box-sizing: border-box; }
+ html, body { min-height: 100%; }
+ body {
+@@ -351,3 +360,30 @@
+ @media (prefers-reduced-motion: reduce) {
+   * { scroll-behavior: auto !important; transition: none !important; }
+ }
++
++@media (min-width: 1180px) {
++  .workspace { grid-template-columns: minmax(285px, .9fr) minmax(0, 2.45fr) minmax(245px, .75fr); }
++  .side-panel { grid-column: 1; grid-row: 1; }
++  .map-panel { grid-column: 2; grid-row: 1; min-height: 430px; }
++  .live-panel { grid-column: 3; grid-row: 1; }
++  .control-grid { display: flex; flex-direction: column; }
++  .target-card { order: -1; }
++}
++@media (max-width: 1179px) {
++  .workspace { grid-template-columns: minmax(0, 1fr); }
++  .map-panel { position: relative; top: 0; height: 57vh; min-height: 400px; }
++  .side-panel { grid-template-columns: minmax(0, 1fr); }
++  .live-panel { position: static; }
++}
++@media (max-width: 480px) {
++  .map-panel { height: 53vh; min-height: 385px; }
++  .map-toolbar button { min-height: 44px; }
++  .brand-block time { font-size: 8px; }
++}
++body.map-fullscreen .topbar { display: grid; }
++body.map-fullscreen .workspace { height: calc(100vh - 80px); }
++body.map-fullscreen .map-panel { height: calc(100vh - 85px); }
++body.map-fullscreen .live-panel { display: none; }
++.manager-fold > summary { padding: 14px; color: var(--accent-strong); font-weight: 700; overflow-wrap: anywhere; }
++.manual-disclosure > summary { padding: 10px; color: var(--text-muted); }
++.control-grid > .preview-panel { padding: 12px; box-shadow: none; }
+--- mobile_app/backups/navigation_web_20261010_1452/mobile_app/web_control/app.js	2026-10-10 14:50:57.289720648 +0000
++++ mobile_app/web_control/app.js	2026-10-10 15:14:24.193387557 +0000
+@@ -1,7 +1,7 @@
+ "use strict";
+ (() => {
+   const $ = id => document.getElementById(id), C = ToteCoordinates;
+-  const demo = new URLSearchParams(location.search).get("demo") === "1";
++  const demo = false; // Operator Control Center only accepts real ROS telemetry.
+   const canvas = $("mapCanvas"), ctx = canvas.getContext("2d", {alpha:false});
+   // Only the existing explicit loopback dev server may display backend --mock.
+   const devMock = location.hostname==="127.0.0.1" && location.port!=="8765";
+@@ -12,9 +12,9 @@
+     mapLoading:false, mapRevision:null, events:[], waypoints:[], driveTimer:null,
+     driveGeneration:0, driveRequest:null, driveButton:null, token:null,
+     followRobot:false, measureStart:null, measureEnd:null, eventFilter:"ALL"};
+-  const layers = {grid:true, scan:true, global_path:true, local_path:true, global_costmap:false,
++  const layers = {map:true, grid:true, scan:true, global_path:true, local_path:true, global_costmap:false,
+     local_costmap:false, trajectory:true};
+-  const layerNames = {scan:"LaserScan",global_path:"Global path",local_path:"Local path",
++  const layerNames = {map:"Map tĩnh",scan:"LaserScan",global_path:"Global path",local_path:"Local path",
+     global_costmap:"Global costmap",local_costmap:"Local costmap",trajectory:"Trajectory"};
+   const demoState = {running:false, elapsed:0, lastTick:performance.now(), nav:"IDLE",
+     goal:null, deadline:0, sequence:[], index:0, waitUntil:0, paused:false,
+@@ -33,7 +33,7 @@
+   }
+   function invalidate() {state.previewGeneration++;state.preview=null; $("confirmPreview").disabled=true; $("confirmation").close();}
+   function pointFromFields() {return {x:number("goalX"),y:number("goalY"),yaw_deg:C.normalizeYaw(number("goalYaw")),wait_sec:0};}
+-  function setFields(p) {$("goalX").value=p.x.toFixed(4);$("goalY").value=p.y.toFixed(4);$("goalYaw").value=fmt(p.yaw_deg ?? number("goalYaw"),1);invalidate();}
++  function setFields(p) {$("goalX").value=p.x.toFixed(4);$("goalY").value=p.y.toFixed(4);$("goalYaw").value=fmt(p.yaw_deg ?? number("goalYaw"),1);invalidate();state.selectedTarget=pointFromFields();}
+   function serverNowSec() {return state.serverTime/1000 + (state.lastTelemetry===null?0:(performance.now()-state.lastTelemetry)/1000);}
+   function dataAge() {return state.lastTelemetry===null?Infinity:(performance.now()-state.lastTelemetry)/1000;}
+   function connectionState() {
+@@ -55,7 +55,7 @@
+     }
+     if(!live) {
+       s.ros_ready=false;s.navigation_ready=false;s.localization_display="UNAVAILABLE";s.navigation_display="NOT READY";
+-      s.nav_state="NOT_READY";s.lifecycle_states={};s.active_goal=null;
++      s.nav_state=['NAVIGATING','UNKNOWN'].includes(raw.nav_state)||raw.cancel_pending?"UNKNOWN":"NOT_READY";s.lifecycle_states={};s.active_goal=s.nav_state==="UNKNOWN"?raw.active_goal:null;
+       s.battery={available:false};s.safety_available=false;s.map_loaded=false;
+       for(const key of Object.keys(s.health)) s.health[key]="OFF";
+       for(const key of Object.keys(s.rates)) s.rates[key]=0;
+@@ -76,7 +76,7 @@
+   }
+   function clearMap() {
+     state.mapGeneration++;state.image=null;state.meta=null;state.mapRevision=null;state.fitted=false;
+-    state.visual={};state.trajectory=[];invalidate();
++    state.visual={};state.trajectory=[];state.selectedTarget=null;invalidate();
+     $("mapSource").textContent="CHƯA CÓ BẢN ĐỒ";$("mapMessage").hidden=false;$("mapMessage").textContent="BẢN ĐỒ KHÔNG CÓ DỮ LIỆU";
+   }
+   function freshPose() {
+@@ -152,7 +152,7 @@
+     // This branch is before fetch: demo commands can NEVER reach the real API.
+     if(demo) return demoAPI(path,body);
+     const started=performance.now(), controller=new AbortController();
+-    const timeout=setTimeout(()=>controller.abort(), path.endsWith("/readiness")?25000:5000);
++    const timeout=setTimeout(()=>controller.abort(), path.endsWith("/readiness") || path.startsWith("/api/v1/maps/")?25000:5000);
+     try {
+       const response=await fetch(path,{method:body===undefined?"GET":"POST",cache:"no-store",signal:controller.signal,
+         headers:{"Content-Type":"application/json",...(state.token?{"X-AGV-Token":state.token}:{})},
+@@ -163,7 +163,7 @@
+       return data;
+     } finally {clearTimeout(timeout);}
+   }
+-  function canCommand() {return state.status?.control?.commands_enabled && (demo || connectionState()==="CONNECTED") && dataAge()<1 && !document.hidden;}
++  function canCommand() {return state.status?.control?.commands_enabled && (demo || connectionState()==="CONNECTED") && dataAge()<1 && !document.hidden && !state.status?.cancel_pending && !['STOPPING','UNCONFIRMED'].includes(state.status?.stop_status?.state) && state.status?.map_load?.state!=='LOADING' && state.status?.nav_state!=='UNKNOWN';}
+   function consume(packet,transport="ws") {
+     if(!packet || !packet.status || typeof packet.status!=="object" || Array.isArray(packet.status) ||
+        ![packet.status.pose,packet.status.health,packet.status.control].every(v=>v && typeof v==="object" && !Array.isArray(v))) return false;
+@@ -201,6 +201,7 @@
+     const connection=connectionState();
+     $("connection").textContent=connection;$("connection").dataset.state=connection;
+     const s=displayStatus();if(!s) return;
++    $("systemClock").textContent=new Date(serverNowSec()*1000).toLocaleString("vi-VN");
+     const age=dataAge();
+     $("connection").textContent=connection;$("connection").dataset.state=connection;
+     const battery=s.battery?.available?`${fmt(s.battery.voltage)} V / ${fmt(s.battery.percent,1)}% est.`:"BATTERY DATA UNAVAILABLE";
+@@ -208,7 +209,7 @@
+     const strip=$("statusStrip");strip.replaceChildren();
+     for(const [key,value] of Object.entries(items)) {const span=document.createElement("span"),b=document.createElement("b");span.textContent=key+": ";b.textContent=value;span.append(b);strip.append(span);}
+     const hasLiveRobot=Boolean(s.pose?.available && age<=1);
+-    $("safetyBanner").textContent=demo || s.mock?"DỮ LIỆU MÔ PHỎNG — KHÔNG ĐIỀU KHIỂN ROBOT THẬT":!hasLiveRobot?"KHÔNG CÓ DỮ LIỆU ROBOT — LIVE MODE KHÔNG DÙNG POSE GIẢ":s.control?.live_locked?"LỆNH ROBOT THẬT: KHÓA — CHỈ QUAN SÁT":"LỆNH ROBOT THẬT: SẴN SÀNG — VẪN CẦN PREVIEW VÀ XÁC NHẬN";
++    $("safetyBanner").textContent=demo || s.mock?"DỮ LIỆU MÔ PHỎNG — KHÔNG ĐIỀU KHIỂN ROBOT THẬT":!hasLiveRobot?s.ros_ready?"CHƯA CÓ VỊ TRÍ TRONG MAP — CẦN ĐẶT VỊ TRÍ AMCL. ODOMETRY VÀ LIDAR ĐANG CÓ DỮ LIỆU.":"KHÔNG CÓ DỮ LIỆU ROBOT — LIVE MODE KHÔNG DÙNG POSE GIẢ":s.control?.live_locked?"LỆNH ROBOT THẬT: KHÓA — CHỈ QUAN SÁT":"LỆNH ROBOT THẬT: SẴN SÀNG — VẪN CẦN PREVIEW VÀ XÁC NHẬN";
+     $("commandLock").textContent=demo?"LỆNH DEMO: NỘI BỘ":s.control?.commands_enabled?"LỆNH ROBOT THẬT: SẴN SÀNG":"LỆNH ROBOT THẬT: KHÓA";
+     $("commandLock").className=`state-badge ${demo||s.control?.commands_enabled?"good":"bad"}`;
+     const p=s.pose || {};
+@@ -231,6 +232,14 @@
+     $("goalDistance").textContent=goal&&p.available&&p.frame==="map"?`KHOẢNG CÁCH THẲNG ${fmt(Math.hypot(goal.x-p.x,goal.y-p.y),2)} m`:"KHOẢNG CÁCH —";
+     $("navStateCompact").textContent=s.nav_state || "NOT_READY";
+     const feedback=s.nav_feedback || {};
++    const labels={IDLE:"CHƯA CÓ HÀNH TRÌNH",NOT_READY:"NAV2 CHƯA SẴN SÀNG",UNKNOWN:"MẤT QUAN SÁT HÀNH TRÌNH",NAVIGATING:"ĐANG ĐIỀU HƯỚNG",SUCCEEDED:"ĐÃ ĐẾN ĐÍCH",CANCELED:"HÀNH TRÌNH ĐÃ HỦY",FAILED:"HÀNH TRÌNH THẤT BẠI"};
++    $("journeyLabel").textContent=s.cancel_pending?"ĐANG CHỜ XÁC NHẬN HỦY":s.action_phase==="SENDING"?"ĐANG GỬI GOAL":labels[s.nav_state] || s.nav_state;
++    $("journeyMessage").textContent=s.nav_state==="UNKNOWN"?"Mất quan sát hành trình; chưa xác nhận robot đã dừng. STOP hoặc công tắc vật lý nếu cần.":feedback.error_message?.includes("Failed to make progress")?"Robot không tiến triển: Nav2 đã báo lỗi. Không tự thử lại.":s.nav_state==="FAILED"?"Nav2 không hoàn thành hành trình; xem mã lỗi bên dưới.":!s.ros_ready?"Chưa có odometry/LiDAR hợp lệ; lệnh điều hướng bị khóa.":!s.nav2_active?"Nav2 chưa sẵn sàng: lifecycle chưa active.":s.localization_state!=="LOCALIZED"?"Chưa xác định vị trí. Đặt vị trí robot trên bản đồ rồi chờ AMCL.":labels[s.nav_state] || feedback.message;
++    kv("liveTelemetry",{"X hiện tại":`${fmt(p.x,3)} m`,"Y hiện tại":`${fmt(p.y,3)} m`,"Yaw (+X)":`${fmt(p.yaw_deg,1)} độ`,"Nguồn pose":p.available?p.source || "TF map → base_link":"CHƯA CÓ TF MAP HỢP LỆ","X đích":`${fmt(goal?.x,3)} m`,"Y đích":`${fmt(goal?.y,3)} m`,"Vận tốc thẳng":s.velocity?.available?`${fmt(s.velocity.linear,3)} m/s`:"N/A","Vận tốc quay":s.velocity?.available?`${fmt(s.velocity.angular,3)} rad/s`:"N/A","AMCL":s.localization_state,"Odometry":`${fmt(s.rates?.odom_hz,1)} Hz`,"LiDAR":`${fmt(s.rates?.scan_hz,1)} Hz`});
++    kv("actionDetails",{"Giai đoạn":s.action_phase || s.nav_state,"Còn lại":Number.isFinite(feedback.distance_remaining)?`${fmt(feedback.distance_remaining,2)} m`:"N/A","Thời gian":Number.isFinite(feedback.navigation_time_sec)?`${fmt(feedback.navigation_time_sec,1)} s`:"N/A","Mã lỗi":feedback.error_code ?? "N/A","Chi tiết":feedback.error_message || "—"});
++    $("stopAcknowledgement").textContent=s.stop_status?.message || "STOP phần mềm; công tắc vật lý là lớp độc lập.";
++    const config=s.nav_parameters || {};
++    $("runtimeNavConfig").textContent=JSON.stringify(config,null,2)+(Object.entries(config).some(([key,value])=>key.endsWith('.yaw_goal_tolerance')&&Number.isFinite(value)&&Math.abs(value-.7)>.01)?"\nYaw tolerance khác mong muốn 0.7 rad; Web giữ nguyên cấu hình.":"")+(s.lifecycle_states?.controller_server!=="active"?"\nController chưa active; chưa đọc tolerance runtime.":"");
+     kv("navMetrics",{"STATE":s.nav_state,"DISTANCE REMAINING":Number.isFinite(feedback.distance_remaining)?`${fmt(feedback.distance_remaining,2)} m`:"—","ELAPSED":Number.isFinite(feedback.navigation_time_sec)?`${fmt(feedback.navigation_time_sec,1)} s`:"—","PLANNER":s.lifecycle_states?.planner_server || "OFF","CONTROLLER":s.lifecycle_states?.controller_server || "OFF"});
+     const dashboard=$("healthDashboard");dashboard.replaceChildren();
+     const rates=s.rates || {};
+@@ -280,7 +289,7 @@
+       if(geometryChanged) {invalidate();state.trajectory=[];state.waypoints=[];renderWaypoints();state.fitted=false;}
+       const noLivePose=!state.status?.pose?.available && !demo;
+       $("mapMessage").hidden=!noLivePose;
+-      if(noLivePose) $("mapMessage").textContent="KHÔNG CÓ DỮ LIỆU ROBOT — MAP LƯU CHỈ ĐƯỢC HIỂN THỊ READ-ONLY";
++      if(noLivePose) $("mapMessage").textContent=meta.source==="live"?"BẢN ĐỒ ROS THẬT — CHƯA CÓ VỊ TRÍ ROBOT TRONG MAP":"MAP LƯU — CHỈ HIỂN THỊ, CHƯA CÓ POSE MAP";
+       $("mapSource").textContent=`${meta.source} · ${meta.width}×${meta.height} · ${meta.resolution} m/px`;
+       if(!state.fitted) fit();
+     } catch(error) {
+@@ -298,11 +307,11 @@
+   }
+   function resize() {const r=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio || 1,2);canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);if(state.fitted) fit();}
+   function fit() {if(!state.image) return;const r=canvas.getBoundingClientRect();state.scale=Math.min(r.width/state.meta.width,r.height/state.meta.height)*.92;state.ox=(r.width-state.meta.width*state.scale)/2;state.oy=(r.height-state.meta.height*state.scale)/2;state.fitted=true;}
+-  function screenPoint(x,y) {const p=C.mapToPixel(state.meta,x,y);return {x:state.ox+p.x*state.scale,y:state.oy+p.y*state.scale};}
+-  function screenToMap(clientX,clientY) {if(!state.meta) return null;const r=canvas.getBoundingClientRect();return C.pixelToMap(state.meta,(clientX-r.left-state.ox)/state.scale,(clientY-r.top-state.oy)/state.scale);}
++  function screenPoint(x,y) {return C.mapToScreen(state.meta,state,x,y);}
++  function screenToMap(clientX,clientY) {if(!state.meta) return null;const r=canvas.getBoundingClientRect();return C.screenToMap(state.meta,state,clientX-r.left,clientY-r.top);}
+   function zoom(factor,cx,cy) {if(!state.meta) return;const r=canvas.getBoundingClientRect(),x=cx ?? r.width/2,y=cy ?? r.height/2,ix=(x-state.ox)/state.scale,iy=(y-state.oy)/state.scale;state.scale=Math.max(.08,Math.min(30,state.scale*factor));state.ox=x-ix*state.scale;state.oy=y-iy*state.scale;}
+   function line(points,color,width=2) {if(!points?.length) return;ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();points.forEach((p,i)=>{const q=screenPoint(p[0],p[1]);if(i)ctx.lineTo(q.x,q.y);else ctx.moveTo(q.x,q.y);});ctx.stroke();}
+-  function centerOnRobot(p=state.status?.pose) {if(!state.meta || !p?.available || p.frame!=="map") return;const q=C.mapToPixel(state.meta,p.x,p.y),r=canvas.getBoundingClientRect();state.ox=r.width/2-q.x*state.scale;state.oy=r.height/2-q.y*state.scale;}
++  function centerOnRobot(p=state.status?.pose) {if(!state.meta || !p?.available || p.frame!=="map") return;const q=C.mapToPixel(state.meta,p.x,p.y),r=canvas.getBoundingClientRect();state.ox=r.width/2-(q.x+.5)*state.scale;state.oy=r.height/2-(q.y+.5)*state.scale;}
+   function drawGrid() {
+     if(!layers.grid || !state.meta) return;
+     const corners=[[0,0],[state.meta.width,0],[0,state.meta.height],[state.meta.width,state.meta.height]].map(([x,y])=>C.pixelToMap(state.meta,x,y));
+@@ -317,7 +326,7 @@
+   function draw() {
+     const r=canvas.getBoundingClientRect();ctx.fillStyle="#0b1520";ctx.fillRect(0,0,r.width,r.height);
+     if(state.image && state.meta) {
+-      ctx.imageSmoothingEnabled=false;ctx.drawImage(state.image,state.ox,state.oy,state.meta.width*state.scale,state.meta.height*state.scale);
++      ctx.imageSmoothingEnabled=false;if(layers.map)ctx.drawImage(state.image,state.ox,state.oy,state.meta.width*state.scale,state.meta.height*state.scale);
+       drawGrid();
+       const shown=displayStatus(),pose=shown?.pose,fresh=demo || (dataAge()<1 && connectionState()!=="DISCONNECTED" && !state.mapNeedsReload);
+       for(const kind of ["global_costmap","local_costmap","global_path","local_path","scan"]) {
+@@ -329,16 +338,17 @@
+         if(value.frame==="base_link" && (demo || state.status?.mock) && pose?.available && pose.frame==="map") points=points.map(p=>{const q=C.relativeTarget(pose,p[0],p[1],0);return [q.x,q.y,...p.slice(2)];});
+         else if(value.frame!=="map") continue;
+         if(kind.includes("path")) line(points,kind==="global_path"?"#1c9fce":"#d39c00",2);
+-        else {ctx.fillStyle=kind==="scan"?"#ec6c26":kind==="global_costmap"?"#c341bb50":"#e73e3650";const size=kind==="scan"?2:Math.max(2,(value.cell_size || .05)/state.meta.resolution*state.scale);for(const p of points) {const q=screenPoint(p[0],p[1]);ctx.fillRect(q.x-size/2,q.y-size/2,size,size);}}
++        else {ctx.fillStyle=kind==="scan"?"#e45a25":kind==="global_costmap"?"#8065c4":"#d09220";ctx.globalAlpha=kind==="scan"?1:Number($("costmapOpacity").value)/100;const size=kind==="scan"?2:Math.max(2,(value.cell_size || .05)/state.meta.resolution*state.scale);for(const p of points) {const q=screenPoint(p[0],p[1]);ctx.fillRect(q.x-size/2,q.y-size/2,size,size);}ctx.globalAlpha=1;}
+       }
+       if(layers.trajectory) line(state.trajectory,"#869aa2",1);
+       if(state.status?.active_goal) marker(state.status.active_goal,"#a27400","GOAL");
++      if(state.selectedTarget && !state.preview) marker(state.selectedTarget,"#22905c","ĐÍCH CHƯA GỬI");
+       state.preview?.points.forEach((p,i)=>marker(p,"#285fe4",`${state.preview.kind==="initial_pose"?"POSE":"P"}${i+1}`));
+       if(state.measureStart && state.measureEnd) {line([[state.measureStart.x,state.measureStart.y],[state.measureEnd.x,state.measureEnd.y]],"#d8ae58",2);marker({...state.measureStart,yaw_deg:0},"#d8ae58","A");marker({...state.measureEnd,yaw_deg:0},"#d8ae58","B");}
+       if(pose?.available && pose.frame==="map" && fresh && (!pose.timestamp || Math.abs(serverNowSec()-pose.timestamp)<1)) {
+         const a=pose.yaw_deg*Math.PI/180,c=Math.cos(a),s=Math.sin(a),points=[[.07,.13],[.07,-.13],[-.07,-.13],[-.07,.13],[.07,.13]].map(([x,y])=>[pose.x+c*x-s*y,pose.y+s*x+c*y]);
+-        ctx.fillStyle="#126e8c70";ctx.beginPath();points.forEach((p,i)=>{const q=screenPoint(...p);if(i)ctx.lineTo(q.x,q.y);else ctx.moveTo(q.x,q.y);});ctx.fill();line(points,"#58c0df",2);line([[pose.x,pose.y],[pose.x+.3*c,pose.y+.3*s]],"#efc955",3);
+-        const tip=[pose.x+.3*c,pose.y+.3*s],left=[tip[0]-.06*c-.045*s,tip[1]-.06*s+.045*c],right=[tip[0]-.06*c+.045*s,tip[1]-.06*s-.045*c];line([left,tip,right],"#efc955",3);
++        ctx.fillStyle="#226bd050";ctx.beginPath();points.forEach((p,i)=>{const q=screenPoint(...p);if(i)ctx.lineTo(q.x,q.y);else ctx.moveTo(q.x,q.y);});ctx.fill();line(points,"#226bd0",2);line([[pose.x,pose.y],[pose.x+.16*c,pose.y+.16*s]],"#226bd0",3);
++        const tip=[pose.x+.16*c,pose.y+.16*s],left=[tip[0]-.035*c-.025*s,tip[1]-.035*s+.025*c],right=[tip[0]-.035*c+.025*s,tip[1]-.035*s-.025*c];line([left,tip,right],"#226bd0",3);
+       }
+     }
+     requestAnimationFrame(draw);
+@@ -370,7 +380,7 @@
+   async function execute() {
+     const p=state.preview;$("confirmation").close();
+     validatePreview(p);
+-    const point=p.points[0], body={...point,preview_id:p.preview_id};if(p.kind==="goal" && (p.points.length>1 || point.wait_sec)) body.waypoints=p.points;
++    const point=p.points[0], body={...point,preview_id:p.preview_id,confirmed:true};if(p.kind==="goal" && (p.points.length>1 || point.wait_sec)) body.waypoints=p.points;
+     $("executeConfirmed").disabled=true;
+     try {if(p.kind==="goal") {const gate=await api("/api/v1/nav/readiness");if(!gate.ready) throw new Error(gate.reasons.join("\n"));}
+       validatePreview(p);
+@@ -398,9 +408,10 @@
+     if(!active && !force) return;
+     const inFlight=state.driveRequest;
+     // Send STOP immediately, then again after the last heartbeat settles: no late refresh can restart.
+-    api("/api/v1/stop",{}).catch(error=>message(error.message));
++    const endpoint=force?"/api/v1/stop":"/api/v1/teleop",zero=force?{}:{linear:0,angular:0};
++    api(endpoint,zero).catch(error=>message(error.message));
+     if(inFlight) {try {await inFlight;} catch (_) {} }
+-    try {await api("/api/v1/stop",{});message("Đã yêu cầu DỪNG");} catch(error) {message("Mất kết nối: server deadman tự dừng. "+error.message);}
++    try {await api("/api/v1/teleop",{linear:0,angular:0});message(force?"Đã yêu cầu STOP; chờ xác nhận lifecycle/RPM.":"Đã thả điều khiển tay.");} catch(error) {message("Mất kết nối: chưa xác nhận dừng. "+error.message);}
+   }
+   function run(fn) {return async (...args)=>{try {await fn(...args);} catch(error) {message(error.message);event("WARN","UI",error.message);}};}
+   function renderLocations() {const select=$("savedLocations");select.replaceChildren();saved.forEach((p,i)=>{const option=document.createElement("option");option.value=i;option.textContent=p.name;select.append(option);});}
+@@ -429,7 +440,7 @@
+   $("saveWaypoints").onclick=()=>{try{localStorage.setItem("tote.waypoints.v1",JSON.stringify({mapKey:mapKey(),points:state.waypoints}));message("Đã lưu danh sách waypoints trên browser này");}catch(_){message("Không lưu được waypoints");}};
+   $("loadWaypoints").onclick=()=>{try{const value=JSON.parse(localStorage.getItem("tote.waypoints.v1")||"null");if(!value||value.mapKey!==mapKey()||!Array.isArray(value.points))throw new Error("Không có danh sách phù hợp map hiện tại");state.waypoints=value.points.slice(0,50);invalidate();renderWaypoints();message("Đã nạp danh sách waypoints");}catch(error){message(error.message);}};
+   $("pauseSequence").onclick=run(()=>api("/api/v1/control/sequence/pause",{}));$("resumeSequence").onclick=run(()=>{if(!canCommand())throw new Error("Lệnh thật bị khóa");return api("/api/v1/control/sequence/resume",{});});
+-  $("cancelGoal").onclick=run(async()=>{await stopManual(true);invalidate();message("Đã hủy đích và chuỗi bằng STOP");});
++  $("cancelGoal").onclick=run(async()=>{invalidate();const result=await api("/api/v1/nav/cancel",{});message(result.message || "Đã yêu cầu hủy; chờ Action xác nhận, chưa khẳng định xe đã dừng.");});
+   $("confirmPreview").onclick=run(openConfirmation);$("executeConfirmed").onclick=run(execute);$("dismissConfirmation").onclick=()=>$("confirmation").close();
+   $("emergency").onclick=()=>{invalidate();stopManual(true);event("WARN","SAFETY","DỪNG KHẨN");};$("manualStop").onclick=()=>stopManual(true);
+   for(const b of document.querySelectorAll("[data-drive]")) {
+@@ -439,11 +450,19 @@
+     b.addEventListener("contextmenu",e=>e.preventDefault());
+   }
+   document.addEventListener("visibilitychange",()=>{if(document.hidden){stopManual();$("confirmation").close();}});window.addEventListener("blur",()=>stopManual());window.addEventListener("pagehide",()=>{const active=state.driveButton||state.driveTimer||state.driveRequest;stopManual();if(!demo&&active)fetch("/api/v1/stop",{method:"POST",keepalive:true}).catch(()=>{});});
+-  document.querySelectorAll("input[type=number]").forEach(i=>i.addEventListener("input",invalidate));
++  document.querySelectorAll("input[type=number]").forEach(i=>i.addEventListener("input",()=>{invalidate();if(['goalX','goalY','goalYaw'].includes(i.id)){try{state.selectedTarget=pointFromFields();}catch(_){state.selectedTarget=null;}}}));
+   $("mapMode").onchange=()=>{state.initStage=0;state.measureStart=null;state.measureEnd=null;$("measureResult").textContent="ĐO —";invalidate();const mode=$("mapMode").value,text=mode==="initial"?"ĐẶT VỊ TRÍ ROBOT: CLICK VỊ TRÍ, SAU ĐÓ CLICK HƯỚNG":mode==="goal"?"CHỌN ĐÍCH: CLICK CHỈ PREVIEW, KHÔNG TỰ GỬI":mode==="measure"?"ĐO: CLICK HAI ĐIỂM":"XEM BẢN ĐỒ, KÉO ĐỂ PAN";$("interactionState").textContent=text;$("selectionHint").textContent=text;};
+   canvas.addEventListener("pointerdown",e=>{canvas.setPointerCapture(e.pointerId);state.pointer={id:e.pointerId,x:e.clientX,y:e.clientY,ox:state.ox,oy:state.oy,moved:false};});
+-  canvas.addEventListener("pointermove",e=>{const p=screenToMap(e.clientX,e.clientY);if(p)$("cursor").textContent=`X ${fmt(p.x,3)} · Y ${fmt(p.y,3)}`;const pointer=state.pointer;if(!pointer || pointer.id!==e.pointerId)return;const dx=e.clientX-pointer.x,dy=e.clientY-pointer.y;if(Math.hypot(dx,dy)>7)pointer.moved=true;if(pointer.moved){state.ox=pointer.ox+dx;state.oy=pointer.oy+dy;}});
+-  canvas.addEventListener("pointerup",run(e=>{const pointer=state.pointer;state.pointer=null;if(!pointer || pointer.id!==e.pointerId || pointer.moved || $("mapMode").value==="pan")return;if(!demo && state.mapNeedsReload){message("Map cache: đang chờ xác nhận dữ liệu sau reconnect");return;}const p=screenToMap(e.clientX,e.clientY);if(!p)return;const mode=$("mapMode").value;if(mode==="measure"){if(!state.measureStart||state.measureEnd){state.measureStart=p;state.measureEnd=null;$("measureResult").textContent="ĐIỂM A ĐÃ CHỌN";}else{state.measureEnd=p;$("measureResult").textContent=`ĐO ${fmt(Math.hypot(p.x-state.measureStart.x,p.y-state.measureStart.y),3)} m`;}return;}if(mode==="initial" && state.initStage===1){const current=pointFromFields();$("goalYaw").value=fmt(Math.atan2(p.y-current.y,p.x-current.x)*180/Math.PI,1);invalidate();state.initStage=0;message("Đã chọn vị trí và hướng. Nhấn XEM TRƯỚC VỊ TRÍ ROBOT.");}else{setFields({...p,yaw_deg:number("goalYaw")});if(mode==="initial"){state.initStage=1;message("Đã chọn vị trí robot; click tiếp để chọn hướng.");}else message("Đã chọn đích; đặt yaw, xem trước rồi xác nhận.");}}));
++  canvas.addEventListener("pointermove",e=>{const p=screenToMap(e.clientX,e.clientY);if(p)$("cursor").textContent=`X ${fmt(p.x,3)} · Y ${fmt(p.y,3)}`;const pointer=state.pointer;if(!pointer || pointer.id!==e.pointerId)return;const dx=e.clientX-pointer.x,dy=e.clientY-pointer.y;if(Math.hypot(dx,dy)>7)pointer.moved=true;if(pointer.moved && $("mapMode").value==="pan"){state.ox=pointer.ox+dx;state.oy=pointer.oy+dy;state.followRobot=false;}});
++  canvas.addEventListener("pointerup",run(e=>{
++    const pointer=state.pointer;state.pointer=null;const mode=$("mapMode").value;
++    if(!pointer || pointer.id!==e.pointerId || mode==="pan" || state.mapNeedsReload)return;
++    const end=screenToMap(e.clientX,e.clientY),start=screenToMap(pointer.x,pointer.y);if(!start||!end)return;
++    if(mode==="measure"){if(!state.measureStart||state.measureEnd){state.measureStart=start;state.measureEnd=null;}else{state.measureEnd=end;$("measureResult").textContent=`ĐO ${fmt(Math.hypot(end.x-state.measureStart.x,end.y-state.measureStart.y),3)} m`;}return;}
++    if(mode==="initial" && state.initStage===1 && !pointer.moved){const p=pointFromFields();setFields({...p,yaw_deg:Math.atan2(end.y-p.y,end.x-p.x)*180/Math.PI});state.initStage=0;}
++    else {const yaw=pointer.moved?Math.atan2(end.y-start.y,end.x-start.x)*180/Math.PI:displayStatus()?.pose?.frame==="map"&&displayStatus()?.pose?.available?displayStatus().pose.yaw_deg:number("goalYaw");setFields({...start,yaw_deg:yaw});state.initStage=mode==="initial"&&!pointer.moved?1:0;}
++    message(mode==="initial"?"Đã chọn vị trí ban đầu; xem trước và xác nhận riêng.":"Đã chọn đích; kéo chỉ đặt hướng, không thay đổi quãng đường. Chưa gửi lệnh.");
++  }));
+   canvas.addEventListener("pointercancel",()=>{state.pointer=null;});canvas.addEventListener("lostpointercapture",()=>{state.pointer=null;});
+   canvas.addEventListener("wheel",e=>{e.preventDefault();const r=canvas.getBoundingClientRect();zoom(e.deltaY<0?1.15:.87,e.clientX-r.left,e.clientY-r.top);},{passive:false});
+   $("zoomIn").onclick=()=>zoom(1.25);$("zoomOut").onclick=()=>zoom(.8);$("fitMap").onclick=()=>{state.followRobot=false;$("centerRobot").textContent="THEO ROBOT: TẮT";fit();};$("centerRobot").onclick=run(()=>{const p=freshPose();state.followRobot=!state.followRobot;$("centerRobot").textContent=`THEO ROBOT: ${state.followRobot?"BẬT":"TẮT"}`;$("centerRobot").setAttribute("aria-pressed",String(state.followRobot));centerOnRobot(p);});
+@@ -473,7 +492,23 @@
+   document.addEventListener("keydown",eventValue=>{if(typingTarget(eventValue.target))return;const key=eventValue.key.toLowerCase();if(key===" "){eventValue.preventDefault();invalidate();stopManual(true);return;}const direction=keyDirections[key];if(!direction||pressedKeys.has(key))return;eventValue.preventDefault();const button=document.querySelector(`[data-drive=${direction}]`);pressedKeys.set(key,true);run(()=>startManual(button,direction,()=>pressedKeys.has(key)))();});
+   document.addEventListener("keyup",eventValue=>{const key=eventValue.key.toLowerCase();if(pressedKeys.delete(key))stopManual();});
+   window.addEventListener("blur",()=>pressedKeys.clear());
+-  try{setDensity(localStorage.getItem("tote.density")==="engineering"?"engineering":"operator");setTheme(localStorage.getItem("tote.theme")==="light"?"light":"dark");}catch(_){setDensity("operator");setTheme("dark");}
++  try{setDensity(localStorage.getItem("tote.density")==="engineering"?"engineering":"operator");setTheme(localStorage.getItem("tote.theme")==="dark"?"dark":"light");}catch(_){setDensity("operator");setTheme("light");}
++  // Keep the legacy manual controls available in a compact disclosure.
++  const manualCard=document.querySelector('.manual-card'),manualDetails=document.createElement('details'),manualSummary=document.createElement('summary');
++  manualSummary.textContent='ĐIỀU KHIỂN TAY — DEADMAN';manualDetails.className='manual-disclosure';manualCard.before(manualDetails);manualDetails.append(manualSummary,manualCard);
++  const operatorLayers=$("operatorLayers");
++  document.querySelector('.target-card').after(document.querySelector('.preview-panel'));
++  const manager=document.querySelector('.map-management'),managerFold=document.createElement('details'),managerTitle=document.createElement('summary');
++  managerFold.className='panel manager-fold';managerTitle.textContent='BẢN ĐỒ ĐANG DÙNG';manager.before(managerFold);manager.classList.remove('panel');managerFold.append(managerTitle,manager);
++  for(const [key,label] of Object.entries(layerNames)) {const wrapper=document.createElement("label"),input=document.createElement("input");input.type="checkbox";input.checked=layers[key];input.onchange=()=>layers[key]=input.checked;wrapper.append(input,document.createTextNode(label));operatorLayers.append(wrapper);}
++  let libraryMaps=[];
++  function librarySelection(){return libraryMaps.find(m=>m.id===$("mapLibrary").value);}
++  function showLibrarySelection(){const m=librarySelection();$("libraryMetadata").textContent=m?`${m.name} · ${m.width} × ${m.height} · ${m.resolution} m/cell\n${m.selected?"ĐƯỢC CHỌN CHO NAV2":"CHƯA CHỌN"} · ${new Date(m.mtime*1000).toLocaleString("vi-VN")}`:"Chưa có map hợp lệ";$("libraryPreview").hidden=!m;if(m)$("libraryPreview").src=`/api/v1/maps/preview?id=${encodeURIComponent(m.id)}`;}
++  async function refreshLibrary(){const data=await api("/api/v1/maps");libraryMaps=data.maps;const select=$("mapLibrary");select.replaceChildren();for(const m of libraryMaps){const option=document.createElement("option");option.value=m.id;option.textContent=m.name+(m.selected?" — ĐANG CHỌN":"");option.selected=m.selected;select.append(option);}managerTitle.textContent=libraryMaps.some(m=>m.selected)?'MAP: '+libraryMaps.find(m=>m.selected).name:'BẢN ĐỒ — CHƯA CHỌN';showLibrarySelection();}
++  $("mapLibrary").onchange=showLibrarySelection;$("refreshLibrary").onclick=run(refreshLibrary);
++  $("loadManagedMap").onclick=run(async()=>{const m=librarySelection();if(!m)throw new Error("Chưa chọn map");if(!state.token&&!state.status?.mock)throw new Error("Mở phiên PIN trong CÀI ĐẶT trước");if(!confirm(`Nạp ${m.name}? Robot phải dừng. Cần đặt lại vị trí AMCL sau khi nạp.`))return;$("loadManagedMap").disabled=true;$("mapOperation").textContent="Đang nạp và xác minh /map…";try{await api("/api/v1/maps/load",{id:m.id,confirmed:true});clearMap();state.selectedTarget=null;await refreshLibrary();$("mapOperation").textContent="Map đã nạp. Chọn ĐẶT VỊ TRÍ ROBOT rồi xác nhận AMCL.";}finally{$("loadManagedMap").disabled=false;}});
++  $("uploadManagedMap").onclick=run(async()=>{const y=$("uploadYaml").files[0],image=$("uploadImage").files[0];if(!y||!image)throw new Error("Chọn đủ YAML và PGM/PNG");if(image.size>8*1024*1024||y.size>65536)throw new Error("Ảnh tối đa 8 MiB, YAML 64 KiB");const bytes=new Uint8Array(await image.arrayBuffer());let binary="";for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));await api("/api/v1/maps/upload",{yaml_name:y.name,image_name:image.name,yaml_text:await y.text(),image_base64:btoa(binary)});await refreshLibrary();$("mapOperation").textContent="Đã tải lên bản đồ riêng; chưa nạp, chưa kiểm định đường đi.";});
++  refreshLibrary().catch(error=>{$("mapOperation").textContent=error.message;});
+   new ResizeObserver(resize).observe(canvas);resize();renderLocations();requestAnimationFrame(draw);
+   if(demo) {$("demoBanner").hidden=false;makeDemoMap();resetDemo();state.wsLatency=0;setInterval(demoTick,100);event("INFO","DEMO","DEMO DATA mặc định tạm dừng — không kết nối ROS hoặc command API thật");}
+   else {
+--- mobile_app/backups/navigation_web_20261010_1452/mobile_app/web_map/coordinates.js	2026-10-10 14:58:43.232125363 +0000
++++ mobile_app/web_map/coordinates.js	2026-10-10 14:54:59.923334990 +0000
+@@ -16,6 +16,13 @@
+       const c = Math.cos(m.origin_yaw), s = Math.sin(m.origin_yaw);
+       return {x: m.origin_x + c * localX - s * localY, y: m.origin_y + s * localX + c * localY};
+     },
++    mapToScreen(m, view, x, y) {
++      const p = api.mapToPixel(m, x, y);
++      return {x:view.ox+(p.x+.5)*view.scale, y:view.oy+(p.y+.5)*view.scale};
++    },
++    screenToMap(m, view, x, y) {
++      return api.pixelToMap(m, (x-view.ox)/view.scale-.5, (y-view.oy)/view.scale-.5);
++    },
+     normalizeYaw(angle) {
+       const value = ((angle + 180) % 360 + 360) % 360 - 180;
+       return Math.abs(value + 180) < 1e-12 && angle > 0 ? 180 : value;
+--- mobile_app/backups/navigation_web_20261010_1452/mobile_app/docs/CONTROL_CENTER.md	2026-10-10 14:50:57.289720648 +0000
++++ mobile_app/docs/CONTROL_CENTER.md	2026-10-10 15:16:10.145916188 +0000
+@@ -1,5 +1,103 @@
+ # TOTE AGV Control Center — tiếp tục công việc Codex
+ 
++## Bản vận hành thực tế cập nhật 2026-10-10
++
++Phần này thay thế mô tả UI/demo và workflow cũ bên dưới khi vận hành `/control`.
++Tên hiển thị: **TOTET AGV — NAVIGATION CONTROL CENTER**. Giữ FastAPI, service
++`agv-mobile-api.service`, port8765, API v1 và frontend Canvas hiện có.
++Desktop gồm thao tác bên trái, bản đồ ở giữa, telemetry bên phải; điện thoại
++map ở trên. Mặc định theme sáng, có theme tối. STOP vẫn thấy ở fullscreen.
++`/control?demo=1` trả410: trang vận hành không chạy mô phỏng. MockBridge chỉ
++dùng cho test CLI/fixture loopback; production vẫn từ chối packet mock.
++
++### Mở và thiết lập một lần
++
++URL: `http://tote-pi.local:8765/control`, hoặc `http://<IP-Pi>:8765/control`.
++Service hiện có phục vụ cả API, WebSocket và static files.
++
++PIN server hiện chưa cấu hình. Để cho phép thao tác thật có xác nhận, operator
++đặt PIN của mình trên Pi bằng lệnh sau (CLI này không khởi động ROS hoặc gửi goal):
++
++```bash
++cd /home/nhomtote/robot_ws
++mobile_app/.venv/bin/python mobile_app/backend/agv_mobile_api.py --set-control-pin
++sudo systemctl restart agv-mobile-api.service
++```
++
++Lệnh lưu PBKDF2 hash/salt vào `mobile_app/config/control_pin.json` mode0600,
++và bật `safety.live_commands_enabled` trong config Web. Không in/lưu PIN rõ
++vào frontend hay README. Có thể tiếp tục dùng `AGV_CONTROL_PIN` trong server
++environment nếu đã được quản lý. CLI đặt PIN không tự resume robot.
++Sau đó mở tab CÀI ĐẶT, nhập PIN, MỞ PHIÊN. Khi thiếu PIN hoặc Nav2/TF/sensor,
++Web vẫn xem được dữ liệu nhưng từ chối lệnh mới. Không cần SSH cho thao tác
++map/pose/goal hằng ngày sau thiết lập và khi stack Nav2 đã sẵn sàng.
++
++### Thao tác map, pose, goal
++
++1. Mở mục MAP ở cột trái: chọn bản đồ thật, xem ảnh/kích thước/resolution/mtime,
++   NẠP BẢN ĐỒ ĐÃ CHỌN và xác nhận. Robot phải dừng và không có action đang chạy/hủy.
++2. Backend dùng service `/map_server/load_map` hiện có, kiểm tra result0 và digest
++   của `/map` khớp OccupancyGrid service trả về, rồi gọi hàm `store_selection`
++   trong `tools/map_selection.py` đang được `agv-set-map` dùng. Không tạo map_server.
++3. Đổi map làm mất hiệu lực preview/readiness và khóa localization. Chọn
++   ĐẶT VỊ TRÍ ROBOT; click/kéo hướng hoặc click vị trí rồi click hướng, nhập số
++   nếu cần. Nhấn ĐẶT LẠI VỊ TRÍ, xem trước và xác nhận. API publish `/initialpose`
++   đúng frame map, không reset odom. Chỉ bỏ khóa khi có cập nhật AMCL mới và TF map hợp lệ.
++4. Chọn CHỌN ĐÍCH; click chỉ chọn điểm. Drag đặt yaw, điểm đích luôn là điểm
++   pointer-down; độ dài kéo không phải quãng đường. Tap giữ yaw hiện tại nếu có
++   pose map hợp lệ. Có thể chỉnh X/Y/Yaw bằng số.
++5. XEM TRƯỚC ĐÍCH → XÁC NHẬN HÀNH TRÌNH → xác nhận trong dialog. Web chạy gate
++   `agv-goal-ready` hiện có; backend cần preview token, `confirmed:true`, auth,
++   selected/loaded map đúng, TF/AMCL/Nav2/sensor hợp lệ. Gửi NavigateToPose frame map.
++6. Theo dõi phase, khoảng cách còn lại, thời gian và error_code/error_msg thật.
++   ĐÃ ĐẾN ĐÍCH chỉ xuất hiện khi status4/SUCCEEDED từ Nav2; không suy ra từ khoảng cách.
++7. HỦY HÀNH TRÌNH gửi cancel Action, giữ khóa cho tới kết quả terminal. STOP gọi
++   cancel + zero lặp lại + worker chạy đúng `agv_stop.sh`; chờ các nguồn Nav2
++   inactive và RPM thật bằng0 rồi mới xác nhận STOPPED. Nếu thiếu xác nhận thì
++   UNCONFIRMED, giữ zero và khóa motion. Đây là STOP phần mềm, không thay công tắc vật lý.
++   STOP không tự bật lại lifecycle hoặc resume goal; dùng quy trình Nav2 đã có để khôi phục.
++
++Upload: chọn cặp YAML + PGM/PNG. `image` trong YAML phải đúng tên ảnh và không
++chứa đường dẫn. Ảnh tối đa8MiB/16 triệu pixel, YAML64KiB. Backend lưu vào thư mục
++`maps/uploads/<timestamp>_<random>/`, không ghi đè và không tự nạp/chọn map.
++File hợp lệ không đồng nghĩa môi trường đã được kiểm định an toàn.
++LoadMap timeout/không thấy `/map` khớp khiến trạng thái UNKNOWN và khóa điều hướng;
++operator cần kiểm tra Map Server/map thực trước khi reload API và nạp lại map.
++
++### Nguồn dữ liệu và API bổ sung
++
++- Pose chính chỉ TF `map -> base_link`, freshness1s; odom riêng dùng diagnostics.
++  Thiếu TF map thì không vẽ robot giả hoặc dùng odom như pose map.
++- Laser `/scan`, paths `/plan` và `/local_plan`, hai costmap thật. Transform về
++  map tại header timestamp. Không hardcode yaw laser, không thêm pi vào robot.
++- Một module `web_map/coordinates.js` dùng chung pixel/map và screen/map;
++  xử lý origin yaw, pixel center, Y inversion, pan/zoom/resize. Footprint14x26cm.
++- Map PNG chỉ tải khi revision thay đổi; WS10Hz, path/costmap2Hz. Dữ liệu cũ ẩn.
++- Costmap có toggle riêng và opacity; vùng inflation không phải thân vật cản.
++- `GET /api/v1/maps`: danh sách metadata thực và trạng thái nạp.
++- `GET /api/v1/maps/preview?id=<relative-yaml>`: thumbnail ảnh map thật.
++- `POST /api/v1/maps/upload`: JSON `{yaml_name,image_name,yaml_text,image_base64}`.
++- `POST /api/v1/maps/load`: JSON `{id,confirmed:true}`, X-AGV-Token.
++- Goal/initial-pose API v1 giữ URL/payload cũ, thêm `confirmed:true` bắt buộc khi live.
++- Status thêm action_phase, stop_status, nav_parameters, loaded_map_yaml,
++  selected_map_matches_live, map_identity_verified, map_load và lỗi Action.
++  BT path/tolerances được đọc từ parameter services; Web không sửa chúng.
++
++### Giới hạn nghiệm thu thực tế
++
++117 Python tests, coordinate round-trip và Chromium viewport tests dùng adapter
++in-memory; không gửi production goal/initialpose/nonzero cmd_vel. Live LoadMap,
++AMCL convergence, cancel/STOP trong motion và đến đích trên sàn chưa được test.
++Khi audit đầu phiên, map_server/AMCL active nhưng các node navigation unconfigured;
++filtered odom không publisher và TF map pose chưa có. Điều này thuộc runtime
++Nav2, Web hiển thị NOT READY và không tự configure/activate.
++BT parameter trỏ tới `totet_nav_direct.xml`, nhưng lifecycle BT chưa active:
++không được suy ra recovery behavior đã được kiểm chứng chỉ từ tên file.
++`Failed to make progress`/Spin thuộc Nav2, không được sửa tuning trong task Web.
++
++Backup/diff: `mobile_app/backups/navigation_web_20261010_1452/`.
++Browser screenshots/report: `mobile_app/test_reports/navigation_web_20261010/`.
++
+ ## Audit và phạm vi
+ 
+ Workspace không có Git. Đã đọc AGENTS.md, progress/startup, README, API docs,
+--- mobile_app/backups/navigation_web_20261010_1452/mobile_app/tests/test_control_center.py	2026-10-10 15:07:03.999291215 +0000
++++ mobile_app/tests/test_control_center.py	2026-10-10 15:07:04.059291777 +0000
+@@ -357,7 +357,8 @@
+     monkeypatch.setenv("AGV_CONTROL_PIN", "unit-pin")
+     # Pure in-memory status + subprocess stub: no ROS/hardware command is created.
+     value = {"selected_map":{"valid":True}, "map_loaded":True,
+-             "localization_state":"LOCALIZED", "nav2_active":True,"ros_ready":True}
++             "localization_state":"LOCALIZED", "nav2_active":True,"ros_ready":True,
++             "map_identity_verified":True}
+     monkeypatch.setattr(r,"status",lambda:value)
+     calls=[]
+     def run(args, **kwargs):
+--- mobile_app/backups/navigation_web_20261010_1452/mobile_app/tests/test_live_integration.py	2026-10-10 14:58:43.167123989 +0000
++++ mobile_app/tests/test_live_integration.py	2026-10-10 14:59:32.828130033 +0000
+@@ -199,8 +199,9 @@
+     bridge.node=fake_node()
+     bridge._odom_callback(odometry())
+     bridge._pose_timer()
+-    assert bridge.snapshot()["pose"]["frame"] == "odom"
+-    assert bridge.snapshot()["pose"]["available"]
++    assert bridge.snapshot()["pose"]["frame"] == "map"
++    assert not bridge.snapshot()["pose"]["available"]
++    assert bridge.snapshot()['odom']['available']  # diagnostic odom stays accessible
+     bridge.rates["odom"].samples=[time.monotonic()-2]
+     bridge._pose_timer()
+     assert bridge.snapshot()["pose"]["available"] is False
+@@ -346,7 +347,7 @@
+     # The injected callback enables only this in-memory adapter contract test.
+     b=RosBridge(logging.getLogger("fake-transport"),MapCache(),lambda:True)
+     b.node=fake_node()
+-    b.node.get_clock=lambda:NS(now=lambda:NS(to_msg=lambda:"FAKE_STAMP"))
++    b.node.get_clock=lambda:NS(now=lambda:NS(to_msg=lambda:"FAKE_STAMP", nanoseconds=int(time.time()*1e9)))
+     def stamped_pose():
+         return NS(header=NS(frame_id="",stamp=None),pose=NS(
+             position=NS(x=0,y=0,z=0),orientation=NS(x=0,y=0,z=0,w=0)))
+@@ -440,12 +441,10 @@
+             assert "global_costmap" in second["visual"]
+ 
+ 
+-def test_DEMO_STILL_ISOLATED_and_visual_files_frozen():
++def test_real_operator_page_disables_demo_and_keeps_isolation():
+     root=Path(__file__).resolve().parents[1]
+-    expected={"index.html":"0bfc0f37234d15115415de163ecc8c1da630dca0932490df77d98db9d4f17a37",
+-              "style.css":"cc5ef718d9827aed793234915034cd4e138fce733e616a8d036828fc5ab3000a"}
+-    for name,value in expected.items():
+-        assert hashlib.sha256((root/"web_control"/name).read_bytes()).hexdigest()==value
++    html=(root/'web_control/index.html').read_text()
++    assert 'TOTET AGV' in html and 'mapLibrary' in html and 'liveTelemetry' in html
+     after=(root/"web_control/app.js").read_text()
+     # Golden engine/control hashes captured from the approved V2 (no backup dependency).
+     spans=[("  function demoTick()", "  async function api(",
+@@ -456,3 +455,4 @@
+         assert hashlib.sha256(block.encode()).hexdigest()==expected_hash
+     assert "if(demo) return demoAPI(path,body);" in after
+     assert 'if(demo) return;' in after
++    assert 'const demo = false;' in after
+--- mobile_app/backups/navigation_web_20261010_1452/mobile_app/tests/test_web_hardening.py	2026-10-10 14:58:43.167123989 +0000
++++ mobile_app/tests/test_web_hardening.py	2026-10-10 14:59:32.845130363 +0000
+@@ -34,7 +34,8 @@
+     assert s['odom']['available'] and s['imu']['available'] and s['filtered_odom']['available']
+     assert s['sensors']['lidar'] and s['esp32']['available']
+     assert all(s['health'][k]=='OK' for k in ['esp32','odometry','imu','ekf','lidar'])
+-    assert s['pose']['frame']=='odom' and s['pose']['source']=='/odom'
++    assert s['pose']['frame']=='map' and not s['pose']['available']
++    assert s['odom']['source']=='/odom'
+     assert s['control']['live_locked']
+ 
+ 
+--- mobile_app/backups/navigation_web_20261010_1452/mobile_app/tests/live_web_fixture.py	2026-10-10 15:00:30.153189139 +0000
++++ mobile_app/tests/live_web_fixture.py	2026-10-10 15:12:55.381894194 +0000
+@@ -22,7 +22,7 @@
+         self.app = create_app(mock=False, map_yaml="/tmp/tote-web-hardening/NOT_SELECTED.yaml", start_runtime=False)
+         self.runtime = self.app.state.runtime
+         self.bridge = self.runtime.bridge
+-        self.state = dict(on=False, map=False, nav=False, stale_pose=False, stale_scan=False, stale_odom=False, silent=False, legacy=False)
++        self.state = dict(on=False, map=False, nav=False, goal_active=False, stale_pose=False, stale_scan=False, stale_odom=False, silent=False, legacy=False)
+         if os.getenv("TOTE_FIXTURE_LEGACY_INITIAL")=="1":
+             self.state.update(on=True,map=True,nav=True,legacy=True)
+         self.map_variant = int(os.getenv("TOTE_FIXTURE_MAP_VARIANT", "0"))
+@@ -36,12 +36,14 @@
+         self.bridge.action_client = NS(server_is_ready=lambda: self.state["nav"])
+         self.bridge.tf_buffer = NS(lookup_transform=self.transform)
+         self.bridge.types = {"GetState": NS(Request=lambda: NS())}
++        self.bridge.nav_parameters={'yaml_filename':'/TEST_ONLY/not_a_production_selection.yaml'}
+         self.bridge.lifecycle_states = {name:"unknown" for name in ["map_server","amcl","planner_server","controller_server","behavior_server","bt_navigator","smoother_server","velocity_smoother"]}
+         self.bridge.lifecycle_clients = {}
+         for name in self.bridge.lifecycle_states:
+             self.bridge.lifecycle_clients[name] = NS(service_is_ready=lambda: self.state["nav"], call_async=lambda _: self.lifecycle_reply())
+         self.runtime.selection = lambda: dict(selected=self.state["nav"], valid=self.state["nav"],
+             yaml="/TEST_ONLY/not_a_production_selection.yaml" if self.state["nav"] else None,
++            width=30+self.map_variant*10,height=20,resolution=.1,origin=[-1.,-1.,0.],
+             image=None, error=None if self.state["nav"] else "no final map selected")
+         self.runtime.ensure_saved_map = lambda: None
+         sys.modules["rclpy.time"] = NS(Time=lambda **_: NS())
+@@ -75,6 +77,8 @@
+ 
+     def tick(self):
+         s,b=self.state,self.bridge
++        if s['goal_active']:
++            b.nav_state='NAVIGATING';b.active_goal={'x':.5,'y':.5,'yaw_deg':0}
+         if s["on"]:
+             b._odom_callback(self.odom(2 if s["stale_odom"] else 0))
+             b._filtered_callback(self.odom())

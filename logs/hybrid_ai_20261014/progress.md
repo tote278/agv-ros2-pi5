@@ -1,0 +1,31 @@
+# Execution ledger — docs/superpowers/plans/2026-10-14-hybrid-ai.md
+
+Ruling: operator explicitly requested inline immediate implementation after
+design approval; no repeated approval gate. User instruction supersedes skill
+handoff pauses. Risk: assumptions exposed in architecture and tests.
+Ruling: workspace has no Git; preserve baseline via backup/SHA/diff, no worktree
+or invented commits. Risk: manual rollback rather than Git integration.
+Pre-flight shared interfaces: sensors -> models/supervisor -> ROS/dashboard;
+versioned dimensions/states defined in architecture; no conflicting signatures.
+Audit PASS:86Markdown/59 project EOF,27 exclusions. Lossless exact paragraph
+SHA deduplication,660007-character stream read completely; truncated chunks read
+again before explicit per-file EOF acknowledgement. No old receipt reused.
+Runtime precheck: API986/OLED978 active; no tmux/Bridge/Nav2/LiDAR; ARMfalse.
+Task1 IN_PROGRESS; no product code yet. Production baseline hashes saved.
+
+Task1 complete: sensors.py/geometry.py. Tests26FAIL before implementation,
+26PASS after (task1_red.log/task1_green.log). Latest-only/header+monotonic/source
+age, unknown masks, planar transforms and algorithmic baseline implemented.
+Task2 IN_PROGRESS: manifest/ONNX worker/supervisor tests first.
+
+Restore complete: same-day57 unchanged receipts reused;5 remaining files read EOF/explicitSHA ack;check89/62project/27exclusions READY. ProductionSHA matched,core_resume.tar.gz backup. Task2 recovered53PASS; hardening4RED (float32 endpoints,input-expiry,invalidNav)→59suitePASS incl busy/crash/recovery/late-reply. API986/OLED978; no hybrid/Bridge/Nav2. First GET /status404 corrected to existing /api/v1/status; no writes. NoGit/in-place authorized. Next Task3 ROS/dashboard,Task4 tools/bench/build. Safety no commands/ARM/train/serial.
+
+Task3 platform implemented: guarded resolved publisher allowlist; silent parameter-event sink/no rosout or parameter write services; latest sensor callbacks/stampedTF/sonar RPC deadlines; inference runner outside callbacks; GET-only Dashboard+Vietnamese canvas. Core59PASS;UI/tools31PASS;Chromium desktop/mobile/stale/disconnectPASS. Dashboard/tools agents saved partial files then hit usage limit; root completed files/review, no lost source. Dependency ruling: reuse existing AI wheels via PYTHONPATH plus installed systemROS deps; no pip/system install. ROS serialization root cause found octet DiagnosticStatus.level must bytes constant, C abort with integer; corrected exact typed constant, not NumPy incompatibility. Two test assertion errors (generator truthiness/topic subscriptions!=publishers) corrected. First build finished genericPython but ROSmanifest invalid email prevented ament indexing; fixed email placeholder and rebuild in progress. Safety production unchanged/ARMfalse/no commands. Next final suite+integration/bench/read-only bounded observer/reports.
+
+Final review (root self-review; fresh agents unavailable after provider usage-limit errors): actualROS serialization fixed; package identification/ament lookup verified. Important findings4RED→105PASS: expire model when any optional required input fails even absent new scan; synchronize scan with RLaux and retain oldest acquisitionage; float32 output schema required. No test-only promotion. Task3 ROS domain181 actualscan/odom/staticTF invalidroll→validyawpi,invalidodom,futureheader,stale/missing;resolvedremap rejection;exact8diagnostic-onlypubs/no commandpublisher. Dashboard browserPASS; tools actualfixturebench/crash/timeoutPASS. Next provenancefixture label RED→GREEN, final build/test/live bounded no-sensors observer/hand-off. Models DL/RL blocked, physicalAI avoidance NOT_TESTED. ProductionSHA baseline maintained.
+
+Task2 complete SOFTWARE:manifest/schema/outputfloat32/deadline/crash/recovery/input-expiry/per-required-input gate; models BLOCKED (no acceptedweights). Task3 complete SOFTWARE:actualROSdomain181 typedserialization/remap/no-command,provenancefixture rejection ondomain7;GET-onlyVietnameseUI desktop/mobile/disconnect;boundedlive10snapshots→WAITING_FOR_SENSORS/no commandpub→ownstopPASS. Task4 complete SOFTWARE:preflightsoftware_readytrue/modelblock;boundedbenchmarkPi5;PIDfdownership/duplicateconsole;symlinkamentbuild/index;launchisolatedcleanexit.
+Final evidence:106suitePASS/10.43s(full_suite.log/tests.xml),syntaxPASS,build2.94s/indexPASS(build.log),launchdomain181cleanexit(launch_isolated.log),browserPASS1440/390/dashboard_browser.json. Benchmarkfinal1.778s/30scap,DLp99.281/RLp99.236ms constantfixture;IPC1.554/1.370ms;geometryp50.053ms32.08×. No realmodel/realtime/navigationclaim. Finaldocs6reports+master/AI3/daily+ledger;sourcechanged27paths(diff/changed_files). Production14SHAPASS;API986/OLED978 retained,ARMfalse/noGoal, motorOFFoperatorasserted. 8787stop/noautostart,no training/command/serial/firmware/productionrestart.
+Ruling: final self-review after all agents failed provider usage-limit; no independentreview claimed. Cost: less independent assurance before futuredeployment. Fixes8provenRED→GREEN covered inputexpiry/float32Nav/optionalmodelgates/sync/output/provenance/duplicateentrypoint. No deferred source TODO. ExternalBLOCKED:compatiblepretrainedmodelweights/license/schema/sensorgeometry,realbag≥3sessions/groundtruth,liveNavproposal and Nav2deadlinesunderAIload/physicalavoidance. Next operator artifactreview/offlineevaluation or operatortrainPC;anycontrolintegration separateapproval. Checkpoint2026-10-14T23:05+07:00; finishauditreceipts next.
+
+FINAL_HANDOFF: auditready=true/95Markdown/67project EOF receipts/28 explicit exclusions; context_audit_final.json authoritative. Source27paths/diff/hand-offSHA and14productionSHA match;106tests0FAIL/build/syntax/browser/isolatedlaunch evidence retained. API986/OLED978 unchanged,finalGET ARMfalse/noGoal;AIobserver/dashboard stopped. No remaining autonomous source TODO. NEXT ONLY external model compatibility/artifact/bag/groundtruth/operator-stack observation and separate control-deployment review; never rerun oldPASS or promote fixture. Final review self-only, fresh reviewer unavailable from provider usage-limit. Implementation reports/guide/master updated; no training/motion/production restart.

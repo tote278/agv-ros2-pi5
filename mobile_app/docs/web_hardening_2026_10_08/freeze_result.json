@@ -1,0 +1,11 @@
+{
+  "frozen_count": 60,
+  "unchanged": 58,
+  "changed_allowed_only": [
+    "mobile_app/web_control/app.js",
+    "mobile_app/backend/agv_mobile_api.py"
+  ],
+  "CORE_FILES_CHANGED": "NONE",
+  "UI_VISUAL_CHANGED": "NO",
+  "history_append_only": "PASS"
+}

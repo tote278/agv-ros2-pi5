@@ -1,0 +1,54 @@
+--- ai_research/evidence/20261012/daily.before_ai_final	2026-10-12 13:07:22.047463232 +0000
++++ docs/AGV_DAILY_CONTEXT_AUDIT.md	2026-10-12 14:17:26.825600138 +0000
+@@ -438,3 +438,51 @@
+ Backup/diff/evidence mới ở bridge_restart_20261012_1258. NEXT giữBLOCKED;
+ backlog/clockepoch/Rangegeometry/braking cònUNVERIFIED/BLOCKED/NOT_TESTED.
+ 
++## TOTET AI V1 — 2026-10-12 21:17 UTC+7
++
++Đầu lượt tái sử dụng receipts cùngngày:66Markdown/56project/10exclusions,
++requirednone. Operator chuyển phạmvi sangAIoffline và cậpnhật: operator tự
++trainchínhthức; Codex chỉ pipeline/dashboard/technicalsmoke. Không mởlại robot.
++ĐọcAGENTS/checkpoint vàrunbookROS hiệncó; phầnlịch sử chưa đổi reuseEOFreceipt.
++ĐãđọcsourceAI do lượt này tạo, Rosbagsreader/MCAP API vàcodebrowserCDP liênquan.
++Runbookcũ còn ghi sonar-1khôngobstacledecision là lịch sử, khôngoverrideguard
++hiệnhành. Bag09/10laser yaw0lịch sử không ápφπ hiện tại hoặc sửaROS.
++
++Inventory hiện86Markdown:59project,27excluded (10cũ+17dependencyMD mới).
++5docsAGENTS/checkpoint/AI3docs mới/changed đọcđầyđủphầnbổsung; daily mục này
++đọcđầyđủ trướcack. Toàn bộhash/mtime/list59 và27unread-exclusion ở
++ai_research/evidence/20261012/context_inventory.json vàledgerreadreceipts;
++không đánhdependencycontents đãđọc. Khôngjoblập lịch tựđọc mỗi ngày.
++
++17file mới khôngđọcnội dung: tất cả THIRD_PARTY, lýdo dependency/license/
++generated-library-doc khôngmang sựthật robot; đều cóprefix
++`ai_research/.venv/lib/python3.12/site-packages/` vàsuffix tươngứng:
++
++- numpy-2.5.4.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md
++- numpy-2.5.4.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md
++- numpy-2.5.4.dist-info/licenses/numpy/random/LICENSE.md
++- numpy-2.5.4.dist-info/licenses/numpy/random/src/distributions/LICENSE.md
++- numpy-2.5.4.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md
++- numpy-2.5.4.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md
++- numpy-2.5.4.dist-info/licenses/numpy/random/src/philox/LICENSE.md
++- numpy-2.5.4.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md
++- numpy-2.5.4.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md
++- numpy/random/LICENSE.md
++- onnx/backend/test/data/light/README.md
++- onnxruntime/Privacy.md
++- onnxruntime/tools/mobile_helpers/coreml_supported_mlprogram_ops.md
++- onnxruntime/tools/mobile_helpers/coreml_supported_neuralnetwork_ops.md
++- onnxruntime/tools/mobile_helpers/nnapi_supported_ops.md
++- pyparsing/ai/best_practices.md
++- torchgen/packaged/autograd/README.md
++
++AIaudit18bag/433009indexedmessages,1000scan/1session:realtrain/groundtruthBLOCKED.
++54AItests/syntax/strictChromiumdesktopmobilePASS. TinyDL/PPOsmoke mangnhãn riêng,
++khôngmodeloperator. FirstinstallPillowhashFAIL→boundedno-cachePASS,giữvalidation;
++standaloneMCAPreaderFAIL→fixedPASS; mobileảnhcắt→gridfix/strongerassertPASS.
++Khôngcheerrors/warnings. GPU/Windows/macOS/longtraining/realAIavoidanceNOT_TESTED.
++ROS/Webproduction khôngsửa/restart;Bridge87039/API52194giữnguyên. Không motion/
++Goal/InitialPose/ARM/serialread hoặcROSshadowlive. ChỉAIlocalhostserver8785được
++khởi động rồi reload code riêng khijobs=[]; không autostarttraining/service.
++NEXTtotetcopyAI source+dataset sangPC,đọcREADMEvàtựTRAIN; khôngtựtrainthayoperator.
++

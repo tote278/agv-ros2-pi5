@@ -1,0 +1,29 @@
+{
+  "result": "PASS",
+  "scope": "TEST_FIXTURE_NOT_REAL_TRAINING",
+  "viewports": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "result": "PASS"
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "result": "PASS"
+    }
+  ],
+  "start_requests": 1,
+  "controls": [
+    "pause",
+    "resume",
+    "stop"
+  ],
+  "javascript_errors": [],
+  "training_subprocesses": 0,
+  "robot_commands": 0
+}

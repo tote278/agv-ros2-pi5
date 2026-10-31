@@ -1,0 +1,38 @@
+{
+  "PRODUCTION_HTTP": 200,
+  "LIVE_WS": "PASS",
+  "LIVE_FAKE_DATA": "NONE",
+  "COMMAND_LOCK": "LOCKED",
+  "api_posts": [],
+  "browser_errors": [],
+  "native_console_errors": [],
+  "map_requests": [],
+  "ws_update_hz": 9.812667261373774,
+  "ws_payload_bytes": {
+    "mean": 5390.531531531532,
+    "max": 5652,
+    "min": 5278
+  },
+  "browser_main_thread_cpu_percent": 16.466662575157674,
+  "browser_heap_mb": {
+    "before": 3.082508087158203,
+    "after": 2.8002891540527344
+  },
+  "telemetry_age": "Telemetry age 0.01 s · Pose age 0.15 s · 14:40:52",
+  "last_health": {
+    "api": "OK",
+    "esp32": "OK",
+    "lidar": "OFF",
+    "imu": "OK",
+    "odometry": "OK",
+    "ekf": "OK",
+    "map": "OFF",
+    "amcl": "OFF",
+    "nav2": "OFF",
+    "safety": "WARN",
+    "pi": "OK",
+    "battery": "OK",
+    "wifi": "OK"
+  },
+  "hardware_observation": "Encoder/pose drift outside web scope: unchanged, not masked, not fixed"
+}

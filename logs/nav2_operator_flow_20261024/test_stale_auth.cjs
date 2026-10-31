@@ -1,0 +1,4 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');const code=fs.readFileSync(process.argv[2]||'mobile_app/web_control/app.js','utf8');
+const a=code.indexOf('  async function api('),b=code.indexOf('  function sessionReasons',a);assert(a>=0&&b>a);let reply,invalidated=0;const state={token:'OLD',ws:{close:()=>{}}};
+const box={state,demo:false,AbortController,setTimeout,clearTimeout,performance:{now:()=>0},fetch:()=>new Promise(r=>reply=r),invalidate:()=>invalidated++,updateStatus:()=>{}};vm.createContext(box);vm.runInContext(code.slice(a,b),box);
+(async()=>{const pending=box.api('/api/v1/navigation/activity',{});state.token='NEW_PIN_SESSION';reply({ok:false,status:401,json:async()=>({detail:{code:'AUTH_REQUIRED'}})});await assert.rejects(()=>pending);assert.equal(state.token,'NEW_PIN_SESSION');assert.equal(invalidated,0);console.log('PASS late old-auth401 cannot logout/invalidate new PIN/preview');})().catch(e=>{console.error(e);process.exitCode=1;});

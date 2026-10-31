@@ -1,0 +1,37 @@
+{
+  "at_utc": "2026-10-21T03:17:25.864318+00:00",
+  "python_js_syntax": [
+    "mobile_app/mit_tote_agv_v2/build_v341.py",
+    "mobile_app/mit_tote_agv_v2/tests/test_v341_native.py",
+    "mobile_app/mit_tote_agv_v2/tests/test_v341_bridge.py",
+    "mobile_app/mit_tote_agv_v2/tests/browser_v341.py",
+    "mobile_app/mit_tote_agv_v2/releases/v3_4_1/source/assets/control.js",
+    "mobile_app/mit_tote_agv_v2/releases/v3_4_1/source/assets/app.js",
+    "mobile_app/mit_tote_agv_v2/releases/v3_4_1/source/assets/coordinates.js",
+    "mobile_app/mit_tote_agv_v2/tests/test_v341_control.cjs",
+    "mobile_app/mit_tote_agv_v2/tests/v341_js_worker.cjs"
+  ],
+  "archive_crc": "PASS",
+  "source_equals_archive": true,
+  "archive_files": 8,
+  "blocks": 1446,
+  "bytes": 40375,
+  "sha256": "bb7e2d4233cf4649ce5df53737c9a6dc6e8606f2bccb970035a0b5e0bf88577a",
+  "protected_files_unchanged": 77,
+  "android": "NOT_VERIFIED",
+  "apk": "NOT_BUILT",
+  "production_posts": 0,
+  "tools": {
+    "adb": null,
+    "java": null,
+    "ant": null,
+    "emulator": null,
+    "aapt": null
+  },
+  "reproducible_rebuild": true,
+  "js_tests": 12,
+  "native_bridge_tests": 17,
+  "chromium_checks": 10,
+  "review": "finding fixed and rechecked",
+  "global_markdown_audit": "PARTIAL"
+}

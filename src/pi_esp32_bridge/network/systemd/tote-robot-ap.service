@@ -1,0 +1,15 @@
+[Unit]
+Description=TOTE_ROBOT local Wi-Fi access point
+After=systemd-networkd.service
+Wants=systemd-networkd.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/enable-tote-robot-ap
+ExecStop=/usr/local/sbin/restore-tote-wifi-client
+TimeoutStartSec=30
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

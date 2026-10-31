@@ -1,0 +1,113 @@
+{
+  "GET_status_ms": 53.81,
+  "observed_at_utc": "2026-10-11T10:41:38Z",
+  "status": {
+    "mode": "IDLE",
+    "nav_state": "NOT_READY",
+    "active_goal": null,
+    "pose": {
+      "available": false,
+      "frame": "map",
+      "x": null,
+      "y": null,
+      "yaw_deg": null
+    },
+    "raw_tf_pose": null,
+    "amcl_diagnostics": null,
+    "localization_required": false,
+    "localization_confirmation": {
+      "state": "WAITING_FOR_INITIAL_POSE",
+      "reason": "Ch\u01b0a c\u00f3 v\u1ecb tr\u00ed AMCL v\u00e0 TF map h\u1ee3p l\u1ec7"
+    },
+    "localization_timing": {},
+    "navigation_ready": false,
+    "nav2_active": false,
+    "rates": {
+      "odom_hz": 0.0,
+      "scan_hz": 0.0,
+      "scan_filtered_hz": 0.0,
+      "imu_hz": 0.0,
+      "filtered_odom_hz": 0.0,
+      "map_hz": 0.0
+    },
+    "tf_health": {
+      "map_to_odom": {
+        "available": false,
+        "status": "UNAVAILABLE"
+      },
+      "odom_to_base_link": {
+        "available": false,
+        "status": "UNAVAILABLE"
+      },
+      "base_link_to_laser": {
+        "available": false,
+        "status": "UNAVAILABLE"
+      }
+    },
+    "lifecycle_states": {
+      "map_server": "unavailable",
+      "amcl": "unavailable",
+      "planner_server": "unavailable",
+      "controller_server": "unavailable",
+      "behavior_server": "unavailable",
+      "bt_navigator": "unavailable",
+      "smoother_server": "unavailable",
+      "velocity_smoother": "unavailable"
+    },
+    "esp32": {
+      "available": false,
+      "telemetry": {}
+    },
+    "safety_stop": true,
+    "velocity": {
+      "linear": 0.0,
+      "angular": 0.0,
+      "available": false
+    },
+    "control": {
+      "commands_enabled": true,
+      "command_epoch": 0,
+      "armed": false,
+      "arm_required": true,
+      "arm_reason": "Ch\u01b0a ARM; c\u1ea7n PIN v\u00e0 M\u1ede KH\u00d3A \u0110I\u1ec0U KHI\u1ec2N",
+      "live_locked": false,
+      "sequence_count": 0,
+      "sequence_index": 0,
+      "sequence_paused": false,
+      "arm_gate": {
+        "ready": false,
+        "reasons": [
+          "Safety ESP32 kh\u00f4ng x\u00e1c \u0111\u1ecbnh/qu\u00e1 c\u0169",
+          "Odom/LiDAR ch\u01b0a m\u1edbi ho\u1eb7c ROS m\u1ea5t k\u1ebft n\u1ed1i",
+          "C\u1ea7n AMCL/TF/map v\u00e0 to\u00e0n b\u1ed9 lifecycle Nav2 READY",
+          "RPM/PWM ch\u01b0a x\u00e1c nh\u1eadn b\u1eb1ng 0"
+        ],
+        "physical_stop_feedback": "NOT_AVAILABLE: operator must check physical cutoff",
+        "esp32_stop_semantics": "command watchdog; STOP at idle is expected, not an ARM latch"
+      }
+    },
+    "selected_map": {
+      "selected": true,
+      "valid": true,
+      "yaml": "/home/nhomtote/robot_ws/maps/totet_20261010_102243.yaml",
+      "image": "/home/nhomtote/robot_ws/maps/totet_20261010_102243.pgm",
+      "resolution": 0.05,
+      "width": 104,
+      "height": 105,
+      "origin": [
+        -1.457,
+        -3.192,
+        0.0
+      ]
+    }
+  },
+  "core_processes": [],
+  "protected_sha256": {
+    "src/pi_esp32_bridge/config/nav2_conservative.yaml": "fe1eb3ba5a923f55d2312776c2f181d458ca8ca579922ea8f1a24ecf62922596",
+    "start_mapping_tmux.sh": "0bdce290bed6d30cfa4dd96cd07320bea3b9659f912e58d75149e571fc3623a3",
+    "start_nav2_tmux.sh": "137cd77605d9d7e693bc2f4d226986889835e86aeda25a54df980e958c8f1b18",
+    "maps/totet_20261010_102243.yaml": "be5ce56df18a8f51b77075f316181d576f3d1a9a4b9432c519a3e6bdf61d2e03",
+    "maps/totet_20261010_102243.pgm": "5da55e4f3deb478ae665abffa6327690892bf1115d652e3eb39b614698c89042",
+    "mobile_app/config/control_pin.json": "75e71f1c09229ddbb21124b15e3179c6deda9ce8836104a00cecdf57c92834f9"
+  }
+}

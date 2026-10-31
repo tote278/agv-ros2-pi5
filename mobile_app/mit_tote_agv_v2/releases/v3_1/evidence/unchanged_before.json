@@ -1,0 +1,8 @@
+{
+  "mobile_app/backend/agv_mobile_api.py": "c6ded6e89aa5df2d498feee7cd645eaf50aecf8620a75f8436d14df86943bb56",
+  "mobile_app/backend/mit_sessions.py": "a681adb9b45b76968b0f56a7f8b91d125c05812c9a2795d56243c3e1263067f1",
+  "mobile_app/backend/command_mux_client.py": "7a5f03bc4f0e6fd9c1174ddd9cd40e1f5ed5f1176e69f2b429e05aadccf27530",
+  "AGV_MASTER_PROGRESS_LATEST.md": "26379616729b8aab75ee93262f55bf1026c006816ac03bafc03c4fe8d9f51aac",
+  "mobile_app/mit_tote_agv_v2/releases/public/TOTET_AGV_MIT_V3_PUBLIC.aia": "86edf6036c7ad0c93073961f6ebdf4867f49c697b478e86b5f05412e409d0aaf",
+  "mobile_app/mit_tote_agv_v2/releases/coursework/TOTET_AGV_MIT_V3_COURSEWORK.aia": "e133bd9ed2b628601152951a2ab344b7088f068e033f442678c90618daad4c01"
+}

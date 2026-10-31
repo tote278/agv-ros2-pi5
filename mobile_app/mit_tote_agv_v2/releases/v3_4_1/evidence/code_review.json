@@ -1,0 +1,10 @@
+{
+  "reviewer": "independent subagent review_v341",
+  "scope": "builder, JS, BKY/HTTP_APP regressions; read-only",
+  "finding": "P2 commandEpoch baseline persisted across backend restart/reconnect",
+  "resolution": "Reset baseline in connect/disconnect/changed backend_id; retain action/net guard for old state",
+  "regression": "2 RED before fix, 12/12 JS GREEN after fix; reviewer rechecked and confirmed resolved",
+  "remaining_findings": [],
+  "android": "NOT_VERIFIED",
+  "robot_commands": "NONE"
+}

@@ -1,0 +1,2195 @@
+{
+  "at_utc": "2026-10-21T03:59:34.411308+00:00",
+  "method": "GET_ONLY",
+  "data": {
+    "/api/v1/health": {
+      "ok": true,
+      "api": "TOTE AGV Mobile API",
+      "version": "1.0",
+      "ros_ready": true,
+      "mock": false
+    },
+    "/api/v1/control/state": {
+      "web_authority": {
+        "phase": "NONE",
+        "owned": false,
+        "ready": false,
+        "reason": "OPERATOR_RELEASE"
+      },
+      "session_valid": false,
+      "armed": false,
+      "command_epoch": 78,
+      "connection_id": null,
+      "arm_owned": false,
+      "reason": "OPERATOR_RELEASE",
+      "arm_gate": {
+        "ready": false,
+        "operation_mode": "MONITOR_ONLY",
+        "control_mode": "MONITOR_ONLY",
+        "odometry_validation": "UNKNOWN",
+        "reasons": [
+          "PIN/phiên điều khiển chưa hợp lệ hoặc hết hạn",
+          "SOURCE_NOT_SELECTED: chưa có nguồn được cấp quyền; giữ STOP",
+          "Cần MUX/sole owner/key và lease SELECTED trước ARM",
+          "STOP ACK/stationary chưa có chứng cứ hợp lệ",
+          "Cần AMCL/TF/map và toàn bộ lifecycle Nav2 READY"
+        ],
+        "checks": [
+          {
+            "code": "SOURCE_AUTHORITY",
+            "state": "FAIL",
+            "reason": "SOURCE_NOT_SELECTED: chưa có nguồn được cấp quyền; giữ STOP"
+          },
+          {
+            "code": "COMMANDS_ENABLED",
+            "state": "PASS",
+            "reason": ""
+          },
+          {
+            "code": "MUX_OWNER",
+            "state": "FAIL",
+            "reason": "Cần MUX/sole owner/key và lease SELECTED trước ARM"
+          },
+          {
+            "code": "MODE_SOURCE",
+            "state": "PASS",
+            "reason": ""
+          },
+          {
+            "code": "UART_R1",
+            "state": "PASS",
+            "reason": ""
+          },
+          {
+            "code": "UART_STOP_PROOF",
+            "state": "FAIL",
+            "reason": "STOP ACK/stationary chưa có chứng cứ hợp lệ"
+          },
+          {
+            "code": "STRICT_BOUNDARY",
+            "state": "PASS",
+            "reason": ""
+          },
+          {
+            "code": "ESP32_SAFETY",
+            "state": "PASS",
+            "reason": ""
+          },
+          {
+            "code": "ROS_TELEMETRY",
+            "state": "PASS",
+            "reason": ""
+          },
+          {
+            "code": "NAV2_LOCALIZATION",
+            "state": "FAIL",
+            "reason": "Cần AMCL/TF/map và toàn bộ lifecycle Nav2 READY"
+          },
+          {
+            "code": "STOP_SERVER",
+            "state": "PASS",
+            "reason": ""
+          },
+          {
+            "code": "STOP_LATCH",
+            "state": "PASS",
+            "reason": ""
+          },
+          {
+            "code": "PHYSICAL_FAULT",
+            "state": "PASS",
+            "reason": ""
+          },
+          {
+            "code": "ZERO_TELEMETRY",
+            "state": "PASS",
+            "reason": ""
+          },
+          {
+            "code": "COMMAND_IDLE",
+            "state": "PASS",
+            "reason": ""
+          },
+          {
+            "code": "ARBITER_FAULT",
+            "state": "PASS",
+            "reason": ""
+          }
+        ],
+        "physical_stop_feedback": "NOT_AVAILABLE: operator must check physical cutoff",
+        "esp32_stop_semantics": "command watchdog; STOP at idle is expected, not an ARM latch"
+      },
+      "source_selection_gate": {
+        "ready": false,
+        "transport_available": true,
+        "pin_valid": false,
+        "requires_arm": false,
+        "grants_motion": false,
+        "owner_connection_live": false,
+        "reasons": [
+          "Đăng nhập phiên PIN để chọn nguồn",
+          "Cần một kết nối của phiên PIN có heartbeat để giữ lease"
+        ]
+      },
+      "session": {
+        "valid": false,
+        "expires_in_sec": 0.0
+      }
+    },
+    "/api/v1/status": {
+      "connected": true,
+      "ros_ready": true,
+      "mock": false,
+      "mode": "MAPPING",
+      "pose": {
+        "available": true,
+        "frame": "map",
+        "x": -0.058649791520691885,
+        "y": 0.10013220188435219,
+        "yaw_deg": 58.21022716029859,
+        "timestamp": 1792555174.3686285,
+        "source": "TF map->base_link"
+      },
+      "heading": {
+        "yaw_from_x_deg": 58.21022716029859,
+        "angle_to_y_deg": 31.789772839701413,
+        "relative_yaw_deg": 57.06711210206572
+      },
+      "velocity": {
+        "linear": 0.0,
+        "angular": 0.0,
+        "available": true
+      },
+      "nav_state": "NOT_READY",
+      "navigation_ready": false,
+      "localization_state": "NAVIGATION_NOT_ACTIVE",
+      "map_loaded": true,
+      "selected_map": {
+        "selected": true,
+        "valid": true,
+        "yaml": "/home/nhomtote/robot_ws/maps/totet_20261010_102243.yaml",
+        "image": "/home/nhomtote/robot_ws/maps/totet_20261010_102243.pgm",
+        "resolution": 0.05,
+        "width": 104,
+        "height": 105,
+        "origin": [
+          -1.457,
+          -3.192,
+          0.0
+        ]
+      },
+      "nav_feedback": {
+        "message": "NavigateToPose action server is not ready",
+        "error_code": null,
+        "error_message": null,
+        "distance_remaining": null,
+        "navigation_time_sec": null,
+        "estimated_time_remaining_sec": null
+      },
+      "active_goal": null,
+      "safety_stop": true,
+      "rates": {
+        "odom_hz": 19.97852614551953,
+        "scan_hz": 9.860844372862974,
+        "scan_filtered_hz": 9.865436755772498,
+        "imu_hz": 19.927320098660292,
+        "filtered_odom_hz": 19.998879601756723,
+        "map_hz": 0.4998150539354593
+      },
+      "sensors": {
+        "lidar": true,
+        "imu": true,
+        "encoder": true,
+        "ina219": true
+      },
+      "system": {
+        "pi_temp_c": 59.5,
+        "cpu_percent": 42.6,
+        "ram_percent": 23.7,
+        "disk_percent": 48.1,
+        "uptime_sec": 9670.15,
+        "network_ips": {
+          "lo": [
+            "127.0.0.1"
+          ],
+          "wlan0": [
+            "192.168.137.219"
+          ],
+          "tailscale0": [
+            "100.109.41.107"
+          ]
+        },
+        "wifi_ap_state": "OFF"
+      },
+      "battery": {
+        "available": true,
+        "voltage": 10.442791196343556,
+        "percent": 40.07753323176546,
+        "current": -0.0796,
+        "power": 0.8300000000000001,
+        "detail": "INA219 bus=1 address=0x41",
+        "age_sec": 0.14352076800059876
+      },
+      "goal_id": null,
+      "lifecycle_states": {
+        "map_server": "unavailable",
+        "amcl": "unavailable",
+        "planner_server": "unavailable",
+        "controller_server": "unavailable",
+        "behavior_server": "unavailable",
+        "bt_navigator": "unavailable",
+        "smoother_server": "unavailable",
+        "velocity_smoother": "unavailable"
+      },
+      "action_server_available": false,
+      "topic_publishers": {
+        "/map": 1,
+        "/scan": 1,
+        "/odom": 1,
+        "/imu/data_raw": 1,
+        "/odometry/filtered": 1,
+        "/amcl_pose": 0
+      },
+      "cancel_pending": false,
+      "action_phase": "IDLE",
+      "stop_status": {
+        "state": "IDLE",
+        "confirmed": false,
+        "message": "Đã ARM cho lệnh tiếp theo; robot vẫn đứng yên"
+      },
+      "nav_parameters": {},
+      "localization_required": false,
+      "localization_confirmation": {
+        "state": "WAITING_FOR_INITIAL_POSE",
+        "reason": "Chưa có vị trí AMCL và TF map hợp lệ"
+      },
+      "initial_pose_comparison": {
+        "available": false,
+        "requested": null
+      },
+      "localization_timing": {},
+      "localization_request_candidate": false,
+      "localization_age_sec": null,
+      "amcl_observed": false,
+      "amcl_diagnostics": null,
+      "tf_health": {
+        "map_to_odom": {
+          "available": true,
+          "status": "OK",
+          "timestamp": 1792555174.1729436,
+          "age_sec": 0.00823974609375,
+          "translation": [
+            -0.3291943359046179,
+            -0.010242124902115382,
+            0.0
+          ],
+          "yaw_deg": -8.798339902028914
+        },
+        "odom_to_base_link": {
+          "available": true,
+          "status": "OK",
+          "timestamp": 1792555174.1283998,
+          "age_sec": 0.0528717041015625,
+          "translation": [
+            0.2504784479984433,
+            0.15045726834474682,
+            0.0
+          ],
+          "yaw_deg": 67.02621760896153
+        },
+        "base_link_to_laser": {
+          "available": true,
+          "status": "OK",
+          "timestamp": 0.0,
+          "age_sec": null,
+          "translation": [
+            0.0,
+            0.0,
+            0.15
+          ],
+          "yaw_deg": 180.0
+        }
+      },
+      "odom": {
+        "available": true,
+        "age_sec": 0.04019313400021929,
+        "frame": "odom",
+        "x": 0.033996924167139606,
+        "y": 0.2120791739169304,
+        "yaw_deg": 161.57593072020524,
+        "timestamp": 1792555174.4112713,
+        "source": "/odom"
+      },
+      "filtered_odom": {
+        "available": true,
+        "age_sec": 0.019816485999399447,
+        "frame": "odom",
+        "x": 0.2504784479984433,
+        "y": 0.15045726834474682,
+        "yaw_deg": 67.00587170896574,
+        "timestamp": 1792555174.4112713,
+        "source": "/odometry/filtered"
+      },
+      "amcl_pose": {
+        "available": false,
+        "age_sec": null
+      },
+      "imu": {
+        "available": true,
+        "age_sec": 0.012299269999857643,
+        "timestamp": 1792555174.4475136,
+        "frame": "imu_link",
+        "angular_velocity": [
+          0.0,
+          0.0,
+          0.002181661564992912
+        ],
+        "linear_acceleration": [
+          0.39,
+          -0.23,
+          9.85
+        ]
+      },
+      "esp32": {
+        "available": true,
+        "telemetry": {
+          "safety_stop": {
+            "available": true,
+            "value": true,
+            "timestamp": 1792555174.4298782,
+            "age_sec": 0.035206636999646435
+          },
+          "encoder_left": {
+            "available": true,
+            "value": 14,
+            "timestamp": 1792555174.4299521,
+            "age_sec": 0.03513193399885495
+          },
+          "encoder_right": {
+            "available": true,
+            "value": -2065,
+            "timestamp": 1792555174.4300003,
+            "age_sec": 0.035083804999885615
+          },
+          "rpm_left": {
+            "available": true,
+            "value": 0.0,
+            "timestamp": 1792555174.4300551,
+            "age_sec": 0.03502928699890617
+          },
+          "rpm_right": {
+            "available": true,
+            "value": 0.0,
+            "timestamp": 1792555174.4300973,
+            "age_sec": 0.034986879998541554
+          },
+          "pwm_left": {
+            "available": true,
+            "value": 0,
+            "timestamp": 1792555174.4301353,
+            "age_sec": 0.034948806000102195
+          },
+          "pwm_right": {
+            "available": true,
+            "value": 0,
+            "timestamp": 1792555174.4301724,
+            "age_sec": 0.03491167699939979
+          },
+          "ultrasonic_left_mm": {
+            "available": true,
+            "value": 657.7999877929688,
+            "timestamp": 1792555174.4302216,
+            "age_sec": 0.03486254800009192
+          },
+          "ultrasonic_center_mm": {
+            "available": true,
+            "value": 1527.199951171875,
+            "timestamp": 1792555174.43026,
+            "age_sec": 0.034824233000108507
+          },
+          "ultrasonic_right_mm": {
+            "available": true,
+            "value": 96.30000305175781,
+            "timestamp": 1792555174.430299,
+            "age_sec": 0.03478517799885594
+          }
+        }
+      },
+      "ultrasonic": {
+        "channels": {
+          "left": {
+            "distance_m": 0.6577999999999999,
+            "state": "VALID",
+            "age_sec": 0.19967126099901877,
+            "source_state": "VALID",
+            "sampled_uptime_ms": 9686104,
+            "transport_delay_sec": 0.0006365379995237896,
+            "age_source": "ESP32 measurement + monotonic receive age + relative UART lag",
+            "mounting": "UNVERIFIED",
+            "unit": "m"
+          },
+          "center": {
+            "distance_m": 1.5272000000000001,
+            "state": "VALID",
+            "age_sec": 0.12867126099901877,
+            "source_state": "VALID",
+            "sampled_uptime_ms": 9686175,
+            "transport_delay_sec": 0.0006365379995237896,
+            "age_source": "ESP32 measurement + monotonic receive age + relative UART lag",
+            "mounting": "UNVERIFIED",
+            "unit": "m"
+          },
+          "right": {
+            "distance_m": 0.1142,
+            "state": "CAUTION",
+            "age_sec": 0.2656712609990188,
+            "source_state": "VALID",
+            "sampled_uptime_ms": 9686038,
+            "transport_delay_sec": 0.0006365379995237896,
+            "age_source": "ESP32 measurement + monotonic receive age + relative UART lag",
+            "mounting": "UNVERIFIED",
+            "unit": "m"
+          }
+        },
+        "guard": {
+          "sensor_reason_codes": [
+            "OBSTACLE"
+          ],
+          "reason_codes": [
+            "OBSTACLE",
+            "COMMISSIONING_PENDING",
+            "STOP_LATCHED"
+          ],
+          "measurement_release_ready": false,
+          "channels": {
+            "left": {
+              "distance_m": 0.6577999999999999,
+              "state": "VALID",
+              "age_sec": 0.16423371799930253,
+              "source_state": "VALID",
+              "sampled_uptime_ms": 9686104,
+              "transport_delay_sec": 0.0006365379995237896,
+              "age_source": "ESP32 measurement + monotonic receive age + relative UART lag",
+              "mounting": "UNVERIFIED",
+              "unit": "m"
+            },
+            "center": {
+              "distance_m": 1.5272000000000001,
+              "state": "VALID",
+              "age_sec": 0.09323371799930254,
+              "source_state": "VALID",
+              "sampled_uptime_ms": 9686175,
+              "transport_delay_sec": 0.0006365379995237896,
+              "age_source": "ESP32 measurement + monotonic receive age + relative UART lag",
+              "mounting": "UNVERIFIED",
+              "unit": "m"
+            },
+            "right": {
+              "distance_m": 0.1142,
+              "state": "CAUTION",
+              "age_sec": 0.23023371799930253,
+              "source_state": "VALID",
+              "sampled_uptime_ms": 9686038,
+              "transport_delay_sec": 0.0006365379995237896,
+              "age_source": "ESP32 measurement + monotonic receive age + relative UART lag",
+              "mounting": "UNVERIFIED",
+              "unit": "m"
+            }
+          },
+          "blocked": true,
+          "latched": true,
+          "hazard": "HARDWARE_UNVERIFIED; right:CAUTION",
+          "reason": "HARDWARE_UNVERIFIED; right:CAUTION",
+          "releasable": false,
+          "critical_m": 0.05,
+          "early_stop_m": 0.2,
+          "release_m": 0.22,
+          "hardware_verified": false,
+          "measurement_age_verified": true,
+          "transport_delay_sec": 0.0006365379995237896,
+          "measurement_sequence": 62651,
+          "esp32_uptime_ms": 9686224,
+          "telemetry_diagnostics": {
+            "firmware_hello": null,
+            "hello_age_sec": null,
+            "hello_error": null,
+            "telemetry_samples": 91655,
+            "tel_age_sec": 0.0025163320005958667,
+            "last_sequence": 62652,
+            "last_uptime_ms": 9686274,
+            "uptime_decreases": 0,
+            "sequence_repeats": 0,
+            "sequence_discontinuous_pairs": 0,
+            "channels": {
+              "left": {
+                "samples": 91655,
+                "valid_samples": 83718,
+                "sentinel_minus_one": 7937,
+                "invalid_samples": 7937,
+                "last_mm": 657.8,
+                "min_valid_mm": 20.0,
+                "max_valid_mm": 3779.8
+              },
+              "center": {
+                "samples": 91655,
+                "valid_samples": 59588,
+                "sentinel_minus_one": 32067,
+                "invalid_samples": 32067,
+                "last_mm": 1527.2,
+                "min_valid_mm": 23.3,
+                "max_valid_mm": 2718.9
+              },
+              "right": {
+                "samples": 91655,
+                "valid_samples": 90550,
+                "sentinel_minus_one": 1105,
+                "invalid_samples": 1105,
+                "last_mm": 96.3,
+                "min_valid_mm": 20.7,
+                "max_valid_mm": 3905.7
+              }
+            },
+            "evidence": "THREE_VALUES_RECEIVED: not measurement-age/commissioning proof",
+            "raw_unit": "mm",
+            "measurement_age_verified": false,
+            "motion_permission_changed": false
+          },
+          "ultrasonic_role": "OPTIONAL_TELEMETRY",
+          "commissioning": {
+            "required": false,
+            "commissioned": false,
+            "motion_authorized": false,
+            "context": {
+              "host_boot_id": "bfb8a20d-340c-4e10-a9d4-6c1e3894083d",
+              "source_sha256": "2bbeadd6d24c8caf2ffe894aabe736de96f6527746d29fed7235c2f3ab1aa1af",
+              "epoch_nonce": "d37cb1bcc2334740abac7ed62dba2462",
+              "connection_epoch_nonce": "7e2ce04dfde1499eb340f367e7bb6f78",
+              "measurement_sequence": null,
+              "esp32_uptime_ms": null
+            },
+            "reason": "NOT_REQUIRED_FOR_OPTIONAL_TELEMETRY",
+            "arm_action_sent": false
+          },
+          "uart": {
+            "command_protocol": "R1",
+            "esp32_error_count": 1,
+            "last_error": "BAD_FRAME",
+            "last_error_sequence": 0,
+            "last_error_age_sec": 4582.516663919001,
+            "stop_retry_period_sec": 0.5,
+            "stop_confirmation_pending": false
+          },
+          "stop_transaction": {
+            "last_stop_sent_mono": 9336.690712204,
+            "last_stop_ack_mono": 9336.697159576,
+            "stationary_verified": true
+          },
+          "command_boundary": {
+            "require_arbiter": true,
+            "owner_fault": false
+          }
+        },
+        "guard_fresh": true,
+        "measurement_age_verified": true,
+        "blocker_details": {
+          "codes": [
+            "OBSTACLE"
+          ],
+          "details": [
+            {
+              "code": "OBSTACLE",
+              "reason": "right: CAUTION; nguồn đo VALID; tuổi 0.2656712609990188",
+              "channel": "right"
+            }
+          ],
+          "measurement_release_ready": false,
+          "hardware_commissioned": false,
+          "commissioning_state": "NOT_REQUIRED",
+          "runtime_hardware_enabled": false,
+          "gpio_verification": "NOT_SEPARATELY_REPORTED",
+          "restriction_scope": "MOTION",
+          "independent_operations": [
+            "WEB_MONITOR",
+            "MUX_SOURCE_SELECTION",
+            "SLAM_OBSERVATION"
+          ],
+          "grants_motion": false
+        }
+      },
+      "robot_safety": {
+        "status": {
+          "version": 1,
+          "ultrasonic_role": "OPTIONAL_TELEMETRY",
+          "context": {
+            "host_boot_id": "bfb8a20d-340c-4e10-a9d4-6c1e3894083d",
+            "source_sha256": "2bbeadd6d24c8caf2ffe894aabe736de96f6527746d29fed7235c2f3ab1aa1af",
+            "epoch_nonce": "d37cb1bcc2334740abac7ed62dba2462",
+            "connection_epoch_nonce": "7e2ce04dfde1499eb340f367e7bb6f78",
+            "measurement_sequence": null,
+            "esp32_uptime_ms": null
+          },
+          "motion_permitted": false,
+          "motion_blocker": "MANUAL_APPROVAL_OR_TRANSPORT_PENDING",
+          "manual_approval": {
+            "scope": "MANUAL_SUPERVISED",
+            "operation_mode": "MAPPING_MANUAL",
+            "authorized": false,
+            "allowed_sources": [],
+            "acceptance_stage": "FULL_ACCEPTANCE",
+            "command_profile": null,
+            "control_mode": null,
+            "operator_stationary_observed": false,
+            "local_session_id": null,
+            "web_session_id": null,
+            "physical_verification": "SIGNED_OPERATOR_REVIEW",
+            "odometry_trusted": null,
+            "limits": null,
+            "reason": "OPERATOR_REVOKE",
+            "arm_action_sent": false,
+            "expires_at_unix": null
+          },
+          "core_telemetry_fresh": true,
+          "uart": {
+            "command_protocol": "R1",
+            "stop_confirmation_pending": false
+          },
+          "stop_transaction": {
+            "last_stop_sent_mono": 9336.690712204,
+            "last_stop_ack_mono": 9336.697159576,
+            "stationary_verified": true,
+            "manual_start_ready": false,
+            "navigation_start_ready": false,
+            "motion_zero_pending": false,
+            "last_motion_stop": null
+          },
+          "odometry_validation": "UNKNOWN",
+          "command_boundary": {
+            "require_arbiter": true,
+            "owner_fault": false
+          }
+        },
+        "fresh": true
+      },
+      "topic_age_sec": {
+        "odom": 0.04019313400021929,
+        "scan": 0.048587138999209856,
+        "scan_filtered": 0.04848778799896536,
+        "imu": 0.012299269999857643,
+        "filtered_odom": 0.019816485999399447,
+        "map": 0.1113424759987538,
+        "encoder": 0.0351329529985378,
+        "amcl": null,
+        "safety": 0.03520871099863143
+      },
+      "safety_available": true,
+      "ros_error": null,
+      "backend_id": "a0ae80906d7f1356da693bbb",
+      "map_revision": 2242,
+      "map_load": {
+        "state": "IDLE"
+      },
+      "selected_map_matches_live": false,
+      "loaded_map_yaml": null,
+      "map_identity_verified": false,
+      "nav2_active": false,
+      "localization_readiness": {
+        "ready": false,
+        "reasons": [
+          "Cần chế độ định vị AMCL, không phải SLAM mapping",
+          "Bản đồ đang nạp chưa khớp lựa chọn",
+          "Map Server chưa active",
+          "AMCL chưa active"
+        ]
+      },
+      "localization_phase": "PREVIEW",
+      "control": {
+        "commands_enabled": true,
+        "command_epoch": 78,
+        "armed": false,
+        "arm_required": true,
+        "arm_reason": "OPERATOR_RELEASE",
+        "live_locked": false,
+        "sequence_count": 0,
+        "sequence_index": 0,
+        "sequence_paused": false,
+        "command_mux": {
+          "version": 1,
+          "phase": "STOPPED",
+          "active_source": null,
+          "requested_source": null,
+          "pending_lease_id": null,
+          "lease_id": null,
+          "armed": false,
+          "lease_age_remaining_sec": 0.0,
+          "reason": "Priority STOP",
+          "healthy": false,
+          "guard_age_sec": 0.04528594400107977,
+          "graph_errors": [],
+          "key_available": true,
+          "last_output": [
+            0.0,
+            0.0
+          ],
+          "output_age_sec": 334.6685771680004,
+          "invalid_messages": 0,
+          "generation": "258e0ffb3ed843859c2d2dfea7f22c7d",
+          "armed_at_unix": 1792554833.274274,
+          "issued_at": 1792555174.4279728,
+          "command_profile": null,
+          "control_mode": null,
+          "odometry_trusted": null,
+          "acceptance_stage": null,
+          "motion_authorized": false,
+          "command_limits": {
+            "linear_m_s": 0.0,
+            "reverse_m_s": 0.0,
+            "angular_rad_s": 0.0
+          },
+          "available": true,
+          "operator_key_configured": true
+        },
+        "source_selection_gate": {
+          "ready": false,
+          "transport_available": true,
+          "pin_valid": false,
+          "requires_arm": false,
+          "grants_motion": false,
+          "owner_connection_live": false,
+          "reasons": [
+            "Đăng nhập phiên PIN để chọn nguồn",
+            "Cần một kết nối của phiên PIN có heartbeat để giữ lease"
+          ]
+        },
+        "arm_gate": {
+          "ready": false,
+          "operation_mode": "MONITOR_ONLY",
+          "control_mode": "MONITOR_ONLY",
+          "odometry_validation": "UNKNOWN",
+          "reasons": [
+            "SOURCE_NOT_SELECTED: chưa có nguồn được cấp quyền; giữ STOP",
+            "Cần MUX/sole owner/key và lease SELECTED trước ARM",
+            "STOP ACK/stationary chưa có chứng cứ hợp lệ",
+            "Cần AMCL/TF/map và toàn bộ lifecycle Nav2 READY"
+          ],
+          "checks": [
+            {
+              "code": "SOURCE_AUTHORITY",
+              "state": "FAIL",
+              "reason": "SOURCE_NOT_SELECTED: chưa có nguồn được cấp quyền; giữ STOP"
+            },
+            {
+              "code": "COMMANDS_ENABLED",
+              "state": "PASS",
+              "reason": ""
+            },
+            {
+              "code": "MUX_OWNER",
+              "state": "FAIL",
+              "reason": "Cần MUX/sole owner/key và lease SELECTED trước ARM"
+            },
+            {
+              "code": "MODE_SOURCE",
+              "state": "PASS",
+              "reason": ""
+            },
+            {
+              "code": "UART_R1",
+              "state": "PASS",
+              "reason": ""
+            },
+            {
+              "code": "UART_STOP_PROOF",
+              "state": "FAIL",
+              "reason": "STOP ACK/stationary chưa có chứng cứ hợp lệ"
+            },
+            {
+              "code": "STRICT_BOUNDARY",
+              "state": "PASS",
+              "reason": ""
+            },
+            {
+              "code": "ESP32_SAFETY",
+              "state": "PASS",
+              "reason": ""
+            },
+            {
+              "code": "ROS_TELEMETRY",
+              "state": "PASS",
+              "reason": ""
+            },
+            {
+              "code": "NAV2_LOCALIZATION",
+              "state": "FAIL",
+              "reason": "Cần AMCL/TF/map và toàn bộ lifecycle Nav2 READY"
+            },
+            {
+              "code": "STOP_SERVER",
+              "state": "PASS",
+              "reason": ""
+            },
+            {
+              "code": "STOP_LATCH",
+              "state": "PASS",
+              "reason": ""
+            },
+            {
+              "code": "PHYSICAL_FAULT",
+              "state": "PASS",
+              "reason": ""
+            },
+            {
+              "code": "ZERO_TELEMETRY",
+              "state": "PASS",
+              "reason": ""
+            },
+            {
+              "code": "COMMAND_IDLE",
+              "state": "PASS",
+              "reason": ""
+            },
+            {
+              "code": "ARBITER_FAULT",
+              "state": "PASS",
+              "reason": ""
+            }
+          ],
+          "physical_stop_feedback": "NOT_AVAILABLE: operator must check physical cutoff",
+          "esp32_stop_semantics": "command watchdog; STOP at idle is expected, not an ARM latch"
+        },
+        "operation_mode": "MONITOR_ONLY",
+        "conditions": [
+          {
+            "code": "WEB_ACCESS",
+            "label": "Truy cập Web / phiên PIN",
+            "state": "PASS",
+            "pin_state": "PENDING",
+            "reason": "Giám sát: PASS; PIN chọn nguồn: PENDING",
+            "expires_in_sec": 0.0
+          },
+          {
+            "code": "SOURCE_SELECTION",
+            "label": "Chọn nguồn WEB / KEYBOARD",
+            "state": "PENDING",
+            "reasons": [
+              "Đăng nhập phiên PIN để chọn nguồn",
+              "Cần một kết nối của phiên PIN có heartbeat để giữ lease"
+            ],
+            "requires_arm": false
+          },
+          {
+            "code": "STOP_DEADMAN",
+            "label": "STOP ACK / watchdog / deadman",
+            "state": "START_PROOF_REQUIRED",
+            "details": [
+              {
+                "code": "UART_R1",
+                "state": "PASS",
+                "reason": ""
+              },
+              {
+                "code": "UART_STOP_PROOF",
+                "state": "FAIL",
+                "reason": "STOP ACK/stationary chưa có chứng cứ hợp lệ"
+              },
+              {
+                "code": "STOP_SERVER",
+                "state": "PASS",
+                "reason": ""
+              },
+              {
+                "code": "STOP_LATCH",
+                "state": "PASS",
+                "reason": ""
+              },
+              {
+                "code": "ZERO_TELEMETRY",
+                "state": "PASS",
+                "reason": ""
+              }
+            ],
+            "reason": "Đang ZERO; cần STOP/ACK mới trước lệnh mới, không phải lỗi phiên PIN/STOP."
+          },
+          {
+            "code": "HARDWARE_SAFETY",
+            "label": "Commissioning / cảm biến / safety",
+            "state": "PASS",
+            "details": [
+              {
+                "code": "STRICT_BOUNDARY",
+                "state": "PASS",
+                "reason": ""
+              },
+              {
+                "code": "ESP32_SAFETY",
+                "state": "PASS",
+                "reason": ""
+              },
+              {
+                "code": "ROS_TELEMETRY",
+                "state": "PASS",
+                "reason": ""
+              },
+              {
+                "code": "PHYSICAL_FAULT",
+                "state": "PASS",
+                "reason": ""
+              }
+            ]
+          },
+          {
+            "code": "ARM_MOTION",
+            "label": "Quyền ARM / chuyển động",
+            "state": "NOT_REQUIRED_IN_MONITOR",
+            "reasons": [
+              "SOURCE_NOT_SELECTED: chưa có nguồn được cấp quyền; giữ STOP",
+              "Cần MUX/sole owner/key và lease SELECTED trước ARM",
+              "STOP ACK/stationary chưa có chứng cứ hợp lệ",
+              "Cần AMCL/TF/map và toàn bộ lifecycle Nav2 READY"
+            ],
+            "armed": false
+          },
+          {
+            "code": "NAVIGATION_AUTO",
+            "label": "Nav2 tự động / AMCL",
+            "state": "NOT_REQUIRED_IN_MAPPING",
+            "reason": "Giữ đầy đủ gate cho Goal/Nav2; không áp dụng cho mapping manual"
+          }
+        ]
+      },
+      "navigation_message": "NAVIGATION NOT READY",
+      "command_state": "IDLE",
+      "auth": {
+        "enabled": true,
+        "configured": true
+      },
+      "health": {
+        "api": "OK",
+        "esp32": "OK",
+        "lidar": "OK",
+        "imu": "OK",
+        "odometry": "OK",
+        "ekf": "OK",
+        "map": "OK",
+        "amcl": "OFF",
+        "nav2": "OFF",
+        "safety": "WARN",
+        "pi": "OK",
+        "battery": "OK",
+        "wifi": "OK"
+      },
+      "pose_text": "POSE: X -0.059 · Y 0.100 · YAW 58.2°",
+      "rates_text": "ROS: ODOM 20.0 Hz · LiDAR 9.9 · Filtered 9.9 · IMU 19.9 · EKF 20.0 · MAP 0.5",
+      "system_text": "SYSTEM: Pi 59.5 °C · CPU 42.6% · RAM 23.7%",
+      "battery_text": "BATTERY: 10.44 V · 40.1% · -0.080 A · 0.83 W",
+      "map_state": "SELECTED",
+      "localization_display": "WAITING",
+      "navigation_display": "NOT READY",
+      "last_update_ms": 1792555174465,
+      "safety_text": "SAFETY: STOP"
+    },
+    "/api/v1/events?limit=1000": {
+      "events": [
+        {
+          "timestamp": 1792554466.68965,
+          "level": "WARN",
+          "source": "AUTH",
+          "message": "WEB_RELEASE {\"reason\": \"OPERATOR_RELEASE\", \"at_mono\": 8962.538922321, \"idle_age_sec\": 1.3240508480012068, \"ttl_remaining_sec\": 298.6759491519988, \"heartbeat_age_sec\": 0.41313865200027067, \"connection_id\": \"76f6f64286fed4bb514cd01ee7893a97\", \"source\": \"WEB\", \"from_phase\": \"WAIT_SELECT\", \"pin_valid\": true, \"armed\": false, \"lease_id\": null, \"mux_phase\": \"SWITCHING\", \"mux_reason\": \"Waiting for a new STOP ACK and stationary telemetry\", \"mux_generation\": \"681d138792b04c79acf3e0cb1823f2c5\", \"command_epoch\": 51, \"stop_sent_mono\": 8961.920288888, \"stop_ack_mono\": 8961.939650932}"
+        },
+        {
+          "timestamp": 1792554466.7054012,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 8962.554686001, \"event\": \"PHASE\", \"phase\": \"RELEASING\", \"connection_id\": \"76f6f64286fed4bb514cd01ee7893a97\", \"command_epoch\": 52, \"deadline_mono\": 8966.214871473, \"expires_mono\": 9261.214871473, \"context_matches\": true, \"stop_baseline\": 8961.939650932, \"stop_sent_mono\": 8961.920288888, \"stop_ack_mono\": 8961.939650932, \"ack_age_sec\": 0.6150350690004416, \"stop_pending\": false, \"mux_phase\": \"SWITCHING\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"681d138792b04c79acf3e0cb1823f2c5\", \"lease_id\": null, \"mux_reason\": \"Waiting for a new STOP ACK and stationary telemetry\", \"heartbeat_age_sec\": 8962.554686001, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554467.3181114,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 8963.167386483, \"event\": \"PHASE\", \"phase\": \"WAIT_REVOKE\", \"connection_id\": \"76f6f64286fed4bb514cd01ee7893a97\", \"command_epoch\": 52, \"deadline_mono\": 8966.214871473, \"expires_mono\": 9261.214871473, \"context_matches\": false, \"stop_baseline\": 8961.939650932, \"stop_sent_mono\": 8963.116723016, \"stop_ack_mono\": 8963.137182012, \"ack_age_sec\": 0.03020447100061574, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"a900670eba994e22adbb24db4279d919\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 8963.167386483, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554467.8760266,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_RELEASED {\"at_mono\": 8963.724891692, \"reason\": \"OPERATOR_RELEASE\", \"phase\": \"NONE\", \"connection_id\": \"76f6f64286fed4bb514cd01ee7893a97\", \"stop_ack_mono\": 8963.137182012}"
+        },
+        {
+          "timestamp": 1792554469.856731,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 8965.706011113, \"event\": \"PHASE\", \"phase\": \"WAIT_STOP\", \"connection_id\": \"a53a91f01f6beb2482b92630113dec1a\", \"command_epoch\": 52, \"deadline_mono\": 8970.688094157, \"expires_mono\": 9265.688094157, \"context_matches\": null, \"stop_baseline\": 8963.137182012, \"stop_sent_mono\": 8963.116723016, \"stop_ack_mono\": 8963.137182012, \"ack_age_sec\": 2.56882910099921, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"a900670eba994e22adbb24db4279d919\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.0709651599991048, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554471.0372229,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 8966.886450581, \"event\": \"PHASE\", \"phase\": \"WAIT_AUTH\", \"connection_id\": \"a53a91f01f6beb2482b92630113dec1a\", \"command_epoch\": 52, \"deadline_mono\": 8970.688094157, \"expires_mono\": 9265.688094157, \"context_matches\": true, \"stop_baseline\": 8963.137182012, \"stop_sent_mono\": 8966.836019672, \"stop_ack_mono\": 8966.857088322, \"ack_age_sec\": 0.029362258999753976, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"3b0384d63da742098f0aefe933508663\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.07388291999996, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554471.6041808,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 8967.453464587, \"event\": \"PHASE\", \"phase\": \"WAIT_SELECT\", \"connection_id\": \"a53a91f01f6beb2482b92630113dec1a\", \"command_epoch\": 52, \"deadline_mono\": 8970.688094157, \"expires_mono\": 9265.688094157, \"context_matches\": true, \"stop_baseline\": 8963.137182012, \"stop_sent_mono\": 8966.836019672, \"stop_ack_mono\": 8966.857088322, \"ack_age_sec\": 0.5963762650007993, \"stop_pending\": false, \"mux_phase\": \"SWITCHING\", \"active_source\": null, \"requested_source\": \"WEB\", \"mux_generation\": \"3b0384d63da742098f0aefe933508663\", \"lease_id\": null, \"mux_reason\": \"Waiting for a new STOP ACK and stationary telemetry\", \"heartbeat_age_sec\": 0.23014301500006695, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554472.724986,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_READY {\"at_mono\": 8968.573989632, \"source\": \"WEB\", \"connection_id\": \"a53a91f01f6beb2482b92630113dec1a\", \"profile\": \"WEB_MAPPING_010_V1\", \"expires_mono\": 9265.688094157, \"activity_mono\": 8965.688094157, \"stop_sent_mono\": 8967.967050864, \"stop_ack_mono\": 8967.978737621}"
+        },
+        {
+          "timestamp": 1792554472.775606,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 8968.624884513, \"event\": \"PHASE\", \"phase\": \"READY\", \"connection_id\": \"a53a91f01f6beb2482b92630113dec1a\", \"command_epoch\": 52, \"deadline_mono\": 8970.688094157, \"expires_mono\": 9265.688094157, \"context_matches\": true, \"stop_baseline\": 8963.137182012, \"stop_sent_mono\": 8967.967050864, \"stop_ack_mono\": 8967.978737621, \"ack_age_sec\": 0.6461468919987965, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"3b0384d63da742098f0aefe933508663\", \"lease_id\": \"4026a5920d734267aeb12d70bc4b4e0e\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.01669769599902793, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554474.9063916,
+          "level": "INFO",
+          "source": "SAFETY",
+          "message": "ARM accepted; no goal or velocity sent"
+        },
+        {
+          "timestamp": 1792554480.1019676,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 8975.951260722, \"event\": \"NORMAL_ZERO\", \"phase\": \"READY\", \"connection_id\": \"a53a91f01f6beb2482b92630113dec1a\", \"command_epoch\": 52, \"deadline_mono\": 8970.688094157, \"expires_mono\": 9265.688094157, \"context_matches\": true, \"stop_baseline\": 8963.137182012, \"stop_sent_mono\": 8967.967050864, \"stop_ack_mono\": 8967.978737621, \"ack_age_sec\": 7.9725231009997515, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"3b0384d63da742098f0aefe933508663\", \"lease_id\": \"4026a5920d734267aeb12d70bc4b4e0e\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.000716685000952566, \"armed\": true, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554481.7365127,
+          "level": "INFO",
+          "source": "SAFETY",
+          "message": "ARM accepted; no goal or velocity sent"
+        },
+        {
+          "timestamp": 1792554485.9452333,
+          "level": "WARN",
+          "source": "AUTH",
+          "message": "WEB_RELEASE {\"reason\": \"OPERATOR_RELEASE\", \"at_mono\": 8981.789081289, \"idle_age_sec\": 4.203214469000159, \"ttl_remaining_sec\": 283.8990128679998, \"heartbeat_age_sec\": 0.1352667739993194, \"connection_id\": \"a53a91f01f6beb2482b92630113dec1a\", \"source\": \"WEB\", \"from_phase\": \"READY\", \"pin_valid\": true, \"armed\": true, \"lease_id\": \"4026a5920d734267aeb12d70bc4b4e0e\", \"mux_phase\": \"SELECTED\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"mux_generation\": \"3b0384d63da742098f0aefe933508663\", \"command_epoch\": 52, \"stop_sent_mono\": 8976.467180564, \"stop_ack_mono\": 8976.478972861}"
+        },
+        {
+          "timestamp": 1792554485.945241,
+          "level": "WARN",
+          "source": "SAFETY",
+          "message": "DISARM: OPERATOR_RELEASE"
+        },
+        {
+          "timestamp": 1792554485.9669616,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 8981.816253312, \"event\": \"PHASE\", \"phase\": \"RELEASING\", \"connection_id\": \"a53a91f01f6beb2482b92630113dec1a\", \"command_epoch\": 54, \"deadline_mono\": 8970.688094157, \"expires_mono\": 9265.688094157, \"context_matches\": true, \"stop_baseline\": 8976.478972861, \"stop_sent_mono\": 8976.467180564, \"stop_ack_mono\": 8976.478972861, \"ack_age_sec\": 5.33728045099997, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": null, \"mux_generation\": \"3b0384d63da742098f0aefe933508663\", \"lease_id\": \"4026a5920d734267aeb12d70bc4b4e0e\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 8981.816253312, \"armed\": true, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554486.070732,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 8981.919999794, \"event\": \"PHASE\", \"phase\": \"WAIT_REVOKE\", \"connection_id\": \"a53a91f01f6beb2482b92630113dec1a\", \"command_epoch\": 54, \"deadline_mono\": 8970.688094157, \"expires_mono\": 9265.688094157, \"context_matches\": true, \"stop_baseline\": 8976.478972861, \"stop_sent_mono\": 8981.799427294, \"stop_ack_mono\": 8981.816708781, \"ack_age_sec\": 0.10329101299976173, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"928cc60e5d3b46d3adc4216b60355445\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 8981.919999794, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554486.6356664,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_RELEASED {\"at_mono\": 8982.484561169, \"reason\": \"OPERATOR_RELEASE\", \"phase\": \"NONE\", \"connection_id\": \"a53a91f01f6beb2482b92630113dec1a\", \"stop_ack_mono\": 8981.878738068}"
+        },
+        {
+          "timestamp": 1792554488.7250621,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 8984.574351105, \"event\": \"PHASE\", \"phase\": \"WAIT_STOP\", \"connection_id\": \"080b24ed96e2028124d8ee6543950641\", \"command_epoch\": 54, \"deadline_mono\": 8989.552756007, \"expires_mono\": 9284.552756007, \"context_matches\": null, \"stop_baseline\": 8981.878738068, \"stop_sent_mono\": 8984.554227042, \"stop_ack_mono\": 8981.878738068, \"ack_age_sec\": 2.69561303699993, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"928cc60e5d3b46d3adc4216b60355445\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.021079279000332463, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554489.8560767,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 8985.705355919, \"event\": \"PHASE\", \"phase\": \"WAIT_AUTH\", \"connection_id\": \"080b24ed96e2028124d8ee6543950641\", \"command_epoch\": 54, \"deadline_mono\": 8989.552756007, \"expires_mono\": 9284.552756007, \"context_matches\": true, \"stop_baseline\": 8981.878738068, \"stop_sent_mono\": 8985.655393082, \"stop_ack_mono\": 8985.078777405, \"ack_age_sec\": 0.6265785140003572, \"stop_pending\": true, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"66040ed74acf411b8c4902d306fe30c5\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.12581377100104874, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554490.4764621,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 8986.32573884, \"event\": \"PHASE\", \"phase\": \"WAIT_SELECT\", \"connection_id\": \"080b24ed96e2028124d8ee6543950641\", \"command_epoch\": 54, \"deadline_mono\": 8989.552756007, \"expires_mono\": 9284.552756007, \"context_matches\": true, \"stop_baseline\": 8981.878738068, \"stop_sent_mono\": 8985.655393082, \"stop_ack_mono\": 8985.676571193, \"ack_age_sec\": 0.6491676469995582, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": \"WEB\", \"mux_generation\": \"66040ed74acf411b8c4902d306fe30c5\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.12666316200011352, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554491.6576889,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_READY {\"at_mono\": 8987.506719202, \"source\": \"WEB\", \"connection_id\": \"080b24ed96e2028124d8ee6543950641\", \"profile\": \"WEB_MAPPING_010_V1\", \"expires_mono\": 9284.552756007, \"activity_mono\": 8984.552756007, \"stop_sent_mono\": 8986.866899067, \"stop_ack_mono\": 8986.87896303}"
+        },
+        {
+          "timestamp": 1792554491.709943,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 8987.5592007, \"event\": \"PHASE\", \"phase\": \"READY\", \"connection_id\": \"080b24ed96e2028124d8ee6543950641\", \"command_epoch\": 54, \"deadline_mono\": 8989.552756007, \"expires_mono\": 9284.552756007, \"context_matches\": true, \"stop_baseline\": 8981.878738068, \"stop_sent_mono\": 8986.866899067, \"stop_ack_mono\": 8986.87896303, \"ack_age_sec\": 0.6802376699997694, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"66040ed74acf411b8c4902d306fe30c5\", \"lease_id\": \"19ce51df19fb4c7886a9363d75d790e6\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.15005933399879723, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554492.0793436,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 8987.928630503, \"event\": \"NORMAL_ZERO\", \"phase\": \"READY\", \"connection_id\": \"080b24ed96e2028124d8ee6543950641\", \"command_epoch\": 54, \"deadline_mono\": 8989.552756007, \"expires_mono\": 9284.552756007, \"context_matches\": true, \"stop_baseline\": 8981.878738068, \"stop_sent_mono\": 8986.866899067, \"stop_ack_mono\": 8986.87896303, \"ack_age_sec\": 1.049667473000227, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"66040ed74acf411b8c4902d306fe30c5\", \"lease_id\": \"19ce51df19fb4c7886a9363d75d790e6\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.19514039900059288, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554492.4245405,
+          "level": "WARN",
+          "source": "AUTH",
+          "message": "WEB_RELEASE {\"reason\": \"WEB_CONNECTION_LOST\", \"at_mono\": 8988.273822879, \"idle_age_sec\": 3.7210668719999376, \"ttl_remaining_sec\": 296.27893312800006, \"heartbeat_age_sec\": 0.5403327750009339, \"connection_id\": \"080b24ed96e2028124d8ee6543950641\", \"source\": \"WEB\", \"from_phase\": \"READY\", \"pin_valid\": true, \"armed\": false, \"lease_id\": \"19ce51df19fb4c7886a9363d75d790e6\", \"mux_phase\": \"SELECTED\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"mux_generation\": \"66040ed74acf411b8c4902d306fe30c5\", \"command_epoch\": 54, \"stop_sent_mono\": 8988.244798859, \"stop_ack_mono\": 8988.257124982}"
+        },
+        {
+          "timestamp": 1792554492.425095,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 8988.274387198, \"event\": \"PHASE\", \"phase\": \"RELEASING\", \"connection_id\": \"080b24ed96e2028124d8ee6543950641\", \"command_epoch\": 55, \"deadline_mono\": 8989.552756007, \"expires_mono\": 9284.552756007, \"context_matches\": true, \"stop_baseline\": 8988.257124982, \"stop_sent_mono\": 8988.244798859, \"stop_ack_mono\": 8988.257124982, \"ack_age_sec\": 0.017262216000744957, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": null, \"mux_generation\": \"66040ed74acf411b8c4902d306fe30c5\", \"lease_id\": \"19ce51df19fb4c7886a9363d75d790e6\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 8988.274387198, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554493.6025448,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 8989.451820725, \"event\": \"PHASE\", \"phase\": \"WAIT_REVOKE\", \"connection_id\": \"080b24ed96e2028124d8ee6543950641\", \"command_epoch\": 55, \"deadline_mono\": 8989.552756007, \"expires_mono\": 9284.552756007, \"context_matches\": true, \"stop_baseline\": 8988.257124982, \"stop_sent_mono\": 8988.816814221, \"stop_ack_mono\": 8988.838697909, \"ack_age_sec\": 0.6131228160011233, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"7e750613f04c4af48bb29a8f404990af\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 8989.451820725, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554494.1605227,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_RELEASED {\"at_mono\": 8990.00944857, \"reason\": \"WEB_CONNECTION_LOST\", \"phase\": \"NONE\", \"connection_id\": \"080b24ed96e2028124d8ee6543950641\", \"stop_ack_mono\": 8989.416666475}"
+        },
+        {
+          "timestamp": 1792554495.785147,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 8991.634440353, \"event\": \"PHASE\", \"phase\": \"WAIT_STOP\", \"connection_id\": \"c93c4946248df159d4b3bce498624761\", \"command_epoch\": 55, \"deadline_mono\": 8996.62745059, \"expires_mono\": 9291.62745059, \"context_matches\": null, \"stop_baseline\": 8989.416666475, \"stop_sent_mono\": 8989.401844287, \"stop_ack_mono\": 8989.416666475, \"ack_age_sec\": 2.217773878001026, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"7e750613f04c4af48bb29a8f404990af\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.10812515500037989, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554496.4374812,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 8992.286756176, \"event\": \"PHASE\", \"phase\": \"WAIT_AUTH\", \"connection_id\": \"c93c4946248df159d4b3bce498624761\", \"command_epoch\": 55, \"deadline_mono\": 8996.62745059, \"expires_mono\": 9291.62745059, \"context_matches\": true, \"stop_baseline\": 8989.416666475, \"stop_sent_mono\": 8992.234534937, \"stop_ack_mono\": 8992.257330327, \"ack_age_sec\": 0.029425848999380833, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"f6c032df243a40b387b80431d2edaa9a\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.0533229519987799, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554496.9987962,
+          "level": "WARN",
+          "source": "AUTH",
+          "message": "WEB_RELEASE {\"reason\": \"WEB_CONNECTION_LOST\", \"at_mono\": 8992.848082441, \"idle_age_sec\": 1.22063185099978, \"ttl_remaining_sec\": 298.7793681490002, \"heartbeat_age_sec\": 0.5120138769998448, \"connection_id\": \"c93c4946248df159d4b3bce498624761\", \"source\": \"WEB\", \"from_phase\": \"WAIT_SELECT\", \"pin_valid\": true, \"armed\": false, \"lease_id\": null, \"mux_phase\": \"SWITCHING\", \"mux_reason\": \"Waiting for a new STOP ACK and stationary telemetry\", \"mux_generation\": \"f6c032df243a40b387b80431d2edaa9a\", \"command_epoch\": 55, \"stop_sent_mono\": 8992.234534937, \"stop_ack_mono\": 8992.257330327}"
+        },
+        {
+          "timestamp": 1792554497.0024788,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 8992.851764623, \"event\": \"PHASE\", \"phase\": \"RELEASING\", \"connection_id\": \"c93c4946248df159d4b3bce498624761\", \"command_epoch\": 56, \"deadline_mono\": 8996.62745059, \"expires_mono\": 9291.62745059, \"context_matches\": true, \"stop_baseline\": 8992.257330327, \"stop_sent_mono\": 8992.234534937, \"stop_ack_mono\": 8992.257330327, \"ack_age_sec\": 0.5944342959992355, \"stop_pending\": false, \"mux_phase\": \"SWITCHING\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"f6c032df243a40b387b80431d2edaa9a\", \"lease_id\": null, \"mux_reason\": \"Waiting for a new STOP ACK and stationary telemetry\", \"heartbeat_age_sec\": 8992.851764623, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554498.1777186,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 8994.02698317, \"event\": \"PHASE\", \"phase\": \"WAIT_REVOKE\", \"connection_id\": \"c93c4946248df159d4b3bce498624761\", \"command_epoch\": 56, \"deadline_mono\": 8996.62745059, \"expires_mono\": 9291.62745059, \"context_matches\": true, \"stop_baseline\": 8992.257330327, \"stop_sent_mono\": 8993.366926832, \"stop_ack_mono\": 8993.379104035, \"ack_age_sec\": 0.6478791350000392, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"4482cdc0212c46f7b91df9ece7e77080\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 8994.02698317, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554498.6971393,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_RELEASED {\"at_mono\": 8994.54604232, \"reason\": \"WEB_CONNECTION_LOST\", \"phase\": \"NONE\", \"connection_id\": \"c93c4946248df159d4b3bce498624761\", \"stop_ack_mono\": 8993.996692952}"
+        },
+        {
+          "timestamp": 1792554517.7000864,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9013.549370991, \"event\": \"PHASE\", \"phase\": \"WAIT_STOP\", \"connection_id\": \"0b940035b25654555224d17ac713fc3d\", \"command_epoch\": 56, \"deadline_mono\": 9018.544006625, \"expires_mono\": 9313.544006625, \"context_matches\": null, \"stop_baseline\": 8993.996692952, \"stop_sent_mono\": 8993.980105362, \"stop_ack_mono\": 8993.996692952, \"ack_age_sec\": 19.552678039000966, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"4482cdc0212c46f7b91df9ece7e77080\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.013136246001522522, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554518.2031717,
+          "level": "WARN",
+          "source": "AUTH",
+          "message": "WEB_RELEASE {\"reason\": \"OPERATOR_RELEASE\", \"at_mono\": 9014.052445505, \"idle_age_sec\": 0.5084388800005399, \"ttl_remaining_sec\": 299.49156111999946, \"heartbeat_age_sec\": 0.3085991429998103, \"connection_id\": \"0b940035b25654555224d17ac713fc3d\", \"source\": \"WEB\", \"from_phase\": \"WAIT_STOP\", \"pin_valid\": true, \"armed\": false, \"lease_id\": null, \"mux_phase\": \"STOPPED\", \"mux_reason\": \"Priority STOP\", \"mux_generation\": \"47eeb2391bd942dfa2450c78631de383\", \"command_epoch\": 56, \"stop_sent_mono\": 9013.545500699, \"stop_ack_mono\": 9013.557195185}"
+        },
+        {
+          "timestamp": 1792554518.2110322,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9014.060316698, \"event\": \"PHASE\", \"phase\": \"RELEASING\", \"connection_id\": \"0b940035b25654555224d17ac713fc3d\", \"command_epoch\": 57, \"deadline_mono\": 9018.544006625, \"expires_mono\": 9313.544006625, \"context_matches\": null, \"stop_baseline\": 9013.557195185, \"stop_sent_mono\": 9013.545500699, \"stop_ack_mono\": 9013.557195185, \"ack_age_sec\": 0.5031215130002238, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"47eeb2391bd942dfa2450c78631de383\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 9014.060316698, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554519.3432195,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9015.192506129, \"event\": \"PHASE\", \"phase\": \"WAIT_REVOKE\", \"connection_id\": \"0b940035b25654555224d17ac713fc3d\", \"command_epoch\": 57, \"deadline_mono\": 9018.544006625, \"expires_mono\": 9313.544006625, \"context_matches\": null, \"stop_baseline\": 9013.557195185, \"stop_sent_mono\": 9015.1418, \"stop_ack_mono\": 9015.157174007, \"ack_age_sec\": 0.035332122000909294, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"8210644adf824b03b7fca217a4c72666\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 9015.192506129, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554519.85565,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_RELEASED {\"at_mono\": 9015.704506605, \"reason\": \"OPERATOR_RELEASE\", \"phase\": \"NONE\", \"connection_id\": \"0b940035b25654555224d17ac713fc3d\", \"stop_ack_mono\": 9015.157174007}"
+        },
+        {
+          "timestamp": 1792554523.9695795,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9019.818839958, \"event\": \"PHASE\", \"phase\": \"WAIT_STOP\", \"connection_id\": \"9644750d7b70e098f20e8b159d2e1f79\", \"command_epoch\": 57, \"deadline_mono\": 9024.787619062, \"expires_mono\": 9319.787619062, \"context_matches\": null, \"stop_baseline\": 9015.157174007, \"stop_sent_mono\": 9015.1418, \"stop_ack_mono\": 9015.157174007, \"ack_age_sec\": 4.661665951000032, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"8210644adf824b03b7fca217a4c72666\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.04939050299981318, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554524.074742,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9019.924016421, \"event\": \"PHASE\", \"phase\": \"WAIT_AUTH\", \"connection_id\": \"9644750d7b70e098f20e8b159d2e1f79\", \"command_epoch\": 57, \"deadline_mono\": 9024.787619062, \"expires_mono\": 9319.787619062, \"context_matches\": true, \"stop_baseline\": 9015.157174007, \"stop_sent_mono\": 9019.789217559, \"stop_ack_mono\": 9019.796784762, \"ack_age_sec\": 0.1272316590002447, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"cebb650139124b25b319cb50f82c5dea\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.05456924800091656, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554524.6471965,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9020.496477949, \"event\": \"PHASE\", \"phase\": \"WAIT_SELECT\", \"connection_id\": \"9644750d7b70e098f20e8b159d2e1f79\", \"command_epoch\": 57, \"deadline_mono\": 9024.787619062, \"expires_mono\": 9319.787619062, \"context_matches\": true, \"stop_baseline\": 9015.157174007, \"stop_sent_mono\": 9019.87310249, \"stop_ack_mono\": 9019.896730927, \"ack_age_sec\": 0.5997470220008836, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": \"WEB\", \"mux_generation\": \"cebb650139124b25b319cb50f82c5dea\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.01008765900041908, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554525.8767111,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_READY {\"at_mono\": 9021.725727707, \"source\": \"WEB\", \"connection_id\": \"9644750d7b70e098f20e8b159d2e1f79\", \"profile\": \"WEB_MAPPING_010_V1\", \"expires_mono\": 9319.787619062, \"activity_mono\": 9019.787619062, \"stop_sent_mono\": 9021.06706294, \"stop_ack_mono\": 9021.078860372}"
+        },
+        {
+          "timestamp": 1792554525.9273045,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9021.776580771, \"event\": \"PHASE\", \"phase\": \"READY\", \"connection_id\": \"9644750d7b70e098f20e8b159d2e1f79\", \"command_epoch\": 57, \"deadline_mono\": 9024.787619062, \"expires_mono\": 9319.787619062, \"context_matches\": true, \"stop_baseline\": 9015.157174007, \"stop_sent_mono\": 9021.06706294, \"stop_ack_mono\": 9021.078860372, \"ack_age_sec\": 0.6977203990009002, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"cebb650139124b25b319cb50f82c5dea\", \"lease_id\": \"fc23abfd32204912921834912a81e180\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.16446093800004746, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554527.4063733,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9023.255664278, \"event\": \"NORMAL_ZERO\", \"phase\": \"READY\", \"connection_id\": \"9644750d7b70e098f20e8b159d2e1f79\", \"command_epoch\": 57, \"deadline_mono\": 9024.787619062, \"expires_mono\": 9319.787619062, \"context_matches\": true, \"stop_baseline\": 9015.157174007, \"stop_sent_mono\": 9021.06706294, \"stop_ack_mono\": 9021.078860372, \"ack_age_sec\": 2.176803906000714, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"cebb650139124b25b319cb50f82c5dea\", \"lease_id\": \"fc23abfd32204912921834912a81e180\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.08499610299986671, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554527.4226215,
+          "level": "WARN",
+          "source": "AUTH",
+          "message": "WEB_RELEASE {\"reason\": \"WEB_CONNECTION_LOST\", \"at_mono\": 9023.271908769, \"idle_age_sec\": 3.484289706999334, \"ttl_remaining_sec\": 296.51571029300067, \"heartbeat_age_sec\": 0.10124059400004626, \"connection_id\": \"9644750d7b70e098f20e8b159d2e1f79\", \"source\": \"WEB\", \"from_phase\": \"READY\", \"pin_valid\": true, \"armed\": false, \"lease_id\": \"fc23abfd32204912921834912a81e180\", \"mux_phase\": \"SELECTED\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"mux_generation\": \"cebb650139124b25b319cb50f82c5dea\", \"command_epoch\": 57, \"stop_sent_mono\": 9021.06706294, \"stop_ack_mono\": 9021.078860372}"
+        },
+        {
+          "timestamp": 1792554527.4229767,
+          "level": "WARN",
+          "source": "SAFETY",
+          "message": "Emergency STOP requested"
+        },
+        {
+          "timestamp": 1792554527.4239807,
+          "level": "WARN",
+          "source": "SAFETY",
+          "message": "Emergency STOP acknowledged"
+        },
+        {
+          "timestamp": 1792554527.457241,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9023.306523069, \"event\": \"PHASE\", \"phase\": \"RELEASING\", \"connection_id\": \"9644750d7b70e098f20e8b159d2e1f79\", \"command_epoch\": 59, \"deadline_mono\": 9024.787619062, \"expires_mono\": 9319.787619062, \"context_matches\": true, \"stop_baseline\": 9021.078860372, \"stop_sent_mono\": 9021.06706294, \"stop_ack_mono\": 9021.078860372, \"ack_age_sec\": 2.227662697001506, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"4dbfea4ed798408a9b4c3491879034ec\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 9023.306523069, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554528.0740836,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9023.923358534, \"event\": \"PHASE\", \"phase\": \"WAIT_REVOKE\", \"connection_id\": \"9644750d7b70e098f20e8b159d2e1f79\", \"command_epoch\": 59, \"deadline_mono\": 9024.787619062, \"expires_mono\": 9319.787619062, \"context_matches\": true, \"stop_baseline\": 9021.078860372, \"stop_sent_mono\": 9023.819531593, \"stop_ack_mono\": 9023.83724314, \"ack_age_sec\": 0.08611539400044421, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"4dbfea4ed798408a9b4c3491879034ec\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 9023.923358534, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554528.5864327,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_RELEASED {\"at_mono\": 9024.435338828, \"reason\": \"WEB_CONNECTION_LOST\", \"phase\": \"NONE\", \"connection_id\": \"9644750d7b70e098f20e8b159d2e1f79\", \"stop_ack_mono\": 9023.896720074}"
+        },
+        {
+          "timestamp": 1792554529.238716,
+          "level": "WARN",
+          "source": "SAFETY",
+          "message": "Emergency STOP requested"
+        },
+        {
+          "timestamp": 1792554529.2393801,
+          "level": "WARN",
+          "source": "SAFETY",
+          "message": "Emergency STOP acknowledged"
+        },
+        {
+          "timestamp": 1792554531.638555,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9027.487843689, \"event\": \"PHASE\", \"phase\": \"WAIT_STOP\", \"connection_id\": \"e74c46fb51eec96e6d6554e0dd910fb4\", \"command_epoch\": 60, \"deadline_mono\": 9032.477655326, \"expires_mono\": 9327.477655326, \"context_matches\": null, \"stop_baseline\": 9025.637154249, \"stop_sent_mono\": 9025.618598516, \"stop_ack_mono\": 9025.637154249, \"ack_age_sec\": 1.850689439999769, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"b21efa83395945a988c36e87a72c7760\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.04380682299961336, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554532.2559352,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9028.105216554, \"event\": \"PHASE\", \"phase\": \"WAIT_AUTH\", \"connection_id\": \"e74c46fb51eec96e6d6554e0dd910fb4\", \"command_epoch\": 60, \"deadline_mono\": 9032.477655326, \"expires_mono\": 9327.477655326, \"context_matches\": true, \"stop_baseline\": 9025.637154249, \"stop_sent_mono\": 9028.05577044, \"stop_ack_mono\": 9028.036957212, \"ack_age_sec\": 0.06825934200060146, \"stop_pending\": true, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"9a03c00ad83e47cf94b51052ea229121\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.22355207200052973, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554532.8707457,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9028.719989998, \"event\": \"PHASE\", \"phase\": \"WAIT_SELECT\", \"connection_id\": \"e74c46fb51eec96e6d6554e0dd910fb4\", \"command_epoch\": 60, \"deadline_mono\": 9032.477655326, \"expires_mono\": 9327.477655326, \"context_matches\": true, \"stop_baseline\": 9025.637154249, \"stop_sent_mono\": 9028.05577044, \"stop_ack_mono\": 9028.076643785, \"ack_age_sec\": 0.6433462130007683, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": \"WEB\", \"mux_generation\": \"9a03c00ad83e47cf94b51052ea229121\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.0314646429997083, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554534.0524297,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_READY {\"at_mono\": 9029.90147025, \"source\": \"WEB\", \"connection_id\": \"e74c46fb51eec96e6d6554e0dd910fb4\", \"profile\": \"WEB_MAPPING_010_V1\", \"expires_mono\": 9327.477655326, \"activity_mono\": 9027.477655326, \"stop_sent_mono\": 9029.267624943, \"stop_ack_mono\": 9029.278762821}"
+        },
+        {
+          "timestamp": 1792554534.1030264,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9029.952308057, \"event\": \"PHASE\", \"phase\": \"READY\", \"connection_id\": \"e74c46fb51eec96e6d6554e0dd910fb4\", \"command_epoch\": 60, \"deadline_mono\": 9032.477655326, \"expires_mono\": 9327.477655326, \"context_matches\": true, \"stop_baseline\": 9025.637154249, \"stop_sent_mono\": 9029.267624943, \"stop_ack_mono\": 9029.278762821, \"ack_age_sec\": 0.6735452359989722, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"9a03c00ad83e47cf94b51052ea229121\", \"lease_id\": \"b012940ac3ba4fa38168f9be512741be\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.044052303999706055, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554535.3666637,
+          "level": "INFO",
+          "source": "SAFETY",
+          "message": "ARM accepted; no goal or velocity sent"
+        },
+        {
+          "timestamp": 1792554540.4239194,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9036.273211595, \"event\": \"NORMAL_ZERO\", \"phase\": \"READY\", \"connection_id\": \"e74c46fb51eec96e6d6554e0dd910fb4\", \"command_epoch\": 60, \"deadline_mono\": 9032.477655326, \"expires_mono\": 9327.477655326, \"context_matches\": true, \"stop_baseline\": 9025.637154249, \"stop_sent_mono\": 9029.267624943, \"stop_ack_mono\": 9029.278762821, \"ack_age_sec\": 6.994448773999466, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"9a03c00ad83e47cf94b51052ea229121\", \"lease_id\": \"b012940ac3ba4fa38168f9be512741be\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.1381078800004616, \"armed\": true, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554541.8665693,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9037.715848147, \"event\": \"NORMAL_ZERO\", \"phase\": \"READY\", \"connection_id\": \"e74c46fb51eec96e6d6554e0dd910fb4\", \"command_epoch\": 60, \"deadline_mono\": 9032.477655326, \"expires_mono\": 9327.477655326, \"context_matches\": true, \"stop_baseline\": 9025.637154249, \"stop_sent_mono\": 9036.818634303, \"stop_ack_mono\": 9036.83725582, \"ack_age_sec\": 0.8785923269988416, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"9a03c00ad83e47cf94b51052ea229121\", \"lease_id\": \"b012940ac3ba4fa38168f9be512741be\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.14902571799939324, \"armed\": true, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554541.8728,
+          "level": "WARN",
+          "source": "AUTH",
+          "message": "WEB_RELEASE {\"reason\": \"OPERATOR_RELEASE\", \"at_mono\": 9037.716267082, \"idle_age_sec\": 6.500250154000241, \"ttl_remaining_sec\": 289.76138824400005, \"heartbeat_age_sec\": 0.1494446529995912, \"connection_id\": \"e74c46fb51eec96e6d6554e0dd910fb4\", \"source\": \"WEB\", \"from_phase\": \"READY\", \"pin_valid\": true, \"armed\": true, \"lease_id\": \"b012940ac3ba4fa38168f9be512741be\", \"mux_phase\": \"SELECTED\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"mux_generation\": \"9a03c00ad83e47cf94b51052ea229121\", \"command_epoch\": 60, \"stop_sent_mono\": 9036.818634303, \"stop_ack_mono\": 9036.83725582}"
+        },
+        {
+          "timestamp": 1792554541.8728082,
+          "level": "WARN",
+          "source": "SAFETY",
+          "message": "DISARM: OPERATOR_RELEASE"
+        },
+        {
+          "timestamp": 1792554541.8900983,
+          "level": "WARN",
+          "source": "SAFETY",
+          "message": "Emergency STOP requested"
+        },
+        {
+          "timestamp": 1792554541.8932276,
+          "level": "WARN",
+          "source": "SAFETY",
+          "message": "Emergency STOP acknowledged"
+        },
+        {
+          "timestamp": 1792554541.9082313,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9037.757498134, \"event\": \"PHASE\", \"phase\": \"RELEASING\", \"connection_id\": \"e74c46fb51eec96e6d6554e0dd910fb4\", \"command_epoch\": 63, \"deadline_mono\": 9032.477655326, \"expires_mono\": 9327.477655326, \"context_matches\": true, \"stop_baseline\": 9036.83725582, \"stop_sent_mono\": 9036.818634303, \"stop_ack_mono\": 9036.83725582, \"ack_age_sec\": 0.9202423139995517, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"90af0c97a940447992726d0b553063e3\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 9037.757498134, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554543.0390134,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9038.888277688, \"event\": \"PHASE\", \"phase\": \"WAIT_REVOKE\", \"connection_id\": \"e74c46fb51eec96e6d6554e0dd910fb4\", \"command_epoch\": 63, \"deadline_mono\": 9032.477655326, \"expires_mono\": 9327.477655326, \"context_matches\": false, \"stop_baseline\": 9036.83725582, \"stop_sent_mono\": 9038.836577567, \"stop_ack_mono\": 9038.857098412, \"ack_age_sec\": 0.031179276000329992, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"3d12502dc0804821a19ea836712c2c6f\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 9038.888277688, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554543.5522258,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_RELEASED {\"at_mono\": 9039.40116937, \"reason\": \"OPERATOR_RELEASE\", \"phase\": \"NONE\", \"connection_id\": \"e74c46fb51eec96e6d6554e0dd910fb4\", \"stop_ack_mono\": 9038.857098412}"
+        },
+        {
+          "timestamp": 1792554572.997961,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9068.847227882, \"event\": \"PHASE\", \"phase\": \"WAIT_STOP\", \"connection_id\": \"f6e5b6c4a297e86a62f7cd05f63feeed\", \"command_epoch\": 63, \"deadline_mono\": 9073.814290811, \"expires_mono\": 9368.814290811, \"context_matches\": null, \"stop_baseline\": 9038.857098412, \"stop_sent_mono\": 9038.836577567, \"stop_ack_mono\": 9038.857098412, \"ack_age_sec\": 29.990129470001193, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"4acfceede70b4e55983199a8a933b149\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.11519462100113742, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554574.132902,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9069.982182965, \"event\": \"PHASE\", \"phase\": \"WAIT_AUTH\", \"connection_id\": \"f6e5b6c4a297e86a62f7cd05f63feeed\", \"command_epoch\": 63, \"deadline_mono\": 9073.814290811, \"expires_mono\": 9368.814290811, \"context_matches\": true, \"stop_baseline\": 9038.857098412, \"stop_sent_mono\": 9069.930465036, \"stop_ack_mono\": 9069.937386991, \"ack_age_sec\": 0.04479597400131752, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"4acfceede70b4e55983199a8a933b149\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.21291015000133484, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554574.3245661,
+          "level": "WARN",
+          "source": "AUTH",
+          "message": "WEB_RELEASE {\"reason\": \"OPERATOR_RELEASE\", \"at_mono\": 9070.173856206, \"idle_age_sec\": 1.3595653949996631, \"ttl_remaining_sec\": 298.64043460500034, \"heartbeat_age_sec\": 0.40458339100041485, \"connection_id\": \"f6e5b6c4a297e86a62f7cd05f63feeed\", \"source\": \"WEB\", \"from_phase\": \"WAIT_AUTH\", \"pin_valid\": true, \"armed\": false, \"lease_id\": null, \"mux_phase\": \"STOPPED\", \"mux_reason\": \"Priority STOP\", \"mux_generation\": \"4acfceede70b4e55983199a8a933b149\", \"command_epoch\": 63, \"stop_sent_mono\": 9069.930465036, \"stop_ack_mono\": 9069.937386991}"
+        },
+        {
+          "timestamp": 1792554574.335975,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9070.185260098, \"event\": \"PHASE\", \"phase\": \"RELEASING\", \"connection_id\": \"f6e5b6c4a297e86a62f7cd05f63feeed\", \"command_epoch\": 64, \"deadline_mono\": 9073.814290811, \"expires_mono\": 9368.814290811, \"context_matches\": true, \"stop_baseline\": 9069.937386991, \"stop_sent_mono\": 9069.930465036, \"stop_ack_mono\": 9069.937386991, \"ack_age_sec\": 0.24787310700048693, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"13b782b6c65a444db1c17df988003e47\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.41598728300050425, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554574.9466283,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9070.795912947, \"event\": \"PHASE\", \"phase\": \"WAIT_REVOKE\", \"connection_id\": \"f6e5b6c4a297e86a62f7cd05f63feeed\", \"command_epoch\": 64, \"deadline_mono\": 9073.814290811, \"expires_mono\": 9368.814290811, \"context_matches\": false, \"stop_baseline\": 9069.937386991, \"stop_sent_mono\": 9070.745756872, \"stop_ack_mono\": 9070.757201781, \"ack_age_sec\": 0.03871116600021196, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"13b782b6c65a444db1c17df988003e47\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 9070.795912947, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554575.510226,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_RELEASED {\"at_mono\": 9071.359038276, \"reason\": \"OPERATOR_RELEASE\", \"phase\": \"NONE\", \"connection_id\": \"f6e5b6c4a297e86a62f7cd05f63feeed\", \"stop_ack_mono\": 9070.757201781}"
+        },
+        {
+          "timestamp": 1792554577.6905968,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9073.539880971, \"event\": \"PHASE\", \"phase\": \"WAIT_STOP\", \"connection_id\": \"0df5454f106ff065d7c14c7aa59213e1\", \"command_epoch\": 64, \"deadline_mono\": 9078.502531677, \"expires_mono\": 9373.502531677, \"context_matches\": null, \"stop_baseline\": 9070.757201781, \"stop_sent_mono\": 9070.745756872, \"stop_ack_mono\": 9070.757201781, \"ack_age_sec\": 2.7826791900006356, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"9e3c03c4df2a48b9b5cb8699e679e351\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.013310017000549124, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554577.8891354,
+          "level": "WARN",
+          "source": "AUTH",
+          "message": "WEB_RELEASE {\"reason\": \"OPERATOR_RELEASE\", \"at_mono\": 9073.73842473, \"idle_age_sec\": 0.23589305299901753, \"ttl_remaining_sec\": 299.764106947001, \"heartbeat_age_sec\": 0.029961365999042755, \"connection_id\": \"0df5454f106ff065d7c14c7aa59213e1\", \"source\": \"WEB\", \"from_phase\": \"WAIT_STOP\", \"pin_valid\": true, \"armed\": false, \"lease_id\": null, \"mux_phase\": \"STOPPED\", \"mux_reason\": \"Priority STOP\", \"mux_generation\": \"9e3c03c4df2a48b9b5cb8699e679e351\", \"command_epoch\": 64, \"stop_sent_mono\": 9073.504071976, \"stop_ack_mono\": 9073.516783469}"
+        },
+        {
+          "timestamp": 1792554577.896041,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9073.745317446, \"event\": \"PHASE\", \"phase\": \"RELEASING\", \"connection_id\": \"0df5454f106ff065d7c14c7aa59213e1\", \"command_epoch\": 65, \"deadline_mono\": 9078.502531677, \"expires_mono\": 9373.502531677, \"context_matches\": null, \"stop_baseline\": 9073.516783469, \"stop_sent_mono\": 9073.504071976, \"stop_ack_mono\": 9073.516783469, \"ack_age_sec\": 0.2285339770005521, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"9e3c03c4df2a48b9b5cb8699e679e351\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.03685408199999074, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554578.516348,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9074.365639989, \"event\": \"PHASE\", \"phase\": \"WAIT_REVOKE\", \"connection_id\": \"0df5454f106ff065d7c14c7aa59213e1\", \"command_epoch\": 65, \"deadline_mono\": 9078.502531677, \"expires_mono\": 9373.502531677, \"context_matches\": null, \"stop_baseline\": 9073.516783469, \"stop_sent_mono\": 9073.740410649, \"stop_ack_mono\": 9073.75734664, \"ack_age_sec\": 0.6082933489997231, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"0281818e033c4d1f8948059c0cf6bfb6\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 9074.365639989, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554579.0787923,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_RELEASED {\"at_mono\": 9074.927603083, \"reason\": \"OPERATOR_RELEASE\", \"phase\": \"NONE\", \"connection_id\": \"0df5454f106ff065d7c14c7aa59213e1\", \"stop_ack_mono\": 9074.337202939}"
+        },
+        {
+          "timestamp": 1792554588.8760066,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9084.725295118, \"event\": \"PHASE\", \"phase\": \"WAIT_STOP\", \"connection_id\": \"6c02345a95d12ecbbdfd3ec228c5f520\", \"command_epoch\": 65, \"deadline_mono\": 9089.713248382, \"expires_mono\": 9384.713248382, \"context_matches\": null, \"stop_baseline\": 9074.337202939, \"stop_sent_mono\": 9074.315133525, \"stop_ack_mono\": 9074.337202939, \"ack_age_sec\": 10.388092179000523, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"0281818e033c4d1f8948059c0cf6bfb6\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.011641910999969696, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554588.9836965,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9084.832974107, \"event\": \"PHASE\", \"phase\": \"WAIT_AUTH\", \"connection_id\": \"6c02345a95d12ecbbdfd3ec228c5f520\", \"command_epoch\": 65, \"deadline_mono\": 9089.713248382, \"expires_mono\": 9384.713248382, \"context_matches\": true, \"stop_baseline\": 9074.337202939, \"stop_sent_mono\": 9084.714740053, \"stop_ack_mono\": 9084.737206042, \"ack_age_sec\": 0.09576806499899249, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"77639297917f47b7a5c53a3c4efcdc27\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.11932089999936579, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554588.98391,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9084.833218787, \"event\": \"AUTHORIZE_REJECTED\", \"phase\": \"WAIT_AUTH\", \"connection_id\": \"6c02345a95d12ecbbdfd3ec228c5f520\", \"command_epoch\": 65, \"deadline_mono\": 9089.713248382, \"expires_mono\": 9384.713248382, \"context_matches\": true, \"stop_baseline\": 9074.337202939, \"stop_sent_mono\": 9084.714740053, \"stop_ack_mono\": 9084.737206042, \"ack_age_sec\": 0.09601274499982537, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"77639297917f47b7a5c53a3c4efcdc27\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.11956558000019868, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": \"STOP_PROOF_NOT_READY\"}"
+        },
+        {
+          "timestamp": 1792554589.0362685,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9084.885527844, \"event\": \"PHASE\", \"phase\": \"WAIT_STOP_REFRESH\", \"connection_id\": \"6c02345a95d12ecbbdfd3ec228c5f520\", \"command_epoch\": 65, \"deadline_mono\": 9089.713248382, \"expires_mono\": 9384.713248382, \"context_matches\": true, \"stop_baseline\": 9084.737206042, \"stop_sent_mono\": 9084.835177058, \"stop_ack_mono\": 9084.857014598, \"ack_age_sec\": 0.028513246001239168, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"17db054f0e184869ad1c1b6c3644ed6c\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.17187463700065564, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": \"STOP_PROOF_NOT_READY\"}"
+        },
+        {
+          "timestamp": 1792554589.6009984,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9085.450290083, \"event\": \"PHASE\", \"phase\": \"WAIT_STOP\", \"connection_id\": \"6c02345a95d12ecbbdfd3ec228c5f520\", \"command_epoch\": 65, \"deadline_mono\": 9089.713248382, \"expires_mono\": 9384.713248382, \"context_matches\": true, \"stop_baseline\": 9084.737206042, \"stop_sent_mono\": 9084.835177058, \"stop_ack_mono\": 9084.857014598, \"ack_age_sec\": 0.5932754850000492, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"17db054f0e184869ad1c1b6c3644ed6c\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.10972167099862418, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": \"STOP_PROOF_NOT_READY\"}"
+        },
+        {
+          "timestamp": 1792554590.235311,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9086.084571752, \"event\": \"PHASE\", \"phase\": \"WAIT_AUTH\", \"connection_id\": \"6c02345a95d12ecbbdfd3ec228c5f520\", \"command_epoch\": 65, \"deadline_mono\": 9089.713248382, \"expires_mono\": 9384.713248382, \"context_matches\": true, \"stop_baseline\": 9084.737206042, \"stop_sent_mono\": 9086.032515483, \"stop_ack_mono\": 9086.057558195, \"ack_age_sec\": 0.02701355700082786, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"17db054f0e184869ad1c1b6c3644ed6c\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.1506500200011942, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": \"STOP_PROOF_NOT_READY\"}"
+        },
+        {
+          "timestamp": 1792554590.803964,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9086.653245354, \"event\": \"PHASE\", \"phase\": \"WAIT_SELECT\", \"connection_id\": \"6c02345a95d12ecbbdfd3ec228c5f520\", \"command_epoch\": 65, \"deadline_mono\": 9089.713248382, \"expires_mono\": 9384.713248382, \"context_matches\": true, \"stop_baseline\": 9084.737206042, \"stop_sent_mono\": 9086.032515483, \"stop_ack_mono\": 9086.057558195, \"ack_age_sec\": 0.5956871590005903, \"stop_pending\": false, \"mux_phase\": \"SWITCHING\", \"active_source\": null, \"requested_source\": \"WEB\", \"mux_generation\": \"17db054f0e184869ad1c1b6c3644ed6c\", \"lease_id\": null, \"mux_reason\": \"Waiting for a new STOP ACK and stationary telemetry\", \"heartbeat_age_sec\": 0.10013825500027451, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": \"STOP_PROOF_NOT_READY\"}"
+        },
+        {
+          "timestamp": 1792554591.9784243,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_READY {\"at_mono\": 9087.827497547, \"source\": \"WEB\", \"connection_id\": \"6c02345a95d12ecbbdfd3ec228c5f520\", \"profile\": \"WEB_MAPPING_010_V1\", \"expires_mono\": 9384.713248382, \"activity_mono\": 9084.713248382, \"stop_sent_mono\": 9087.166859264, \"stop_ack_mono\": 9087.178994629}"
+        },
+        {
+          "timestamp": 1792554592.0324497,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9087.881721809, \"event\": \"PHASE\", \"phase\": \"READY\", \"connection_id\": \"6c02345a95d12ecbbdfd3ec228c5f520\", \"command_epoch\": 65, \"deadline_mono\": 9089.713248382, \"expires_mono\": 9384.713248382, \"context_matches\": true, \"stop_baseline\": 9084.737206042, \"stop_sent_mono\": 9087.166859264, \"stop_ack_mono\": 9087.178994629, \"ack_age_sec\": 0.7027271800016024, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"17db054f0e184869ad1c1b6c3644ed6c\", \"lease_id\": \"579e61f1d61b403c9cb6a36b22c3eebd\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.11277659500046866, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": \"STOP_PROOF_NOT_READY\"}"
+        },
+        {
+          "timestamp": 1792554601.6214826,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9097.470766674, \"event\": \"NORMAL_ZERO\", \"phase\": \"READY\", \"connection_id\": \"6c02345a95d12ecbbdfd3ec228c5f520\", \"command_epoch\": 65, \"deadline_mono\": 9089.713248382, \"expires_mono\": 9384.713248382, \"context_matches\": true, \"stop_baseline\": 9084.737206042, \"stop_sent_mono\": 9087.166859264, \"stop_ack_mono\": 9087.178994629, \"ack_age_sec\": 10.29177204500047, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"17db054f0e184869ad1c1b6c3644ed6c\", \"lease_id\": \"579e61f1d61b403c9cb6a36b22c3eebd\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.08186067099995853, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": \"STOP_PROOF_NOT_READY\"}"
+        },
+        {
+          "timestamp": 1792554601.6218913,
+          "level": "WARN",
+          "source": "AUTH",
+          "message": "WEB_RELEASE {\"reason\": \"WEB_CONNECTION_LOST\", \"at_mono\": 9097.471191683, \"idle_age_sec\": 12.757943300999614, \"ttl_remaining_sec\": 287.2420566990004, \"heartbeat_age_sec\": 0.08228568000049563, \"connection_id\": \"6c02345a95d12ecbbdfd3ec228c5f520\", \"source\": \"WEB\", \"from_phase\": \"READY\", \"pin_valid\": true, \"armed\": false, \"lease_id\": \"579e61f1d61b403c9cb6a36b22c3eebd\", \"mux_phase\": \"SELECTED\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"mux_generation\": \"17db054f0e184869ad1c1b6c3644ed6c\", \"command_epoch\": 65, \"stop_sent_mono\": 9087.166859264, \"stop_ack_mono\": 9087.178994629}"
+        },
+        {
+          "timestamp": 1792554601.6498127,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9097.499080252, \"event\": \"PHASE\", \"phase\": \"RELEASING\", \"connection_id\": \"6c02345a95d12ecbbdfd3ec228c5f520\", \"command_epoch\": 66, \"deadline_mono\": 9089.713248382, \"expires_mono\": 9384.713248382, \"context_matches\": true, \"stop_baseline\": 9087.178994629, \"stop_sent_mono\": 9087.166859264, \"stop_ack_mono\": 9087.178994629, \"ack_age_sec\": 10.320085623001432, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"d57725b2ba64438aa91e270df2f7cb5b\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 9097.499080252, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": \"STOP_PROOF_NOT_READY\"}"
+        },
+        {
+          "timestamp": 1792554602.2646024,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9098.113883821, \"event\": \"PHASE\", \"phase\": \"WAIT_REVOKE\", \"connection_id\": \"6c02345a95d12ecbbdfd3ec228c5f520\", \"command_epoch\": 66, \"deadline_mono\": 9089.713248382, \"expires_mono\": 9384.713248382, \"context_matches\": true, \"stop_baseline\": 9087.178994629, \"stop_sent_mono\": 9098.018452641, \"stop_ack_mono\": 9098.03780082, \"ack_age_sec\": 0.07608300100037013, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"d57725b2ba64438aa91e270df2f7cb5b\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 9098.113883821, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": \"STOP_PROOF_NOT_READY\"}"
+        },
+        {
+          "timestamp": 1792554602.7838132,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_RELEASED {\"at_mono\": 9098.632735476, \"reason\": \"WEB_CONNECTION_LOST\", \"phase\": \"NONE\", \"connection_id\": \"6c02345a95d12ecbbdfd3ec228c5f520\", \"stop_ack_mono\": 9098.079196415}"
+        },
+        {
+          "timestamp": 1792554604.4516494,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9100.300936402, \"event\": \"PHASE\", \"phase\": \"WAIT_STOP\", \"connection_id\": \"a44e4e873e8a56d840a53c04a39f394a\", \"command_epoch\": 66, \"deadline_mono\": 9105.25505638, \"expires_mono\": 9400.25505638, \"context_matches\": null, \"stop_baseline\": 9098.079196415, \"stop_sent_mono\": 9100.256596255, \"stop_ack_mono\": 9098.079196415, \"ack_age_sec\": 2.2217399870005465, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"64dbab89671144f89cc3f3e9b16b3204\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.0718568749998667, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554605.5381768,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9101.387440641, \"event\": \"PHASE\", \"phase\": \"WAIT_AUTH\", \"connection_id\": \"a44e4e873e8a56d840a53c04a39f394a\", \"command_epoch\": 66, \"deadline_mono\": 9105.25505638, \"expires_mono\": 9400.25505638, \"context_matches\": true, \"stop_baseline\": 9098.079196415, \"stop_sent_mono\": 9101.335585652, \"stop_ack_mono\": 9101.357366596, \"ack_age_sec\": 0.030074045000219485, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"64dbab89671144f89cc3f3e9b16b3204\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.0708983980002813, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554606.103359,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9101.952635465, \"event\": \"PHASE\", \"phase\": \"WAIT_SELECT\", \"connection_id\": \"a44e4e873e8a56d840a53c04a39f394a\", \"command_epoch\": 66, \"deadline_mono\": 9105.25505638, \"expires_mono\": 9400.25505638, \"context_matches\": true, \"stop_baseline\": 9098.079196415, \"stop_sent_mono\": 9101.335585652, \"stop_ack_mono\": 9101.357366596, \"ack_age_sec\": 0.5952688690013019, \"stop_pending\": false, \"mux_phase\": \"SWITCHING\", \"active_source\": null, \"requested_source\": \"WEB\", \"mux_generation\": \"64dbab89671144f89cc3f3e9b16b3204\", \"lease_id\": null, \"mux_reason\": \"Waiting for a new STOP ACK and stationary telemetry\", \"heartbeat_age_sec\": 0.018005265001193038, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554607.23583,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_READY {\"at_mono\": 9103.084875526, \"source\": \"WEB\", \"connection_id\": \"a44e4e873e8a56d840a53c04a39f394a\", \"profile\": \"WEB_MAPPING_010_V1\", \"expires_mono\": 9400.25505638, \"activity_mono\": 9100.25505638, \"stop_sent_mono\": 9102.466745467, \"stop_ack_mono\": 9102.479140074}"
+        },
+        {
+          "timestamp": 1792554607.2863836,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9103.135669579, \"event\": \"PHASE\", \"phase\": \"READY\", \"connection_id\": \"a44e4e873e8a56d840a53c04a39f394a\", \"command_epoch\": 66, \"deadline_mono\": 9105.25505638, \"expires_mono\": 9400.25505638, \"context_matches\": true, \"stop_baseline\": 9098.079196415, \"stop_sent_mono\": 9102.466745467, \"stop_ack_mono\": 9102.479140074, \"ack_age_sec\": 0.6565295050004352, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"64dbab89671144f89cc3f3e9b16b3204\", \"lease_id\": \"148852a0a65146f3a764bb0a92badf8c\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.17623092900066695, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554608.1983175,
+          "level": "INFO",
+          "source": "SAFETY",
+          "message": "ARM accepted; no goal or velocity sent"
+        },
+        {
+          "timestamp": 1792554609.3479786,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9105.1972561, \"event\": \"NEW_MANUAL_INPUT\", \"phase\": \"READY\", \"connection_id\": \"a44e4e873e8a56d840a53c04a39f394a\", \"command_epoch\": 66, \"deadline_mono\": 9105.25505638, \"expires_mono\": 9400.25505638, \"context_matches\": true, \"stop_baseline\": 9098.079196415, \"stop_sent_mono\": 9102.466745467, \"stop_ack_mono\": 9102.479140074, \"ack_age_sec\": 2.7181160260006436, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"64dbab89671144f89cc3f3e9b16b3204\", \"lease_id\": \"148852a0a65146f3a764bb0a92badf8c\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.027404902000853326, \"armed\": true, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554609.3479865,
+          "level": "INFO",
+          "source": "MANUAL",
+          "message": "Manual drive heartbeat active"
+        },
+        {
+          "timestamp": 1792554609.7602367,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9105.609532553, \"event\": \"NORMAL_ZERO\", \"phase\": \"READY\", \"connection_id\": \"a44e4e873e8a56d840a53c04a39f394a\", \"command_epoch\": 66, \"deadline_mono\": 9105.25505638, \"expires_mono\": 9400.25505638, \"context_matches\": true, \"stop_baseline\": 9098.079196415, \"stop_sent_mono\": 9105.22996652, \"stop_ack_mono\": 9105.237383492, \"ack_age_sec\": 0.3721490610005276, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"64dbab89671144f89cc3f3e9b16b3204\", \"lease_id\": \"148852a0a65146f3a764bb0a92badf8c\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.03883714200128452, \"armed\": true, \"output\": [0.0, 0.15], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554611.497298,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9107.3465921, \"event\": \"NEW_MANUAL_INPUT\", \"phase\": \"READY\", \"connection_id\": \"a44e4e873e8a56d840a53c04a39f394a\", \"command_epoch\": 66, \"deadline_mono\": 9105.25505638, \"expires_mono\": 9400.25505638, \"context_matches\": true, \"stop_baseline\": 9098.079196415, \"stop_sent_mono\": 9106.119051572, \"stop_ack_mono\": 9106.137082118, \"ack_age_sec\": 1.2095099819998723, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"64dbab89671144f89cc3f3e9b16b3204\", \"lease_id\": \"148852a0a65146f3a764bb0a92badf8c\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.14635469499989995, \"armed\": true, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554611.497305,
+          "level": "INFO",
+          "source": "MANUAL",
+          "message": "Manual drive heartbeat active"
+        },
+        {
+          "timestamp": 1792554611.8936946,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9107.742971438, \"event\": \"NORMAL_ZERO\", \"phase\": \"READY\", \"connection_id\": \"a44e4e873e8a56d840a53c04a39f394a\", \"command_epoch\": 66, \"deadline_mono\": 9105.25505638, \"expires_mono\": 9400.25505638, \"context_matches\": true, \"stop_baseline\": 9098.079196415, \"stop_sent_mono\": 9107.382533992, \"stop_ack_mono\": 9107.39717572, \"ack_age_sec\": 0.345795717999863, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"64dbab89671144f89cc3f3e9b16b3204\", \"lease_id\": \"148852a0a65146f3a764bb0a92badf8c\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.1148271370002476, \"armed\": true, \"output\": [0.0, 0.15], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554612.9190385,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9108.768315231, \"event\": \"NORMAL_ZERO\", \"phase\": \"READY\", \"connection_id\": \"a44e4e873e8a56d840a53c04a39f394a\", \"command_epoch\": 66, \"deadline_mono\": 9105.25505638, \"expires_mono\": 9400.25505638, \"context_matches\": true, \"stop_baseline\": 9098.079196415, \"stop_sent_mono\": 9108.266778274, \"stop_ack_mono\": 9108.27916644, \"ack_age_sec\": 0.48914879100084363, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"64dbab89671144f89cc3f3e9b16b3204\", \"lease_id\": \"148852a0a65146f3a764bb0a92badf8c\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.1551829229993018, \"armed\": true, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554614.957573,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9110.80686419, \"event\": \"NORMAL_ZERO\", \"phase\": \"READY\", \"connection_id\": \"a44e4e873e8a56d840a53c04a39f394a\", \"command_epoch\": 66, \"deadline_mono\": 9105.25505638, \"expires_mono\": 9400.25505638, \"context_matches\": true, \"stop_baseline\": 9098.079196415, \"stop_sent_mono\": 9109.31886686, \"stop_ack_mono\": 9109.337799685, \"ack_age_sec\": 1.46906450500137, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"64dbab89671144f89cc3f3e9b16b3204\", \"lease_id\": \"148852a0a65146f3a764bb0a92badf8c\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.15989987300054054, \"armed\": true, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554614.9584253,
+          "level": "WARN",
+          "source": "AUTH",
+          "message": "WEB_RELEASE {\"reason\": \"OPERATOR_RELEASE\", \"at_mono\": 9110.807214645, \"idle_age_sec\": 3.0661009269988426, \"ttl_remaining_sec\": 289.4478417350001, \"heartbeat_age_sec\": 0.16025032799916517, \"connection_id\": \"a44e4e873e8a56d840a53c04a39f394a\", \"source\": \"WEB\", \"from_phase\": \"READY\", \"pin_valid\": true, \"armed\": true, \"lease_id\": \"148852a0a65146f3a764bb0a92badf8c\", \"mux_phase\": \"SELECTED\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"mux_generation\": \"64dbab89671144f89cc3f3e9b16b3204\", \"command_epoch\": 66, \"stop_sent_mono\": 9109.31886686, \"stop_ack_mono\": 9109.337799685}"
+        },
+        {
+          "timestamp": 1792554614.958433,
+          "level": "WARN",
+          "source": "SAFETY",
+          "message": "DISARM: OPERATOR_RELEASE"
+        },
+        {
+          "timestamp": 1792554614.9993193,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9110.848614778, \"event\": \"PHASE\", \"phase\": \"RELEASING\", \"connection_id\": \"a44e4e873e8a56d840a53c04a39f394a\", \"command_epoch\": 68, \"deadline_mono\": 9105.25505638, \"expires_mono\": 9400.25505638, \"context_matches\": true, \"stop_baseline\": 9109.337799685, \"stop_sent_mono\": 9109.31886686, \"stop_ack_mono\": 9109.337799685, \"ack_age_sec\": 1.5108150930009288, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"00c734cd35264af69eb854ff58d8d4ad\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 9110.848614778, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554616.123573,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9111.972862979, \"event\": \"PHASE\", \"phase\": \"WAIT_REVOKE\", \"connection_id\": \"a44e4e873e8a56d840a53c04a39f394a\", \"command_epoch\": 68, \"deadline_mono\": 9105.25505638, \"expires_mono\": 9400.25505638, \"context_matches\": false, \"stop_baseline\": 9109.337799685, \"stop_sent_mono\": 9111.922937095, \"stop_ack_mono\": 9111.936963636, \"ack_age_sec\": 0.035899342999982764, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"00c734cd35264af69eb854ff58d8d4ad\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 9111.972862979, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554616.1237512,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_RELEASED {\"at_mono\": 9111.972508912, \"reason\": \"OPERATOR_RELEASE\", \"phase\": \"NONE\", \"connection_id\": \"a44e4e873e8a56d840a53c04a39f394a\", \"stop_ack_mono\": 9111.936963636}"
+        },
+        {
+          "timestamp": 1792554617.6959438,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9113.545233316, \"event\": \"PHASE\", \"phase\": \"WAIT_STOP\", \"connection_id\": \"6b3d0e488337170d9b3f5baacdd66397\", \"command_epoch\": 68, \"deadline_mono\": 9118.505491866, \"expires_mono\": 9413.505491866, \"context_matches\": null, \"stop_baseline\": 9111.936963636, \"stop_sent_mono\": 9111.922937095, \"stop_ack_mono\": 9111.936963636, \"ack_age_sec\": 1.608269679998557, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"32672381d63e47dbac9507c2940987c7\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.1862986929991166, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554618.0532346,
+          "level": "WARN",
+          "source": "AUTH",
+          "message": "WEB_RELEASE {\"reason\": \"WEB_CONNECTION_LOST\", \"at_mono\": 9113.9025198, \"idle_age_sec\": 0.39702793399919756, \"ttl_remaining_sec\": 299.6029720660008, \"heartbeat_age_sec\": 0.5435851769998408, \"connection_id\": \"6b3d0e488337170d9b3f5baacdd66397\", \"source\": \"WEB\", \"from_phase\": \"WAIT_STOP\", \"pin_valid\": true, \"armed\": false, \"lease_id\": null, \"mux_phase\": \"STOPPED\", \"mux_reason\": \"Priority STOP\", \"mux_generation\": \"32672381d63e47dbac9507c2940987c7\", \"command_epoch\": 68, \"stop_sent_mono\": 9113.507429974, \"stop_ack_mono\": 9113.537090856}"
+        },
+        {
+          "timestamp": 1792554618.053812,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9113.903108806, \"event\": \"PHASE\", \"phase\": \"RELEASING\", \"connection_id\": \"6b3d0e488337170d9b3f5baacdd66397\", \"command_epoch\": 69, \"deadline_mono\": 9118.505491866, \"expires_mono\": 9413.505491866, \"context_matches\": null, \"stop_baseline\": 9113.537090856, \"stop_sent_mono\": 9113.507429974, \"stop_ack_mono\": 9113.537090856, \"ack_age_sec\": 0.3660179500002414, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"32672381d63e47dbac9507c2940987c7\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 9113.903108806, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554619.1865263,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9115.035817292, \"event\": \"PHASE\", \"phase\": \"WAIT_REVOKE\", \"connection_id\": \"6b3d0e488337170d9b3f5baacdd66397\", \"command_epoch\": 69, \"deadline_mono\": 9118.505491866, \"expires_mono\": 9413.505491866, \"context_matches\": null, \"stop_baseline\": 9113.537090856, \"stop_sent_mono\": 9114.419437123, \"stop_ack_mono\": 9114.437225697, \"ack_age_sec\": 0.598591595000471, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"e0ea85cfe83e4f61a7bf9f30f6ba31bd\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 9115.035817292, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554619.750505,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_RELEASED {\"at_mono\": 9115.599364796, \"reason\": \"WEB_CONNECTION_LOST\", \"phase\": \"NONE\", \"connection_id\": \"6b3d0e488337170d9b3f5baacdd66397\", \"stop_ack_mono\": 9114.997334961}"
+        },
+        {
+          "timestamp": 1792554622.5477018,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9118.396919871, \"event\": \"PHASE\", \"phase\": \"WAIT_STOP\", \"connection_id\": \"a3a625296d464d7a18b53ecc7bd3371b\", \"command_epoch\": 69, \"deadline_mono\": 9123.389344676, \"expires_mono\": 9418.389344676, \"context_matches\": null, \"stop_baseline\": 9114.997334961, \"stop_sent_mono\": 9114.985870996, \"stop_ack_mono\": 9114.997334961, \"ack_age_sec\": 3.3995849099992483, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"e0ea85cfe83e4f61a7bf9f30f6ba31bd\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.02366862199960451, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554623.7330608,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9119.582333216, \"event\": \"PHASE\", \"phase\": \"WAIT_AUTH\", \"connection_id\": \"a3a625296d464d7a18b53ecc7bd3371b\", \"command_epoch\": 69, \"deadline_mono\": 9123.389344676, \"expires_mono\": 9418.389344676, \"context_matches\": true, \"stop_baseline\": 9114.997334961, \"stop_sent_mono\": 9119.529979036, \"stop_ack_mono\": 9119.536979318, \"ack_age_sec\": 0.04535389800003031, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"5d445d931b25439998b0113b99e9104b\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.034548879999420024, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554623.784101,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9119.633388034, \"event\": \"PHASE\", \"phase\": \"WAIT_SELECT\", \"connection_id\": \"a3a625296d464d7a18b53ecc7bd3371b\", \"command_epoch\": 69, \"deadline_mono\": 9123.389344676, \"expires_mono\": 9418.389344676, \"context_matches\": true, \"stop_baseline\": 9114.997334961, \"stop_sent_mono\": 9119.529979036, \"stop_ack_mono\": 9119.536979318, \"ack_age_sec\": 0.09640871600095124, \"stop_pending\": false, \"mux_phase\": \"SWITCHING\", \"active_source\": null, \"requested_source\": \"WEB\", \"mux_generation\": \"5d445d931b25439998b0113b99e9104b\", \"lease_id\": null, \"mux_reason\": \"Waiting for a new STOP ACK and stationary telemetry\", \"heartbeat_age_sec\": 0.08560369800034096, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554624.9532616,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_READY {\"at_mono\": 9120.802255365, \"source\": \"WEB\", \"connection_id\": \"a3a625296d464d7a18b53ecc7bd3371b\", \"profile\": \"WEB_MAPPING_010_V1\", \"expires_mono\": 9418.389344676, \"activity_mono\": 9118.389344676, \"stop_sent_mono\": 9120.167353058, \"stop_ack_mono\": 9120.178828007}"
+        },
+        {
+          "timestamp": 1792554625.0039067,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9120.853183261, \"event\": \"PHASE\", \"phase\": \"READY\", \"connection_id\": \"a3a625296d464d7a18b53ecc7bd3371b\", \"command_epoch\": 69, \"deadline_mono\": 9123.389344676, \"expires_mono\": 9418.389344676, \"context_matches\": true, \"stop_baseline\": 9114.997334961, \"stop_sent_mono\": 9120.167353058, \"stop_ack_mono\": 9120.178828007, \"ack_age_sec\": 0.6743552540010569, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"5d445d931b25439998b0113b99e9104b\", \"lease_id\": \"e7932faf777549c0aa94f7472deebc71\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.1824737639999512, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554625.6649647,
+          "level": "INFO",
+          "source": "SAFETY",
+          "message": "ARM accepted; no goal or velocity sent"
+        },
+        {
+          "timestamp": 1792554627.9011211,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9123.750422505, \"event\": \"NEW_MANUAL_INPUT\", \"phase\": \"READY\", \"connection_id\": \"a3a625296d464d7a18b53ecc7bd3371b\", \"command_epoch\": 69, \"deadline_mono\": 9123.389344676, \"expires_mono\": 9418.389344676, \"context_matches\": true, \"stop_baseline\": 9114.997334961, \"stop_sent_mono\": 9120.167353058, \"stop_ack_mono\": 9120.178828007, \"ack_age_sec\": 3.571594498000195, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"5d445d931b25439998b0113b99e9104b\", \"lease_id\": \"e7932faf777549c0aa94f7472deebc71\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.01374847799888812, \"armed\": true, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554627.9011261,
+          "level": "INFO",
+          "source": "MANUAL",
+          "message": "Manual drive heartbeat active"
+        },
+        {
+          "timestamp": 1792554628.300844,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9124.150138113, \"event\": \"NORMAL_ZERO\", \"phase\": \"READY\", \"connection_id\": \"a3a625296d464d7a18b53ecc7bd3371b\", \"command_epoch\": 69, \"deadline_mono\": 9123.389344676, \"expires_mono\": 9418.389344676, \"context_matches\": true, \"stop_baseline\": 9114.997334961, \"stop_sent_mono\": 9123.783030301, \"stop_ack_mono\": 9123.798652185, \"ack_age_sec\": 0.3514859280003293, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"5d445d931b25439998b0113b99e9104b\", \"lease_id\": \"e7932faf777549c0aa94f7472deebc71\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.0048219199998129625, \"armed\": true, \"output\": [0.1, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554629.234427,
+          "level": "WARN",
+          "source": "AUTH",
+          "message": "WEB_RELEASE {\"reason\": \"WEB_CONNECTION_LOST\", \"at_mono\": 9125.076459994, \"idle_age_sec\": 1.0364987779994408, \"ttl_remaining_sec\": 293.312884682, \"heartbeat_age_sec\": 0.220244250000178, \"connection_id\": \"a3a625296d464d7a18b53ecc7bd3371b\", \"source\": \"WEB\", \"from_phase\": \"READY\", \"pin_valid\": true, \"armed\": true, \"lease_id\": \"e7932faf777549c0aa94f7472deebc71\", \"mux_phase\": \"SELECTED\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"mux_generation\": \"5d445d931b25439998b0113b99e9104b\", \"command_epoch\": 69, \"stop_sent_mono\": 9124.667027813, \"stop_ack_mono\": 9124.67874137}"
+        },
+        {
+          "timestamp": 1792554629.2344348,
+          "level": "WARN",
+          "source": "SAFETY",
+          "message": "DISARM: WEB_CONNECTION_LOST"
+        },
+        {
+          "timestamp": 1792554629.2473097,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9125.096589546, \"event\": \"PHASE\", \"phase\": \"RELEASING\", \"connection_id\": \"a3a625296d464d7a18b53ecc7bd3371b\", \"command_epoch\": 71, \"deadline_mono\": 9123.389344676, \"expires_mono\": 9418.389344676, \"context_matches\": true, \"stop_baseline\": 9124.67874137, \"stop_sent_mono\": 9124.667027813, \"stop_ack_mono\": 9124.67874137, \"ack_age_sec\": 0.4178481759990973, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": null, \"mux_generation\": \"5d445d931b25439998b0113b99e9104b\", \"lease_id\": \"e7932faf777549c0aa94f7472deebc71\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 9125.096589546, \"armed\": true, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554630.4344053,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9126.28367665, \"event\": \"PHASE\", \"phase\": \"WAIT_REVOKE\", \"connection_id\": \"a3a625296d464d7a18b53ecc7bd3371b\", \"command_epoch\": 71, \"deadline_mono\": 9123.389344676, \"expires_mono\": 9418.389344676, \"context_matches\": false, \"stop_baseline\": 9124.67874137, \"stop_sent_mono\": 9126.229646342, \"stop_ack_mono\": 9126.23703371, \"ack_age_sec\": 0.04664294000031077, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"82eb17f6b3e1423faa348669a7477193\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 9126.28367665, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554630.9514825,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_RELEASED {\"at_mono\": 9126.800374595, \"reason\": \"WEB_CONNECTION_LOST\", \"phase\": \"NONE\", \"connection_id\": \"a3a625296d464d7a18b53ecc7bd3371b\", \"stop_ack_mono\": 9126.23703371}"
+        },
+        {
+          "timestamp": 1792554635.364426,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9131.2137157, \"event\": \"PHASE\", \"phase\": \"WAIT_STOP\", \"connection_id\": \"44a94311527fbe541367f408ff6fe7a6\", \"command_epoch\": 71, \"deadline_mono\": 9136.173297978, \"expires_mono\": 9431.173297978, \"context_matches\": null, \"stop_baseline\": 9126.23703371, \"stop_sent_mono\": 9126.229646342, \"stop_ack_mono\": 9126.23703371, \"ack_age_sec\": 4.9766819899996335, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"02646e520f0d441aaf4e9b3e013886c6\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.0638568230006058, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554635.934494,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9131.783774513, \"event\": \"PHASE\", \"phase\": \"WAIT_AUTH\", \"connection_id\": \"44a94311527fbe541367f408ff6fe7a6\", \"command_epoch\": 71, \"deadline_mono\": 9136.173297978, \"expires_mono\": 9431.173297978, \"context_matches\": true, \"stop_baseline\": 9126.23703371, \"stop_sent_mono\": 9131.719392645, \"stop_ack_mono\": 9131.737178583, \"ack_age_sec\": 0.046595929999966756, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"02646e520f0d441aaf4e9b3e013886c6\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.1669749270004104, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554635.9347482,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9131.7840556, \"event\": \"AUTHORIZE_REJECTED\", \"phase\": \"WAIT_AUTH\", \"connection_id\": \"44a94311527fbe541367f408ff6fe7a6\", \"command_epoch\": 71, \"deadline_mono\": 9136.173297978, \"expires_mono\": 9431.173297978, \"context_matches\": true, \"stop_baseline\": 9126.23703371, \"stop_sent_mono\": 9131.719392645, \"stop_ack_mono\": 9131.737178583, \"ack_age_sec\": 0.04687701699913305, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"02646e520f0d441aaf4e9b3e013886c6\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.16725601399957668, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": \"STOP_PROOF_NOT_READY\"}"
+        },
+        {
+          "timestamp": 1792554635.9861197,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9131.835406046, \"event\": \"PHASE\", \"phase\": \"WAIT_STOP_REFRESH\", \"connection_id\": \"44a94311527fbe541367f408ff6fe7a6\", \"command_epoch\": 71, \"deadline_mono\": 9136.173297978, \"expires_mono\": 9431.173297978, \"context_matches\": true, \"stop_baseline\": 9131.737178583, \"stop_sent_mono\": 9131.719392645, \"stop_ack_mono\": 9131.737178583, \"ack_age_sec\": 0.09822746300051222, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"8237bebe56034139bbfdce9c022e2649\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.21860646000095585, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": \"STOP_PROOF_NOT_READY\"}"
+        },
+        {
+          "timestamp": 1792554637.1092427,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9132.958515485, \"event\": \"PHASE\", \"phase\": \"WAIT_STOP\", \"connection_id\": \"44a94311527fbe541367f408ff6fe7a6\", \"command_epoch\": 71, \"deadline_mono\": 9136.173297978, \"expires_mono\": 9431.173297978, \"context_matches\": true, \"stop_baseline\": 9131.737178583, \"stop_sent_mono\": 9132.319112303, \"stop_ack_mono\": 9132.337194069, \"ack_age_sec\": 0.6213214159997733, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"8237bebe56034139bbfdce9c022e2649\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.12471623300007195, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": \"STOP_PROOF_NOT_READY\"}"
+        },
+        {
+          "timestamp": 1792554637.1737835,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9133.023060335, \"event\": \"PHASE\", \"phase\": \"WAIT_AUTH\", \"connection_id\": \"44a94311527fbe541367f408ff6fe7a6\", \"command_epoch\": 71, \"deadline_mono\": 9136.173297978, \"expires_mono\": 9431.173297978, \"context_matches\": true, \"stop_baseline\": 9131.737178583, \"stop_sent_mono\": 9132.319112303, \"stop_ack_mono\": 9132.337194069, \"ack_age_sec\": 0.6858662659997208, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"8237bebe56034139bbfdce9c022e2649\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.18926108300001943, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": \"STOP_PROOF_NOT_READY\"}"
+        },
+        {
+          "timestamp": 1792554637.7404892,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9133.589756461, \"event\": \"PHASE\", \"phase\": \"WAIT_SELECT\", \"connection_id\": \"44a94311527fbe541367f408ff6fe7a6\", \"command_epoch\": 71, \"deadline_mono\": 9136.173297978, \"expires_mono\": 9431.173297978, \"context_matches\": true, \"stop_baseline\": 9131.737178583, \"stop_sent_mono\": 9132.971795718, \"stop_ack_mono\": 9132.996733754, \"ack_age_sec\": 0.5930227070002729, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": \"WEB\", \"mux_generation\": \"8237bebe56034139bbfdce9c022e2649\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.13884382000105688, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": \"STOP_PROOF_NOT_READY\"}"
+        },
+        {
+          "timestamp": 1792554638.977073,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_READY {\"at_mono\": 9134.82607453, \"source\": \"WEB\", \"connection_id\": \"44a94311527fbe541367f408ff6fe7a6\", \"profile\": \"WEB_MAPPING_010_V1\", \"expires_mono\": 9431.173297978, \"activity_mono\": 9131.173297978, \"stop_sent_mono\": 9134.167021237, \"stop_ack_mono\": 9134.17917503}"
+        },
+        {
+          "timestamp": 1792554639.027899,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9134.877176153, \"event\": \"PHASE\", \"phase\": \"READY\", \"connection_id\": \"44a94311527fbe541367f408ff6fe7a6\", \"command_epoch\": 71, \"deadline_mono\": 9136.173297978, \"expires_mono\": 9431.173297978, \"context_matches\": true, \"stop_baseline\": 9131.737178583, \"stop_sent_mono\": 9134.167021237, \"stop_ack_mono\": 9134.17917503, \"ack_age_sec\": 0.6980011230007221, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"8237bebe56034139bbfdce9c022e2649\", \"lease_id\": \"aa568663e66b48529090dea4f12f7074\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.002401322000878281, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": \"STOP_PROOF_NOT_READY\"}"
+        },
+        {
+          "timestamp": 1792554652.9473984,
+          "level": "WARN",
+          "source": "AUTH",
+          "message": "WEB_RELEASE {\"reason\": \"WEB_CONNECTION_LOST\", \"at_mono\": 9148.796681354, \"idle_age_sec\": 17.623383375999765, \"ttl_remaining_sec\": 282.37661662400023, \"heartbeat_age_sec\": 0.5404560510014562, \"connection_id\": \"44a94311527fbe541367f408ff6fe7a6\", \"source\": \"WEB\", \"from_phase\": \"READY\", \"pin_valid\": true, \"armed\": false, \"lease_id\": \"aa568663e66b48529090dea4f12f7074\", \"mux_phase\": \"SELECTED\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"mux_generation\": \"8237bebe56034139bbfdce9c022e2649\", \"command_epoch\": 71, \"stop_sent_mono\": 9134.167021237, \"stop_ack_mono\": 9134.17917503}"
+        },
+        {
+          "timestamp": 1792554652.94924,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9148.798519688, \"event\": \"PHASE\", \"phase\": \"RELEASING\", \"connection_id\": \"44a94311527fbe541367f408ff6fe7a6\", \"command_epoch\": 72, \"deadline_mono\": 9136.173297978, \"expires_mono\": 9431.173297978, \"context_matches\": true, \"stop_baseline\": 9134.17917503, \"stop_sent_mono\": 9134.167021237, \"stop_ack_mono\": 9134.17917503, \"ack_age_sec\": 14.619344658000045, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": null, \"mux_generation\": \"8237bebe56034139bbfdce9c022e2649\", \"lease_id\": \"aa568663e66b48529090dea4f12f7074\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 9148.798519688, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": \"STOP_PROOF_NOT_READY\"}"
+        },
+        {
+          "timestamp": 1792554654.132066,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9149.981350097, \"event\": \"PHASE\", \"phase\": \"WAIT_REVOKE\", \"connection_id\": \"44a94311527fbe541367f408ff6fe7a6\", \"command_epoch\": 72, \"deadline_mono\": 9136.173297978, \"expires_mono\": 9431.173297978, \"context_matches\": false, \"stop_baseline\": 9134.17917503, \"stop_sent_mono\": 9149.927183727, \"stop_ack_mono\": 9149.937020036, \"ack_age_sec\": 0.04433006099861814, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"b969c3cca82f48aeb26db065e80d98fa\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 9149.981350097, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": \"STOP_PROOF_NOT_READY\"}"
+        },
+        {
+          "timestamp": 1792554654.1322365,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_RELEASED {\"at_mono\": 9149.980979437, \"reason\": \"WEB_CONNECTION_LOST\", \"phase\": \"NONE\", \"connection_id\": \"44a94311527fbe541367f408ff6fe7a6\", \"stop_ack_mono\": 9149.937020036}"
+        },
+        {
+          "timestamp": 1792554702.4995775,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9198.348866056, \"event\": \"PHASE\", \"phase\": \"WAIT_STOP\", \"connection_id\": \"4bb81b353183dd46cd1f6149377f9a7f\", \"command_epoch\": 72, \"deadline_mono\": 9203.316478025, \"expires_mono\": 9498.316478025, \"context_matches\": null, \"stop_baseline\": 9149.937020036, \"stop_sent_mono\": 9149.927183727, \"stop_ack_mono\": 9149.937020036, \"ack_age_sec\": 48.41184601999885, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"613f429b978446e6930e96ec90f1170f\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.044621515000471845, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554703.1161494,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9198.965425364, \"event\": \"PHASE\", \"phase\": \"WAIT_AUTH\", \"connection_id\": \"4bb81b353183dd46cd1f6149377f9a7f\", \"command_epoch\": 72, \"deadline_mono\": 9203.316478025, \"expires_mono\": 9498.316478025, \"context_matches\": true, \"stop_baseline\": 9149.937020036, \"stop_sent_mono\": 9198.320434121, \"stop_ack_mono\": 9198.337157414, \"ack_age_sec\": 0.6282679500000086, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"613f429b978446e6930e96ec90f1170f\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.012419444999977713, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554703.7350137,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9199.584294461, \"event\": \"PHASE\", \"phase\": \"WAIT_SELECT\", \"connection_id\": \"4bb81b353183dd46cd1f6149377f9a7f\", \"command_epoch\": 72, \"deadline_mono\": 9203.316478025, \"expires_mono\": 9498.316478025, \"context_matches\": true, \"stop_baseline\": 9149.937020036, \"stop_sent_mono\": 9198.915524331, \"stop_ack_mono\": 9198.937224017, \"ack_age_sec\": 0.6470704439998372, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": \"WEB\", \"mux_generation\": \"613f429b978446e6930e96ec90f1170f\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.016540332999284146, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554704.9576066,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_READY {\"at_mono\": 9200.806620092, \"source\": \"WEB\", \"connection_id\": \"4bb81b353183dd46cd1f6149377f9a7f\", \"profile\": \"WEB_MAPPING_010_V1\", \"expires_mono\": 9498.316478025, \"activity_mono\": 9198.316478025, \"stop_sent_mono\": 9200.167074733, \"stop_ack_mono\": 9200.17875145}"
+        },
+        {
+          "timestamp": 1792554705.0095065,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9200.85877942, \"event\": \"PHASE\", \"phase\": \"READY\", \"connection_id\": \"4bb81b353183dd46cd1f6149377f9a7f\", \"command_epoch\": 72, \"deadline_mono\": 9203.316478025, \"expires_mono\": 9498.316478025, \"context_matches\": true, \"stop_baseline\": 9149.937020036, \"stop_sent_mono\": 9200.167074733, \"stop_ack_mono\": 9200.17875145, \"ack_age_sec\": 0.6800279700000829, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"613f429b978446e6930e96ec90f1170f\", \"lease_id\": \"2c6448f0581045de96efb0364e14fe55\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.062101465999148786, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554705.847024,
+          "level": "INFO",
+          "source": "SAFETY",
+          "message": "ARM accepted; no goal or velocity sent"
+        },
+        {
+          "timestamp": 1792554706.7024577,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9202.551752119, \"event\": \"NEW_MANUAL_INPUT\", \"phase\": \"READY\", \"connection_id\": \"4bb81b353183dd46cd1f6149377f9a7f\", \"command_epoch\": 72, \"deadline_mono\": 9203.316478025, \"expires_mono\": 9498.316478025, \"context_matches\": true, \"stop_baseline\": 9149.937020036, \"stop_sent_mono\": 9200.167074733, \"stop_ack_mono\": 9200.17875145, \"ack_age_sec\": 2.3730006690002483, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"613f429b978446e6930e96ec90f1170f\", \"lease_id\": \"2c6448f0581045de96efb0364e14fe55\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.12406721799925435, \"armed\": true, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554706.7024648,
+          "level": "INFO",
+          "source": "MANUAL",
+          "message": "Manual drive heartbeat active"
+        },
+        {
+          "timestamp": 1792554706.8050616,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9202.654355127, \"event\": \"NORMAL_ZERO\", \"phase\": \"READY\", \"connection_id\": \"4bb81b353183dd46cd1f6149377f9a7f\", \"command_epoch\": 72, \"deadline_mono\": 9203.316478025, \"expires_mono\": 9498.316478025, \"context_matches\": true, \"stop_baseline\": 9149.937020036, \"stop_sent_mono\": 9200.167074733, \"stop_ack_mono\": 9200.17875145, \"ack_age_sec\": 2.475603677001345, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"613f429b978446e6930e96ec90f1170f\", \"lease_id\": \"2c6448f0581045de96efb0364e14fe55\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.0007169130003603641, \"armed\": true, \"output\": [0.1, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554707.1678054,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9203.016964996, \"event\": \"NORMAL_ZERO\", \"phase\": \"READY\", \"connection_id\": \"4bb81b353183dd46cd1f6149377f9a7f\", \"command_epoch\": 72, \"deadline_mono\": 9203.316478025, \"expires_mono\": 9498.316478025, \"context_matches\": true, \"stop_baseline\": 9149.937020036, \"stop_sent_mono\": 9202.656490404, \"stop_ack_mono\": 9202.679974875, \"ack_age_sec\": 0.3369901210007811, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"613f429b978446e6930e96ec90f1170f\", \"lease_id\": \"2c6448f0581045de96efb0364e14fe55\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.17321905300013896, \"armed\": true, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554708.6959238,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9204.545213375, \"event\": \"NORMAL_ZERO\", \"phase\": \"READY\", \"connection_id\": \"4bb81b353183dd46cd1f6149377f9a7f\", \"command_epoch\": 72, \"deadline_mono\": 9203.316478025, \"expires_mono\": 9498.316478025, \"context_matches\": true, \"stop_baseline\": 9149.937020036, \"stop_sent_mono\": 9203.566837285, \"stop_ack_mono\": 9203.578795647, \"ack_age_sec\": 0.9664177280010335, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"613f429b978446e6930e96ec90f1170f\", \"lease_id\": \"2c6448f0581045de96efb0364e14fe55\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.05290197000067565, \"armed\": true, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554708.699701,
+          "level": "WARN",
+          "source": "AUTH",
+          "message": "WEB_RELEASE {\"reason\": \"WEB_CONNECTION_LOST\", \"at_mono\": 9204.54555072, \"idle_age_sec\": 1.994038893000834, \"ttl_remaining_sec\": 293.77092730500044, \"heartbeat_age_sec\": 0.05323931500061008, \"connection_id\": \"4bb81b353183dd46cd1f6149377f9a7f\", \"source\": \"WEB\", \"from_phase\": \"READY\", \"pin_valid\": true, \"armed\": true, \"lease_id\": \"2c6448f0581045de96efb0364e14fe55\", \"mux_phase\": \"SELECTED\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"mux_generation\": \"613f429b978446e6930e96ec90f1170f\", \"command_epoch\": 72, \"stop_sent_mono\": 9203.566837285, \"stop_ack_mono\": 9203.578795647}"
+        },
+        {
+          "timestamp": 1792554708.699712,
+          "level": "WARN",
+          "source": "SAFETY",
+          "message": "DISARM: WEB_CONNECTION_LOST"
+        },
+        {
+          "timestamp": 1792554708.7523475,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9204.601631948, \"event\": \"PHASE\", \"phase\": \"RELEASING\", \"connection_id\": \"4bb81b353183dd46cd1f6149377f9a7f\", \"command_epoch\": 74, \"deadline_mono\": 9203.316478025, \"expires_mono\": 9498.316478025, \"context_matches\": true, \"stop_baseline\": 9203.578795647, \"stop_sent_mono\": 9204.554180975, \"stop_ack_mono\": 9203.578795647, \"ack_age_sec\": 1.022836301001007, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"9aed6bed9f3c4ee79c4109374a5da52a\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 9204.601631948, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554709.8275177,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9205.676786153, \"event\": \"PHASE\", \"phase\": \"WAIT_REVOKE\", \"connection_id\": \"4bb81b353183dd46cd1f6149377f9a7f\", \"command_epoch\": 74, \"deadline_mono\": 9203.316478025, \"expires_mono\": 9498.316478025, \"context_matches\": false, \"stop_baseline\": 9203.578795647, \"stop_sent_mono\": 9205.627350343, \"stop_ack_mono\": 9205.637134892, \"ack_age_sec\": 0.039651261000472005, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"9aed6bed9f3c4ee79c4109374a5da52a\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 9205.676786153, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554709.8277614,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_RELEASED {\"at_mono\": 9205.676382401, \"reason\": \"WEB_CONNECTION_LOST\", \"phase\": \"NONE\", \"connection_id\": \"4bb81b353183dd46cd1f6149377f9a7f\", \"stop_ack_mono\": 9205.637134892}"
+        },
+        {
+          "timestamp": 1792554710.5426173,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9206.391899624, \"event\": \"PHASE\", \"phase\": \"WAIT_STOP\", \"connection_id\": \"d8cd7784abd72525403e78075f87735d\", \"command_epoch\": 74, \"deadline_mono\": 9211.388535943, \"expires_mono\": 9506.388535943, \"context_matches\": null, \"stop_baseline\": 9205.637134892, \"stop_sent_mono\": 9205.627350343, \"stop_ack_mono\": 9205.637134892, \"ack_age_sec\": 0.7547647320006945, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"9aed6bed9f3c4ee79c4109374a5da52a\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.020430250000572414, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554711.7160368,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9207.56531536, \"event\": \"PHASE\", \"phase\": \"WAIT_AUTH\", \"connection_id\": \"d8cd7784abd72525403e78075f87735d\", \"command_epoch\": 74, \"deadline_mono\": 9211.388535943, \"expires_mono\": 9506.388535943, \"context_matches\": true, \"stop_baseline\": 9205.637134892, \"stop_sent_mono\": 9206.918526915, \"stop_ack_mono\": 9206.937326028, \"ack_age_sec\": 0.6279893319988332, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"005b8ece90d34f22b484513028ef3ea1\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.06547243800014257, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554712.3340125,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9208.183293657, \"event\": \"PHASE\", \"phase\": \"WAIT_SELECT\", \"connection_id\": \"d8cd7784abd72525403e78075f87735d\", \"command_epoch\": 74, \"deadline_mono\": 9211.388535943, \"expires_mono\": 9506.388535943, \"context_matches\": true, \"stop_baseline\": 9205.637134892, \"stop_sent_mono\": 9207.514540941, \"stop_ack_mono\": 9207.537160042, \"ack_age_sec\": 0.6461336150005081, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": \"WEB\", \"mux_generation\": \"005b8ece90d34f22b484513028ef3ea1\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.07597464400168974, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554713.5552988,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_READY {\"at_mono\": 9209.404352621, \"source\": \"WEB\", \"connection_id\": \"d8cd7784abd72525403e78075f87735d\", \"profile\": \"WEB_MAPPING_010_V1\", \"expires_mono\": 9506.388535943, \"activity_mono\": 9206.388535943, \"stop_sent_mono\": 9208.767118934, \"stop_ack_mono\": 9208.77903952}"
+        },
+        {
+          "timestamp": 1792554713.6063898,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9209.455668978, \"event\": \"PHASE\", \"phase\": \"READY\", \"connection_id\": \"d8cd7784abd72525403e78075f87735d\", \"command_epoch\": 74, \"deadline_mono\": 9211.388535943, \"expires_mono\": 9506.388535943, \"context_matches\": true, \"stop_baseline\": 9205.637134892, \"stop_sent_mono\": 9208.767118934, \"stop_ack_mono\": 9208.77903952, \"ack_age_sec\": 0.6766294579992973, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"005b8ece90d34f22b484513028ef3ea1\", \"lease_id\": \"b098dab33e6742c681bb1020d8bcef0b\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.1117560170005163, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554714.926993,
+          "level": "INFO",
+          "source": "SAFETY",
+          "message": "ARM accepted; no goal or velocity sent"
+        },
+        {
+          "timestamp": 1792554715.9270165,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9211.776313264, \"event\": \"NEW_MANUAL_INPUT\", \"phase\": \"READY\", \"connection_id\": \"d8cd7784abd72525403e78075f87735d\", \"command_epoch\": 74, \"deadline_mono\": 9211.388535943, \"expires_mono\": 9506.388535943, \"context_matches\": true, \"stop_baseline\": 9205.637134892, \"stop_sent_mono\": 9208.767118934, \"stop_ack_mono\": 9208.77903952, \"ack_age_sec\": 2.9972737439984485, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"005b8ece90d34f22b484513028ef3ea1\", \"lease_id\": \"b098dab33e6742c681bb1020d8bcef0b\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.005235056998571963, \"armed\": true, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554715.9270232,
+          "level": "INFO",
+          "source": "MANUAL",
+          "message": "Manual drive heartbeat active"
+        },
+        {
+          "timestamp": 1792554716.3902798,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9212.239575441, \"event\": \"NORMAL_ZERO\", \"phase\": \"READY\", \"connection_id\": \"d8cd7784abd72525403e78075f87735d\", \"command_epoch\": 74, \"deadline_mono\": 9211.388535943, \"expires_mono\": 9506.388535943, \"context_matches\": true, \"stop_baseline\": 9205.637134892, \"stop_sent_mono\": 9211.783363418, \"stop_ack_mono\": 9211.79720975, \"ack_age_sec\": 0.44236569100030465, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"005b8ece90d34f22b484513028ef3ea1\", \"lease_id\": \"b098dab33e6742c681bb1020d8bcef0b\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.05806228200162877, \"armed\": true, \"output\": [-0.03, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554717.5551767,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9213.404473185, \"event\": \"NEW_MANUAL_INPUT\", \"phase\": \"READY\", \"connection_id\": \"d8cd7784abd72525403e78075f87735d\", \"command_epoch\": 74, \"deadline_mono\": 9211.388535943, \"expires_mono\": 9506.388535943, \"context_matches\": true, \"stop_baseline\": 9205.637134892, \"stop_sent_mono\": 9212.766907074, \"stop_ack_mono\": 9212.778878142, \"ack_age_sec\": 0.6255950430004305, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"005b8ece90d34f22b484513028ef3ea1\", \"lease_id\": \"b098dab33e6742c681bb1020d8bcef0b\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.21582697400117468, \"armed\": true, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554717.555184,
+          "level": "INFO",
+          "source": "MANUAL",
+          "message": "Manual drive heartbeat active"
+        },
+        {
+          "timestamp": 1792554717.9981377,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9213.847424455, \"event\": \"NORMAL_ZERO\", \"phase\": \"READY\", \"connection_id\": \"d8cd7784abd72525403e78075f87735d\", \"command_epoch\": 74, \"deadline_mono\": 9211.388535943, \"expires_mono\": 9506.388535943, \"context_matches\": true, \"stop_baseline\": 9205.637134892, \"stop_sent_mono\": 9213.430311531, \"stop_ack_mono\": 9213.437022784, \"ack_age_sec\": 0.41040167099890823, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"005b8ece90d34f22b484513028ef3ea1\", \"lease_id\": \"b098dab33e6742c681bb1020d8bcef0b\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.03929227700064075, \"armed\": true, \"output\": [-0.03, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554724.1992881,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9220.048582438, \"event\": \"NORMAL_ZERO\", \"phase\": \"READY\", \"connection_id\": \"d8cd7784abd72525403e78075f87735d\", \"command_epoch\": 74, \"deadline_mono\": 9211.388535943, \"expires_mono\": 9506.388535943, \"context_matches\": true, \"stop_baseline\": 9205.637134892, \"stop_sent_mono\": 9214.366924831, \"stop_ack_mono\": 9214.378602535, \"ack_age_sec\": 5.66997990299933, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"005b8ece90d34f22b484513028ef3ea1\", \"lease_id\": \"b098dab33e6742c681bb1020d8bcef0b\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.1390649549994123, \"armed\": true, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554724.2037995,
+          "level": "WARN",
+          "source": "AUTH",
+          "message": "WEB_RELEASE {\"reason\": \"OPERATOR_RELEASE\", \"at_mono\": 9220.052416483, \"idle_age_sec\": 6.245018866000464, \"ttl_remaining_sec\": 286.3361194600002, \"heartbeat_age_sec\": 0.1428990000003978, \"connection_id\": \"d8cd7784abd72525403e78075f87735d\", \"source\": \"WEB\", \"from_phase\": \"READY\", \"pin_valid\": true, \"armed\": true, \"lease_id\": \"b098dab33e6742c681bb1020d8bcef0b\", \"mux_phase\": \"SELECTED\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"mux_generation\": \"005b8ece90d34f22b484513028ef3ea1\", \"command_epoch\": 74, \"stop_sent_mono\": 9214.366924831, \"stop_ack_mono\": 9214.378602535}"
+        },
+        {
+          "timestamp": 1792554724.2038066,
+          "level": "WARN",
+          "source": "SAFETY",
+          "message": "DISARM: OPERATOR_RELEASE"
+        },
+        {
+          "timestamp": 1792554724.2431178,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9220.092400497, \"event\": \"PHASE\", \"phase\": \"RELEASING\", \"connection_id\": \"d8cd7784abd72525403e78075f87735d\", \"command_epoch\": 76, \"deadline_mono\": 9211.388535943, \"expires_mono\": 9506.388535943, \"context_matches\": true, \"stop_baseline\": 9214.378602535, \"stop_sent_mono\": 9220.0591557, \"stop_ack_mono\": 9214.378602535, \"ack_age_sec\": 5.7137979620001715, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"3313c654f20648a58b1fd423ec66a4a0\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 9220.092400497, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554725.372948,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9221.222231792, \"event\": \"PHASE\", \"phase\": \"WAIT_REVOKE\", \"connection_id\": \"d8cd7784abd72525403e78075f87735d\", \"command_epoch\": 76, \"deadline_mono\": 9211.388535943, \"expires_mono\": 9506.388535943, \"context_matches\": true, \"stop_baseline\": 9214.378602535, \"stop_sent_mono\": 9220.566836078, \"stop_ack_mono\": 9220.579781114, \"ack_age_sec\": 0.6424506780003867, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"3313c654f20648a58b1fd423ec66a4a0\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 9221.222231792, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554725.8856747,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_RELEASED {\"at_mono\": 9221.734578105, \"reason\": \"OPERATOR_RELEASE\", \"phase\": \"NONE\", \"connection_id\": \"d8cd7784abd72525403e78075f87735d\", \"stop_ack_mono\": 9221.178578913}"
+        },
+        {
+          "timestamp": 1792554827.5758603,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9323.425143547, \"event\": \"PHASE\", \"phase\": \"WAIT_STOP\", \"connection_id\": \"d623a1b773948b337f3e20d6da1545ca\", \"command_epoch\": 76, \"deadline_mono\": 9328.413198312, \"expires_mono\": 9623.413198312, \"context_matches\": null, \"stop_baseline\": 9221.178578913, \"stop_sent_mono\": 9221.170026986, \"stop_ack_mono\": 9221.178578913, \"ack_age_sec\": 102.24656463399879, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"3313c654f20648a58b1fd423ec66a4a0\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.02845294200051285, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554827.6782355,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9323.527513422, \"event\": \"PHASE\", \"phase\": \"WAIT_AUTH\", \"connection_id\": \"d623a1b773948b337f3e20d6da1545ca\", \"command_epoch\": 76, \"deadline_mono\": 9328.413198312, \"expires_mono\": 9623.413198312, \"context_matches\": true, \"stop_baseline\": 9221.178578913, \"stop_sent_mono\": 9323.41475053, \"stop_ack_mono\": 9323.437186206, \"ack_age_sec\": 0.09032721599942306, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"b8e8a0249cb645d59a1facad9f69e70d\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.023233108999193064, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": null}"
+        },
+        {
+          "timestamp": 1792554827.678531,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9323.527832825, \"event\": \"AUTHORIZE_REJECTED\", \"phase\": \"WAIT_AUTH\", \"connection_id\": \"d623a1b773948b337f3e20d6da1545ca\", \"command_epoch\": 76, \"deadline_mono\": 9328.413198312, \"expires_mono\": 9623.413198312, \"context_matches\": true, \"stop_baseline\": 9221.178578913, \"stop_sent_mono\": 9323.41475053, \"stop_ack_mono\": 9323.437186206, \"ack_age_sec\": 0.09064661900083593, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"b8e8a0249cb645d59a1facad9f69e70d\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.02355251200060593, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": \"STOP_PROOF_NOT_READY\"}"
+        },
+        {
+          "timestamp": 1792554827.7303188,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9323.579586412, \"event\": \"PHASE\", \"phase\": \"WAIT_STOP_REFRESH\", \"connection_id\": \"d623a1b773948b337f3e20d6da1545ca\", \"command_epoch\": 76, \"deadline_mono\": 9328.413198312, \"expires_mono\": 9623.413198312, \"context_matches\": true, \"stop_baseline\": 9323.437186206, \"stop_sent_mono\": 9323.530819745, \"stop_ack_mono\": 9323.559024153, \"ack_age_sec\": 0.020562258998324978, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"b8e8a0249cb645d59a1facad9f69e70d\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.07530609899913543, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": \"STOP_PROOF_NOT_READY\"}"
+        },
+        {
+          "timestamp": 1792554828.2972295,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9324.146513838, \"event\": \"PHASE\", \"phase\": \"WAIT_STOP\", \"connection_id\": \"d623a1b773948b337f3e20d6da1545ca\", \"command_epoch\": 76, \"deadline_mono\": 9328.413198312, \"expires_mono\": 9623.413198312, \"context_matches\": true, \"stop_baseline\": 9323.437186206, \"stop_sent_mono\": 9323.530819745, \"stop_ack_mono\": 9323.559024153, \"ack_age_sec\": 0.5874896850000368, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"0e3616fd022e4e5faba471c45192fc10\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.03370601500137127, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": \"STOP_PROOF_NOT_READY\"}"
+        },
+        {
+          "timestamp": 1792554828.8729231,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9324.722203032, \"event\": \"PHASE\", \"phase\": \"WAIT_AUTH\", \"connection_id\": \"d623a1b773948b337f3e20d6da1545ca\", \"command_epoch\": 76, \"deadline_mono\": 9328.413198312, \"expires_mono\": 9623.413198312, \"context_matches\": true, \"stop_baseline\": 9323.437186206, \"stop_sent_mono\": 9324.06687578, \"stop_ack_mono\": 9324.078704221, \"ack_age_sec\": 0.6434988110013364, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"0e3616fd022e4e5faba471c45192fc10\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.20717599900126515, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": \"STOP_PROOF_NOT_READY\"}"
+        },
+        {
+          "timestamp": 1792554829.4376636,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9325.286933803, \"event\": \"PHASE\", \"phase\": \"WAIT_SELECT\", \"connection_id\": \"d623a1b773948b337f3e20d6da1545ca\", \"command_epoch\": 76, \"deadline_mono\": 9328.413198312, \"expires_mono\": 9623.413198312, \"context_matches\": true, \"stop_baseline\": 9323.437186206, \"stop_sent_mono\": 9324.671440096, \"stop_ack_mono\": 9324.69669951, \"ack_age_sec\": 0.5902342930003215, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": \"WEB\", \"mux_generation\": \"0e3616fd022e4e5faba471c45192fc10\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 0.14378921199931938, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": \"STOP_PROOF_NOT_READY\"}"
+        },
+        {
+          "timestamp": 1792554830.6680596,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_READY {\"at_mono\": 9326.517088383, \"source\": \"WEB\", \"connection_id\": \"d623a1b773948b337f3e20d6da1545ca\", \"profile\": \"WEB_MAPPING_010_V1\", \"expires_mono\": 9623.413198312, \"activity_mono\": 9323.413198312, \"stop_sent_mono\": 9325.866920487, \"stop_ack_mono\": 9325.878834946}"
+        },
+        {
+          "timestamp": 1792554830.7194958,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9326.568780937, \"event\": \"PHASE\", \"phase\": \"READY\", \"connection_id\": \"d623a1b773948b337f3e20d6da1545ca\", \"command_epoch\": 76, \"deadline_mono\": 9328.413198312, \"expires_mono\": 9623.413198312, \"context_matches\": true, \"stop_baseline\": 9323.437186206, \"stop_sent_mono\": 9325.866920487, \"stop_ack_mono\": 9325.878834946, \"ack_age_sec\": 0.6899459910000587, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"0e3616fd022e4e5faba471c45192fc10\", \"lease_id\": \"2506408343284b5189c6d1210576d5d9\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.022629192999374936, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": \"STOP_PROOF_NOT_READY\"}"
+        },
+        {
+          "timestamp": 1792554833.2396128,
+          "level": "INFO",
+          "source": "SAFETY",
+          "message": "ARM accepted; no goal or velocity sent"
+        },
+        {
+          "timestamp": 1792554834.3862803,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9330.235575372, \"event\": \"NEW_MANUAL_INPUT\", \"phase\": \"READY\", \"connection_id\": \"d623a1b773948b337f3e20d6da1545ca\", \"command_epoch\": 76, \"deadline_mono\": 9328.413198312, \"expires_mono\": 9623.413198312, \"context_matches\": true, \"stop_baseline\": 9323.437186206, \"stop_sent_mono\": 9325.866920487, \"stop_ack_mono\": 9325.878834946, \"ack_age_sec\": 4.356740426001124, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"0e3616fd022e4e5faba471c45192fc10\", \"lease_id\": \"2506408343284b5189c6d1210576d5d9\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.0037803720006195363, \"armed\": true, \"output\": [0.0, 0.0], \"service_reason\": \"STOP_PROOF_NOT_READY\"}"
+        },
+        {
+          "timestamp": 1792554834.386286,
+          "level": "INFO",
+          "source": "MANUAL",
+          "message": "Manual drive heartbeat active"
+        },
+        {
+          "timestamp": 1792554834.8002572,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9330.649549789, \"event\": \"NORMAL_ZERO\", \"phase\": \"READY\", \"connection_id\": \"d623a1b773948b337f3e20d6da1545ca\", \"command_epoch\": 76, \"deadline_mono\": 9328.413198312, \"expires_mono\": 9623.413198312, \"context_matches\": true, \"stop_baseline\": 9323.437186206, \"stop_sent_mono\": 9330.282073173, \"stop_ack_mono\": 9330.296799482, \"ack_age_sec\": 0.35275030699995114, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"0e3616fd022e4e5faba471c45192fc10\", \"lease_id\": \"2506408343284b5189c6d1210576d5d9\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.02536554599828378, \"armed\": true, \"output\": [0.1, 0.0], \"service_reason\": \"STOP_PROOF_NOT_READY\"}"
+        },
+        {
+          "timestamp": 1792554836.0971437,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9331.946440285, \"event\": \"NEW_MANUAL_INPUT\", \"phase\": \"READY\", \"connection_id\": \"d623a1b773948b337f3e20d6da1545ca\", \"command_epoch\": 76, \"deadline_mono\": 9328.413198312, \"expires_mono\": 9623.413198312, \"context_matches\": true, \"stop_baseline\": 9323.437186206, \"stop_sent_mono\": 9331.166888148, \"stop_ack_mono\": 9331.179795576, \"ack_age_sec\": 0.7666447090014117, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"0e3616fd022e4e5faba471c45192fc10\", \"lease_id\": \"2506408343284b5189c6d1210576d5d9\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.11003303000143205, \"armed\": true, \"output\": [0.0, 0.0], \"service_reason\": \"STOP_PROOF_NOT_READY\"}"
+        },
+        {
+          "timestamp": 1792554836.0971503,
+          "level": "INFO",
+          "source": "MANUAL",
+          "message": "Manual drive heartbeat active"
+        },
+        {
+          "timestamp": 1792554836.502094,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9332.351385998, \"event\": \"NORMAL_ZERO\", \"phase\": \"READY\", \"connection_id\": \"d623a1b773948b337f3e20d6da1545ca\", \"command_epoch\": 76, \"deadline_mono\": 9328.413198312, \"expires_mono\": 9623.413198312, \"context_matches\": true, \"stop_baseline\": 9323.437186206, \"stop_sent_mono\": 9331.982887379, \"stop_ack_mono\": 9331.997214342, \"ack_age_sec\": 0.35417165599938016, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"0e3616fd022e4e5faba471c45192fc10\", \"lease_id\": \"2506408343284b5189c6d1210576d5d9\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.11027173000002222, \"armed\": true, \"output\": [0.1, 0.0], \"service_reason\": \"STOP_PROOF_NOT_READY\"}"
+        },
+        {
+          "timestamp": 1792554837.420356,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9333.269654229, \"event\": \"NORMAL_ZERO\", \"phase\": \"READY\", \"connection_id\": \"d623a1b773948b337f3e20d6da1545ca\", \"command_epoch\": 76, \"deadline_mono\": 9328.413198312, \"expires_mono\": 9623.413198312, \"context_matches\": true, \"stop_baseline\": 9323.437186206, \"stop_sent_mono\": 9332.866825032, \"stop_ack_mono\": 9332.878703438, \"ack_age_sec\": 0.3909507909993408, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"0e3616fd022e4e5faba471c45192fc10\", \"lease_id\": \"2506408343284b5189c6d1210576d5d9\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.017945874998986255, \"armed\": true, \"output\": [0.0, 0.0], \"service_reason\": \"STOP_PROOF_NOT_READY\"}"
+        },
+        {
+          "timestamp": 1792554839.7492135,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9335.598497094, \"event\": \"NORMAL_ZERO\", \"phase\": \"READY\", \"connection_id\": \"d623a1b773948b337f3e20d6da1545ca\", \"command_epoch\": 76, \"deadline_mono\": 9328.413198312, \"expires_mono\": 9623.413198312, \"context_matches\": true, \"stop_baseline\": 9323.437186206, \"stop_sent_mono\": 9333.818929462, \"stop_ack_mono\": 9333.837124667, \"ack_age_sec\": 1.7613724270013336, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": \"WEB\", \"mux_generation\": \"0e3616fd022e4e5faba471c45192fc10\", \"lease_id\": \"2506408343284b5189c6d1210576d5d9\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.0896619000013743, \"armed\": true, \"output\": [0.0, 0.0], \"service_reason\": \"STOP_PROOF_NOT_READY\"}"
+        },
+        {
+          "timestamp": 1792554839.7571847,
+          "level": "WARN",
+          "source": "AUTH",
+          "message": "WEB_RELEASE {\"reason\": \"OPERATOR_RELEASE\", \"at_mono\": 9335.598885366, \"idle_age_sec\": 3.3465361100006703, \"ttl_remaining_sec\": 287.8143129460004, \"heartbeat_age_sec\": 0.09005017200070142, \"connection_id\": \"d623a1b773948b337f3e20d6da1545ca\", \"source\": \"WEB\", \"from_phase\": \"READY\", \"pin_valid\": true, \"armed\": true, \"lease_id\": \"2506408343284b5189c6d1210576d5d9\", \"mux_phase\": \"SELECTED\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"mux_generation\": \"0e3616fd022e4e5faba471c45192fc10\", \"command_epoch\": 76, \"stop_sent_mono\": 9333.818929462, \"stop_ack_mono\": 9333.837124667}"
+        },
+        {
+          "timestamp": 1792554839.757194,
+          "level": "WARN",
+          "source": "SAFETY",
+          "message": "DISARM: OPERATOR_RELEASE"
+        },
+        {
+          "timestamp": 1792554839.758464,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9335.607734112, \"event\": \"PHASE\", \"phase\": \"RELEASING\", \"connection_id\": \"d623a1b773948b337f3e20d6da1545ca\", \"command_epoch\": 78, \"deadline_mono\": 9328.413198312, \"expires_mono\": 9623.413198312, \"context_matches\": true, \"stop_baseline\": 9333.837124667, \"stop_sent_mono\": 9333.818929462, \"stop_ack_mono\": 9333.837124667, \"ack_age_sec\": 1.7706094450004457, \"stop_pending\": false, \"mux_phase\": \"SELECTED\", \"active_source\": \"WEB\", \"requested_source\": null, \"mux_generation\": \"0e3616fd022e4e5faba471c45192fc10\", \"lease_id\": \"2506408343284b5189c6d1210576d5d9\", \"mux_reason\": \"Selected; requires ARM, safety and fresh input\", \"heartbeat_age_sec\": 0.09889891800048645, \"armed\": true, \"output\": [0.0, 0.0], \"service_reason\": \"STOP_PROOF_NOT_READY\"}"
+        },
+        {
+          "timestamp": 1792554840.8923202,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_HANDSHAKE {\"at_mono\": 9336.741597246, \"event\": \"PHASE\", \"phase\": \"WAIT_REVOKE\", \"connection_id\": \"d623a1b773948b337f3e20d6da1545ca\", \"command_epoch\": 78, \"deadline_mono\": 9328.413198312, \"expires_mono\": 9623.413198312, \"context_matches\": true, \"stop_baseline\": 9333.837124667, \"stop_sent_mono\": 9336.119105172, \"stop_ack_mono\": 9336.137320582, \"ack_age_sec\": 0.604276664000281, \"stop_pending\": false, \"mux_phase\": \"STOPPED\", \"active_source\": null, \"requested_source\": null, \"mux_generation\": \"258e0ffb3ed843859c2d2dfea7f22c7d\", \"lease_id\": null, \"mux_reason\": \"Priority STOP\", \"heartbeat_age_sec\": 9336.741597246, \"armed\": false, \"output\": [0.0, 0.0], \"service_reason\": \"STOP_PROOF_NOT_READY\"}"
+        },
+        {
+          "timestamp": 1792554841.4548652,
+          "level": "INFO",
+          "source": "AUTH",
+          "message": "WEB_RELEASED {\"at_mono\": 9337.303765551, \"reason\": \"OPERATOR_RELEASE\", \"phase\": \"NONE\", \"connection_id\": \"d623a1b773948b337f3e20d6da1545ca\", \"stop_ack_mono\": 9336.697159576}"
+        }
+      ]
+    }
+  }
+}

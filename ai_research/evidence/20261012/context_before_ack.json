@@ -1,0 +1,345 @@
+{
+  "date_vn": "2026-10-12",
+  "total": 86,
+  "fully_read": 54,
+  "required": [
+    {
+      "path": "AGENTS.md",
+      "category": "PROJECT",
+      "sha256": "63d8138c44f6bcdba10ad6bc9b49c4442114414bc5541dd47d18288eecf6b9a3",
+      "mtime_ns": 1791814300450224493,
+      "bytes": 4321,
+      "lines": 68,
+      "excluded_reason": null,
+      "read_reason": "CHANGED_OR_UNREAD"
+    },
+    {
+      "path": "AGV_MASTER_PROGRESS_LATEST.md",
+      "category": "PROJECT",
+      "sha256": "7e6e8f11dd4d604e9bc2d1beddc932cae3363aff49e06e1d3775fcd9ce91434f",
+      "mtime_ns": 1791814341916555747,
+      "bytes": 55457,
+      "lines": 790,
+      "excluded_reason": null,
+      "read_reason": "CHANGED_OR_UNREAD"
+    },
+    {
+      "path": "ai_research/AI_MODEL_EVALUATION.md",
+      "category": "PROJECT",
+      "sha256": "c8c452e4034c5aa0f1fdf70ae8fb0c2bd66df38f2fc6956c5f198229f96ee8b3",
+      "mtime_ns": 1791814300448224525,
+      "bytes": 4553,
+      "lines": 79,
+      "excluded_reason": null,
+      "read_reason": "NEW_DAY"
+    },
+    {
+      "path": "ai_research/AI_TRAINING_PROGRESS.md",
+      "category": "PROJECT",
+      "sha256": "524c2e441698241b087a059140665f6fbd9f9eed770170bc3687502e8084d88f",
+      "mtime_ns": 1791814300447224541,
+      "bytes": 5532,
+      "lines": 82,
+      "excluded_reason": null,
+      "read_reason": "NEW_DAY"
+    },
+    {
+      "path": "ai_research/README.md",
+      "category": "PROJECT",
+      "sha256": "4a8a6c47f2ca47449eb6ac229d742160b9f4705ddf790dfedac61b97f18673f1",
+      "mtime_ns": 1791814074964872682,
+      "bytes": 7699,
+      "lines": 152,
+      "excluded_reason": null,
+      "read_reason": "NEW_DAY"
+    }
+  ],
+  "excluded": [
+    {
+      "path": ".pytest_cache/README.md",
+      "category": "GENERATED",
+      "sha256": "73fd6fccdd802c419a6b2d983d6c3173b7da97558ac4b589edec2dfe443db9ad",
+      "mtime_ns": 1791343938014740056,
+      "bytes": 302,
+      "lines": 8,
+      "excluded_reason": "Build/install/cache artifact; source docs remain required"
+    },
+    {
+      "path": "ai_research/.venv/lib/python3.12/site-packages/numpy-2.5.4.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md",
+      "category": "THIRD_PARTY",
+      "sha256": "211e7d737d6179a08f791ebb0a99897ce7cd2457410c542876d125576edfe910",
+      "mtime_ns": 1791813196152399044,
+      "bytes": 1514,
+      "lines": 28,
+      "excluded_reason": "Dependency/license/VCS metadata; no robot truth"
+    },
+    {
+      "path": "ai_research/.venv/lib/python3.12/site-packages/numpy-2.5.4.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md",
+      "category": "THIRD_PARTY",
+      "sha256": "a85ca13fdf90160b64a0698215868c13b74d835ad0a4e2ba44713b8c5058a056",
+      "mtime_ns": 1791813196153399022,
+      "bytes": 1498,
+      "lines": 25,
+      "excluded_reason": "Dependency/license/VCS metadata; no robot truth"
+    },
+    {
+      "path": "ai_research/.venv/lib/python3.12/site-packages/numpy-2.5.4.dist-info/licenses/numpy/random/LICENSE.md",
+      "category": "THIRD_PARTY",
+      "sha256": "103166b62b80443afb9eb3488e052ea06be0cff566b908f199e561fde49af19f",
+      "mtime_ns": 1791813196153399022,
+      "bytes": 3511,
+      "lines": 71,
+      "excluded_reason": "Dependency/license/VCS metadata; no robot truth"
+    },
+    {
+      "path": "ai_research/.venv/lib/python3.12/site-packages/numpy-2.5.4.dist-info/licenses/numpy/random/src/distributions/LICENSE.md",
+      "category": "THIRD_PARTY",
+      "sha256": "469778be8f33d54e1bcaab28c281cc472916d2d273f835e55bc487d30503face",
+      "mtime_ns": 1791813196153399022,
+      "bytes": 2745,
+      "lines": 61,
+      "excluded_reason": "Dependency/license/VCS metadata; no robot truth"
+    },
+    {
+      "path": "ai_research/.venv/lib/python3.12/site-packages/numpy-2.5.4.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md",
+      "category": "THIRD_PARTY",
+      "sha256": "0e111337b25494a773106695f0e799f642b8567aaacca4f116a74a8177179156",
+      "mtime_ns": 1791813196154399000,
+      "bytes": 2926,
+      "lines": 61,
+      "excluded_reason": "Dependency/license/VCS metadata; no robot truth"
+    },
+    {
+      "path": "ai_research/.venv/lib/python3.12/site-packages/numpy-2.5.4.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md",
+      "category": "THIRD_PARTY",
+      "sha256": "e7d4f4fb20358f314210a892ae17351e04993813646f697ec387385ca2a36918",
+      "mtime_ns": 1791813196154399000,
+      "bytes": 1154,
+      "lines": 22,
+      "excluded_reason": "Dependency/license/VCS metadata; no robot truth"
+    },
+    {
+      "path": "ai_research/.venv/lib/python3.12/site-packages/numpy-2.5.4.dist-info/licenses/numpy/random/src/philox/LICENSE.md",
+      "category": "THIRD_PARTY",
+      "sha256": "6f5828a57223d4cc7f8ea505a2623e7b978b242752c1515e355f46ba2cec1800",
+      "mtime_ns": 1791813196154399000,
+      "bytes": 1509,
+      "lines": 31,
+      "excluded_reason": "Dependency/license/VCS metadata; no robot truth"
+    },
+    {
+      "path": "ai_research/.venv/lib/python3.12/site-packages/numpy-2.5.4.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md",
+      "category": "THIRD_PARTY",
+      "sha256": "9d4098846018319cd68e228ee6220361787f73bccbf00237a85e4fc9621b998f",
+      "mtime_ns": 1791813196154399000,
+      "bytes": 1226,
+      "lines": 27,
+      "excluded_reason": "Dependency/license/VCS metadata; no robot truth"
+    },
+    {
+      "path": "ai_research/.venv/lib/python3.12/site-packages/numpy-2.5.4.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md",
+      "category": "THIRD_PARTY",
+      "sha256": "268b0ca06759d31ea3ca68dd35f20e877916e927b1c2a835e4592a3c4354b1f9",
+      "mtime_ns": 1791813196154399000,
+      "bytes": 332,
+      "lines": 9,
+      "excluded_reason": "Dependency/license/VCS metadata; no robot truth"
+    },
+    {
+      "path": "ai_research/.venv/lib/python3.12/site-packages/numpy/random/LICENSE.md",
+      "category": "THIRD_PARTY",
+      "sha256": "103166b62b80443afb9eb3488e052ea06be0cff566b908f199e561fde49af19f",
+      "mtime_ns": 1791813195892404707,
+      "bytes": 3511,
+      "lines": 71,
+      "excluded_reason": "Dependency/license/VCS metadata; no robot truth"
+    },
+    {
+      "path": "ai_research/.venv/lib/python3.12/site-packages/onnx/backend/test/data/light/README.md",
+      "category": "THIRD_PARTY",
+      "sha256": "798410d7e01d93b4afe2da15516ea90ee75daeaaaf3a6620cbd158f3c55414ca",
+      "mtime_ns": 1791813230725658876,
+      "bytes": 466,
+      "lines": 16,
+      "excluded_reason": "Dependency/license/VCS metadata; no robot truth"
+    },
+    {
+      "path": "ai_research/.venv/lib/python3.12/site-packages/onnxruntime/Privacy.md",
+      "category": "THIRD_PARTY",
+      "sha256": "9a15f9fd9d4c7b6dfc35f237f461863f84f8f73cf6189e330818a674d3828871",
+      "mtime_ns": 1791813228329709379,
+      "bytes": 2469,
+      "lines": 21,
+      "excluded_reason": "Dependency/license/VCS metadata; no robot truth"
+    },
+    {
+      "path": "ai_research/.venv/lib/python3.12/site-packages/onnxruntime/tools/mobile_helpers/coreml_supported_mlprogram_ops.md",
+      "category": "THIRD_PARTY",
+      "sha256": "a9c211bf540175dbd2f4ef3feb383f8d5fd087def73a211a9ca24221d6311dd0",
+      "mtime_ns": 1791813228599703683,
+      "bytes": 2353,
+      "lines": 50,
+      "excluded_reason": "Dependency/license/VCS metadata; no robot truth"
+    },
+    {
+      "path": "ai_research/.venv/lib/python3.12/site-packages/onnxruntime/tools/mobile_helpers/coreml_supported_neuralnetwork_ops.md",
+      "category": "THIRD_PARTY",
+      "sha256": "7c160969aa62d276a3a27a663c39090512d7c835db4d878869128c8527acf376",
+      "mtime_ns": 1791813228599703683,
+      "bytes": 1915,
+      "lines": 43,
+      "excluded_reason": "Dependency/license/VCS metadata; no robot truth"
+    },
+    {
+      "path": "ai_research/.venv/lib/python3.12/site-packages/onnxruntime/tools/mobile_helpers/nnapi_supported_ops.md",
+      "category": "THIRD_PARTY",
+      "sha256": "e4ca3f87eb530f357ccb5cced6a39b8816e7e00ba40bff4bd181260a11543825",
+      "mtime_ns": 1791813228600703661,
+      "bytes": 2327,
+      "lines": 58,
+      "excluded_reason": "Dependency/license/VCS metadata; no robot truth"
+    },
+    {
+      "path": "ai_research/.venv/lib/python3.12/site-packages/pyparsing/ai/best_practices.md",
+      "category": "THIRD_PARTY",
+      "sha256": "aa53ca4e679311869a005446930477133ba43fe4de2052f3a18389ce85417086",
+      "mtime_ns": 1791813193355460047,
+      "bytes": 8472,
+      "lines": 75,
+      "excluded_reason": "Dependency/license/VCS metadata; no robot truth"
+    },
+    {
+      "path": "ai_research/.venv/lib/python3.12/site-packages/torchgen/packaged/autograd/README.md",
+      "category": "THIRD_PARTY",
+      "sha256": "846894cc1682b34c33061117077be45945d4e0b8a66bacb9ff03ca8c0a0a43e4",
+      "mtime_ns": 1791813209019120642,
+      "bytes": 147,
+      "lines": 3,
+      "excluded_reason": "Dependency/license/VCS metadata; no robot truth"
+    },
+    {
+      "path": "build/pi_esp32_bridge/ROBOT_PARAMETERS.md",
+      "category": "GENERATED",
+      "sha256": "ae0f9dadc1af312610432d8ffb365fe096310f26f006ffda02b64ffe2cc9507c",
+      "mtime_ns": 1790163120474771879,
+      "bytes": 3445,
+      "lines": 74,
+      "excluded_reason": "Build/install/cache artifact; source docs remain required"
+    },
+    {
+      "path": "build/pi_esp32_bridge/USB_SERIAL_ROS2.md",
+      "category": "GENERATED",
+      "sha256": "cbbf057b0b02b69a1d8c537ecf8021e077aee2a9954174fa3a62b8e1a42ff379",
+      "mtime_ns": 1790163120475771872,
+      "bytes": 2307,
+      "lines": 64,
+      "excluded_reason": "Build/install/cache artifact; source docs remain required"
+    },
+    {
+      "path": "install/pi_esp32_bridge/share/pi_esp32_bridge/doc/ROBOT_PARAMETERS.md",
+      "category": "GENERATED",
+      "sha256": "ae0f9dadc1af312610432d8ffb365fe096310f26f006ffda02b64ffe2cc9507c",
+      "mtime_ns": 1790163120474771879,
+      "bytes": 3445,
+      "lines": 74,
+      "excluded_reason": "Build/install/cache artifact; source docs remain required"
+    },
+    {
+      "path": "install/pi_esp32_bridge/share/pi_esp32_bridge/doc/USB_SERIAL_ROS2.md",
+      "category": "GENERATED",
+      "sha256": "cbbf057b0b02b69a1d8c537ecf8021e077aee2a9954174fa3a62b8e1a42ff379",
+      "mtime_ns": 1790163120475771872,
+      "bytes": 2307,
+      "lines": 64,
+      "excluded_reason": "Build/install/cache artifact; source docs remain required"
+    },
+    {
+      "path": "mobile_app/.venv/lib/python3.12/site-packages/httpcore-1.0.9.dist-info/licenses/LICENSE.md",
+      "category": "THIRD_PARTY",
+      "sha256": "fdcb59154c74cbaba16a11242f7740bea9f23d6feb5547917d8c5f94a80392a5",
+      "mtime_ns": 1791343929616050936,
+      "bytes": 1518,
+      "lines": 27,
+      "excluded_reason": "Dependency/license/VCS metadata; no robot truth"
+    },
+    {
+      "path": "mobile_app/.venv/lib/python3.12/site-packages/httpx-0.28.1.dist-info/licenses/LICENSE.md",
+      "category": "THIRD_PARTY",
+      "sha256": "4ec59d544f12b5f539a3a716fd321ac58ccd8030b465221f2c880200cdf28d8d",
+      "mtime_ns": 1791343930397021208,
+      "bytes": 1508,
+      "lines": 12,
+      "excluded_reason": "Dependency/license/VCS metadata; no robot truth"
+    },
+    {
+      "path": "mobile_app/.venv/lib/python3.12/site-packages/starlette-0.46.2.dist-info/licenses/LICENSE.md",
+      "category": "THIRD_PARTY",
+      "sha256": "dcb95677a02240243187e964f941847d19b17821cf99e5afae684fab328c19bf",
+      "mtime_ns": 1791343929870041232,
+      "bytes": 1518,
+      "lines": 27,
+      "excluded_reason": "Dependency/license/VCS metadata; no robot truth"
+    },
+    {
+      "path": "mobile_app/.venv/lib/python3.12/site-packages/uvicorn-0.34.2.dist-info/licenses/LICENSE.md",
+      "category": "THIRD_PARTY",
+      "sha256": "efe1acf3e62fb99c288b0ec73e5a773b7268ef4320fe757ea994214e4b63c371",
+      "mtime_ns": 1791343929455057088,
+      "bytes": 1526,
+      "lines": 27,
+      "excluded_reason": "Dependency/license/VCS metadata; no robot truth"
+    },
+    {
+      "path": "src/pi_esp32_bridge/.pytest_cache/README.md",
+      "category": "GENERATED",
+      "sha256": "73fd6fccdd802c419a6b2d983d6c3173b7da97558ac4b589edec2dfe443db9ad",
+      "mtime_ns": 1790230906401601910,
+      "bytes": 302,
+      "lines": 8,
+      "excluded_reason": "Build/install/cache artifact; source docs remain required"
+    }
+  ],
+  "ready": false,
+  "symlink_directories": [
+    {
+      "path": "mobile_app/.venv/lib64",
+      "target": "lib",
+      "reason": "Directory alias not recursively followed; canonical source inventoried"
+    },
+    {
+      "path": "build/pi_esp32_bridge/pi_esp32_bridge",
+      "target": "/home/nhomtote/robot_ws/src/pi_esp32_bridge/pi_esp32_bridge",
+      "reason": "Directory alias not recursively followed; canonical source inventoried"
+    },
+    {
+      "path": "ai_research/.venv/lib64",
+      "target": "lib",
+      "reason": "Directory alias not recursively followed; canonical source inventoried"
+    },
+    {
+      "path": "log/latest",
+      "target": "latest_build",
+      "reason": "Directory alias not recursively followed; canonical source inventoried"
+    },
+    {
+      "path": "log/latest_build",
+      "target": "build_2026-10-12_12-43-12",
+      "reason": "Directory alias not recursively followed; canonical source inventoried"
+    },
+    {
+      "path": "log/latest_list",
+      "target": "list_2026-09-13_16-05-48",
+      "reason": "Directory alias not recursively followed; canonical source inventoried"
+    },
+    {
+      "path": "log/latest_test",
+      "target": "test_2026-10-06_02-28-11",
+      "reason": "Directory alias not recursively followed; canonical source inventoried"
+    },
+    {
+      "path": "log/latest_test-result",
+      "target": "test-result_2026-09-25_10-20-43",
+      "reason": "Directory alias not recursively followed; canonical source inventoried"
+    }
+  ]
+}

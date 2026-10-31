@@ -1,0 +1,76 @@
+{
+  "viewport_tests": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "overflow": false,
+      "stop_visible": true,
+      "map_height": 731.640625,
+      "theme": "light",
+      "result": "PASS"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "overflow": false,
+      "stop_visible": true,
+      "map_height": 513.640625,
+      "theme": "light",
+      "result": "PASS"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "overflow": false,
+      "stop_visible": true,
+      "map_height": 381.640625,
+      "theme": "light",
+      "result": "PASS"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "overflow": false,
+      "stop_visible": true,
+      "map_height": 318.71875,
+      "theme": "light",
+      "toolbar_touch_targets": "PASS",
+      "result": "PASS"
+    },
+    {
+      "width": 412,
+      "height": 915,
+      "overflow": false,
+      "stop_visible": true,
+      "map_height": 345.6875,
+      "theme": "light",
+      "toolbar_touch_targets": "PASS",
+      "result": "PASS"
+    }
+  ],
+  "javascript_errors": [],
+  "click_does_not_send_goal": "PASS",
+  "drag_yaw_keeps_target_xy": "PASS",
+  "no_pose_when_tf_absent": "NOT FORCED ON PRODUCTION; verified on fixture",
+  "production_commands_sent": "NONE",
+  "fixture_control_posts_only": false,
+  "selected_click_xy": [
+    1.143,
+    -0.567
+  ],
+  "lost_navigation_telemetry": "NOT INJECTED",
+  "pose_workflow": {},
+  "mode": "PRODUCTION_GET_ONLY",
+  "live_render": {
+    "view": "{\"scale\":3.028880952380953,\"ox\":35.498190476190445,\"oy\":13.827499999999986}",
+    "mapAvailable": "true",
+    "realRobot": "true",
+    "previewKind": "goal",
+    "laserCount": "316",
+    "laserSize": "3.5",
+    "laserOpacity": "0.95",
+    "laserColor": "#00e5ff"
+  },
+  "live_pose_text": "X 0.335 m \u00b7 Y -1.483 m \u00b7 Yaw 90.7\u00b0",
+  "live_tf_text": "TF: VALID \u00b7 0.12 s \u00b7 \u0110\u1ecaNH V\u1eca H\u1ee2P L\u1ec6 \u2014 NAV2 CH\u01afA S\u1eb4N S\u00c0NG"
+}

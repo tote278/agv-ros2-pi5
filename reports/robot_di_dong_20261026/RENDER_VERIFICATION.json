@@ -1,0 +1,190 @@
+{
+  "renderer": "LibreOffice24.2.7.2 private extracted Debian packages",
+  "page_count": 42,
+  "indexes_updated": 3,
+  "headings": [
+    {
+      "text": "CHƯƠNG 1. TỔNG QUAN ĐỀ TÀI VÀ YÊU CẦU HỆ THỐNG",
+      "page": 7,
+      "style": "Heading 1"
+    },
+    {
+      "text": "1.4. Phân loại bằng chứng và tiêu chí môn học",
+      "page": 8,
+      "style": "Heading 2"
+    },
+    {
+      "text": "CHƯƠNG 2. CƠ KHÍ VÀ MÔ HÌNH ROBOT VI SAI",
+      "page": 9,
+      "style": "Heading 1"
+    },
+    {
+      "text": "2.2. Khung ngang, tải trọng và độ ổn định",
+      "page": 10,
+      "style": "Heading 2"
+    },
+    {
+      "text": "2.3. Động cơ GA25 và yêu cầu vận tốc",
+      "page": 11,
+      "style": "Heading 2"
+    },
+    {
+      "text": "2.4. Động học thuận và động học nghịch",
+      "page": 12,
+      "style": "Heading 2"
+    },
+    {
+      "text": "2.5. Ràng buộc vi sai và mô hình trạng thái",
+      "page": 13,
+      "style": "Heading 2"
+    },
+    {
+      "text": "2.6. Encoder: lý thuyết catalogue và hệ số hiệu chuẩn",
+      "page": 13,
+      "style": "Heading 2"
+    },
+    {
+      "text": "2.7. Từ số đếm tới odometry",
+      "page": 14,
+      "style": "Heading 2"
+    },
+    {
+      "text": "2.8. Động lực học và mô-men yêu cầu",
+      "page": 15,
+      "style": "Heading 2"
+    },
+    {
+      "text": "2.9. Độ nhạy mô-men và giới hạn lựa chọn GA25",
+      "page": 16,
+      "style": "Heading 2"
+    },
+    {
+      "text": "CHƯƠNG 3. ĐIỆN–ĐIỆN TỬ VÀ CẤP NGUỒN",
+      "page": 18,
+      "style": "Heading 1"
+    },
+    {
+      "text": "3.2. Kiến trúc nguồn và mức logic",
+      "page": 19,
+      "style": "Heading 2"
+    },
+    {
+      "text": "3.3. Bảng chân động cơ, encoder và IMU",
+      "page": 20,
+      "style": "Heading 2"
+    },
+    {
+      "text": "3.4. Siêu âm và sơ đồ tín hiệu có điều kiện",
+      "page": 21,
+      "style": "Heading 2"
+    },
+    {
+      "text": "3.5. Giao thức R1 và điều khiển thấp",
+      "page": 22,
+      "style": "Heading 2"
+    },
+    {
+      "text": "CHƯƠNG 4. ƯỚC LƯỢNG TRẠNG THÁI VÀ ROS 2",
+      "page": 23,
+      "style": "Heading 1"
+    },
+    {
+      "text": "4.2. TF và quyền sở hữu hệ tọa độ",
+      "page": 24,
+      "style": "Heading 2"
+    },
+    {
+      "text": "4.3. IMU BNO055 và EKF",
+      "page": 25,
+      "style": "Heading 2"
+    },
+    {
+      "text": "4.4. SLAM và lưới chiếm chỗ",
+      "page": 25,
+      "style": "Heading 2"
+    },
+    {
+      "text": "4.5. Bản đồ đã lưu và định vị AMCL",
+      "page": 27,
+      "style": "Heading 2"
+    },
+    {
+      "text": "CHƯƠNG 5. NAV2 VÀ HOẠCH ĐỊNH TOÀN CỤC",
+      "page": 28,
+      "style": "Heading 1"
+    },
+    {
+      "text": "5.2. Costmap, ObstacleLayer và InflationLayer",
+      "page": 28,
+      "style": "Heading 2"
+    },
+    {
+      "text": "5.3. DWB và lựa chọn quỹ đạo cục bộ",
+      "page": 29,
+      "style": "Heading 2"
+    },
+    {
+      "text": "5.4. Behavior Tree, replanning và trạng thái Goal",
+      "page": 30,
+      "style": "Heading 2"
+    },
+    {
+      "text": "5.5. Web, RViz và quy trình vận hành có bảo vệ",
+      "page": 31,
+      "style": "Heading 2"
+    },
+    {
+      "text": "5.6. Kết quả encoder, vận tốc và quay góc",
+      "page": 32,
+      "style": "Heading 2"
+    },
+    {
+      "text": "5.7. STOP dưới tải và quan sát thực tế",
+      "page": 33,
+      "style": "Heading 2"
+    },
+    {
+      "text": "5.8. Goal thành công, lỗi và giới hạn tránh vật cản",
+      "page": 34,
+      "style": "Heading 2"
+    },
+    {
+      "text": "CHƯƠNG 6. KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN",
+      "page": 36,
+      "style": "Heading 1"
+    },
+    {
+      "text": "6.4. Kiến trúc nghiên cứu Deep Reinforcement Learning",
+      "page": 36,
+      "style": "Heading 2"
+    },
+    {
+      "text": "6.5. Kết quả mô phỏng và suy giảm V2",
+      "page": 37,
+      "style": "Heading 2"
+    },
+    {
+      "text": "6.6. Shadow Mode và lộ trình kiểm chứng",
+      "page": 38,
+      "style": "Heading 2"
+    },
+    {
+      "text": "PHỤ LỤC A. BẢNG ĐỐI CHIẾU CẤU HÌNH",
+      "page": 40,
+      "style": "Heading 1"
+    },
+    {
+      "text": "PHỤ LỤC B. CHỨNG CỨ VÀ NGUỒN DỰ ÁN",
+      "page": 40,
+      "style": "Heading 1"
+    },
+    {
+      "text": "PHỤ LỤC C. TÀI LIỆU THAM KHẢO",
+      "page": 42,
+      "style": "Heading 1"
+    }
+  ],
+  "font_limitation": "DOCX requests Times New Roman/Cambria Math; local render uses Liberation Serif and private TeX Gyre Termes Math fallback. Word with original fonts can repaginate.",
+  "docx": "/home/nhomtote/robot_ws/reports/robot_di_dong_20261026/BAO_CAO_ROBOT_DI_DONG_TOTET_DA_SUA.docx",
+  "pdf": "/home/nhomtote/robot_ws/reports/robot_di_dong_20261026/BAO_CAO_ROBOT_DI_DONG_TOTET_DA_SUA.pdf"
+}

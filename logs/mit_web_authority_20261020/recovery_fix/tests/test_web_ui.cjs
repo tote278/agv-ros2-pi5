@@ -1,0 +1,13 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const src=fs.readFileSync('mobile_app/web_control/app.js','utf8');
+const f=src.slice(src.indexOf('  function motionReasons('),src.indexOf('  function canCommand()'));
+const ctx={demo:false,state:{armAcknowledged:true},sessionReasons:()=>[],dataAge:()=>.1};vm.createContext(ctx);vm.runInContext(f,ctx);
+const base={control:{arm_owned:true},safety_available:true,stop_status:{state:'IDLE'},robot_safety:{fresh:true,status:{ultrasonic_role:'OPTIONAL_TELEMETRY',core_telemetry_fresh:true,manual_approval:{authorized:true},motion_permitted:true}},ultrasonic:{guard_fresh:false,guard:{blocked:true}}};
+assert.equal(ctx.motionReasons(base).length,0);
+const revoked=structuredClone(base);revoked.robot_safety.status.manual_approval.authorized=false;assert(ctx.motionReasons(revoked).some(s=>s.includes('authority')));
+const stale=structuredClone(base);stale.robot_safety.fresh=false;assert(ctx.motionReasons(stale).some(s=>s.includes('telemetry')));
+console.log('3 targeted UI assertions PASS: optional isolation, revoke, stale');
+const refresh=src.slice(src.indexOf('  function canRefreshWebStop('),src.indexOf('  function updateConfirmation('));vm.runInContext(refresh,ctx);
+const pending={mode:'MAPPING',control:{command_mux:{active_source:'WEB'},arm_gate:{checks:[{code:'UART_STOP_PROOF',state:'FAIL'}]}}};
+assert.equal(ctx.canRefreshWebStop(pending),true);pending.control.arm_gate.checks.push({code:'STRICT_BOUNDARY',state:'FAIL'});assert.equal(ctx.canRefreshWebStop(pending),false);
+console.log('2 explicit STOP refresh UI assertions PASS');

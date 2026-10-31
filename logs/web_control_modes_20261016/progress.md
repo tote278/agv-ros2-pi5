@@ -1,0 +1,3 @@
+Latest:27 unique targeted PASS; independent review action-lock finding closed; real readonly Web desktop/mobile PASS, source cycle/error/PIN/reconnect SYNTHETIC PASS. Real authenticated source-switch acceptance remains PENDING. See progress.json.
+MotorOFF/ARMfalse/cfgfalse/commissioningPENDING/Pi motion acceptanceNOT_VERIFIED/encoderDEFERRED. No ROS package source changes or full suite reruns.
+Final source hashes after.json; backup before.json; changes.diff. Startup cold UART retry, own stalled readonly probe cleanup, EKF retry + sensor-only static resume saved as evidence. No new autostart/firmware/maps/thresholds changes.

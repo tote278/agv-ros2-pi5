@@ -1,0 +1,104 @@
+{
+  "/api/v1/health": [
+    "get"
+  ],
+  "/api/v1/status": [
+    "get"
+  ],
+  "/api/v1/control/local_keyboard": [
+    "post"
+  ],
+  "/api/v1/control/session": [
+    "post"
+  ],
+  "/api/v1/control/session/logout": [
+    "post"
+  ],
+  "/api/v1/control/state": [
+    "get"
+  ],
+  "/api/v1/control/source": [
+    "post"
+  ],
+  "/api/v1/control/arm": [
+    "post"
+  ],
+  "/api/v1/control/capabilities": [
+    "get"
+  ],
+  "/api/v1/nav/status": [
+    "get"
+  ],
+  "/api/v1/nav/readiness": [
+    "get"
+  ],
+  "/api/v1/localization/readiness": [
+    "get"
+  ],
+  "/api/v1/control/preview": [
+    "post"
+  ],
+  "/api/v1/control/sequence/{action}": [
+    "post"
+  ],
+  "/api/v1/pose": [
+    "get"
+  ],
+  "/api/v1/battery": [
+    "get"
+  ],
+  "/api/v1/events": [
+    "get"
+  ],
+  "/api/v1/teleop": [
+    "post"
+  ],
+  "/api/v1/stop": [
+    "post"
+  ],
+  "/api/v1/map/meta": [
+    "get"
+  ],
+  "/api/v1/map/image.png": [
+    "get"
+  ],
+  "/api/v1/nav/goal": [
+    "post"
+  ],
+  "/api/v1/nav/cancel": [
+    "post"
+  ],
+  "/api/v1/localization/initial_pose": [
+    "post"
+  ],
+  "/api/v1/mode": [
+    "get"
+  ],
+  "/api/v1/mode/mapping": [
+    "post"
+  ],
+  "/api/v1/mode/navigation": [
+    "post"
+  ],
+  "/api/v1/mapping/save": [
+    "post"
+  ],
+  "/api/v1/lidar/on": [
+    "post"
+  ],
+  "/api/v1/lidar/off": [
+    "post"
+  ],
+  "/api/v1/maps": [
+    "get"
+  ],
+  "/api/v1/maps/preview": [
+    "get"
+  ],
+  "/api/v1/maps/upload": [
+    "post"
+  ],
+  "/api/v1/maps/load": [
+    "post"
+  ]
+}

@@ -1,0 +1,32 @@
+cmd_vel_usb:
+  ros__parameters:
+    baud: 115200
+    cmd_vel_topic: /cmd_vel
+    command_timeout: 0.5
+    wheel_radius: 0.034
+    wheel_separation: 0.140
+    left_cpr: 1495.0
+    right_cpr: 1494.6
+    odom_frame: odom
+    base_frame: base_link
+
+cmd_vel_uart:
+  ros__parameters:
+    baud: 115200
+    cmd_vel_topic: /cmd_vel
+    command_timeout: 0.5
+    wheel_radius: 0.034
+    wheel_separation: 0.140
+    left_cpr: 1495.0
+    right_cpr: 1494.6
+    odom_frame: odom
+    base_frame: base_link
+
+sllidar_node:
+  ros__parameters:
+    channel_type: serial
+    serial_baudrate: 460800
+    frame_id: laser
+    inverted: false
+    angle_compensate: true
+    scan_mode: Standard

@@ -1,0 +1,314 @@
+{
+  "S1": {
+    "path": "/home/nhomtote/robot_ws/src/pi_esp32_bridge/config/robot.yaml",
+    "canonical": "/home/nhomtote/robot_ws/src/pi_esp32_bridge/config/robot.yaml",
+    "sha256": "ce27a6412485daf27722ef408e8a0d51794d4c34e89bfbdec95e314bfabc5849",
+    "bytes": 2192,
+    "note": "Hình học, CPR, dấu, serial và LiDAR",
+    "lines": 62
+  },
+  "S2": {
+    "path": "/home/nhomtote/robot_ws/src/pi_esp32_bridge/config/nav2_conservative.yaml",
+    "canonical": "/home/nhomtote/robot_ws/src/pi_esp32_bridge/config/nav2_conservative.yaml",
+    "sha256": "ee100d45cdd9991e17672e11d676f8131032a7239d6431d4bbf48c5c42a26dee",
+    "bytes": 7192,
+    "note": "Navfn/DWB/costmap/AMCL/smoother",
+    "lines": 240
+  },
+  "S3": {
+    "path": "/home/nhomtote/esp32_robot/robot_config.h",
+    "canonical": "/home/nhomtote/esp32_robot/robot_config.h",
+    "sha256": "a7c10cb1abc08b57dc41fb5d8709222d9bdbd7a7a91216d7f7d14345c7264760",
+    "bytes": 3304,
+    "note": "Firmware trên đĩa; chân và tham số, không xác nhận binary flash",
+    "lines": 78
+  },
+  "S4": {
+    "path": "/home/nhomtote/esp32_robot/esp32_robot.ino",
+    "canonical": "/home/nhomtote/esp32_robot/esp32_robot.ino",
+    "sha256": "ba8e18ec36eef1f7e46e412c34439d6451fedaca20c87875ef9c7e1d91ed1fe2",
+    "bytes": 14673,
+    "note": "ISR x2; mapping PWM vòng hở; watchdog",
+    "lines": 459
+  },
+  "S5": {
+    "path": "/home/nhomtote/robot_ws/src/pi_esp32_bridge/pi_esp32_bridge/cmd_vel_uart.py",
+    "canonical": "/home/nhomtote/robot_ws/src/pi_esp32_bridge/pi_esp32_bridge/cmd_vel_uart.py",
+    "sha256": "bc0bb92711fcba807766a56f88fd358d09931a8d6118cd572deb45963d395d27",
+    "bytes": 22549,
+    "note": "Tích phân điểm giữa, count/dt, publisher odom",
+    "lines": 593
+  },
+  "S6": {
+    "path": "/home/nhomtote/robot_ws/src/pi_esp32_bridge/pi_esp32_bridge/cmd_vel_usb.py",
+    "canonical": "/home/nhomtote/robot_ws/src/pi_esp32_bridge/pi_esp32_bridge/cmd_vel_usb.py",
+    "sha256": "856d6af873433303d0c3651c11f4f4e9e2e8b8a5bfc7951e4bb7f3ae5f61e8e7",
+    "bytes": 46071,
+    "note": "Bridge USB R1, admission và STOP ACK",
+    "lines": 834
+  },
+  "S7": {
+    "path": "/home/nhomtote/robot_ws/src/pi_esp32_bridge/config/ekf_wheel_imu_promoted.yaml",
+    "canonical": "/home/nhomtote/robot_ws/src/pi_esp32_bridge/config/ekf_wheel_imu_promoted.yaml",
+    "sha256": "26d9473655b85132a8aea8007ee7bdddf3401ae011bfd26bcbc10ce353a27fe0",
+    "bytes": 1082,
+    "note": "EKF chỉ chọn vx encoder và yaw-rate gyro",
+    "lines": 32
+  },
+  "S8": {
+    "path": "/home/nhomtote/robot_ws/src/pi_esp32_bridge/urdf/tote_robot.urdf",
+    "canonical": "/home/nhomtote/robot_ws/src/pi_esp32_bridge/urdf/tote_robot.urdf",
+    "sha256": "6c964bf343d6cf1306e4c9438cd0f4ceaab1adfa2fb49a9e537bf5fd68dccdf4",
+    "bytes": 936,
+    "note": "URDF placeholder không dùng làm kích thước thực",
+    "lines": 28
+  },
+  "S9": {
+    "path": "/home/nhomtote/robot_ws/start_mapping_tmux.sh",
+    "canonical": "/home/nhomtote/robot_ws/start_mapping_tmux.sh",
+    "sha256": "1a60fb36f69c52677069881734faace94c9f4a7d05746f5c2129311f25bd9f82",
+    "bytes": 19356,
+    "note": "Launcher TF laser và EKF ownership",
+    "lines": 546
+  },
+  "S10": {
+    "path": "/home/nhomtote/robot_ws/logs/room_mapping_20261023/CHECKPOINT.md",
+    "canonical": "/home/nhomtote/robot_ws/logs/room_mapping_20261023/CHECKPOINT.md",
+    "sha256": "aba3518e51a5dc5e3b9d491c5dc77984e25cd4f4d9940b41976ccbb7f4c98e3e",
+    "bytes": 7121,
+    "note": "Xác nhận CPR10vòng và LiDAR150mm đã chốt",
+    "lines": 122
+  },
+  "S11": {
+    "path": "/home/nhomtote/robot_ws/AGV_PROGRESS_2026-10-06.md",
+    "canonical": "/home/nhomtote/robot_ws/AGV_PROGRESS_2026-10-06.md",
+    "sha256": "5113076049f46ed4f90b0257333def920c86e98597df04c0ab63fd95c723670d",
+    "bytes": 36961,
+    "note": "BNO UART16/17, OLED/battery, lịch sử tích hợp",
+    "lines": 550
+  },
+  "S12": {
+    "path": "/home/nhomtote/robot_ws/src/pi_esp32_bridge/config/oled_battery.yaml",
+    "canonical": "/home/nhomtote/robot_ws/src/pi_esp32_bridge/config/oled_battery.yaml",
+    "sha256": "21e97eedd1d12e0d2881038d45f77fbf6c983023a13214e71842d56b8688b61f",
+    "bytes": 956,
+    "note": "INA2190x41; pin3S; ước lượng dung lượng",
+    "lines": 30
+  },
+  "S13": {
+    "path": "/home/nhomtote/robot_ws/firmware_candidates/totet_mapping020/esp32_robot/robot_config.h",
+    "canonical": "/home/nhomtote/robot_ws/firmware_candidates/totet_mapping020/esp32_robot/robot_config.h",
+    "sha256": "feaea013f0e5db12ef96839ba1eadb482085b853f163d05f38c113799a948aae",
+    "bytes": 3715,
+    "note": "Candidate siêu âm khác firmware trên đĩa",
+    "lines": 85
+  },
+  "S14": {
+    "path": "/home/nhomtote/robot_ws/logs/web_rviz_dual_20261025/CHECKPOINT.md",
+    "canonical": "/home/nhomtote/robot_ws/logs/web_rviz_dual_20261025/CHECKPOINT.md",
+    "sha256": "028479f19eb250d7fcde10ac2dc94fb8ab3f2dc3e6c34d2985f834dcf0f9f071",
+    "bytes": 12967,
+    "note": "Mode WEB/RVIZ, gate Goal/InitialPose và log lịch sử",
+    "lines": 180
+  },
+  "S15": {
+    "path": "/home/nhomtote/robot_ws/src/pi_esp32_bridge/config/slam_tuned.yaml",
+    "canonical": "/home/nhomtote/robot_ws/src/pi_esp32_bridge/config/slam_tuned.yaml",
+    "sha256": "7379a788e7983cdad06266373e94ea36809ee393088ca9fa4bac1c469b682bdc",
+    "bytes": 2237,
+    "note": "SLAM Toolbox/Ceres/profile mapping tuned từ launcher",
+    "lines": 68
+  },
+  "S16": {
+    "path": "/home/nhomtote/robot_ws/maps/totet_20261010_102243.yaml",
+    "canonical": "/home/nhomtote/robot_ws/maps/totet_20261010_102243.yaml",
+    "sha256": "be5ce56df18a8f51b77075f316181d576f3d1a9a4b9432c519a3e6bdf61d2e03",
+    "bytes": 143,
+    "note": "Map đã được ghép với lịch sử GoalSUCCESS",
+    "lines": 7
+  },
+  "S17": {
+    "path": "/home/nhomtote/robot_ws/maps/final_navigation/totet_ekf_test_20261023_081441.yaml",
+    "canonical": "/home/nhomtote/robot_ws/maps/final_navigation/totet_ekf_test_20261023_081441.yaml",
+    "sha256": "89d01cec6f67887cd0513b392cd86b1bcfe0141535c6125bb862afee6451288c",
+    "bytes": 153,
+    "note": "Map23/10, không thay cho map10/10",
+    "lines": 7
+  },
+  "S18": {
+    "path": "/home/nhomtote/robot_ws/logs/nav2_restore_old_map_20261024/CHECKPOINT.md",
+    "canonical": "/home/nhomtote/robot_ws/logs/nav2_restore_old_map_20261024/CHECKPOINT.md",
+    "sha256": "266b655b8a467b7355fcf90bb29908ec8b8fcaa409aba00be55f858f83227b2e",
+    "bytes": 2423,
+    "note": "Ghép lịch sử map_server với BT11/10",
+    "lines": 37
+  },
+  "S19": {
+    "path": "/home/nhomtote/robot_ws/logs/mit_web_authority_20261020/nav2_final_recovery/historical/bt_navigator_33786_1791725627092.log",
+    "canonical": "/home/nhomtote/robot_ws/logs/mit_web_authority_20261020/nav2_final_recovery/historical/bt_navigator_33786_1791725627092.log",
+    "sha256": "a0079828dd50d93f3914376ffdeeb7ecd95bc4c4dceb71b53be4ff4a49b139a7",
+    "bytes": 1391,
+    "note": "Raw log Goal succeeded11/10",
+    "lines": 16
+  },
+  "S20": {
+    "path": "/home/nhomtote/robot_ws/logs/rviz_session_zero_20261024/CHECKPOINT.md",
+    "canonical": "/home/nhomtote/robot_ws/logs/rviz_session_zero_20261024/CHECKPOINT.md",
+    "sha256": "310cb27fabd1e36c6624ed827c8d8f7f83657cd52c28e534a22a0a09e4340d41",
+    "bytes": 9919,
+    "note": "MUX ZERO và command deadman250ms",
+    "lines": 157
+  },
+  "S21": {
+    "path": "/home/nhomtote/robot_ws/src/pi_esp32_bridge/config/totet_nav_direct.xml",
+    "canonical": "/home/nhomtote/robot_ws/src/pi_esp32_bridge/config/totet_nav_direct.xml",
+    "sha256": "8d0cf58f86ce24f24ef01a96d935c447591119caae816827db470e54d8aa9dfb",
+    "bytes": 950,
+    "note": "BT replanning1Hz, không có RecoveryNode",
+    "lines": 21
+  },
+  "S22": {
+    "path": "/home/nhomtote/robot_ws/logs/nav2_follow_path_abort_20261024/CHECKPOINT.md",
+    "canonical": "/home/nhomtote/robot_ws/logs/nav2_follow_path_abort_20261024/CHECKPOINT.md",
+    "sha256": "110097e8f75a857b0c9f0b8aa16e5ec6000ca7b267a5ef80390ee59a5a14e3f4",
+    "bytes": 6312,
+    "note": "FAILED_TO_MAKE_PROGRESS105, quyền chặn motor",
+    "lines": 94
+  },
+  "S23": {
+    "path": "/home/nhomtote/robot_ws/logs/nav2_acceptance_20261024/FINAL_REVIEW_TABLE.md",
+    "canonical": "/home/nhomtote/robot_ws/logs/nav2_acceptance_20261024/FINAL_REVIEW_TABLE.md",
+    "sha256": "cb045db7546067ce2a5991a594446c2c1065ef160d5c7e2dcd27c4e1fcbf8350",
+    "bytes": 9336,
+    "note": "Phân đoạn quãng đường, giới hạn đồng bộ, lịch sử superseded",
+    "lines": 150
+  },
+  "S24": {
+    "path": "/home/nhomtote/robot_ws/logs/nav2_odom_acceptance_20261024/CHECKPOINT.md",
+    "canonical": "/home/nhomtote/robot_ws/logs/nav2_odom_acceptance_20261024/CHECKPOINT.md",
+    "sha256": "ce8a130ef953994e782ecf8b6ab5bf8459ea6943c2292107ba7ee3439e34859a",
+    "bytes": 2890,
+    "note": "Góc thực xấp xỉ, EKF/gyro/wheel;6evidenceVALID",
+    "lines": 43
+  },
+  "S25": {
+    "path": "/home/nhomtote/robot_ws/logs/nav2_acceptance_20261024/space_stop/CHECKPOINT.md",
+    "canonical": "/home/nhomtote/robot_ws/logs/nav2_acceptance_20261024/space_stop/CHECKPOINT.md",
+    "sha256": "387d9b88b44fb0b0e47df018275b2c53a642ed7f3ec6259a9cf931e9cd26c1e6",
+    "bytes": 6450,
+    "note": "Video/bag STOP và telemetry73/313ms",
+    "lines": 90
+  },
+  "S26": {
+    "path": "/home/nhomtote/robot_ws/logs/totet_ai_classroom_20261026/benchmark_v1/summary.json",
+    "canonical": "/home/nhomtote/robot_ws/logs/totet_ai_classroom_20261026/benchmark_v1/summary.json",
+    "sha256": "3a373735f55c87962566ce86d867872225ce4b06dacf22f5e3a384ff83aa8934",
+    "bytes": 582,
+    "note": "50scenario AI V1 và A*tracker",
+    "lines": 24
+  },
+  "S27": {
+    "path": "/home/nhomtote/robot_ws/totet_nav_ai_v1/checkpoints/classroom_reward_v2/20261025T173447_218112Z/validation_390000_20261025T174638_548360Z.json",
+    "canonical": "/home/nhomtote/totet_ai_lab/totet_nav_ai_v1/checkpoints/classroom_reward_v2/20261025T173447_218112Z/validation_390000_20261025T174638_548360Z.json",
+    "sha256": "10e2acc2b772612715dd61df6c78f47e61c1209ca95b97b2285ec7fdc2dcca1b",
+    "bytes": 34489,
+    "note": "V2validation390k",
+    "lines": 1262
+  },
+  "S28": {
+    "path": "/home/nhomtote/robot_ws/totet_nav_ai_v1/checkpoints/classroom_reward_v2/20261025T173447_218112Z/validation_340000_20261025T173644_495516Z.json",
+    "canonical": "/home/nhomtote/totet_ai_lab/totet_nav_ai_v1/checkpoints/classroom_reward_v2/20261025T173447_218112Z/validation_340000_20261025T173644_495516Z.json",
+    "sha256": "492716dd19ed30fe81853517c1d6566f53dd8506bfda306815ac17e1b7b7ddb3",
+    "bytes": 35612,
+    "note": "V2validation340k",
+    "lines": 1262
+  },
+  "S29": {
+    "path": "/home/nhomtote/robot_ws/src/pi_esp32_bridge/launch/nav2_conservative.launch.py",
+    "canonical": "/home/nhomtote/robot_ws/src/pi_esp32_bridge/launch/nav2_conservative.launch.py",
+    "sha256": "391a4fae64592ff930b6404bb60f7ec1394995a9fc241d06a8ce50c1b7ac1a92",
+    "bytes": 4492,
+    "note": "Remap Goal và vận tốc qua gate/MUX",
+    "lines": 114
+  },
+  "S30": {
+    "path": "/home/nhomtote/robot_ws/logs/web_rviz_dual_20261025/historical_bt_navigator_73634_1792865439547.log",
+    "canonical": "/home/nhomtote/robot_ws/logs/web_rviz_dual_20261025/historical_bt_navigator_73634_1792865439547.log",
+    "sha256": "d5add4068edf7da3d9874685e45b817869e68cf6518d2d52ca849f76cf3b8a07",
+    "bytes": 6664,
+    "note": "Raw log Goal succeeded24/10UTC",
+    "lines": 72
+  },
+  "S31": {
+    "path": "/home/nhomtote/robot_ws/logs/nav2_functional_stop_policy_20261024/CHECKPOINT.md",
+    "canonical": "/home/nhomtote/robot_ws/logs/nav2_functional_stop_policy_20261024/CHECKPOINT.md",
+    "sha256": "9ed376f15c3d61482f19e39f37f988e1b9c43f5a30cf2846474cb0ac94cc34f1",
+    "bytes": 6245,
+    "note": "Chính sách STOPchức năng0,10m/s; bản cập nhật triển khai",
+    "lines": 97
+  },
+  "S32": {
+    "path": "/home/nhomtote/robot_ws/logs/web_rviz_dual_20261025/ros_baseline.json",
+    "canonical": "/home/nhomtote/robot_ws/logs/web_rviz_dual_20261025/ros_baseline.json",
+    "sha256": "ec364964c5a343dd92bc8d67fc47dd4e9a7545beee0c6168f011589db6e5e579",
+    "bytes": 16695,
+    "note": "Snapshot node/topic/tham số trước dualdeploy",
+    "lines": 981
+  },
+  "S33": {
+    "path": "/home/nhomtote/robot_ws/src/pi_esp32_bridge/pi_esp32_bridge/protocol.py",
+    "canonical": "/home/nhomtote/robot_ws/src/pi_esp32_bridge/pi_esp32_bridge/protocol.py",
+    "sha256": "e0ad45221a4c7c46cf94243e138b7391b75dd86067cb6690cac5fbe7e623833b",
+    "bytes": 10177,
+    "note": "Cấu trúc R1 và parser",
+    "lines": 282
+  },
+  "S34": {
+    "path": "/home/nhomtote/esp32_robot/bno055_uart.h",
+    "canonical": "/home/nhomtote/esp32_robot/bno055_uart.h",
+    "sha256": "c672423025b0182d1635285f8c3c646462041f0effa659d93c58c8e30b73d170",
+    "bytes": 6450,
+    "note": "UART BNO, IMUPLUS và đơn vị gyro",
+    "lines": 146
+  },
+  "S35": {
+    "path": "/home/nhomtote/robot_ws/src/pi_esp32_bridge/tools/oled_status.py",
+    "canonical": "/home/nhomtote/robot_ws/src/pi_esp32_bridge/tools/oled_status.py",
+    "sha256": "979eafce52f6c62c2c2ebe7f0ba47f6951db3003009f714523d4658c05494e65",
+    "bytes": 8069,
+    "note": "OLED bus/address",
+    "lines": 213
+  },
+  "S36": {
+    "path": "/home/nhomtote/robot_ws/logs/post_reboot_validation/20261009_110958/final_snapshot.txt",
+    "canonical": "/home/nhomtote/robot_ws/logs/post_reboot_validation/20261009_110958/final_snapshot.txt",
+    "sha256": "7f37eed231c04dbed8a6e15e999ca20a5445282a5b646d22da71a388ec3813aa",
+    "bytes": 5185,
+    "note": "Snapshot ROS ngày09/10, trước điều chỉnh TFyaw vềπ",
+    "lines": 104
+  },
+  "S37": {
+    "path": "/home/nhomtote/robot_ws/logs/manual_policy_20261019/input_smooth_024631Z/CHECKPOINT.md",
+    "canonical": "/home/nhomtote/robot_ws/logs/manual_policy_20261019/input_smooth_024631Z/CHECKPOINT.md",
+    "sha256": "c9106006d7731a3488f632cf1dd64391c26a6ec71f799401a823d7cf997759a3",
+    "bytes": 6440,
+    "note": "Keyboard ZERO và giữ quyền; heartbeat tách vòng đọc",
+    "lines": 91
+  },
+  "S38": {
+    "path": "/home/nhomtote/robot_ws/src/pi_esp32_bridge/config/laser_filter_mapping.yaml",
+    "canonical": "/home/nhomtote/robot_ws/src/pi_esp32_bridge/config/laser_filter_mapping.yaml",
+    "sha256": "534d5bb001c699255b741ec431a5dd7ff05287d12e8d0cf30d77a7a1a9222828",
+    "bytes": 588,
+    "note": "Bộ lọc /scan thành /scan_filtered cho SLAM",
+    "lines": 21
+  },
+  "S39": {
+    "path": "/home/nhomtote/robot_ws/reports/robot_di_dong_20261026/roster_verified.json",
+    "canonical": "/home/nhomtote/robot_ws/reports/robot_di_dong_20261026/roster_verified.json",
+    "sha256": "84c77d449c2a873d7798a6bd1930b7ffa943080b5a51b4a322b37da7b54ddade",
+    "bytes": 867,
+    "note": "Đối chiếu nhóm6/MSSV từ bảng lớp Google Sheets, tênThủy được operator xác nhận",
+    "lines": 28
+  }
+}

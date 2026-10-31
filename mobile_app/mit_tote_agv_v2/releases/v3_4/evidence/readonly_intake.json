@@ -1,0 +1,2627 @@
+{
+  "observed_utc": "2026-10-21T01:56:15.382434+00:00",
+  "GET_only": true,
+  "data": {
+    "/api/v1/health": {
+      "ok": true,
+      "api": "TOTE AGV Mobile API",
+      "version": "1.0",
+      "ros_ready": false,
+      "mock": false
+    },
+    "/api/v1/control/state": {
+      "web_authority": {
+        "phase": "NONE",
+        "owned": false,
+        "ready": false,
+        "reason": null
+      },
+      "session_valid": false,
+      "armed": false,
+      "command_epoch": 0,
+      "connection_id": null,
+      "arm_owned": false,
+      "reason": "Chưa ARM; cần PIN và MỞ KHÓA ĐIỀU KHIỂN",
+      "arm_gate": {
+        "ready": false,
+        "operation_mode": "MONITOR_ONLY",
+        "control_mode": "MONITOR_ONLY",
+        "odometry_validation": "UNKNOWN",
+        "reasons": [
+          "PIN/phiên điều khiển chưa hợp lệ hoặc hết hạn",
+          "Guard release: GUARD_UNAVAILABLE/STALE/SENSOR_UNAVAILABLE/MEASUREMENT_AGE_UNVERIFIED",
+          "Commissioning phần cứng chưa được nghiệm thu; không đồng nghĩa cảm biến hỏng",
+          "Chưa có approval chuyển động cho boot/context hiện tại",
+          "Cần MUX/sole owner/key và lease SELECTED trước ARM",
+          "Nguồn không phù hợp chế độ: mapping chỉ WEB/KEYBOARD",
+          "UART R1 chưa có trạng thái mới hoặc STOP còn chờ ACK",
+          "STOP ACK/stationary chưa có chứng cứ hợp lệ",
+          "Bridge strict boundary/owner chưa hợp lệ",
+          "Safety ESP32 không xác định/quá cũ",
+          "Odom/LiDAR chưa mới hoặc ROS mất kết nối",
+          "Cần AMCL/TF/map và toàn bộ lifecycle Nav2 READY",
+          "RPM/PWM chưa xác nhận bằng 0"
+        ],
+        "checks": [
+          {
+            "code": "SENSOR_RELEASE",
+            "state": "FAIL",
+            "reason": "Guard release: GUARD_UNAVAILABLE/STALE/SENSOR_UNAVAILABLE/MEASUREMENT_AGE_UNVERIFIED"
+          },
+          {
+            "code": "COMMISSIONING",
+            "state": "FAIL",
+            "reason": "Commissioning phần cứng chưa được nghiệm thu; không đồng nghĩa cảm biến hỏng"
+          },
+          {
+            "code": "MOTION_APPROVAL",
+            "state": "FAIL",
+            "reason": "Chưa có approval chuyển động cho boot/context hiện tại"
+          },
+          {
+            "code": "COMMANDS_ENABLED",
+            "state": "PASS",
+            "reason": ""
+          },
+          {
+            "code": "MUX_OWNER",
+            "state": "FAIL",
+            "reason": "Cần MUX/sole owner/key và lease SELECTED trước ARM"
+          },
+          {
+            "code": "MODE_SOURCE",
+            "state": "FAIL",
+            "reason": "Nguồn không phù hợp chế độ: mapping chỉ WEB/KEYBOARD"
+          },
+          {
+            "code": "UART_R1",
+            "state": "FAIL",
+            "reason": "UART R1 chưa có trạng thái mới hoặc STOP còn chờ ACK"
+          },
+          {
+            "code": "UART_STOP_PROOF",
+            "state": "FAIL",
+            "reason": "STOP ACK/stationary chưa có chứng cứ hợp lệ"
+          },
+          {
+            "code": "STRICT_BOUNDARY",
+            "state": "FAIL",
+            "reason": "Bridge strict boundary/owner chưa hợp lệ"
+          },
+          {
+            "code": "ESP32_SAFETY",
+            "state": "FAIL",
+            "reason": "Safety ESP32 không xác định/quá cũ"
+          },
+          {
+            "code": "ROS_TELEMETRY",
+            "state": "FAIL",
+            "reason": "Odom/LiDAR chưa mới hoặc ROS mất kết nối"
+          },
+          {
+            "code": "NAV2_LOCALIZATION",
+            "state": "FAIL",
+            "reason": "Cần AMCL/TF/map và toàn bộ lifecycle Nav2 READY"
+          },
+          {
+            "code": "STOP_SERVER",
+            "state": "PASS",
+            "reason": ""
+          },
+          {
+            "code": "STOP_LATCH",
+            "state": "PASS",
+            "reason": ""
+          },
+          {
+            "code": "PHYSICAL_FAULT",
+            "state": "PASS",
+            "reason": ""
+          },
+          {
+            "code": "ZERO_TELEMETRY",
+            "state": "FAIL",
+            "reason": "RPM/PWM chưa xác nhận bằng 0"
+          },
+          {
+            "code": "COMMAND_IDLE",
+            "state": "PASS",
+            "reason": ""
+          },
+          {
+            "code": "ARBITER_FAULT",
+            "state": "PASS",
+            "reason": ""
+          }
+        ],
+        "physical_stop_feedback": "NOT_AVAILABLE: operator must check physical cutoff",
+        "esp32_stop_semantics": "command watchdog; STOP at idle is expected, not an ARM latch"
+      },
+      "source_selection_gate": {
+        "ready": false,
+        "transport_available": false,
+        "pin_valid": false,
+        "requires_arm": false,
+        "grants_motion": false,
+        "owner_connection_live": false,
+        "reasons": [
+          "Đăng nhập phiên PIN để chọn nguồn",
+          "MUX/key/graph chưa sẵn sàng",
+          "Cần một kết nối của phiên PIN có heartbeat để giữ lease"
+        ]
+      },
+      "session": {
+        "valid": false,
+        "expires_in_sec": 0.0
+      }
+    },
+    "/api/v1/control/capabilities": {
+      "manual_drive": true,
+      "navigate_to_pose": true,
+      "live_commands_locked": false,
+      "relative_goal_preview": true,
+      "reverse_nav_validated": false,
+      "direct_lateral_motion": false,
+      "waypoint_execution": true,
+      "mapping_remote_start": false,
+      "auth_enabled": true,
+      "limits": {
+        "linear_mps": 0.2,
+        "angular_radps": 0.15
+      },
+      "target_profile": "WEB_MAPPING_020_V1",
+      "requires_signed_speed_review": true,
+      "authorized_limits": null
+    },
+    "/api/v1/status": {
+      "connected": true,
+      "ros_ready": false,
+      "mock": false,
+      "mode": "IDLE",
+      "pose": {
+        "available": false,
+        "frame": "map",
+        "x": null,
+        "y": null,
+        "yaw_deg": null
+      },
+      "heading": {
+        "yaw_from_x_deg": null,
+        "angle_to_y_deg": null,
+        "relative_yaw_deg": null
+      },
+      "velocity": {
+        "linear": 0.0,
+        "angular": 0.0,
+        "available": false
+      },
+      "nav_state": "NOT_READY",
+      "navigation_ready": false,
+      "localization_state": "NAVIGATION_NOT_ACTIVE",
+      "map_loaded": false,
+      "selected_map": {
+        "selected": true,
+        "valid": true,
+        "yaml": "/home/nhomtote/robot_ws/maps/totet_20261010_102243.yaml",
+        "image": "/home/nhomtote/robot_ws/maps/totet_20261010_102243.pgm",
+        "resolution": 0.05,
+        "width": 104,
+        "height": 105,
+        "origin": [
+          -1.457,
+          -3.192,
+          0.0
+        ]
+      },
+      "nav_feedback": {
+        "message": "NavigateToPose action server is not ready",
+        "error_code": null,
+        "error_message": null,
+        "distance_remaining": null,
+        "navigation_time_sec": null,
+        "estimated_time_remaining_sec": null
+      },
+      "active_goal": null,
+      "safety_stop": true,
+      "rates": {
+        "odom_hz": 0.0,
+        "scan_hz": 0.0,
+        "scan_filtered_hz": 0.0,
+        "imu_hz": 0.0,
+        "filtered_odom_hz": 0.0,
+        "map_hz": 0.0
+      },
+      "sensors": {
+        "lidar": false,
+        "imu": false,
+        "encoder": false,
+        "ina219": true
+      },
+      "system": {
+        "pi_temp_c": 50.15,
+        "cpu_percent": 6.5,
+        "ram_percent": 17.3,
+        "disk_percent": 48.0,
+        "uptime_sec": 2270.71,
+        "network_ips": {
+          "lo": [
+            "127.0.0.1"
+          ],
+          "wlan0": [
+            "192.168.137.219"
+          ],
+          "tailscale0": [
+            "100.109.41.107"
+          ]
+        },
+        "wifi_ap_state": "OFF"
+      },
+      "battery": {
+        "available": true,
+        "voltage": 11.736058394295265,
+        "percent": 76.00162206375737,
+        "current": -0.0466,
+        "power": 0.548,
+        "detail": "INA219 bus=1 address=0x41",
+        "age_sec": 0.8037224290001177
+      },
+      "goal_id": null,
+      "lifecycle_states": {
+        "map_server": "unavailable",
+        "amcl": "unavailable",
+        "planner_server": "unavailable",
+        "controller_server": "unavailable",
+        "behavior_server": "unavailable",
+        "bt_navigator": "unavailable",
+        "smoother_server": "unavailable",
+        "velocity_smoother": "unavailable"
+      },
+      "action_server_available": false,
+      "topic_publishers": {
+        "/map": 0,
+        "/scan": 0,
+        "/odom": 0,
+        "/imu/data_raw": 0,
+        "/odometry/filtered": 0,
+        "/amcl_pose": 0
+      },
+      "cancel_pending": false,
+      "action_phase": "IDLE",
+      "stop_status": {
+        "state": "IDLE",
+        "confirmed": false
+      },
+      "nav_parameters": {},
+      "localization_required": false,
+      "localization_confirmation": {
+        "state": "WAITING_FOR_INITIAL_POSE",
+        "reason": "Chưa có vị trí AMCL và TF map hợp lệ"
+      },
+      "initial_pose_comparison": {
+        "available": false,
+        "requested": null
+      },
+      "localization_timing": {},
+      "localization_request_candidate": false,
+      "localization_age_sec": null,
+      "amcl_observed": false,
+      "amcl_diagnostics": null,
+      "tf_health": {
+        "map_to_odom": {
+          "available": false,
+          "status": "UNAVAILABLE"
+        },
+        "odom_to_base_link": {
+          "available": false,
+          "status": "UNAVAILABLE"
+        },
+        "base_link_to_laser": {
+          "available": false,
+          "status": "UNAVAILABLE"
+        }
+      },
+      "odom": {
+        "available": false,
+        "age_sec": null
+      },
+      "filtered_odom": {
+        "available": false,
+        "age_sec": null
+      },
+      "amcl_pose": {
+        "available": false,
+        "age_sec": null
+      },
+      "imu": {
+        "available": false,
+        "age_sec": null
+      },
+      "esp32": {
+        "available": false,
+        "telemetry": {}
+      },
+      "ultrasonic": {
+        "channels": {
+          "left": {
+            "distance_m": null,
+            "state": "UNAVAILABLE",
+            "age_sec": null,
+            "timestamp": null,
+            "mounting": "UNVERIFIED",
+            "unit": "m"
+          },
+          "center": {
+            "distance_m": null,
+            "state": "UNAVAILABLE",
+            "age_sec": null,
+            "timestamp": null,
+            "mounting": "UNVERIFIED",
+            "unit": "m"
+          },
+          "right": {
+            "distance_m": null,
+            "state": "UNAVAILABLE",
+            "age_sec": null,
+            "timestamp": null,
+            "mounting": "UNVERIFIED",
+            "unit": "m"
+          }
+        },
+        "guard": null,
+        "guard_fresh": false,
+        "measurement_age_verified": false,
+        "blocker_details": {
+          "codes": [
+            "GUARD_UNAVAILABLE",
+            "STALE",
+            "SENSOR_UNAVAILABLE",
+            "MEASUREMENT_AGE_UNVERIFIED"
+          ],
+          "details": [
+            {
+              "code": "GUARD_UNAVAILABLE",
+              "reason": "Chưa nhận trạng thái Bridge; commissioning/key chưa xác định"
+            },
+            {
+              "code": "STALE",
+              "reason": "Guard RPC không mới; không dùng số đo cũ để CLEAR"
+            },
+            {
+              "code": "SENSOR_UNAVAILABLE",
+              "reason": "left: UNAVAILABLE; nguồn đo UNAVAILABLE; tuổi None",
+              "channel": "left"
+            },
+            {
+              "code": "SENSOR_UNAVAILABLE",
+              "reason": "center: UNAVAILABLE; nguồn đo UNAVAILABLE; tuổi None",
+              "channel": "center"
+            },
+            {
+              "code": "SENSOR_UNAVAILABLE",
+              "reason": "right: UNAVAILABLE; nguồn đo UNAVAILABLE; tuổi None",
+              "channel": "right"
+            },
+            {
+              "code": "MEASUREMENT_AGE_UNVERIFIED",
+              "reason": "Tuổi TEL không thay tuổi phép đo UST"
+            }
+          ],
+          "measurement_release_ready": false,
+          "hardware_commissioned": false,
+          "commissioning_state": "UNKNOWN",
+          "runtime_hardware_enabled": false,
+          "gpio_verification": "NOT_SEPARATELY_REPORTED",
+          "restriction_scope": "MOTION",
+          "independent_operations": [
+            "WEB_MONITOR",
+            "MUX_SOURCE_SELECTION",
+            "SLAM_OBSERVATION"
+          ],
+          "grants_motion": false
+        }
+      },
+      "robot_safety": {
+        "status": null,
+        "fresh": false
+      },
+      "topic_age_sec": {
+        "odom": null,
+        "scan": null,
+        "scan_filtered": null,
+        "imu": null,
+        "filtered_odom": null,
+        "map": null,
+        "encoder": null,
+        "amcl": null,
+        "safety": null
+      },
+      "safety_available": false,
+      "ros_error": null,
+      "backend_id": "85b2395a749a10a89cb2a9e1",
+      "map_revision": 1,
+      "map_load": {
+        "state": "IDLE"
+      },
+      "selected_map_matches_live": true,
+      "loaded_map_yaml": null,
+      "map_identity_verified": false,
+      "nav2_active": false,
+      "localization_readiness": {
+        "ready": false,
+        "reasons": [
+          "Cần chế độ định vị AMCL, không phải SLAM mapping",
+          "Bản đồ đang nạp chưa khớp lựa chọn",
+          "Map Server chưa active",
+          "AMCL chưa active",
+          "Thiếu dữ liệu odometry/LiDAR mới",
+          "Chưa xác nhận bánh xe đã dừng"
+        ]
+      },
+      "localization_phase": "PREVIEW",
+      "control": {
+        "commands_enabled": true,
+        "command_epoch": 0,
+        "armed": false,
+        "arm_required": true,
+        "arm_reason": "Chưa ARM; cần PIN và MỞ KHÓA ĐIỀU KHIỂN",
+        "live_locked": false,
+        "sequence_count": 0,
+        "sequence_index": 0,
+        "sequence_paused": false,
+        "command_mux": {
+          "phase": "UNAVAILABLE",
+          "reason": "Arbiter status missing/stale",
+          "available": false,
+          "requested_source": null,
+          "key_available": false,
+          "operator_key_configured": true
+        },
+        "source_selection_gate": {
+          "ready": false,
+          "transport_available": false,
+          "pin_valid": false,
+          "requires_arm": false,
+          "grants_motion": false,
+          "owner_connection_live": false,
+          "reasons": [
+            "Đăng nhập phiên PIN để chọn nguồn",
+            "MUX/key/graph chưa sẵn sàng",
+            "Cần một kết nối của phiên PIN có heartbeat để giữ lease"
+          ]
+        },
+        "arm_gate": {
+          "ready": false,
+          "operation_mode": "MONITOR_ONLY",
+          "control_mode": "MONITOR_ONLY",
+          "odometry_validation": "UNKNOWN",
+          "reasons": [
+            "Guard release: GUARD_UNAVAILABLE/STALE/SENSOR_UNAVAILABLE/MEASUREMENT_AGE_UNVERIFIED",
+            "Commissioning phần cứng chưa được nghiệm thu; không đồng nghĩa cảm biến hỏng",
+            "Chưa có approval chuyển động cho boot/context hiện tại",
+            "Cần MUX/sole owner/key và lease SELECTED trước ARM",
+            "Nguồn không phù hợp chế độ: mapping chỉ WEB/KEYBOARD",
+            "UART R1 chưa có trạng thái mới hoặc STOP còn chờ ACK",
+            "STOP ACK/stationary chưa có chứng cứ hợp lệ",
+            "Bridge strict boundary/owner chưa hợp lệ",
+            "Safety ESP32 không xác định/quá cũ",
+            "Odom/LiDAR chưa mới hoặc ROS mất kết nối",
+            "Cần AMCL/TF/map và toàn bộ lifecycle Nav2 READY",
+            "RPM/PWM chưa xác nhận bằng 0"
+          ],
+          "checks": [
+            {
+              "code": "SENSOR_RELEASE",
+              "state": "FAIL",
+              "reason": "Guard release: GUARD_UNAVAILABLE/STALE/SENSOR_UNAVAILABLE/MEASUREMENT_AGE_UNVERIFIED"
+            },
+            {
+              "code": "COMMISSIONING",
+              "state": "FAIL",
+              "reason": "Commissioning phần cứng chưa được nghiệm thu; không đồng nghĩa cảm biến hỏng"
+            },
+            {
+              "code": "MOTION_APPROVAL",
+              "state": "FAIL",
+              "reason": "Chưa có approval chuyển động cho boot/context hiện tại"
+            },
+            {
+              "code": "COMMANDS_ENABLED",
+              "state": "PASS",
+              "reason": ""
+            },
+            {
+              "code": "MUX_OWNER",
+              "state": "FAIL",
+              "reason": "Cần MUX/sole owner/key và lease SELECTED trước ARM"
+            },
+            {
+              "code": "MODE_SOURCE",
+              "state": "FAIL",
+              "reason": "Nguồn không phù hợp chế độ: mapping chỉ WEB/KEYBOARD"
+            },
+            {
+              "code": "UART_R1",
+              "state": "FAIL",
+              "reason": "UART R1 chưa có trạng thái mới hoặc STOP còn chờ ACK"
+            },
+            {
+              "code": "UART_STOP_PROOF",
+              "state": "FAIL",
+              "reason": "STOP ACK/stationary chưa có chứng cứ hợp lệ"
+            },
+            {
+              "code": "STRICT_BOUNDARY",
+              "state": "FAIL",
+              "reason": "Bridge strict boundary/owner chưa hợp lệ"
+            },
+            {
+              "code": "ESP32_SAFETY",
+              "state": "FAIL",
+              "reason": "Safety ESP32 không xác định/quá cũ"
+            },
+            {
+              "code": "ROS_TELEMETRY",
+              "state": "FAIL",
+              "reason": "Odom/LiDAR chưa mới hoặc ROS mất kết nối"
+            },
+            {
+              "code": "NAV2_LOCALIZATION",
+              "state": "FAIL",
+              "reason": "Cần AMCL/TF/map và toàn bộ lifecycle Nav2 READY"
+            },
+            {
+              "code": "STOP_SERVER",
+              "state": "PASS",
+              "reason": ""
+            },
+            {
+              "code": "STOP_LATCH",
+              "state": "PASS",
+              "reason": ""
+            },
+            {
+              "code": "PHYSICAL_FAULT",
+              "state": "PASS",
+              "reason": ""
+            },
+            {
+              "code": "ZERO_TELEMETRY",
+              "state": "FAIL",
+              "reason": "RPM/PWM chưa xác nhận bằng 0"
+            },
+            {
+              "code": "COMMAND_IDLE",
+              "state": "PASS",
+              "reason": ""
+            },
+            {
+              "code": "ARBITER_FAULT",
+              "state": "PASS",
+              "reason": ""
+            }
+          ],
+          "physical_stop_feedback": "NOT_AVAILABLE: operator must check physical cutoff",
+          "esp32_stop_semantics": "command watchdog; STOP at idle is expected, not an ARM latch"
+        },
+        "operation_mode": "MONITOR_ONLY",
+        "conditions": [
+          {
+            "code": "WEB_ACCESS",
+            "label": "Truy cập Web / phiên PIN",
+            "state": "PASS",
+            "pin_state": "PENDING",
+            "reason": "Giám sát: PASS; PIN chọn nguồn: PENDING",
+            "expires_in_sec": 0.0
+          },
+          {
+            "code": "SOURCE_SELECTION",
+            "label": "Chọn nguồn WEB / KEYBOARD",
+            "state": "PENDING",
+            "reasons": [
+              "Đăng nhập phiên PIN để chọn nguồn",
+              "MUX/key/graph chưa sẵn sàng",
+              "Cần một kết nối của phiên PIN có heartbeat để giữ lease"
+            ],
+            "requires_arm": false
+          },
+          {
+            "code": "STOP_DEADMAN",
+            "label": "STOP ACK / watchdog / deadman",
+            "state": "FAIL",
+            "details": [
+              {
+                "code": "UART_R1",
+                "state": "FAIL",
+                "reason": "UART R1 chưa có trạng thái mới hoặc STOP còn chờ ACK"
+              },
+              {
+                "code": "UART_STOP_PROOF",
+                "state": "FAIL",
+                "reason": "STOP ACK/stationary chưa có chứng cứ hợp lệ"
+              },
+              {
+                "code": "STOP_SERVER",
+                "state": "PASS",
+                "reason": ""
+              },
+              {
+                "code": "STOP_LATCH",
+                "state": "PASS",
+                "reason": ""
+              },
+              {
+                "code": "ZERO_TELEMETRY",
+                "state": "FAIL",
+                "reason": "RPM/PWM chưa xác nhận bằng 0"
+              }
+            ]
+          },
+          {
+            "code": "HARDWARE_SAFETY",
+            "label": "Commissioning / cảm biến / safety",
+            "state": "FAIL",
+            "details": [
+              {
+                "code": "SENSOR_RELEASE",
+                "state": "FAIL",
+                "reason": "Guard release: GUARD_UNAVAILABLE/STALE/SENSOR_UNAVAILABLE/MEASUREMENT_AGE_UNVERIFIED"
+              },
+              {
+                "code": "COMMISSIONING",
+                "state": "FAIL",
+                "reason": "Commissioning phần cứng chưa được nghiệm thu; không đồng nghĩa cảm biến hỏng"
+              },
+              {
+                "code": "STRICT_BOUNDARY",
+                "state": "FAIL",
+                "reason": "Bridge strict boundary/owner chưa hợp lệ"
+              },
+              {
+                "code": "ESP32_SAFETY",
+                "state": "FAIL",
+                "reason": "Safety ESP32 không xác định/quá cũ"
+              },
+              {
+                "code": "ROS_TELEMETRY",
+                "state": "FAIL",
+                "reason": "Odom/LiDAR chưa mới hoặc ROS mất kết nối"
+              },
+              {
+                "code": "PHYSICAL_FAULT",
+                "state": "PASS",
+                "reason": ""
+              }
+            ]
+          },
+          {
+            "code": "ARM_MOTION",
+            "label": "Quyền ARM / chuyển động",
+            "state": "NOT_REQUIRED_IN_MONITOR",
+            "reasons": [
+              "Guard release: GUARD_UNAVAILABLE/STALE/SENSOR_UNAVAILABLE/MEASUREMENT_AGE_UNVERIFIED",
+              "Commissioning phần cứng chưa được nghiệm thu; không đồng nghĩa cảm biến hỏng",
+              "Chưa có approval chuyển động cho boot/context hiện tại",
+              "Cần MUX/sole owner/key và lease SELECTED trước ARM",
+              "Nguồn không phù hợp chế độ: mapping chỉ WEB/KEYBOARD",
+              "UART R1 chưa có trạng thái mới hoặc STOP còn chờ ACK",
+              "STOP ACK/stationary chưa có chứng cứ hợp lệ",
+              "Bridge strict boundary/owner chưa hợp lệ",
+              "Safety ESP32 không xác định/quá cũ",
+              "Odom/LiDAR chưa mới hoặc ROS mất kết nối",
+              "Cần AMCL/TF/map và toàn bộ lifecycle Nav2 READY",
+              "RPM/PWM chưa xác nhận bằng 0"
+            ],
+            "armed": false
+          },
+          {
+            "code": "NAVIGATION_AUTO",
+            "label": "Nav2 tự động / AMCL",
+            "state": "NOT_REQUIRED_IN_MONITOR",
+            "reason": "Giữ đầy đủ gate cho Goal/Nav2; không áp dụng cho mapping manual"
+          }
+        ]
+      },
+      "navigation_message": "NAVIGATION NOT READY",
+      "command_state": "IDLE",
+      "auth": {
+        "enabled": true,
+        "configured": true
+      },
+      "health": {
+        "api": "OK",
+        "esp32": "OFF",
+        "lidar": "OFF",
+        "imu": "OFF",
+        "odometry": "OFF",
+        "ekf": "OFF",
+        "map": "OFF",
+        "amcl": "OFF",
+        "nav2": "OFF",
+        "safety": "OFF",
+        "pi": "OK",
+        "battery": "OK",
+        "wifi": "OK"
+      },
+      "pose_text": "POSE: X — · Y — · YAW —°",
+      "rates_text": "ROS: ODOM 0.0 Hz · LiDAR 0.0 · Filtered 0.0 · IMU 0.0 · EKF 0.0 · MAP 0.0",
+      "system_text": "SYSTEM: Pi 50.1 °C · CPU 6.5% · RAM 17.3%",
+      "battery_text": "BATTERY: 11.74 V · 76.0% · -0.047 A · 0.55 W",
+      "map_state": "SELECTED",
+      "localization_display": "WAITING",
+      "navigation_display": "NOT READY",
+      "last_update_ms": 1792547775344,
+      "safety_text": "SAFETY: UNAVAILABLE"
+    },
+    "/api/v1/map/meta": {
+      "available": true,
+      "source": "saved",
+      "width": 104,
+      "height": 105,
+      "resolution": 0.05,
+      "origin_x": -1.457,
+      "origin_y": -3.192,
+      "origin_yaw": 0.0,
+      "timestamp": 1791627764.624482,
+      "revision": 1,
+      "backend_id": "85b2395a749a10a89cb2a9e1"
+    },
+    "/openapi.json": {
+      "paths": {
+        "/api/v1/health": {
+          "get": {
+            "summary": "Health",
+            "operationId": "health_api_v1_health_get",
+            "responses": {
+              "200": {
+                "description": "Successful Response",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "additionalProperties": true,
+                      "type": "object",
+                      "title": "Response Health Api V1 Health Get"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "/api/v1/status": {
+          "get": {
+            "summary": "Status",
+            "operationId": "status_api_v1_status_get",
+            "responses": {
+              "200": {
+                "description": "Successful Response",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "additionalProperties": true,
+                      "type": "object",
+                      "title": "Response Status Api V1 Status Get"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "/api/v1/control/local_keyboard": {
+          "post": {
+            "summary": "Local Keyboard",
+            "operationId": "local_keyboard_api_v1_control_local_keyboard_post",
+            "requestBody": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "type": "object",
+                    "title": "Envelope"
+                  }
+                }
+              },
+              "required": true
+            },
+            "responses": {
+              "200": {
+                "description": "Successful Response",
+                "content": {
+                  "application/json": {
+                    "schema": {}
+                  }
+                }
+              },
+              "422": {
+                "description": "Validation Error",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "/api/v1/control/session": {
+          "post": {
+            "summary": "Create Control Session",
+            "operationId": "create_control_session_api_v1_control_session_post",
+            "requestBody": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/PinRequest"
+                  }
+                }
+              },
+              "required": true
+            },
+            "responses": {
+              "200": {
+                "description": "Successful Response",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "additionalProperties": true,
+                      "type": "object",
+                      "title": "Response Create Control Session Api V1 Control Session Post"
+                    }
+                  }
+                }
+              },
+              "422": {
+                "description": "Validation Error",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "/api/v1/control/session/logout": {
+          "post": {
+            "summary": "Close Control Session",
+            "operationId": "close_control_session_api_v1_control_session_logout_post",
+            "parameters": [
+              {
+                "name": "x-agv-token",
+                "in": "header",
+                "required": false,
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "X-Agv-Token"
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Successful Response",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "title": "Response Close Control Session Api V1 Control Session Logout Post"
+                    }
+                  }
+                }
+              },
+              "422": {
+                "description": "Validation Error",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "/api/v1/navigation/review": {
+          "get": {
+            "summary": "Navigation Review",
+            "operationId": "navigation_review_api_v1_navigation_review_get",
+            "parameters": [
+              {
+                "name": "source",
+                "in": "query",
+                "required": false,
+                "schema": {
+                  "enum": [
+                    "NAV2",
+                    "WEB"
+                  ],
+                  "type": "string",
+                  "default": "NAV2",
+                  "title": "Source"
+                }
+              },
+              {
+                "name": "x-agv-token",
+                "in": "header",
+                "required": false,
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "X-Agv-Token"
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Successful Response",
+                "content": {
+                  "application/json": {
+                    "schema": {}
+                  }
+                }
+              },
+              "422": {
+                "description": "Validation Error",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "post": {
+            "summary": "Navigation Review Issue",
+            "operationId": "navigation_review_issue_api_v1_navigation_review_post",
+            "parameters": [
+              {
+                "name": "x-agv-token",
+                "in": "header",
+                "required": false,
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "X-Agv-Token"
+                }
+              }
+            ],
+            "requestBody": {
+              "required": true,
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "additionalProperties": true,
+                    "title": "Request"
+                  }
+                }
+              }
+            },
+            "responses": {
+              "200": {
+                "description": "Successful Response",
+                "content": {
+                  "application/json": {
+                    "schema": {}
+                  }
+                }
+              },
+              "422": {
+                "description": "Validation Error",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "/api/v1/control/state": {
+          "get": {
+            "summary": "Control State",
+            "operationId": "control_state_api_v1_control_state_get",
+            "parameters": [
+              {
+                "name": "x-agv-token",
+                "in": "header",
+                "required": false,
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "X-Agv-Token"
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Successful Response",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "title": "Response Control State Api V1 Control State Get"
+                    }
+                  }
+                }
+              },
+              "422": {
+                "description": "Validation Error",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "/api/v1/control/source": {
+          "post": {
+            "summary": "Select Source",
+            "operationId": "select_source_api_v1_control_source_post",
+            "parameters": [
+              {
+                "name": "x-agv-token",
+                "in": "header",
+                "required": false,
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "X-Agv-Token"
+                }
+              }
+            ],
+            "requestBody": {
+              "required": true,
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/CommandSourceRequest"
+                  }
+                }
+              }
+            },
+            "responses": {
+              "200": {
+                "description": "Successful Response",
+                "content": {
+                  "application/json": {
+                    "schema": {}
+                  }
+                }
+              },
+              "422": {
+                "description": "Validation Error",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "/api/v1/control/arm": {
+          "post": {
+            "summary": "Arm",
+            "operationId": "arm_api_v1_control_arm_post",
+            "parameters": [
+              {
+                "name": "x-agv-token",
+                "in": "header",
+                "required": false,
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "X-Agv-Token"
+                }
+              }
+            ],
+            "requestBody": {
+              "required": true,
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ArmRequest"
+                  }
+                }
+              }
+            },
+            "responses": {
+              "200": {
+                "description": "Successful Response",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "title": "Response Arm Api V1 Control Arm Post"
+                    }
+                  }
+                }
+              },
+              "422": {
+                "description": "Validation Error",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "/api/v1/control/capabilities": {
+          "get": {
+            "summary": "Capabilities",
+            "operationId": "capabilities_api_v1_control_capabilities_get",
+            "responses": {
+              "200": {
+                "description": "Successful Response",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "additionalProperties": true,
+                      "type": "object",
+                      "title": "Response Capabilities Api V1 Control Capabilities Get"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "/api/v1/nav/status": {
+          "get": {
+            "summary": "Nav Status",
+            "operationId": "nav_status_api_v1_nav_status_get",
+            "responses": {
+              "200": {
+                "description": "Successful Response",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "additionalProperties": true,
+                      "type": "object",
+                      "title": "Response Nav Status Api V1 Nav Status Get"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "/api/v1/nav/readiness": {
+          "get": {
+            "summary": "Nav Readiness",
+            "operationId": "nav_readiness_api_v1_nav_readiness_get",
+            "parameters": [
+              {
+                "name": "x-agv-token",
+                "in": "header",
+                "required": false,
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "X-Agv-Token"
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Successful Response",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "title": "Response Nav Readiness Api V1 Nav Readiness Get"
+                    }
+                  }
+                }
+              },
+              "422": {
+                "description": "Validation Error",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "/api/v1/localization/readiness": {
+          "get": {
+            "summary": "Localization Readiness",
+            "operationId": "localization_readiness_api_v1_localization_readiness_get",
+            "responses": {
+              "200": {
+                "description": "Successful Response",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "additionalProperties": true,
+                      "type": "object",
+                      "title": "Response Localization Readiness Api V1 Localization Readiness Get"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "/api/v1/control/preview": {
+          "post": {
+            "summary": "Preview",
+            "operationId": "preview_api_v1_control_preview_post",
+            "parameters": [
+              {
+                "name": "x-agv-token",
+                "in": "header",
+                "required": false,
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "X-Agv-Token"
+                }
+              }
+            ],
+            "requestBody": {
+              "required": true,
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/PreviewRequest"
+                  }
+                }
+              }
+            },
+            "responses": {
+              "200": {
+                "description": "Successful Response",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "title": "Response Preview Api V1 Control Preview Post"
+                    }
+                  }
+                }
+              },
+              "422": {
+                "description": "Validation Error",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "/api/v1/control/sequence/{action}": {
+          "post": {
+            "summary": "Sequence Action",
+            "operationId": "sequence_action_api_v1_control_sequence__action__post",
+            "parameters": [
+              {
+                "name": "action",
+                "in": "path",
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "title": "Action"
+                }
+              },
+              {
+                "name": "x-agv-token",
+                "in": "header",
+                "required": false,
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "X-Agv-Token"
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Successful Response",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "title": "Response Sequence Action Api V1 Control Sequence  Action  Post"
+                    }
+                  }
+                }
+              },
+              "422": {
+                "description": "Validation Error",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "/api/v1/pose": {
+          "get": {
+            "summary": "Pose",
+            "operationId": "pose_api_v1_pose_get",
+            "responses": {
+              "200": {
+                "description": "Successful Response",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "additionalProperties": true,
+                      "type": "object",
+                      "title": "Response Pose Api V1 Pose Get"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "/api/v1/battery": {
+          "get": {
+            "summary": "Battery",
+            "operationId": "battery_api_v1_battery_get",
+            "responses": {
+              "200": {
+                "description": "Successful Response",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "additionalProperties": true,
+                      "type": "object",
+                      "title": "Response Battery Api V1 Battery Get"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "/api/v1/events": {
+          "get": {
+            "summary": "Events",
+            "operationId": "events_api_v1_events_get",
+            "parameters": [
+              {
+                "name": "limit",
+                "in": "query",
+                "required": false,
+                "schema": {
+                  "type": "integer",
+                  "default": 100,
+                  "title": "Limit"
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Successful Response",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "title": "Response Events Api V1 Events Get"
+                    }
+                  }
+                }
+              },
+              "422": {
+                "description": "Validation Error",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "/api/v1/teleop": {
+          "post": {
+            "summary": "Teleop",
+            "operationId": "teleop_api_v1_teleop_post",
+            "parameters": [
+              {
+                "name": "x-agv-token",
+                "in": "header",
+                "required": false,
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "X-Agv-Token"
+                }
+              }
+            ],
+            "requestBody": {
+              "required": true,
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/TeleopRequest"
+                  }
+                }
+              }
+            },
+            "responses": {
+              "200": {
+                "description": "Successful Response",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "title": "Response Teleop Api V1 Teleop Post"
+                    }
+                  }
+                }
+              },
+              "422": {
+                "description": "Validation Error",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "/api/v1/stop": {
+          "post": {
+            "summary": "Stop",
+            "operationId": "stop_api_v1_stop_post",
+            "responses": {
+              "200": {
+                "description": "Successful Response",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "additionalProperties": true,
+                      "type": "object",
+                      "title": "Response Stop Api V1 Stop Post"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "/api/v1/map/meta": {
+          "get": {
+            "summary": "Map Meta",
+            "operationId": "map_meta_api_v1_map_meta_get",
+            "responses": {
+              "200": {
+                "description": "Successful Response",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "additionalProperties": true,
+                      "type": "object",
+                      "title": "Response Map Meta Api V1 Map Meta Get"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "/api/v1/map/image.png": {
+          "get": {
+            "summary": "Map Image",
+            "operationId": "map_image_api_v1_map_image_png_get",
+            "parameters": [
+              {
+                "name": "r",
+                "in": "query",
+                "required": false,
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "R"
+                }
+              },
+              {
+                "name": "e",
+                "in": "query",
+                "required": false,
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "E"
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Successful Response",
+                "content": {
+                  "application/json": {
+                    "schema": {}
+                  }
+                }
+              },
+              "422": {
+                "description": "Validation Error",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "/api/v1/nav/goal": {
+          "post": {
+            "summary": "Nav Goal",
+            "operationId": "nav_goal_api_v1_nav_goal_post",
+            "parameters": [
+              {
+                "name": "x-agv-token",
+                "in": "header",
+                "required": false,
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "X-Agv-Token"
+                }
+              }
+            ],
+            "requestBody": {
+              "required": true,
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/GoalRequest"
+                  }
+                }
+              }
+            },
+            "responses": {
+              "202": {
+                "description": "Successful Response",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "title": "Response Nav Goal Api V1 Nav Goal Post"
+                    }
+                  }
+                }
+              },
+              "422": {
+                "description": "Validation Error",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "/api/v1/nav/cancel": {
+          "post": {
+            "summary": "Nav Cancel",
+            "operationId": "nav_cancel_api_v1_nav_cancel_post",
+            "responses": {
+              "200": {
+                "description": "Successful Response",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "additionalProperties": true,
+                      "type": "object",
+                      "title": "Response Nav Cancel Api V1 Nav Cancel Post"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "/api/v1/localization/initial_pose": {
+          "post": {
+            "summary": "Initial Pose",
+            "operationId": "initial_pose_api_v1_localization_initial_pose_post",
+            "parameters": [
+              {
+                "name": "x-agv-token",
+                "in": "header",
+                "required": false,
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "X-Agv-Token"
+                }
+              }
+            ],
+            "requestBody": {
+              "required": true,
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/GoalRequest"
+                  }
+                }
+              }
+            },
+            "responses": {
+              "200": {
+                "description": "Successful Response",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "title": "Response Initial Pose Api V1 Localization Initial Pose Post"
+                    }
+                  }
+                }
+              },
+              "422": {
+                "description": "Validation Error",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "/api/v1/mode": {
+          "get": {
+            "summary": "Get Mode",
+            "operationId": "get_mode_api_v1_mode_get",
+            "responses": {
+              "200": {
+                "description": "Successful Response",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "additionalProperties": true,
+                      "type": "object",
+                      "title": "Response Get Mode Api V1 Mode Get"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "/api/v1/mode/mapping": {
+          "post": {
+            "summary": "Mapping Mode",
+            "operationId": "mapping_mode_api_v1_mode_mapping_post",
+            "responses": {
+              "200": {
+                "description": "Successful Response",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "null",
+                      "title": "Response Mapping Mode Api V1 Mode Mapping Post"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "/api/v1/mode/navigation": {
+          "post": {
+            "summary": "Navigation Mode",
+            "operationId": "navigation_mode_api_v1_mode_navigation_post",
+            "responses": {
+              "200": {
+                "description": "Successful Response",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "null",
+                      "title": "Response Navigation Mode Api V1 Mode Navigation Post"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "/api/v1/mapping/save": {
+          "post": {
+            "summary": "Mapping Save",
+            "operationId": "mapping_save_api_v1_mapping_save_post",
+            "responses": {
+              "200": {
+                "description": "Successful Response",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "null",
+                      "title": "Response Mapping Save Api V1 Mapping Save Post"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "/api/v1/lidar/on": {
+          "post": {
+            "summary": "Lidar On",
+            "operationId": "lidar_on_api_v1_lidar_on_post",
+            "responses": {
+              "200": {
+                "description": "Successful Response",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "null",
+                      "title": "Response Lidar On Api V1 Lidar On Post"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "/api/v1/lidar/off": {
+          "post": {
+            "summary": "Lidar Off",
+            "operationId": "lidar_off_api_v1_lidar_off_post",
+            "responses": {
+              "200": {
+                "description": "Successful Response",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "null",
+                      "title": "Response Lidar Off Api V1 Lidar Off Post"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "/api/v1/control/connection": {
+          "post": {
+            "summary": "Connection",
+            "operationId": "connection_api_v1_control_connection_post",
+            "parameters": [
+              {
+                "name": "x-agv-token",
+                "in": "header",
+                "required": false,
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "X-Agv-Token"
+                }
+              }
+            ],
+            "requestBody": {
+              "required": true,
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ConnectionRequest"
+                  }
+                }
+              }
+            },
+            "responses": {
+              "200": {
+                "description": "Successful Response",
+                "content": {
+                  "application/json": {
+                    "schema": {}
+                  }
+                }
+              },
+              "422": {
+                "description": "Validation Error",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "/api/v1/control/web_authority": {
+          "post": {
+            "summary": "Web Authority",
+            "operationId": "web_authority_api_v1_control_web_authority_post",
+            "parameters": [
+              {
+                "name": "x-agv-token",
+                "in": "header",
+                "required": false,
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "X-Agv-Token"
+                }
+              }
+            ],
+            "requestBody": {
+              "required": true,
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/WebAuthorityRequest"
+                  }
+                }
+              }
+            },
+            "responses": {
+              "200": {
+                "description": "Successful Response",
+                "content": {
+                  "application/json": {
+                    "schema": {}
+                  }
+                }
+              },
+              "422": {
+                "description": "Validation Error",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "/api/v1/app/login": {
+          "post": {
+            "summary": "Login",
+            "operationId": "login_api_v1_app_login_post",
+            "requestBody": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/AppLogin"
+                  }
+                }
+              },
+              "required": true
+            },
+            "responses": {
+              "200": {
+                "description": "Successful Response",
+                "content": {
+                  "application/json": {
+                    "schema": {}
+                  }
+                }
+              },
+              "422": {
+                "description": "Validation Error",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "/api/v1/maps": {
+          "get": {
+            "summary": "Maps",
+            "operationId": "maps_api_v1_maps_get",
+            "responses": {
+              "200": {
+                "description": "Successful Response",
+                "content": {
+                  "application/json": {
+                    "schema": {}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "/api/v1/maps/preview": {
+          "get": {
+            "summary": "Map Preview",
+            "operationId": "map_preview_api_v1_maps_preview_get",
+            "parameters": [
+              {
+                "name": "id",
+                "in": "query",
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "title": "Id"
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Successful Response",
+                "content": {
+                  "application/json": {
+                    "schema": {}
+                  }
+                }
+              },
+              "422": {
+                "description": "Validation Error",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "/api/v1/maps/upload": {
+          "post": {
+            "summary": "Upload",
+            "operationId": "upload_api_v1_maps_upload_post",
+            "parameters": [
+              {
+                "name": "x-agv-token",
+                "in": "header",
+                "required": false,
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "X-Agv-Token"
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Successful Response",
+                "content": {
+                  "application/json": {
+                    "schema": {}
+                  }
+                }
+              },
+              "422": {
+                "description": "Validation Error",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "/api/v1/maps/load": {
+          "post": {
+            "summary": "Load",
+            "operationId": "load_api_v1_maps_load_post",
+            "parameters": [
+              {
+                "name": "x-agv-token",
+                "in": "header",
+                "required": false,
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "X-Agv-Token"
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Successful Response",
+                "content": {
+                  "application/json": {
+                    "schema": {}
+                  }
+                }
+              },
+              "422": {
+                "description": "Validation Error",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "components": {
+        "schemas": {
+          "AppLogin": {
+            "properties": {
+              "username": {
+                "type": "string",
+                "maxLength": 128,
+                "minLength": 1,
+                "title": "Username"
+              },
+              "password": {
+                "type": "string",
+                "maxLength": 256,
+                "minLength": 1,
+                "title": "Password"
+              }
+            },
+            "type": "object",
+            "required": [
+              "username",
+              "password"
+            ],
+            "title": "AppLogin"
+          },
+          "ArmRequest": {
+            "properties": {
+              "confirmed": {
+                "type": "boolean",
+                "title": "Confirmed",
+                "default": false
+              },
+              "physical_stop_released": {
+                "type": "boolean",
+                "title": "Physical Stop Released",
+                "default": false
+              },
+              "connection_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 64
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Connection Id"
+              },
+              "command_epoch": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0.0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Command Epoch"
+              }
+            },
+            "type": "object",
+            "title": "ArmRequest"
+          },
+          "CommandSourceRequest": {
+            "properties": {
+              "source": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "WEB",
+                      "KEYBOARD",
+                      "NAV2"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Source"
+              },
+              "command_epoch": {
+                "type": "integer",
+                "minimum": 0.0,
+                "title": "Command Epoch"
+              }
+            },
+            "type": "object",
+            "required": [
+              "source",
+              "command_epoch"
+            ],
+            "title": "CommandSourceRequest"
+          },
+          "ConnectionRequest": {
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "open",
+                  "ping",
+                  "close"
+                ],
+                "title": "Action"
+              },
+              "client_id": {
+                "type": "string",
+                "maxLength": 64,
+                "minLength": 1,
+                "title": "Client Id",
+                "default": "mit-app"
+              },
+              "connection_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 64
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Connection Id"
+              },
+              "sequence": {
+                "type": "integer",
+                "minimum": 0.0,
+                "title": "Sequence",
+                "default": 0
+              }
+            },
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "title": "ConnectionRequest"
+          },
+          "GoalRequest": {
+            "properties": {
+              "x": {
+                "type": "number",
+                "title": "X"
+              },
+              "y": {
+                "type": "number",
+                "title": "Y"
+              },
+              "yaw_deg": {
+                "type": "number",
+                "title": "Yaw Deg"
+              },
+              "confirmed": {
+                "type": "boolean",
+                "title": "Confirmed",
+                "default": false
+              },
+              "preview_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Preview Id"
+              },
+              "client_request_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 64
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Client Request Id"
+              },
+              "waypoints": {
+                "items": {
+                  "$ref": "#/components/schemas/Waypoint"
+                },
+                "type": "array",
+                "maxItems": 50,
+                "title": "Waypoints"
+              }
+            },
+            "type": "object",
+            "required": [
+              "x",
+              "y",
+              "yaw_deg"
+            ],
+            "title": "GoalRequest"
+          },
+          "HTTPValidationError": {
+            "properties": {
+              "detail": {
+                "items": {
+                  "$ref": "#/components/schemas/ValidationError"
+                },
+                "type": "array",
+                "title": "Detail"
+              }
+            },
+            "type": "object",
+            "title": "HTTPValidationError"
+          },
+          "PinRequest": {
+            "properties": {
+              "pin": {
+                "type": "string",
+                "maxLength": 128,
+                "minLength": 1,
+                "title": "Pin"
+              }
+            },
+            "type": "object",
+            "required": [
+              "pin"
+            ],
+            "title": "PinRequest"
+          },
+          "PreviewRequest": {
+            "properties": {
+              "kind": {
+                "type": "string",
+                "title": "Kind",
+                "default": "goal"
+              },
+              "points": {
+                "items": {
+                  "$ref": "#/components/schemas/Waypoint"
+                },
+                "type": "array",
+                "maxItems": 50,
+                "minItems": 1,
+                "title": "Points"
+              }
+            },
+            "type": "object",
+            "required": [
+              "points"
+            ],
+            "title": "PreviewRequest"
+          },
+          "TeleopRequest": {
+            "properties": {
+              "connection_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 64
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Connection Id"
+              },
+              "command_epoch": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0.0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Command Epoch"
+              },
+              "sequence": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0.0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Sequence"
+              },
+              "linear": {
+                "type": "number",
+                "title": "Linear",
+                "default": 0.0
+              },
+              "angular": {
+                "type": "number",
+                "title": "Angular",
+                "default": 0.0
+              },
+              "ttl_ms": {
+                "type": "integer",
+                "maximum": 10000.0,
+                "minimum": 1.0,
+                "title": "Ttl Ms",
+                "default": 350
+              },
+              "takeover": {
+                "type": "boolean",
+                "title": "Takeover",
+                "default": false
+              }
+            },
+            "type": "object",
+            "title": "TeleopRequest"
+          },
+          "ValidationError": {
+            "properties": {
+              "loc": {
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "integer"
+                    }
+                  ]
+                },
+                "type": "array",
+                "title": "Location"
+              },
+              "msg": {
+                "type": "string",
+                "title": "Message"
+              },
+              "type": {
+                "type": "string",
+                "title": "Error Type"
+              }
+            },
+            "type": "object",
+            "required": [
+              "loc",
+              "msg",
+              "type"
+            ],
+            "title": "ValidationError"
+          },
+          "Waypoint": {
+            "properties": {
+              "x": {
+                "type": "number",
+                "title": "X"
+              },
+              "y": {
+                "type": "number",
+                "title": "Y"
+              },
+              "yaw_deg": {
+                "type": "number",
+                "title": "Yaw Deg"
+              },
+              "wait_sec": {
+                "type": "number",
+                "maximum": 3600.0,
+                "minimum": 0.0,
+                "title": "Wait Sec",
+                "default": 0
+              }
+            },
+            "type": "object",
+            "required": [
+              "x",
+              "y",
+              "yaw_deg"
+            ],
+            "title": "Waypoint"
+          },
+          "WebAuthorityRequest": {
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "acquire",
+                  "release",
+                  "prepare"
+                ],
+                "title": "Action"
+              },
+              "connection_id": {
+                "type": "string",
+                "maxLength": 64,
+                "minLength": 1,
+                "title": "Connection Id"
+              },
+              "command_epoch": {
+                "type": "integer",
+                "minimum": 0.0,
+                "title": "Command Epoch"
+              },
+              "command_profile": {
+                "type": "string",
+                "enum": [
+                  "WEB_MAPPING_010_V1",
+                  "WEB_MAPPING_020_V1"
+                ],
+                "title": "Command Profile",
+                "default": "WEB_MAPPING_010_V1"
+              }
+            },
+            "type": "object",
+            "required": [
+              "action",
+              "connection_id",
+              "command_epoch"
+            ],
+            "title": "WebAuthorityRequest"
+          }
+        }
+      }
+    }
+  }
+}

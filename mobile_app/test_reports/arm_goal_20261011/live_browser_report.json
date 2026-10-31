@@ -1,0 +1,71 @@
+{
+  "viewport_tests": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "overflow": false,
+      "stop_visible": true,
+      "map_height": 731.640625,
+      "theme": "light",
+      "result": "PASS"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "overflow": false,
+      "stop_visible": true,
+      "map_height": 513.640625,
+      "theme": "light",
+      "result": "PASS"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "overflow": false,
+      "stop_visible": true,
+      "map_height": 381.640625,
+      "theme": "light",
+      "result": "PASS"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "overflow": false,
+      "stop_visible": true,
+      "map_height": 318.71875,
+      "theme": "light",
+      "toolbar_touch_targets": "PASS",
+      "result": "PASS"
+    },
+    {
+      "width": 412,
+      "height": 915,
+      "overflow": false,
+      "stop_visible": true,
+      "map_height": 345.6875,
+      "theme": "light",
+      "toolbar_touch_targets": "PASS",
+      "result": "PASS"
+    }
+  ],
+  "javascript_errors": [],
+  "click_does_not_send_goal": "NOT TESTED: /map unavailable",
+  "drag_yaw_keeps_target_xy": "NOT TESTED: /map unavailable",
+  "no_pose_when_tf_absent": "NOT FORCED ON PRODUCTION; verified on fixture",
+  "production_commands_sent": "NONE",
+  "fixture_control_posts_only": false,
+  "selected_click_xy": null,
+  "lost_navigation_telemetry": "NOT INJECTED",
+  "pose_workflow": {},
+  "arm_workflow": {},
+  "mode": "PRODUCTION_GET_ONLY",
+  "live_render": {
+    "view": "{\"scale\":1,\"ox\":0,\"oy\":0}",
+    "mapAvailable": "false",
+    "realRobot": "false",
+    "previewKind": "none",
+    "laserCount": "0"
+  },
+  "live_pose_text": "X \u2014 m \u00b7 Y \u2014 m \u00b7 Yaw \u2014\u00b0",
+  "live_tf_text": "M\u1ea4T \u0110\u1ecaNH V\u1eca \u2014 CH\u01afA C\u00d3 TF MAP H\u1ee2P L\u1ec6"
+}

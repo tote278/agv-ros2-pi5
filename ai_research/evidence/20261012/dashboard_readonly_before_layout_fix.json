@@ -1,0 +1,25 @@
+{
+  "result": "PASS",
+  "scope": "READONLY_REAL_AI_DASHBOARD",
+  "viewports": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "result": "PASS"
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "result": "PASS"
+    }
+  ],
+  "start_requests": 0,
+  "controls": [],
+  "javascript_errors": [],
+  "training_subprocesses": 0,
+  "robot_commands": 0
+}

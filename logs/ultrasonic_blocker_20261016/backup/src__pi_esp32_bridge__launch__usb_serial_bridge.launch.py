@@ -1,0 +1,52 @@
+from launch import LaunchDescription
+from launch.actions import DeclareLaunchArgument
+from launch.substitutions import LaunchConfiguration
+from launch_ros.actions import Node
+from launch_ros.parameter_descriptions import ParameterValue
+from launch_ros.substitutions import FindPackageShare
+from launch.substitutions import PathJoinSubstitution
+
+
+ESP32_PORT = '/dev/ttyUSB0'
+
+
+def generate_launch_description():
+    esp32_port = LaunchConfiguration('esp32_port')
+    publish_odom_tf = LaunchConfiguration('publish_odom_tf')
+    require_arbiter = LaunchConfiguration('require_command_arbiter')
+    operator_paths = {name: LaunchConfiguration(name) for name in (
+        'commissioning_key_path', 'commissioning_certificate_path', 'motion_certificate_path')}
+    robot_config = PathJoinSubstitution([
+        FindPackageShare('pi_esp32_bridge'), 'config', 'robot.yaml'
+    ])
+    return LaunchDescription([
+        DeclareLaunchArgument(
+            'esp32_port',
+            default_value=ESP32_PORT,
+            description='ESP32 USB serial port',
+        ),
+        DeclareLaunchArgument(
+            'publish_odom_tf',
+            default_value='true',
+            description='Publish the dynamic odom -> base_link transform',
+        ),
+        DeclareLaunchArgument('require_command_arbiter',default_value='false',description='Enable strict arbiter migration boundary'),
+        *[DeclareLaunchArgument(name, default_value='',
+            description='Optional private operator approval file; empty disables authorization')
+            for name in operator_paths],
+        Node(
+            package='pi_esp32_bridge',
+            executable='cmd_vel_usb',
+            name='cmd_vel_usb',
+            output='screen',
+            parameters=[robot_config, {
+                'port': esp32_port,
+                'require_command_arbiter': ParameterValue(require_arbiter,value_type=bool),
+                'publish_odom_tf': ParameterValue(
+                    publish_odom_tf, value_type=bool
+                ),
+                **{name: ParameterValue(value, value_type=str)
+                   for name, value in operator_paths.items()},
+            }],
+        ),
+    ])

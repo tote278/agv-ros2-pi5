@@ -1,0 +1,12 @@
+# Safe software acceptance: real robot commands remain locked.
+# Enabling live commands later requires a separate operator-approved review.
+safety:
+  live_commands_enabled: false
+auth:
+  enabled: true
+  pin_env: AGV_CONTROL_PIN
+  session_ttl_sec: 1800
+realtime:
+  rate_hz: 10.0
+  max_scan_points: 360
+  max_costmap_points: 4000

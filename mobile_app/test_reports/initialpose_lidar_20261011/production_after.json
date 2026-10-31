@@ -1,0 +1,213 @@
+{
+  "GET_status_ms": 43.942,
+  "observed_at_utc": "2026-10-11T08:03:51Z",
+  "status": {
+    "mode": "NAVIGATION",
+    "nav_state": "IDLE",
+    "active_goal": null,
+    "pose": {
+      "available": true,
+      "frame": "map",
+      "x": 0.3348891296810155,
+      "y": -1.4827285068062723,
+      "yaw_deg": 90.74145368276567,
+      "timestamp": 1791705831.574817,
+      "source": "TF map->base_link"
+    },
+    "raw_tf_pose": null,
+    "amcl_diagnostics": {
+      "available": true,
+      "frame": "map",
+      "x": 0.3348891296810154,
+      "y": -1.4827285068062723,
+      "yaw_deg": 90.74145368276567,
+      "timestamp": 1791704929.345167,
+      "source": "/amcl_pose",
+      "covariance": {
+        "x_variance": 0.23780040620104828,
+        "y_variance": 0.23131179279126865,
+        "yaw_variance": 0.07412821606219154
+      }
+    },
+    "localization_required": false,
+    "localization_confirmation": {
+      "state": "WAITING_FOR_INITIAL_POSE",
+      "reason": "Ch\u01b0a c\u00f3 v\u1ecb tr\u00ed AMCL v\u00e0 TF map h\u1ee3p l\u1ec7"
+    },
+    "localization_timing": {},
+    "navigation_ready": false,
+    "nav2_active": false,
+    "rates": {
+      "odom_hz": 20.063466839470852,
+      "scan_hz": 9.95670023336002,
+      "scan_filtered_hz": 0.0,
+      "imu_hz": 19.377611759348834,
+      "filtered_odom_hz": 0.0,
+      "map_hz": 0.0
+    },
+    "tf_health": {
+      "map_to_odom": {
+        "available": true,
+        "status": "OK",
+        "timestamp": 1791705831.963615,
+        "age_sec": -0.35974931716918945,
+        "translation": [
+          0.5603957183033571,
+          -1.662419239010053,
+          0.0
+        ],
+        "yaw_deg": -160.78198793517137
+      },
+      "odom_to_base_link": {
+        "available": true,
+        "status": "OK",
+        "timestamp": 1791705831.574817,
+        "age_sec": 0.029105186462402344,
+        "translation": [
+          0.1537921361036242,
+          -0.2439056367218707,
+          0.0
+        ],
+        "yaw_deg": -108.47655838206298
+      },
+      "base_link_to_laser": {
+        "available": true,
+        "status": "OK",
+        "timestamp": 0.0,
+        "age_sec": null,
+        "translation": [
+          0.0,
+          0.0,
+          0.15
+        ],
+        "yaw_deg": 180.0
+      }
+    },
+    "lifecycle_states": {
+      "map_server": "active",
+      "amcl": "active",
+      "planner_server": "active",
+      "controller_server": "active",
+      "behavior_server": "active",
+      "bt_navigator": "inactive",
+      "smoother_server": "active",
+      "velocity_smoother": "active"
+    },
+    "esp32": {
+      "available": true,
+      "telemetry": {
+        "safety_stop": {
+          "available": true,
+          "value": true,
+          "timestamp": 1791705831.6771426,
+          "age_sec": 0.011276515000645304
+        },
+        "encoder_left": {
+          "available": true,
+          "value": 99417,
+          "timestamp": 1791705831.6770647,
+          "age_sec": 0.011354865000612335
+        },
+        "encoder_right": {
+          "available": true,
+          "value": -429,
+          "timestamp": 1791705831.6771846,
+          "age_sec": 0.011234219000471057
+        },
+        "rpm_left": {
+          "available": true,
+          "value": 0.0,
+          "timestamp": 1791705831.6772294,
+          "age_sec": 0.011189386001206003
+        },
+        "rpm_right": {
+          "available": true,
+          "value": 0.0,
+          "timestamp": 1791705831.6772673,
+          "age_sec": 0.011151683000207413
+        },
+        "pwm_left": {
+          "available": true,
+          "value": 0,
+          "timestamp": 1791705831.6773036,
+          "age_sec": 0.011115276000055019
+        },
+        "pwm_right": {
+          "available": true,
+          "value": 0,
+          "timestamp": 1791705831.6773396,
+          "age_sec": 0.01107927700104483
+        },
+        "ultrasonic_left_mm": {
+          "available": true,
+          "value": -1.0,
+          "timestamp": 1791705831.6773772,
+          "age_sec": 0.011041629000828834
+        },
+        "ultrasonic_center_mm": {
+          "available": true,
+          "value": -1.0,
+          "timestamp": 1791705831.6774135,
+          "age_sec": 0.01100553700052842
+        },
+        "ultrasonic_right_mm": {
+          "available": true,
+          "value": -1.0,
+          "timestamp": 1791705831.6774485,
+          "age_sec": 0.010970352001095307
+        }
+      }
+    },
+    "safety_stop": true,
+    "velocity": {
+      "linear": 0.0,
+      "angular": 0.0,
+      "available": true
+    },
+    "control": {
+      "commands_enabled": true,
+      "live_locked": false,
+      "sequence_count": 0,
+      "sequence_index": 0,
+      "sequence_paused": false
+    },
+    "selected_map": {
+      "selected": true,
+      "valid": true,
+      "yaml": "/home/nhomtote/robot_ws/maps/totet_20261010_102243.yaml",
+      "image": "/home/nhomtote/robot_ws/maps/totet_20261010_102243.pgm",
+      "resolution": 0.05,
+      "width": 104,
+      "height": 105,
+      "origin": [
+        -1.457,
+        -3.192,
+        0.0
+      ]
+    }
+  },
+  "core_processes": [
+    "  18047   18043 /usr/bin/python3 /home/nhomtote/robot_ws/install/pi_esp32_bridge/lib/pi_esp32_bridge/cmd_vel_usb --ros-args -r __node:=cmd_vel_usb --params-file /home/nhomtote/robot_ws/install/pi_esp32_bridge/share/pi_esp32_bridge/config/robot.yaml --params-file /tmp/launch_params_rjcdhsap",
+    "  18145   18140 /home/nhomtote/sllidar_ws/install/sllidar_ros2/lib/sllidar_ros2/sllidar_node --ros-args -r __node:=sllidar_node --params-file /tmp/launch_params_9k6b80eq",
+    "  18232   17496 /usr/bin/python3 /opt/ros/jazzy/bin/ros2 run tf2_ros static_transform_publisher --x 0 --y 0 --z 0.15 --roll 0 --pitch 0 --yaw 3.141592653589793 --frame-id base_link --child-frame-id laser",
+    "  18235   18232 /opt/ros/jazzy/lib/tf2_ros/static_transform_publisher --x 0 --y 0 --z 0.15 --roll 0 --pitch 0 --yaw 3.141592653589793 --frame-id base_link --child-frame-id laser",
+    "  18279   18265 /opt/ros/jazzy/lib/nav2_map_server/map_server --ros-args -r __node:=map_server --params-file /home/nhomtote/robot_ws/install/pi_esp32_bridge/share/pi_esp32_bridge/config/nav2_conservative.yaml --params-file /home/nhomtote/robot_ws/install/pi_esp32_bridge/share/pi_esp32_bridge/config/nav2_noop_overlay.yaml --params-file /tmp/launch_params_n6mzvqbu",
+    "  18280   18265 /opt/ros/jazzy/lib/nav2_amcl/amcl --ros-args -r __node:=amcl --params-file /home/nhomtote/robot_ws/install/pi_esp32_bridge/share/pi_esp32_bridge/config/nav2_conservative.yaml --params-file /home/nhomtote/robot_ws/install/pi_esp32_bridge/share/pi_esp32_bridge/config/nav2_noop_overlay.yaml --params-file /tmp/launch_params_32o1swfp",
+    "  18281   18265 /opt/ros/jazzy/lib/nav2_controller/controller_server --ros-args -r __node:=controller_server --params-file /home/nhomtote/robot_ws/install/pi_esp32_bridge/share/pi_esp32_bridge/config/nav2_conservative.yaml --params-file /home/nhomtote/robot_ws/install/pi_esp32_bridge/share/pi_esp32_bridge/config/nav2_noop_overlay.yaml --params-file /tmp/launch_params_kzyrdko_ -r cmd_vel:=cmd_vel_nav",
+    "  18282   18265 /opt/ros/jazzy/lib/nav2_smoother/smoother_server --ros-args -r __node:=smoother_server --params-file /home/nhomtote/robot_ws/install/pi_esp32_bridge/share/pi_esp32_bridge/config/nav2_conservative.yaml --params-file /home/nhomtote/robot_ws/install/pi_esp32_bridge/share/pi_esp32_bridge/config/nav2_noop_overlay.yaml --params-file /tmp/launch_params_64wdnvq8",
+    "  18283   18265 /opt/ros/jazzy/lib/nav2_planner/planner_server --ros-args -r __node:=planner_server --params-file /home/nhomtote/robot_ws/install/pi_esp32_bridge/share/pi_esp32_bridge/config/nav2_conservative.yaml --params-file /home/nhomtote/robot_ws/install/pi_esp32_bridge/share/pi_esp32_bridge/config/nav2_noop_overlay.yaml --params-file /tmp/launch_params_lqv8uemq",
+    "  18284   18265 /opt/ros/jazzy/lib/nav2_behaviors/behavior_server --ros-args -r __node:=behavior_server --params-file /home/nhomtote/robot_ws/install/pi_esp32_bridge/share/pi_esp32_bridge/config/nav2_conservative.yaml --params-file /home/nhomtote/robot_ws/install/pi_esp32_bridge/share/pi_esp32_bridge/config/nav2_noop_overlay.yaml --params-file /tmp/launch_params_4l1xvw43 -r cmd_vel:=cmd_vel_nav",
+    "  18285   18265 /opt/ros/jazzy/lib/nav2_bt_navigator/bt_navigator --ros-args -r __node:=bt_navigator --params-file /home/nhomtote/robot_ws/install/pi_esp32_bridge/share/pi_esp32_bridge/config/nav2_conservative.yaml --params-file /home/nhomtote/robot_ws/install/pi_esp32_bridge/share/pi_esp32_bridge/config/nav2_noop_overlay.yaml --params-file /tmp/launch_params_s6utxb6k",
+    "  18286   18265 /opt/ros/jazzy/lib/nav2_velocity_smoother/velocity_smoother --ros-args -r __node:=velocity_smoother --params-file /home/nhomtote/robot_ws/install/pi_esp32_bridge/share/pi_esp32_bridge/config/nav2_conservative.yaml --params-file /home/nhomtote/robot_ws/install/pi_esp32_bridge/share/pi_esp32_bridge/config/nav2_noop_overlay.yaml --params-file /tmp/launch_params_zid04_wj -r cmd_vel:=cmd_vel_nav -r cmd_vel_smoothed:=cmd_vel",
+    "  18287   18265 /opt/ros/jazzy/lib/nav2_lifecycle_manager/lifecycle_manager --ros-args -r __node:=lifecycle_manager_localization --params-file /tmp/launch_params_eokt5xez --params-file /tmp/launch_params_opnkd9qp --params-file /tmp/launch_params_k2yq8z7g",
+    "  18288   18265 /opt/ros/jazzy/lib/nav2_lifecycle_manager/lifecycle_manager --ros-args -r __node:=lifecycle_manager_navigation --params-file /tmp/launch_params_mukvcaiz --params-file /tmp/launch_params_2b3j5yqe --params-file /tmp/launch_params_mricb0g_"
+  ],
+  "protected_sha256": {
+    "src/pi_esp32_bridge/config/nav2_conservative.yaml": "fe1eb3ba5a923f55d2312776c2f181d458ca8ca579922ea8f1a24ecf62922596",
+    "start_mapping_tmux.sh": "0bdce290bed6d30cfa4dd96cd07320bea3b9659f912e58d75149e571fc3623a3",
+    "start_nav2_tmux.sh": "137cd77605d9d7e693bc2f4d226986889835e86aeda25a54df980e958c8f1b18",
+    "maps/totet_20261010_102243.yaml": "be5ce56df18a8f51b77075f316181d576f3d1a9a4b9432c519a3e6bdf61d2e03",
+    "maps/totet_20261010_102243.pgm": "5da55e4f3deb478ae665abffa6327690892bf1115d652e3eb39b614698c89042",
+    "mobile_app/config/control_pin.json": "75e71f1c09229ddbb21124b15e3179c6deda9ce8836104a00cecdf57c92834f9"
+  }
+}

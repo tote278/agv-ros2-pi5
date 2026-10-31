@@ -1,0 +1,147 @@
+"""LOOPBACK TEST FIXTURE ONLY: original API, mock=False protocol, NO ROS/hardware.
+
+State controls feed in-memory messages into existing web adapters. They never
+start sensors, publish ROS, select the production map, or execute robot actions.
+"""
+import asyncio
+import math
+import os
+import sys
+import time
+from concurrent.futures import Future
+from contextlib import asynccontextmanager
+from pathlib import Path
+from types import SimpleNamespace as NS
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
+from agv_mobile_api import create_app
+
+
+class Fixture:
+    def __init__(self):
+        self.app = create_app(mock=False, map_yaml="/tmp/tote-web-hardening/NOT_SELECTED.yaml", start_runtime=False)
+        self.runtime = self.app.state.runtime
+        self.bridge = self.runtime.bridge
+        self.state = dict(on=False, map=False, nav=False, goal_active=False, stale_pose=False, stale_scan=False, stale_odom=False, silent=False, legacy=False)
+        if os.getenv("TOTE_FIXTURE_LEGACY_INITIAL")=="1":
+            self.state.update(on=True,map=True,nav=True,legacy=True)
+        self.map_variant = int(os.getenv("TOTE_FIXTURE_MAP_VARIANT", "0"))
+        self.map_published = False
+        self.bridge.started = True
+        self.bridge.start = self.forbid_runtime
+        self.runtime.start = self.forbid_runtime
+        self.bridge.node = NS(get_clock=lambda: NS(now=lambda: NS(nanoseconds=int(time.time()*1e9))),
+            get_node_names=lambda: ["amcl", "controller_server", "bt_navigator"] if self.state["nav"] else ["slam_toolbox"] if self.state["map"] else [],
+            count_publishers=lambda topic: int(self.state["map"] if topic=="/map" else self.state["on"]))
+        self.bridge.action_client = NS(server_is_ready=lambda: self.state["nav"])
+        self.bridge.tf_buffer = NS(lookup_transform=self.transform)
+        self.bridge.types = {"GetState": NS(Request=lambda: NS())}
+        self.bridge.nav_parameters={'yaml_filename':'/TEST_ONLY/not_a_production_selection.yaml'}
+        self.bridge.lifecycle_states = {name:"unknown" for name in ["map_server","amcl","planner_server","controller_server","behavior_server","bt_navigator","smoother_server","velocity_smoother"]}
+        self.bridge.lifecycle_clients = {}
+        for name in self.bridge.lifecycle_states:
+            self.bridge.lifecycle_clients[name] = NS(service_is_ready=lambda: self.state["nav"], call_async=lambda _: self.lifecycle_reply())
+        self.runtime.selection = lambda: dict(selected=self.state["nav"], valid=self.state["nav"],
+            yaml="/TEST_ONLY/not_a_production_selection.yaml" if self.state["nav"] else None,
+            width=30+self.map_variant*10,height=20,resolution=.1,origin=[-1.,-1.,0.],
+            image=None, error=None if self.state["nav"] else "no final map selected")
+        self.runtime.ensure_saved_map = lambda: None
+        sys.modules["rclpy.time"] = NS(Time=lambda **_: NS())
+
+    @staticmethod
+    def forbid_runtime(*_):
+        raise AssertionError("Fixture MUST NEVER start ROS/hardware")
+
+    @staticmethod
+    def header(frame="odom", age=0):
+        stamp=time.time()-age;sec=int(stamp)
+        return NS(frame_id=frame,stamp=NS(sec=sec,nanosec=int((stamp-sec)*1e9)))
+
+    @staticmethod
+    def pose():
+        return NS(position=NS(x=.125,y=.45,z=0),orientation=NS(x=0,y=0,z=0,w=1))
+
+    def odom(self, age=0):
+        return NS(header=self.header(age=age),pose=NS(pose=self.pose()),twist=NS(twist=NS(linear=NS(x=0),angular=NS(z=0))))
+
+    def lifecycle_reply(self):
+        f=Future();f.set_result(NS(current_state=NS(label="active")));return f
+
+    def transform(self,target,source,_):
+        if not self.state["on"]: raise ValueError("Core OFF in test fixture")
+        if target=="map" and not self.state["nav"]:
+            raise ValueError("Localization intentionally absent")
+        if source=="laser":
+            return NS(header=self.header(target),transform=NS(translation=NS(x=0,y=0,z=.15),rotation=self.pose().orientation))
+        return NS(header=self.header(target),transform=NS(translation=self.pose().position,rotation=self.pose().orientation))
+
+    def tick(self):
+        s,b=self.state,self.bridge
+        if s['goal_active']:
+            b.nav_state='NAVIGATING';b.active_goal={'x':.5,'y':.5,'yaw_deg':0}
+        if s["on"]:
+            b._odom_callback(self.odom(2 if s["stale_odom"] else 0))
+            b._filtered_callback(self.odom())
+            b._imu_callback(NS(header=self.header("imu_link"),angular_velocity=NS(x=0,y=0,z=.0001),linear_acceleration=NS(x=0,y=0,z=9.81)))
+            b._scan_callback(NS(header=self.header("map",2 if s["stale_scan"] else 0),ranges=[2.]*180,range_min=.1,range_max=10.,angle_min=0.,angle_increment=math.pi/90))
+            b._telemetry_callback("encoder_left",NS(data=123))
+            b._telemetry_callback("encoder_right",NS(data=456))
+            b._telemetry_callback("rpm_left",NS(data=0.))
+            b._telemetry_callback("pwm_left",NS(data=0))
+            b._safety_callback(NS(data=True))
+        if s["map"] and not self.map_published:
+            width=30+self.map_variant*10
+            grid=NS(header=self.header("map"),info=NS(width=width,height=20,resolution=.1,origin=NS(position=NS(x=-1.,y=-1.,z=0.),orientation=self.pose().orientation)),data=[0]*(width*20))
+            b._map_callback(grid);self.map_published=True
+        if not s["map"]: self.map_published=False
+        b._graph_timer();b._lifecycle_timer();b._tf_health_timer();b._pose_timer()
+        if s["stale_pose"]:
+            b.pose=dict(available=True,frame="map",x=.125,y=.45,yaw_deg=0.,timestamp=time.time()-2,source="TEST_ONLY_STALE")
+
+    async def loop(self):
+        while True:
+            if self.state["silent"]: await asyncio.sleep(.1);continue
+            self.tick();await asyncio.sleep(.05)
+
+
+def create_fixture():
+    f=Fixture();app=f.app
+    @asynccontextmanager
+    async def lifespan(_):
+        task=asyncio.create_task(f.loop())
+        try: yield
+        finally:
+            task.cancel()
+            try: await task
+            except asyncio.CancelledError: pass
+    app.router.lifespan_context=lifespan
+    original_status=f.runtime.status
+    def status():
+        value=original_status()
+        if f.state["legacy"]: value.pop("backend_id",None)
+        return value
+    f.runtime.status=status
+    original=f.runtime.realtime
+    def realtime(*args,**kwargs):
+        if f.state["silent"]:
+            # Only for the stalled-frame test: no valid telemetry is emitted.
+            return {"type":"fixture_silence"}
+        value=original(*args,**kwargs)
+        if f.state["legacy"]: value.pop("backend_id",None)
+        return value
+    f.runtime.realtime=realtime
+    @app.get("/__fixture/info")
+    def info():
+        return {"fixture":"TOTE_WEB_NO_ROS", "no_ros_runtime":True, "variant":f.map_variant}
+    @app.post("/__fixture/state")
+    def state(body:dict):
+        assert all(k in f.state for k in body)
+        f.state.update(body);f.tick()
+        return {"ok":True,"state":f.state}
+    app.state.fixture=f
+    return app
+
+
+if __name__=="__main__":
+    import uvicorn
+    uvicorn.run(create_fixture(),host="127.0.0.1",port=18766,log_level="warning")

@@ -1,0 +1,28 @@
+{
+  "title": "Robot di động - 23DRTA1",
+  "url": "https://docs.google.com/spreadsheets/d/1_jHualy_5llfyCNfTZRahCtqsnHc9pvKjrxmY4sQKWs/edit",
+  "sheet": "Trang tính1",
+  "range": "B19:E21",
+  "read_utc": "2026-10-25 18:51:04 UTC",
+  "group": 6,
+  "class": "23DRTA1",
+  "source_name_cell": "Trần Công Bách \nVõ Thiện Nhân\nNguyễn Thị Thủy Tiên",
+  "members": [
+    {
+      "name": "Trần Công Bách",
+      "student_id": "2386300006",
+      "source": "B19 (line1),C19,E19"
+    },
+    {
+      "name": "Võ Thiện Nhân",
+      "student_id": "2386300052",
+      "source": "B19 (line2),C20"
+    },
+    {
+      "name": "Nguyễn Thị Thủy Tiên",
+      "student_id": "2386300034",
+      "source": "B19 (line3),C21"
+    }
+  ],
+  "name_discrepancy": "Resolved by direct operator response: use Nguyễn Thị Thủy Tiên according to class roster."
+}

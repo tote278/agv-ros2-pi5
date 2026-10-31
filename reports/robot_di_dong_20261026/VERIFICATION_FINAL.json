@@ -1,0 +1,805 @@
+{
+  "result": "PASS_STRUCTURAL_RENDER_AND_EVIDENCE",
+  "renderer": "LibreOffice24.2.7.2 private extracted Debian packages",
+  "original_rendered_pages": 60,
+  "revised_rendered_pages": 42,
+  "blank_pages": [],
+  "nearly_empty_pages": [],
+  "page_inventory": [
+    {
+      "page": 1,
+      "body_chars": 398,
+      "first": "BỘ GIÁO DỤC VÀ ĐÀO TẠO"
+    },
+    {
+      "page": 2,
+      "body_chars": 1356,
+      "first": "NHẬN XÉT CỦA GIẢNG VIÊN"
+    },
+    {
+      "page": 3,
+      "body_chars": 1518,
+      "first": "LỜI CẢM ƠN"
+    },
+    {
+      "page": 4,
+      "body_chars": 4083,
+      "first": "MỤC LỤC"
+    },
+    {
+      "page": 5,
+      "body_chars": 3446,
+      "first": "DANH MỤC HÌNH"
+    },
+    {
+      "page": 6,
+      "body_chars": 505,
+      "first": "DANH MỤC TỪ VIẾT TẮT"
+    },
+    {
+      "page": 7,
+      "body_chars": 1825,
+      "first": "CHƯƠNG 1. TỔNG QUAN ĐỀ TÀI VÀ YÊU CẦU HỆ "
+    },
+    {
+      "page": 8,
+      "body_chars": 1719,
+      "first": "1.4. Phân loại bằng chứng và tiêu chí môn học"
+    },
+    {
+      "page": 9,
+      "body_chars": 1095,
+      "first": "CHƯƠNG 2. CƠ KHÍ VÀ MÔ HÌNH ROBOT VI SAI"
+    },
+    {
+      "page": 10,
+      "body_chars": 1659,
+      "first": "2.2. Khung ngang, tải trọng và độ ổn định"
+    },
+    {
+      "page": 11,
+      "body_chars": 1732,
+      "first": "Thông số"
+    },
+    {
+      "page": 12,
+      "body_chars": 1766,
+      "first": "Hộp giảm tốc đổi tốc độ cao của motor thành tốc độ đầu ra thấp hơn và tăng mô-men "
+    },
+    {
+      "page": 13,
+      "body_chars": 1632,
+      "first": "2.5. Ràng buộc vi sai và mô hình trạng thái"
+    },
+    {
+      "page": 14,
+      "body_chars": 1505,
+      "first": "N x1=11·35,5=390,5"
+    },
+    {
+      "page": 15,
+      "body_chars": 1757,
+      "first": "v L= ΔlL"
+    },
+    {
+      "page": 16,
+      "body_chars": 1711,
+      "first": "F=ma+Cr r m g+F phu    (2.21)"
+    },
+    {
+      "page": 17,
+      "body_chars": 893,
+      "first": "m giả định (kg)"
+    },
+    {
+      "page": 18,
+      "body_chars": 1053,
+      "first": "CHƯƠNG 3. ĐIỆN–ĐIỆN TỬ VÀ CẤP NGUỒN"
+    },
+    {
+      "page": 19,
+      "body_chars": 1483,
+      "first": "3.2. Kiến trúc nguồn và mức logic"
+    },
+    {
+      "page": 20,
+      "body_chars": 1487,
+      "first": "3.3. Bảng chân động cơ, encoder và IMU"
+    },
+    {
+      "page": 21,
+      "body_chars": 1120,
+      "first": "3.4. Siêu âm và sơ đồ tín hiệu có điều kiện"
+    },
+    {
+      "page": 22,
+      "body_chars": 1785,
+      "first": "3.5. Giao thức R1 và điều khiển thấp"
+    },
+    {
+      "page": 23,
+      "body_chars": 1085,
+      "first": "CHƯƠNG 4. ƯỚC LƯỢNG TRẠNG THÁI VÀ ROS 2"
+    },
+    {
+      "page": 24,
+      "body_chars": 1472,
+      "first": "4.2. TF và quyền sở hữu hệ tọa độ"
+    },
+    {
+      "page": 25,
+      "body_chars": 1943,
+      "first": "4.3. IMU BNO055 và EKF"
+    },
+    {
+      "page": 26,
+      "body_chars": 1468,
+      "first": "lk(c)=lk −1(c)+log"
+    },
+    {
+      "page": 27,
+      "body_chars": 1376,
+      "first": "4.5. Bản đồ đã lưu và định vị AMCL"
+    },
+    {
+      "page": 28,
+      "body_chars": 1994,
+      "first": "CHƯƠNG 5. NAV2 VÀ HOẠCH ĐỊNH TOÀN CỤC"
+    },
+    {
+      "page": 29,
+      "body_chars": 1901,
+      "first": "Thành phần"
+    },
+    {
+      "page": 30,
+      "body_chars": 1885,
+      "first": "Bảng 5.2. Critic và giới hạn DWB được cấu hình"
+    },
+    {
+      "page": 31,
+      "body_chars": 1984,
+      "first": "dung sai hướng khá rộng, Goal SUCCEEDED không chứng minh thân xe đạt góc đích "
+    },
+    {
+      "page": 32,
+      "body_chars": 1275,
+      "first": "Hình 5.1. Ảnh Web lịch sử lấy từ live_1366x768.png ngày11/10."
+    },
+    {
+      "page": 33,
+      "body_chars": 1490,
+      "first": "chuyển động, đồng thời bộc lộ chênh lệch giữa yaw bánh và yaw gyro/EKF. Việc chấp "
+    },
+    {
+      "page": 34,
+      "body_chars": 1492,
+      "first": "Hình 5.2. Contact sheet từ video STOP thật24/10 đã lưu."
+    },
+    {
+      "page": 35,
+      "body_chars": 607,
+      "first": "Có thể xảy ra va chạm dù scan thấy chân bàn: footprint chưa bao hết phần nhô, "
+    },
+    {
+      "page": 36,
+      "body_chars": 2021,
+      "first": "CHƯƠNG 6. KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN"
+    },
+    {
+      "page": 37,
+      "body_chars": 1612,
+      "first": "để Nav2 phụ trách global path, còn AI học bám local waypoint và phản ứng theo "
+    },
+    {
+      "page": 38,
+      "body_chars": 1527,
+      "first": "Hình 6.1. Benchmark mô phỏng 50 phòng học, không phải kết quả Nav2 thật."
+    },
+    {
+      "page": 39,
+      "body_chars": 934,
+      "first": "Các blocker hiện tại là chất lượng benchmark chưa ổn định, hành vi quay gần "
+    },
+    {
+      "page": 40,
+      "body_chars": 1703,
+      "first": "PHỤ LỤC A. BẢNG ĐỐI CHIẾU CẤU HÌNH"
+    },
+    {
+      "page": 41,
+      "body_chars": 2261,
+      "first": "[S3] Firmware trên đĩa; chân và tham số, không xác nhận binary flash. "
+    },
+    {
+      "page": 42,
+      "body_chars": 1888,
+      "first": "cấp trong cuộc trò chuyện, không phải nguồn catalogue đã được tải hoặc phép đo mới. "
+    }
+  ],
+  "equations": {
+    "2.1": {
+      "fractions": 0,
+      "subscripts": 5,
+      "equation_array": 0
+    },
+    "2.2": {
+      "fractions": 1,
+      "subscripts": 0,
+      "equation_array": 0
+    },
+    "2.3": {
+      "fractions": 2,
+      "subscripts": 2,
+      "equation_array": 0
+    },
+    "2.4": {
+      "fractions": 1,
+      "subscripts": 0,
+      "equation_array": 0
+    },
+    "2.5": {
+      "fractions": 0,
+      "subscripts": 4,
+      "equation_array": 0
+    },
+    "2.6": {
+      "fractions": 2,
+      "subscripts": 4,
+      "equation_array": 0
+    },
+    "2.7": {
+      "fractions": 2,
+      "subscripts": 2,
+      "equation_array": 0
+    },
+    "2.8": {
+      "fractions": 4,
+      "subscripts": 2,
+      "equation_array": 0
+    },
+    "2.9": {
+      "fractions": 0,
+      "subscripts": 0,
+      "equation_array": 0
+    },
+    "2.10": {
+      "fractions": 0,
+      "subscripts": 0,
+      "equation_array": 0
+    },
+    "2.11": {
+      "fractions": 3,
+      "subscripts": 6,
+      "equation_array": 0
+    },
+    "2.12": {
+      "fractions": 0,
+      "subscripts": 11,
+      "equation_array": 1
+    },
+    "2.13": {
+      "fractions": 0,
+      "subscripts": 3,
+      "equation_array": 1
+    },
+    "2.14": {
+      "fractions": 2,
+      "subscripts": 2,
+      "equation_array": 1
+    },
+    "2.15": {
+      "fractions": 4,
+      "subscripts": 4,
+      "equation_array": 1
+    },
+    "2.16": {
+      "fractions": 0,
+      "subscripts": 8,
+      "equation_array": 0
+    },
+    "2.17": {
+      "fractions": 3,
+      "subscripts": 7,
+      "equation_array": 0
+    },
+    "2.18": {
+      "fractions": 2,
+      "subscripts": 4,
+      "equation_array": 0
+    },
+    "2.19": {
+      "fractions": 2,
+      "subscripts": 6,
+      "equation_array": 1
+    },
+    "2.20": {
+      "fractions": 0,
+      "subscripts": 3,
+      "equation_array": 0
+    },
+    "2.21": {
+      "fractions": 0,
+      "subscripts": 2,
+      "equation_array": 0
+    },
+    "2.22": {
+      "fractions": 2,
+      "subscripts": 2,
+      "equation_array": 0
+    },
+    "2.23": {
+      "fractions": 1,
+      "subscripts": 3,
+      "equation_array": 0
+    },
+    "2.24": {
+      "fractions": 1,
+      "subscripts": 1,
+      "equation_array": 0
+    },
+    "3.1": {
+      "fractions": 4,
+      "subscripts": 6,
+      "equation_array": 0
+    },
+    "4.1": {
+      "fractions": 0,
+      "subscripts": 5,
+      "equation_array": 0
+    },
+    "4.2": {
+      "fractions": 0,
+      "subscripts": 6,
+      "equation_array": 1
+    },
+    "4.3": {
+      "fractions": 1,
+      "subscripts": 5,
+      "equation_array": 0
+    },
+    "5.1": {
+      "fractions": 0,
+      "subscripts": 0,
+      "equation_array": 0
+    },
+    "5.2": {
+      "fractions": 0,
+      "subscripts": 3,
+      "equation_array": 0
+    }
+  },
+  "all30_equations_rendered": true,
+  "indexes": [
+    {
+      "instruction": " TOC \\z \\o \"1-2\" \\u \\h",
+      "entries": [
+        {
+          "title": "CHƯƠNG 1. TỔNG QUAN ĐỀ TÀI VÀ YÊU CẦU HỆ THỐNG",
+          "page": 7
+        },
+        {
+          "title": "1.4. Phân loại bằng chứng và tiêu chí môn học",
+          "page": 8
+        },
+        {
+          "title": "CHƯƠNG 2. CƠ KHÍ VÀ MÔ HÌNH ROBOT VI SAI",
+          "page": 9
+        },
+        {
+          "title": "2.2. Khung ngang, tải trọng và độ ổn định",
+          "page": 10
+        },
+        {
+          "title": "2.3. Động cơ GA25 và yêu cầu vận tốc",
+          "page": 11
+        },
+        {
+          "title": "2.4. Động học thuận và động học nghịch",
+          "page": 12
+        },
+        {
+          "title": "2.5. Ràng buộc vi sai và mô hình trạng thái",
+          "page": 13
+        },
+        {
+          "title": "2.6. Encoder: lý thuyết catalogue và hệ số hiệu chuẩn",
+          "page": 13
+        },
+        {
+          "title": "2.7. Từ số đếm tới odometry",
+          "page": 14
+        },
+        {
+          "title": "2.8. Động lực học và mô-men yêu cầu",
+          "page": 15
+        },
+        {
+          "title": "2.9. Độ nhạy mô-men và giới hạn lựa chọn GA25",
+          "page": 16
+        },
+        {
+          "title": "CHƯƠNG 3. ĐIỆN–ĐIỆN TỬ VÀ CẤP NGUỒN",
+          "page": 18
+        },
+        {
+          "title": "3.2. Kiến trúc nguồn và mức logic",
+          "page": 19
+        },
+        {
+          "title": "3.3. Bảng chân động cơ, encoder và IMU",
+          "page": 20
+        },
+        {
+          "title": "3.4. Siêu âm và sơ đồ tín hiệu có điều kiện",
+          "page": 21
+        },
+        {
+          "title": "3.5. Giao thức R1 và điều khiển thấp",
+          "page": 22
+        },
+        {
+          "title": "CHƯƠNG 4. ƯỚC LƯỢNG TRẠNG THÁI VÀ ROS 2",
+          "page": 23
+        },
+        {
+          "title": "4.2. TF và quyền sở hữu hệ tọa độ",
+          "page": 24
+        },
+        {
+          "title": "4.3. IMU BNO055 và EKF",
+          "page": 25
+        },
+        {
+          "title": "4.4. SLAM và lưới chiếm chỗ",
+          "page": 25
+        },
+        {
+          "title": "4.5. Bản đồ đã lưu và định vị AMCL",
+          "page": 27
+        },
+        {
+          "title": "CHƯƠNG 5. NAV2 VÀ HOẠCH ĐỊNH TOÀN CỤC",
+          "page": 28
+        },
+        {
+          "title": "5.2. Costmap, ObstacleLayer và InflationLayer",
+          "page": 28
+        },
+        {
+          "title": "5.3. DWB và lựa chọn quỹ đạo cục bộ",
+          "page": 29
+        },
+        {
+          "title": "5.4. Behavior Tree, replanning và trạng thái Goal",
+          "page": 30
+        },
+        {
+          "title": "5.5. Web, RViz và quy trình vận hành có bảo vệ",
+          "page": 31
+        },
+        {
+          "title": "5.6. Kết quả encoder, vận tốc và quay góc",
+          "page": 32
+        },
+        {
+          "title": "5.7. STOP dưới tải và quan sát thực tế",
+          "page": 33
+        },
+        {
+          "title": "5.8. Goal thành công, lỗi và giới hạn tránh vật cản",
+          "page": 34
+        },
+        {
+          "title": "CHƯƠNG 6. KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN",
+          "page": 36
+        },
+        {
+          "title": "6.4. Kiến trúc nghiên cứu Deep Reinforcement Learning",
+          "page": 36
+        },
+        {
+          "title": "6.5. Kết quả mô phỏng và suy giảm V2",
+          "page": 37
+        },
+        {
+          "title": "6.6. Shadow Mode và lộ trình kiểm chứng",
+          "page": 38
+        },
+        {
+          "title": "PHỤ LỤC A. BẢNG ĐỐI CHIẾU CẤU HÌNH",
+          "page": 40
+        },
+        {
+          "title": "PHỤ LỤC B. CHỨNG CỨ VÀ NGUỒN DỰ ÁN",
+          "page": 40
+        },
+        {
+          "title": "PHỤ LỤC C. TÀI LIỆU THAM KHẢO",
+          "page": 42
+        }
+      ]
+    },
+    {
+      "instruction": " TOC \\z \\t \"Figure Caption,1\" \\h",
+      "entries": [
+        {
+          "title": "Hình 2.1. Mô hình nhìn từ trên của khung ngang.",
+          "page": 9
+        },
+        {
+          "title": "Hình 2.2. TOTET thực tế, cắt vùng ảnh từ contact sheet video STOP24/10 [S25].",
+          "page": 10
+        },
+        {
+          "title": "Hình 3.1. Sơ đồ khối phần cứng từ source và nhật ký.",
+          "page": 18
+        },
+        {
+          "title": "Hình 3.2. Hai nhánh nguồn logic và động cơ.",
+          "page": 19
+        },
+        {
+          "title": "Hình 3.3. Kết nối tín hiệu có nguồn đối chiếu.",
+          "page": 21
+        },
+        {
+          "title": "Hình 4.1. Luồng dữ liệu ROS 2 và đường lệnh motor.",
+          "page": 23
+        },
+        {
+          "title": "Hình 4.2. Chuỗi TF hoạt động theo chế độ: map→odom→base_link→laser.",
+          "page": 24
+        },
+        {
+          "title": "Hình 4.3. Hai bản đồ thật đọc từ PGM trong workspace; trái là map10/10, phải là map23/10.",
+          "page": 27
+        },
+        {
+          "title": "Hình 5.1. Ảnh Web lịch sử lấy từ live_1366x768.png ngày11/10.",
+          "page": 32
+        },
+        {
+          "title": "Hình 5.2. Contact sheet từ video STOP thật24/10 đã lưu.",
+          "page": 34
+        },
+        {
+          "title": "Hình 6.1. Benchmark mô phỏng 50 phòng học, không phải kết quả Nav2 thật.",
+          "page": 38
+        }
+      ]
+    },
+    {
+      "instruction": " TOC \\z \\t \"Table Caption,1\" \\h",
+      "entries": [
+        {
+          "title": "Thành viên nhóm theo danh sách operator",
+          "page": 1
+        },
+        {
+          "title": "Các từ viết tắt chính",
+          "page": 6
+        },
+        {
+          "title": "Bảng 1.1. Yêu cầu và phạm vi kiểm chứng",
+          "page": 7
+        },
+        {
+          "title": "Bảng 1.2. Ma trận nội dung theo tiêu chí operator cung cấp",
+          "page": 8
+        },
+        {
+          "title": "Bảng 2.1. Hình học có bằng chứng và phần còn thiếu",
+          "page": 10
+        },
+        {
+          "title": "Bảng 2.2. So sánh tốc độ theo catalogue và yêu cầu",
+          "page": 11
+        },
+        {
+          "title": "Bảng 2.3. Độ nhạy theo khối lượng giả định, không phải khối lượng TOTET",
+          "page": 16
+        },
+        {
+          "title": "Bảng 3.1. Chân theo firmware trên đĩa /home/nhomtote/esp32_robot",
+          "page": 20
+        },
+        {
+          "title": "Bảng 3.2. Xung đột pin siêu âm giữa source và candidate",
+          "page": 21
+        },
+        {
+          "title": "Bảng 4.1. Tham số SLAM từ YAML dự án",
+          "page": 26
+        },
+        {
+          "title": "Bảng 5.1. Cấu hình costmap thực tế [S2]",
+          "page": 28
+        },
+        {
+          "title": "Bảng 5.2. Critic và giới hạn DWB được cấu hình",
+          "page": 30
+        },
+        {
+          "title": "Bảng 5.3. Thực nghiệm có nguồn và giới hạn diễn giải",
+          "page": 32
+        },
+        {
+          "title": "Bảng 5.4. Timeline STOP từ dữ liệu đã có",
+          "page": 33
+        },
+        {
+          "title": "Bảng 5.5. Chứng cứ điều hướng và mức kết luận",
+          "page": 34
+        },
+        {
+          "title": "Bảng 6.1. Kết quả AI độc lập với thí nghiệm robot thật",
+          "page": 37
+        },
+        {
+          "title": "Bảng A.1. Mâu thuẫn được giữ rõ trong báo cáo",
+          "page": 40
+        },
+        {
+          "title": "Bảng A.2. Các mốc phát triển có nguồn",
+          "page": 40
+        }
+      ]
+    }
+  ],
+  "toc_actual_outline_pages_match": true,
+  "all29_caption_index_pages_match": true,
+  "caption_index_checks": [
+    {
+      "title": "Hình 2.1. Mô hình nhìn từ trên của khung ngang.",
+      "cached_page": 9,
+      "actual_page_match": true
+    },
+    {
+      "title": "Hình 2.2. TOTET thực tế, cắt vùng ảnh từ contact sheet video STOP24/10 [S25].",
+      "cached_page": 10,
+      "actual_page_match": true
+    },
+    {
+      "title": "Hình 3.1. Sơ đồ khối phần cứng từ source và nhật ký.",
+      "cached_page": 18,
+      "actual_page_match": true
+    },
+    {
+      "title": "Hình 3.2. Hai nhánh nguồn logic và động cơ.",
+      "cached_page": 19,
+      "actual_page_match": true
+    },
+    {
+      "title": "Hình 3.3. Kết nối tín hiệu có nguồn đối chiếu.",
+      "cached_page": 21,
+      "actual_page_match": true
+    },
+    {
+      "title": "Hình 4.1. Luồng dữ liệu ROS 2 và đường lệnh motor.",
+      "cached_page": 23,
+      "actual_page_match": true
+    },
+    {
+      "title": "Hình 4.2. Chuỗi TF hoạt động theo chế độ: map→odom→base_link→laser.",
+      "cached_page": 24,
+      "actual_page_match": true
+    },
+    {
+      "title": "Hình 4.3. Hai bản đồ thật đọc từ PGM trong workspace; trái là map10/10, phải là map23/10.",
+      "cached_page": 27,
+      "actual_page_match": true
+    },
+    {
+      "title": "Hình 5.1. Ảnh Web lịch sử lấy từ live_1366x768.png ngày11/10.",
+      "cached_page": 32,
+      "actual_page_match": true
+    },
+    {
+      "title": "Hình 5.2. Contact sheet từ video STOP thật24/10 đã lưu.",
+      "cached_page": 34,
+      "actual_page_match": true
+    },
+    {
+      "title": "Hình 6.1. Benchmark mô phỏng 50 phòng học, không phải kết quả Nav2 thật.",
+      "cached_page": 38,
+      "actual_page_match": true
+    },
+    {
+      "title": "Thành viên nhóm theo danh sách operator",
+      "cached_page": 1,
+      "actual_page_match": true
+    },
+    {
+      "title": "Các từ viết tắt chính",
+      "cached_page": 6,
+      "actual_page_match": true
+    },
+    {
+      "title": "Bảng 1.1. Yêu cầu và phạm vi kiểm chứng",
+      "cached_page": 7,
+      "actual_page_match": true
+    },
+    {
+      "title": "Bảng 1.2. Ma trận nội dung theo tiêu chí operator cung cấp",
+      "cached_page": 8,
+      "actual_page_match": true
+    },
+    {
+      "title": "Bảng 2.1. Hình học có bằng chứng và phần còn thiếu",
+      "cached_page": 10,
+      "actual_page_match": true
+    },
+    {
+      "title": "Bảng 2.2. So sánh tốc độ theo catalogue và yêu cầu",
+      "cached_page": 11,
+      "actual_page_match": true
+    },
+    {
+      "title": "Bảng 2.3. Độ nhạy theo khối lượng giả định, không phải khối lượng TOTET",
+      "cached_page": 16,
+      "actual_page_match": true
+    },
+    {
+      "title": "Bảng 3.1. Chân theo firmware trên đĩa /home/nhomtote/esp32_robot",
+      "cached_page": 20,
+      "actual_page_match": true
+    },
+    {
+      "title": "Bảng 3.2. Xung đột pin siêu âm giữa source và candidate",
+      "cached_page": 21,
+      "actual_page_match": true
+    },
+    {
+      "title": "Bảng 4.1. Tham số SLAM từ YAML dự án",
+      "cached_page": 26,
+      "actual_page_match": true
+    },
+    {
+      "title": "Bảng 5.1. Cấu hình costmap thực tế [S2]",
+      "cached_page": 28,
+      "actual_page_match": true
+    },
+    {
+      "title": "Bảng 5.2. Critic và giới hạn DWB được cấu hình",
+      "cached_page": 30,
+      "actual_page_match": true
+    },
+    {
+      "title": "Bảng 5.3. Thực nghiệm có nguồn và giới hạn diễn giải",
+      "cached_page": 32,
+      "actual_page_match": true
+    },
+    {
+      "title": "Bảng 5.4. Timeline STOP từ dữ liệu đã có",
+      "cached_page": 33,
+      "actual_page_match": true
+    },
+    {
+      "title": "Bảng 5.5. Chứng cứ điều hướng và mức kết luận",
+      "cached_page": 34,
+      "actual_page_match": true
+    },
+    {
+      "title": "Bảng 6.1. Kết quả AI độc lập với thí nghiệm robot thật",
+      "cached_page": 37,
+      "actual_page_match": true
+    },
+    {
+      "title": "Bảng A.1. Mâu thuẫn được giữ rõ trong báo cáo",
+      "cached_page": 40,
+      "actual_page_match": true
+    },
+    {
+      "title": "Bảng A.2. Các mốc phát triển có nguồn",
+      "cached_page": 40,
+      "actual_page_match": true
+    }
+  ],
+  "source_files_verified": 39,
+  "original_technical_blocks_preserved": true,
+  "explicit_hard_page_breaks": 12,
+  "requested_body_font": "Times New Roman13 /1.5",
+  "render_font_caveat": "DOCX requests Times New Roman/Cambria Math; local render uses Liberation Serif and private TeX Gyre Termes Math fallback. Word with original fonts can repaginate.",
+  "possible_horizontal_overflow": []
+}

@@ -1,0 +1,278 @@
+[
+  {
+    "page": 1,
+    "chars": 398,
+    "first": "BỘ GIÁO DỤC VÀ ĐÀO TẠO | TRƯỜNG ĐẠI HỌC CÔNG NGHỆ TP.HCM",
+    "images": 11
+  },
+  {
+    "page": 2,
+    "chars": 1356,
+    "first": "NHẬN XÉT CỦA GIẢNG VIÊN | ......................................................................................................",
+    "images": 11
+  },
+  {
+    "page": 3,
+    "chars": 1520,
+    "first": "LỜI CẢM ƠN | Nhóm 6 trân trọng cảm ơn ThS. Phạm Quốc Phương đã hướng dẫn môn Robot di ",
+    "images": 11
+  },
+  {
+    "page": 4,
+    "chars": 2673,
+    "first": "MỤC LỤC | CHƯƠNG 1. TỔNG QUAN ĐỀ TÀI VÀ YÊU CẦU HỆ THỐNG..............................9",
+    "images": 11
+  },
+  {
+    "page": 5,
+    "chars": 997,
+    "first": "5.6. Kết quả encoder, vận tốc và quay góc...............................................................35 | 5.7. STOP dưới tải và quan sát thực tế......................................................................36",
+    "images": 11
+  },
+  {
+    "page": 6,
+    "chars": 2576,
+    "first": "DANH MỤC HÌNH | Hình 2.1. Mô hình nhìn từ trên của khung ngang. Hình do báo cáo dựng từ hình học ",
+    "images": 11
+  },
+  {
+    "page": 7,
+    "chars": 1648,
+    "first": "Bảng 1.1. Yêu cầu và phạm vi kiểm chứng.....................................................................9 | Bảng 1.2. Ma trận nội dung theo tiêu chí operator cung cấp.........................................10",
+    "images": 11
+  },
+  {
+    "page": 8,
+    "chars": 505,
+    "first": "DANH MỤC TỪ VIẾT TẮT | Các từ viết tắt chính",
+    "images": 11
+  },
+  {
+    "page": 9,
+    "chars": 1777,
+    "first": "CHƯƠNG 1. TỔNG QUAN ĐỀ TÀI VÀ YÊU CẦU HỆ  | THỐNG",
+    "images": 11
+  },
+  {
+    "page": 10,
+    "chars": 1572,
+    "first": "Yêu cầu | Cách đáp ứng / giới hạn",
+    "images": 11
+  },
+  {
+    "page": 11,
+    "chars": 227,
+    "first": "Báo cáo lấy mốc tổng hợp ngày 26/10/2026 (UTC+7). Các log dùng Unix timestamp  | hoặc UTC được ghi rõ múi giờ; ví dụ 19:07 UTC ngày 24/10 tương ứng 02:07 ngày ",
+    "images": 11
+  },
+  {
+    "page": 12,
+    "chars": 1080,
+    "first": "CHƯƠNG 2. CƠ KHÍ VÀ MÔ HÌNH ROBOT VI SAI | 2.1. Cơ cấu và quy ước tọa độ. TOTET sử dụng hai bánh chủ động ở hai bên trái và ",
+    "images": 11
+  },
+  {
+    "page": 13,
+    "chars": 1643,
+    "first": "2.2. Khung ngang, tải trọng và độ ổn định | Hình 2.2. TOTET thực tế, cắt vùng ảnh từ contact sheet video STOP24/10 [S25]. Ảnh dùng minh ",
+    "images": 11
+  },
+  {
+    "page": 14,
+    "chars": 1615,
+    "first": "Thông số | Giá trị / trạng thái",
+    "images": 11
+  },
+  {
+    "page": 15,
+    "chars": 1624,
+    "first": "điều khiển ổn định ở tốc độ thấp hay hiệu suất thực. Điện áp, tải thử và phương pháp  | xác định “có tải” của người bán chưa rõ.",
+    "images": 11
+  },
+  {
+    "page": 16,
+    "chars": 1622,
+    "first": "Các giới hạn Nav 2 0,10 m/s và 0,30 rad/s là trần từng thành phần trong YAML.  | DWB, gia tốc, costmap, MUX và Bridge còn ràng buộc lựa chọn lệnh. Ví dụ thay ",
+    "images": 11
+  },
+  {
+    "page": 17,
+    "chars": 1763,
+    "first": "2.6. Encoder: lý thuyết catalogue và hệ số hiệu chuẩn | Encoder gắn với trục motor trước hộp số. Theo mô tả11xung/kênh/vòng motor và tỷ số ",
+    "images": 11
+  },
+  {
+    "page": 18,
+    "chars": 1769,
+    "first": "v L= ΔlL | Δt ;v R= ΔlR",
+    "images": 11
+  },
+  {
+    "page": 19,
+    "chars": 1700,
+    "first": "F =ma+Cr r m g+ F phu    (2.21) | F_phụ gồm lực cản dây, điểm đỡ, độ dốc nếu có; trong bảng độ nhạy minh họa đặt ",
+    "images": 11
+  },
+  {
+    "page": 20,
+    "chars": 907,
+    "first": "m giả định (kg) | F tổng (N)",
+    "images": 11
+  },
+  {
+    "page": 21,
+    "chars": 1037,
+    "first": "CHƯƠNG 3. ĐIỆN–ĐIỆN TỬ VÀ CẤP NGUỒN | 3.1. Phân chia chức năng. Raspberry Pi 5 chạy Ubuntu 24.04 và ROS 2 Jazzy, thực ",
+    "images": 11
+  },
+  {
+    "page": 22,
+    "chars": 1467,
+    "first": "3.2. Kiến trúc nguồn và mức logic | Hình 3.2. Hai nhánh nguồn logic và động cơ. Theo xác nhận cấu hình UPS và nguồn motor riêng; ",
+    "images": 11
+  },
+  {
+    "page": 23,
+    "chars": 1487,
+    "first": "3.3. Bảng chân động cơ, encoder và IMU | Bảng 3.1. Chân theo firmware trên đĩa /home/nhomtote/esp32_robot",
+    "images": 11
+  },
+  {
+    "page": 24,
+    "chars": 1105,
+    "first": "3.4. Siêu âm và sơ đồ tín hiệu có điều kiện | Bảng 3.2. Xung đột pin siêu âm giữa source và candidate",
+    "images": 11
+  },
+  {
+    "page": 25,
+    "chars": 1784,
+    "first": "3.5. Giao thức R1 và điều khiển thấp | Bridge là tiến trình duy nhất sở hữu serial ESP32. Gói R1 mang loại bản tin, trường dữ ",
+    "images": 11
+  },
+  {
+    "page": 26,
+    "chars": 1072,
+    "first": "CHƯƠNG 4. ƯỚC LƯỢNG TRẠNG THÁI VÀ ROS 2 | 4.1. Kiến trúc xử lý. ROS 2 Jazzy vận hành trên Ubuntu 24.04 của Raspberry Pi 5; cấu ",
+    "images": 11
+  },
+  {
+    "page": 27,
+    "chars": 1456,
+    "first": "4.2. TF và quyền sở hữu hệ tọa độ | Hình 4.2. Chuỗi TF hoạt động theo chế độ: map→odom→base_link→laser. Không tạo thêm world ",
+    "images": 11
+  },
+  {
+    "page": 28,
+    "chars": 1954,
+    "first": "4.3. IMU BNO055 và EKF | BNO055 được giao tiếp UART115200 qua GPIO16/17; driver dùng IMUPLUS, ",
+    "images": 11
+  },
+  {
+    "page": 29,
+    "chars": 1473,
+    "first": "lk(c )=lk −1(c )+log | p(c∨zk )",
+    "images": 11
+  },
+  {
+    "page": 30,
+    "chars": 1360,
+    "first": "4.5. Bản đồ đã lưu và định vị AMCL | Hình 4.3. Hai bản đồ thật đọc từ PGM trong workspace; trái là map10/10, phải là map23/10. ",
+    "images": 11
+  },
+  {
+    "page": 31,
+    "chars": 1904,
+    "first": "CHƯƠNG 5. NAV2 VÀ HOẠCH ĐỊNH TOÀN CỤC | 5.1. Vai trò của Nav 2. Nav 2 tổ chức planner, controller, behavior, smoother, map ",
+    "images": 11
+  },
+  {
+    "page": 32,
+    "chars": 1848,
+    "first": "Thành phần | Local",
+    "images": 11
+  },
+  {
+    "page": 33,
+    "chars": 1584,
+    "first": "J l oc al( τ )=∑ | k",
+    "images": 11
+  },
+  {
+    "page": 34,
+    "chars": 2057,
+    "first": "BT này không chứa RecoveryNode hoặc chuỗi phục hồi Spin/BackUp được gọi tự  | động. behavior_server có plugin spin, backup, drive_on_heading và wait không đồng ",
+    "images": 11
+  },
+  {
+    "page": 35,
+    "chars": 1254,
+    "first": "Khi chuyển mode hoặc đặt robot lại bằng tay, hệ thống chặn Goal mới, hủy Goal nếu  | có, STOP/DISARM và xác minh ZERO trước khi cập nhật Initial Pose hoặc cấp phiên ",
+    "images": 11
+  },
+  {
+    "page": 36,
+    "chars": 1850,
+    "first": "Thử nghiệm | Phương pháp / điều ",
+    "images": 11
+  },
+  {
+    "page": 37,
+    "chars": 1329,
+    "first": "Mốc | Thời gian / độ trễ",
+    "images": 11
+  },
+  {
+    "page": 38,
+    "chars": 866,
+    "first": "Tỷ lệ thành công tổng thể của Nav 2 chưa được tính vì chưa có bộ đếm đầy đủ mọi  | Goal, điều kiện bắt đầu và các lần lỗi/hủy trong cùng protocol. Chỉ đếm ba dòng ",
+    "images": 11
+  },
+  {
+    "page": 39,
+    "chars": 2023,
+    "first": "CHƯƠNG 6. KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN | 6.1. Kết quả đạt được. Dự án đã tích hợp robot vi sai thực với Pi 5, ESP32, GA25 có ",
+    "images": 11
+  },
+  {
+    "page": 40,
+    "chars": 1569,
+    "first": "để Nav 2 phụ trách global path, còn AI học bám local waypoint và phản ứng theo  | LiDAR.",
+    "images": 11
+  },
+  {
+    "page": 41,
+    "chars": 1313,
+    "first": "Mô hình /  | tập",
+    "images": 11
+  },
+  {
+    "page": 42,
+    "chars": 1221,
+    "first": "BEST330 k đã xuất ONNX và kiểm tra parity với policy gốc; sai lệch tối đa trên bộ  | input kiểm tra khoảng 2,98 ×10 ⁷. Độ trễ model-only đo offline trên Pi 5 nhỏ không",
+    "images": 11
+  },
+  {
+    "page": 43,
+    "chars": 1369,
+    "first": "PHỤ LỤC A. BẢNG ĐỐI CHIẾU CẤU HÌNH | Bảng A.1. Mâu thuẫn được giữ rõ trong báo cáo",
+    "images": 11
+  },
+  {
+    "page": 44,
+    "chars": 2086,
+    "first": "ảnh dây thực. MSSV đã đối chiếu bảng lớp [S39]. Khối lượng, mô-men định mức, ảnh  | trên xuống có nhãn và phiếu rubric gốc còn thiếu nguồn.",
+    "images": 11
+  },
+  {
+    "page": 45,
+    "chars": 1606,
+    "first": "[S28] | V2",
+    "images": 11
+  },
+  {
+    "page": 46,
+    "chars": 793,
+    "first": "[R6] Macenski, S.; Jambrecic, I. SLAM Toolbox: SLAM for the dynamic world.  | JOSS6(61),2783,2021;",
+    "images": 11
+  }
+]

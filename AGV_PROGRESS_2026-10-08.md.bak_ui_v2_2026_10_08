@@ -1,0 +1,328 @@
+# TOTE AGV progress — 2026-10-08
+
+## Session scope and safety
+
+This session completed pre-Nav2 software/startup/RViz/mobile preparation. No
+new map was captured, no AMCL initial pose was published, no navigation goal
+was sent, and no non-zero `/cmd_vel` was published by Codex. The robot remained
+stationary; passive checks observed PWM 0/0 and wheel RPM 0.
+
+No motor, encoder, odometry math, EKF fusion, SLAM tuning, BNO055 firmware,
+LiDAR tuning, OLED/INA219, DDS, or keepout geometry was changed.
+
+## Explicit final-map selection
+
+- Production selection file: `config/final_map_path.txt`.
+- Current state: **not present / no final map selected**.
+- `agv-nav` now refuses startup if the selection is missing or invalid. It no
+  longer falls back to `maps/totet_nav_map.yaml` or any other old map.
+- `agv-set-map MAP.yaml` verifies the YAML, referenced PGM/PNG, resolution,
+  origin, image dimensions, and then atomically stores the canonical absolute
+  YAML path. It never copies or overwrites the source map.
+- `agv-map-selected` prints YAML, image, resolution, dimensions, origin, mtime,
+  and a combined YAML/image SHA-256.
+- Atomic selection was dry-run using a temporary selection file: PASS.
+
+The candidate
+`maps/final_navigation/totet_ekf_test_20261007_095042.yaml` was used only with
+`start_nav2_tmux.sh --test-map ...` for passive software validation. It remains
+a candidate and was **not** selected or promoted.
+
+## Nav startup and sensor consistency
+
+- Nav scan topic is consistently `/scan` in AMCL, both obstacle layers, RViz,
+  and runtime. Nav mode does not require `/scan_filtered`.
+- Startup uses physical USB identity checks already proven by the project:
+  ESP32 `usb-0:1:1.0`, LiDAR `usb-0:2:1.0`; current by-id identities remain
+  distinct (`CP2102 ...0001` and `CP2102N ...c25e...`). No ttyUSB ordering is
+  assumed after identity resolution.
+- Startup now gates on real samples from `/odom`, `/imu/data_raw`, and `/scan`
+  before starting localization/Nav2. Failure aborts cleanly and saves the odom
+  pane log under `logs/nav_startup/`.
+- A short stale USB backlog was observed during the first passive attempt. The
+  firmware stream was read-only checked and contained valid `$R1,TEL` and
+  `$R1,IMU` frames. No parser or firmware change was made. The bounded startup
+  gate prevents Nav2 from starting on missing telemetry.
+- A shell `nounset` bug in `nav2_activate.sh` was fixed; ROS setup scripts can
+  now source correctly.
+
+Passive sensor result with the candidate map:
+
+- `/odom`: 20.01 Hz; timestamps increasing, latest age 0.008 s.
+- `/scan`: 10.03 Hz; timestamps increasing, latest age 0.121 s.
+- `/imu/data_raw`: 19.37 Hz; timestamps increasing, latest age 0.028 s.
+- `/map`: OccupancyGrid received from map_server.
+- `/cmd_vel`: no non-zero sample observed.
+- motor PWM: 0/0.
+- maximum absolute wheel RPM: 0.00.
+
+## Localization and lifecycle architecture
+
+Navigation TF ownership is explicit and conflict-free:
+
+- AMCL owns `map -> odom` after a real initial pose.
+- Original ESP32 bridge owns `odom -> base_link`.
+- Static publisher owns `base_link -> laser`, z=0.150 m.
+- SLAM is OFF in navigation mode.
+- EKF TF publisher is OFF in navigation mode.
+
+Nav lifecycle is intentionally two-phase:
+
+1. `map_server` and `amcl` autostart and become active.
+2. Planner/controller/behavior/BT/smoother/velocity-smoother remain
+   unconfigured while `map -> base_link` is absent.
+3. The monitor-window activation gate waits for the user to set the true AMCL
+   pose in RViz. It activates the navigation servers only after that TF exists.
+
+This avoids the previous deadlock where global costmap activation waited for a
+map transform before AMCL had an initial pose.
+
+Passive result before initial pose:
+
+- map_server: active.
+- AMCL: active.
+- SLAM: absent.
+- `/tf` publishers: AMCL plus original bridge only.
+- `/tf_static`: one static transform publisher only.
+- `odom -> base_link`: available.
+- `base_link -> laser`: available, z=0.150 m.
+- `map -> base_link`: deliberately absent.
+- Final pre-pose classification: `NAV PREFLIGHT: READY_FOR_INITIAL_POSE`.
+
+No initial pose was published, so post-localization activation and autonomous
+navigation remain deliberately untested.
+
+## Nav preflight, goal safety, and RViz
+
+- `agv-nav-preflight` is passive and distinguishes the valid pre-pose state
+  from a failure. With `--require-localized`, missing `map -> base_link` fails.
+- `agv-goal-ready` requires selected map, loaded map, active lifecycle nodes,
+  AMCL localization, live scan/odom, correct TF, and stationary safety data.
+  Its negative test correctly printed `READY FOR FIRST GOAL: NO` because no
+  final map is selected and no initial pose was supplied.
+- `tools/nav_goal.py` provides explicit `--status`, `--cancel`, and
+  `--send --x --y --yaw-deg`. There are no default coordinates. Only import,
+  help, and read-only action availability were tested; no goal was sent.
+- Dedicated `config/agv_nav.rviz` uses Fixed Frame `map` and displays `/map`,
+  `/scan`, TF, `/chassis_outline`, `/amcl_pose`, `/particle_cloud`, global/local
+  costmaps, and paths. It includes Nav2's GoalTool and RViz initial-pose tool.
+- Workflow is documented in `docs/NAV2_STARTUP_RUNBOOK.md`.
+
+## Costmaps
+
+Configuration audit: PASS / unchanged tuning.
+
+- Footprint remains X +/-0.07 m, Y +/-0.13 m; not rotated.
+- Global: StaticLayer, ObstacleLayer (`/scan`), InflationLayer.
+- Local: ObstacleLayer (`/scan`), InflationLayer.
+- Inflation radius remains 0.35 m.
+- Keepout remains OFF; no polygon was fabricated.
+
+## Mobile API
+
+- The service no longer has a hardcoded nonexistent/old map environment path.
+- It follows the same `config/final_map_path.txt` used by `agv-nav`.
+- Status now reports selected map metadata, map-loaded state, localization
+  state, all Nav2 lifecycle states, `nav2_active`, and `navigation_ready`.
+- Goal submission is rejected unless the selected map is valid, map_server data
+  is loaded, AMCL is localized, and all required Nav2 lifecycle nodes are active.
+- Initial-pose submission is rejected unless selected-map/navigation/map-server
+  prerequisites exist. Convergence is never fabricated.
+- Current live result after passive test shutdown: mode IDLE, selected map
+  invalid/missing, map_loaded false, navigation_ready false.
+- Mobile unit tests: 11 passed.
+- `agv-mobile-api.service`: active. OLED service: active.
+
+## Wi-Fi AP and USB audit
+
+- Existing AP preparation is present but inactive. It is named `TOTE_ROBOT`,
+  uses planned address 192.168.50.1, and was not activated or modified because
+  wlan0 is currently the live admin/client link at 192.168.137.52 and Tailscale
+  access must not be disturbed.
+- hostapd, dnsmasq, and `tote-robot-ap.service` remain inactive.
+- Navigation USB discovery remains robust through verified physical ID_PATH
+  matching and fails closed if either device is absent.
+
+## Files created
+
+- `tools/map_selection.py`
+- `tools/set_final_map.sh`
+- `tools/show_selected_map.sh`
+- `tools/nav_preflight.py`
+- `tools/nav_preflight.sh`
+- `tools/goal_ready.sh`
+- `tools/nav_goal.py`
+- `config/agv_nav.rviz`
+- `docs/NAV2_STARTUP_RUNBOOK.md`
+- `AGV_PROGRESS_2026-10-08.md`
+
+## Existing files changed
+
+- `start_nav2_tmux.sh`
+- `nav2_activate.sh`
+- `src/pi_esp32_bridge/launch/nav2_conservative.launch.py`
+- `src/pi_esp32_bridge/config/nav2_conservative.yaml`
+- `tools/start_nav_goal_web.sh`
+- `tools/nav_goal_web.py`
+- `mobile_app/backend/agv_mobile_api.py`
+- `mobile_app/tests/test_mobile_api.py`
+- `mobile_app/docs/API.md`
+- `mobile_app/install/agv-mobile-api.service`
+- `/etc/systemd/system/agv-mobile-api.service`
+- `~/.bashrc`
+- `AGV_STARTUP_STATUS.txt`
+
+Backups use suffix `.bak_pre_nav2_2026_10_08`; no old map/progress file was
+overwritten.
+
+## Validation
+
+- Python compilation: PASS.
+- Shell syntax: PASS.
+- YAML/RViz parsing: PASS.
+- `colcon build --symlink-install --packages-select pi_esp32_bridge`: PASS.
+- Mobile tests: 11/11 PASS.
+- Nav candidate passive startup: PASS to `READY_FOR_INITIAL_POSE`.
+- Production `agv-nav` without selected map: correctly REFUSED and created no
+  tmux session.
+- Hardcoded old production map references: removed from Nav startup, launch,
+  map-server config, mobile service, and goal-UI startup.
+
+## Next session / new map workflow
+
+The final map remains **PENDING NEW MANUAL MAP**. Later, the user should run:
+
+```bash
+agv-map-ekf
+agv-preflight
+# user manually teleops and maps
+~/robot_ws/save_ekf_map.sh
+python3 ~/robot_ws/tools/map_quality_report.py NEW_MAP.yaml
+agv-set-map NEW_MAP.yaml
+agv-map-selected
+agv-nav
+agv-nav-preflight
+```
+
+Then use RViz 2D Pose Estimate, run `agv-nav-preflight` again, and finally
+`agv-goal-ready`. The first autonomous goal remains unsent and must be explicitly
+approved by the user (0.3-0.5 m, clear open area).
+
+## Control Center continuation — software/mock acceptance, 2026-10-08
+
+### Previous Codex work found; continued, not rewritten
+
+- Workspace has no Git. Read AGENTS.md, this progress, startup status, mobile
+  README/docs, backend/web_map/tests and all relevant control-center backups.
+- Diff against `agv_mobile_api.py.bak_control_center_2026_10_08` found Codex's
+  unfinished WebSocket, visual scan/path/costmap collectors, PIN sessions,
+  bounded events, arbiter and `/control` route. `web_control/` and config were
+  missing; StaticFiles mount could not import/restart the source as-is.
+- Completed that backend, created the missing frontend/config and incremental
+  safety/tests/docs. Did not create duplicate API/ROS bridge/coordinate math.
+- Extracted unchanged map/image transform into `web_map/coordinates.js`, used
+  by both existing `/map` App Inventor bridge and new Control Center.
+- Existing motor/encoder/PWM/firmware/IMU/EKF/SLAM/TF/Nav tuning/OLED/INA219/DDS/
+  Tailscale source and configurations remain untouched. MIT AIA unchanged.
+
+### Completed safe software
+
+- Text-only industrial HMI, Vietnamese controls, sticky status/DỪNG KHẨN,
+  responsive desktop map + side panels and portrait phone layout.
+- Cached occupancy Canvas, outline/heading, scan, goal/preview, global/local
+  paths and costmaps, bounded trajectory; zoom/pan/fit/center/cursor/layers.
+- Timestamped TF conversion per layer, no assumed odom=map or laser=base;
+  hide layers without TF/stale data. Best-effort visual/sensor subscriptions.
+  PNG revision must match metadata; server-clock/monotonic aging avoids phone
+  clock skew. Relative preview is revalidated again at final confirmation.
+- WebSocket 10 Hz pose/scan, slow layers 2 Hz, HUD 2 Hz, cache system/battery,
+  ping/pong latency, telemetry age and safe reconnect with no command replay.
+- Manual defaults .10/.30; existing clamp/TTL preserved. Pointer up/leave/
+  cancel, hidden/blur/pagehide and disconnect stop; background worker deadman.
+- Coordinate/click/meters/AGV steps/relative XY/rotate/saved locations/waypoints
+  preview flows; robot-frame math verified at 0/+90/180/-90. Waypoint waiting,
+  pause/resume/cancel/failure abort verified in mock only.
+- Separate initial-pose position/yaw/preview/confirmation, no implicit send.
+- Server rejects command overwrite/immediate takeover, including a second
+  authenticated manual session; stop/cancel and await acknowledgment first. Live navigation additionally requires the existing
+  passive `agv-goal-ready` gate, not a second preflight implementation.
+- PIN sessions are server-env only, bounded/expiring/revocable; previews are
+  bounded, single-use, expiring, bound to session/kind/targets/map revision.
+- **Live commands locked by default** in control_center.yaml; even a PIN cannot
+  unlock them. Read-only telemetry remains available. Physical operational
+  approval still pending; long live waypoint sequences are not certified.
+- Battery is the original INA219 provider; unavailable never becomes fake SOC.
+  Diagnostics/rates/Pi metrics/lifecycle/network and bounded event history added.
+- Browser-only DEMO DATA has no robot HTTP API or WebSocket connection; backend
+  `--mock` has no ROS startup/hardware sampling. All command tests used mock.
+
+### Verified deployment and network
+
+- Added small `websockets==15.0.1` dependency to requirements and mobile .venv.
+  Browser testing identified that the prior venv lacked a Uvicorn WS transport.
+  No system package installed; dev browser tooling resides in /tmp, not runtime.
+- Restarted only `agv-mobile-api.service` via a narrowly scoped systemctl action;
+  no robot stack, LiDAR, Nav2, OLED or network restart/reconfiguration.
+- `/control` HTTP 200 verified via localhost, LAN 192.168.137.52 and
+  `http://tote-pi.local:8765/control`. API service active, mock=false,
+  control.live_locked=true, commands_enabled=false, auth enabled/unconfigured.
+- Live WebSocket/browser read-only smoke PASS; command POSTs blocked by test
+  interception. Actual INA219 data available, readiness correctly NOT READY,
+  final map still absent, map/pose/Nav2 unavailable rather than fabricated.
+- ROS read-only discovery: nodes /agv_mobile_api and /agv_oled_status only;
+  /scan publishers 0, /cmd_vel publisher API only with subscribers 0,
+  NavigateToPose action servers 0. No sensor or robot driver was started.
+- OLED service remains active. WLAN/Tailscale addresses unchanged:
+  192.168.137.52 and 100.109.41.107.
+- Current audit did NOT find /etc/hostapd, /etc/dnsmasq.d or the historical
+  tote-robot-ap.service. Added inactive .example templates for SSID TOTE_AGV /
+  192.168.50.1 only. AP is PREPARED, not activated/configured on the interface.
+
+### Validation
+
+- Python syntax/compile: PASS; no ROS package changed, colcon not required.
+- Python existing + new unit/API/WebSocket tests: **39/39 PASS** (one existing
+  Starlette/AnyIO deprecation warning, no failure).
+- Shared JS map round trips (five rotated origins), relative/meters/steps/
+  lateral/rotation calculations and all static JS checks: PASS.
+- Headless Chromium browser acceptance: PASS at 320/375/390/768/1280/1440 px;
+  no horizontal overflow, no icons, no page errors. Preview/confirmation,
+  mock manual, pointer up/leave/cancel/hidden deadman and reconnect PASS.
+- Demo saved locations, all relative controls, rotations, waypoint preview/
+  pause/resume/stop and separate initial-pose flow: PASS; no API requests/WS
+  to the real robot from browser demo.
+- Production UI read-only smoke: PASS, live lock/WS/INA219/negative readiness.
+- Existing AIA archive structure validator: PASS (997 blocks, 131 components,
+  0 referenced assets); archive was only read, not rebuilt/modified.
+- Progress/startup append-only history verified byte-for-byte against backups;
+  nine new backups found; API journal has no recent error-priority entries.
+- Screenshots/results in /tmp/tote-control-browser; reproducible scripts in
+  mobile_app/tests. Test server loopback 18765 was temporary and mock only.
+
+Safety result: robot movement NONE; nonzero real /cmd_vel NONE; real Nav goal
+NONE; real initial pose NONE; LiDAR started NO; new map capture NONE. Only the
+API's normal zero-Twist shutdown/STOP behavior may occur during service reload;
+no motor driver subscriber was present. Physical motion acceptance is NOT done.
+
+### Files and backups
+
+Created:
+- mobile_app/web_control/{index.html,style.css,app.js}
+- mobile_app/web_map/coordinates.js
+- mobile_app/config/control_center.yaml
+- mobile_app/config/network/{hostapd.conf.example,dnsmasq.conf.example}
+- mobile_app/tests/{test_control_center.py,test_coordinates.cjs,
+  browser_control.cjs,browser_readonly.cjs}
+- mobile_app/docs/CONTROL_CENTER.md
+
+Modified:
+- mobile_app/backend/{agv_mobile_api.py,requirements.txt}
+- mobile_app/web_map/{app.js,index.html,style.css} (shared math/text buttons only)
+- mobile_app/{README.md,docs/API.md}
+- AGV_PROGRESS_2026-10-08.md (append only), AGV_STARTUP_STATUS.txt (append only)
+
+Nine pre-edit backups use `.bak_continue_control_2026_10_08`; all earlier Codex
+backups preserved, including `.bak_control_center_2026_10_08` and `_pre_*`.
+
+Next: review `/control?demo=1` with the operator; keep live commands locked
+until a separate final-map/localization/physical-safety approval session.

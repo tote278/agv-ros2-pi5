@@ -1,0 +1,72 @@
+{
+  "viewport_tests": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "overflow": false,
+      "stop_visible": true,
+      "map_height": 747.640625,
+      "theme": "light",
+      "result": "PASS"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "overflow": false,
+      "stop_visible": true,
+      "map_height": 529.640625,
+      "theme": "light",
+      "result": "PASS"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "overflow": false,
+      "stop_visible": true,
+      "map_height": 397.640625,
+      "theme": "light",
+      "result": "PASS"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "overflow": false,
+      "stop_visible": true,
+      "map_height": 318.71875,
+      "theme": "light",
+      "toolbar_touch_targets": "PASS",
+      "result": "PASS"
+    },
+    {
+      "width": 412,
+      "height": 915,
+      "overflow": false,
+      "stop_visible": true,
+      "map_height": 345.6875,
+      "theme": "light",
+      "toolbar_touch_targets": "PASS",
+      "result": "PASS"
+    }
+  ],
+  "javascript_errors": [],
+  "click_does_not_send_goal": "PASS",
+  "drag_yaw_keeps_target_xy": "PASS",
+  "no_pose_when_tf_absent": "PASS",
+  "production_commands_sent": "NONE",
+  "fixture_control_posts_only": true,
+  "selected_click_xy": [
+    0.5,
+    0
+  ],
+  "lost_navigation_telemetry": "PASS: UNKNOWN, no stopped claim",
+  "pose_workflow": {
+    "initial_single_and_second_click": "PASS",
+    "initial_drag_and_exclusive_modes": "PASS",
+    "initial_publish_confirmation_no_fake_convergence": "PASS",
+    "actual_amcl_fixture_and_tf_required": "PASS",
+    "live_yaw_chassis": "PASS",
+    "mobile_pinch_and_fit": "PASS",
+    "tf_loss_goal_locked": "PASS"
+  },
+  "mock_initial_messages": 1
+}

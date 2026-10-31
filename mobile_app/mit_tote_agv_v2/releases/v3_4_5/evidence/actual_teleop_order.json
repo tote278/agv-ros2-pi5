@@ -1,0 +1,54 @@
+{
+  "scope": "unchanged actual handler/decorator/sequence gate; fake physical IO",
+  "normal_zero_event": {
+    "at_mono": 2.1,
+    "event": "NORMAL_ZERO",
+    "phase": "READY",
+    "connection_id": "30446664d5603212fb2156c20e2d6640",
+    "command_epoch": 7,
+    "deadline_mono": 6.2,
+    "expires_mono": 301.2,
+    "context_matches": true,
+    "stop_baseline": null,
+    "stop_sent_mono": null,
+    "stop_ack_mono": null,
+    "ack_age_sec": null,
+    "stop_pending": null,
+    "mux_phase": "SELECTED",
+    "active_source": "WEB",
+    "requested_source": null,
+    "mux_generation": "FAKE_MUX",
+    "lease_id": "FAKE_SIGNED_LEASE",
+    "mux_reason": null,
+    "heartbeat_age_sec": 0.0,
+    "armed": true,
+    "output": [
+      0.1,
+      0.0
+    ],
+    "service_reason": null
+  },
+  "mux_after_zero": {
+    "available": true,
+    "key_available": true,
+    "armed": true,
+    "last_output": [
+      0.0,
+      0.0
+    ],
+    "phase": "SELECTED",
+    "active_source": "WEB",
+    "requested_source": null,
+    "graph_errors": [],
+    "lease_id": "FAKE_SIGNED_LEASE",
+    "generation": "FAKE_MUX"
+  },
+  "commands_executed": [
+    [
+      0.1,
+      0.0
+    ]
+  ],
+  "late_nonzero_rejected": "STALE_MOTION_SEQUENCE",
+  "physical": "NOT_VERIFIED"
+}

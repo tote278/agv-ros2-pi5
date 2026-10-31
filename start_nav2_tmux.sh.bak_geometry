@@ -1,0 +1,177 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SESSION="agv-nav"
+WS="$HOME/robot_ws"
+LIDAR_WS="$HOME/sllidar_ws"
+MAP="$WS/maps/totet_nav_map.yaml"
+
+ROS_ENV="source /opt/ros/jazzy/setup.bash; \
+export ROS_DOMAIN_ID=7; \
+export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp; \
+export ROS_AUTOMATIC_DISCOVERY_RANGE=SYSTEM_DEFAULT; \
+export CYCLONEDDS_URI=file://$HOME/cyclonedds_wsl.xml"
+
+ROBOT_ENV="$ROS_ENV; source $WS/install/setup.bash"
+FULL_ENV="$ROS_ENV; source $LIDAR_WS/install/setup.bash; source $WS/install/setup.bash"
+
+echo "======================================"
+echo " TOTE AGV NAVIGATION STARTUP"
+echo "======================================"
+
+# Nếu navigation session đã chạy thì chỉ vào lại.
+if tmux has-session -t "$SESSION" 2>/dev/null; then
+    echo "[OK] $SESSION already running."
+
+    if [ -n "${TMUX:-}" ]; then
+        tmux switch-client -t "$SESSION"
+    else
+        tmux attach -t "$SESSION"
+    fi
+    exit 0
+fi
+
+# Không chạy navigation song song với mapping session.
+if tmux has-session -t agv 2>/dev/null; then
+    echo "[ERROR] Mapping tmux session 'agv' đang tồn tại."
+    echo "Không khởi động thêm odom/lidar/Nav2 trùng."
+    echo
+    echo "Nếu chắc chắn muốn chuyển mode, hãy dừng session mapping trước."
+    exit 2
+fi
+
+if [ ! -f "$MAP" ]; then
+    echo "[ERROR] Không tìm thấy map:"
+    echo "$MAP"
+    exit 1
+fi
+
+find_usb_by_path() {
+    local wanted="$1"
+
+    for p in /dev/ttyUSB*; do
+        [ -e "$p" ] || continue
+
+        local path
+        path="$(
+            udevadm info -q property -n "$p" 2>/dev/null |
+            awk -F= '$1=="ID_PATH"{print $2}'
+        )"
+
+        if [[ "$path" == *"$wanted"* ]]; then
+            echo "$p"
+            return 0
+        fi
+    done
+
+    return 1
+}
+
+ESP32_PORT="$(find_usb_by_path 'usb-0:1:1.0' || true)"
+LIDAR_PORT="$(find_usb_by_path 'usb-0:2:1.0' || true)"
+
+if [ -z "$ESP32_PORT" ] || [ ! -e "$ESP32_PORT" ]; then
+    echo "[ERROR] Không tìm thấy ESP32 tại physical USB path 0:1."
+    exit 1
+fi
+
+if [ -z "$LIDAR_PORT" ] || [ ! -e "$LIDAR_PORT" ]; then
+    echo "[ERROR] Không tìm thấy SLLIDAR C1 tại physical USB path 0:2."
+    exit 1
+fi
+
+echo "[OK] ESP32 = $ESP32_PORT"
+echo "[OK] C1    = $LIDAR_PORT"
+echo "[OK] MAP   = $MAP"
+
+tmux new-session -d -s "$SESSION" -n shell -c "$WS"
+tmux new-window -d -t "$SESSION:1" -n odom    -c "$WS"
+tmux new-window -d -t "$SESSION:2" -n lidar   -c "$WS"
+tmux new-window -d -t "$SESSION:3" -n nav2    -c "$WS"
+tmux new-window -d -t "$SESSION:4" -n monitor -c "$WS"
+tmux new-window -d -t "$SESSION:5" -n tf      -c "$WS"
+tmux new-window -d -t "$SESSION:6" -n safety  -c "$WS"
+
+tmux set-option -t "$SESSION" mouse on
+tmux set-option -t "$SESSION" remain-on-exit on
+
+# Shell
+tmux send-keys -t "$SESSION:0" \
+"$FULL_ENV; cd $WS; clear; echo '[NAV MAINTENANCE SHELL]'" C-m
+
+# Odometry / ESP32
+tmux send-keys -t "$SESSION:1" \
+"$ROBOT_ENV; cd $WS; \
+echo '[ODOM] ESP32=$ESP32_PORT'; \
+ros2 launch pi_esp32_bridge usb_serial_bridge.launch.py \
+serial_port:=$ESP32_PORT" C-m
+
+sleep 3
+
+# LiDAR
+tmux send-keys -t "$SESSION:2" \
+"$FULL_ENV; cd $WS; \
+echo '[LIDAR] C1=$LIDAR_PORT'; \
+ros2 launch sllidar_ros2 sllidar_c1_launch.py \
+serial_port:=$LIDAR_PORT" C-m
+
+sleep 3
+
+# Temporary zero-offset laser TF
+tmux send-keys -t "$SESSION:5" \
+"$ROBOT_ENV; cd $WS; \
+echo '[TF] base_link -> laser'; \
+ros2 run tf2_ros static_transform_publisher \
+--x 0 --y 0 --z 0 \
+--roll 0 --pitch 0 --yaw 0 \
+--frame-id base_link \
+--child-frame-id laser" C-m
+
+sleep 2
+
+# Nav2 + AMCL + map_server
+tmux send-keys -t "$SESSION:3" \
+"$ROBOT_ENV; cd $WS; \
+echo '[NAV2] map=$MAP'; \
+ros2 launch pi_esp32_bridge nav2_conservative.launch.py \
+use_sim_time:=false \
+map:=$MAP" C-m
+
+# Đợi Nav2 spawn node.
+sleep 10
+
+# Auto lifecycle activation + monitor shell
+tmux send-keys -t "$SESSION:4" \
+"$FULL_ENV; cd $WS; \
+$WS/nav2_activate.sh; \
+echo; \
+echo '===== TOPICS ====='; \
+ros2 topic list | grep -E '^/(map|scan|odom|tf|tf_static|amcl_pose|cmd_vel)$' || true; \
+echo; \
+echo '[MONITOR READY]'" C-m
+
+# Safety window
+tmux send-keys -t "$SESSION:6" \
+"$ROBOT_ENV; cd $WS; clear; \
+echo '============================'; \
+echo ' TOTE NAV2 SAFETY'; \
+echo '============================'; \
+echo; \
+echo 'STOP ROBOT:'; \
+echo '  agv-stop'; \
+echo; \
+echo 'RESUME NAV2:'; \
+echo '  agv-resume'; \
+echo; \
+exec bash" C-m
+
+echo
+echo "[OK] Navigation stack created."
+echo
+tmux list-windows -t "$SESSION"
+
+if [ -n "${TMUX:-}" ]; then
+    tmux switch-client -t "$SESSION"
+else
+    tmux attach -t "$SESSION"
+fi

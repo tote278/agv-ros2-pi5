@@ -1,0 +1,239 @@
+"""Local operator authorization, bound to one observed connection epoch.
+
+No ROS/serial/actions. HMAC authenticates a local operator's evidence review;
+it cannot infer physical truth. Default key=None denies every grant. Hardware
+commissioning and a separate motion-test approval never perform ARM or ACK.
+"""
+from collections import deque
+import copy
+import hashlib
+import hmac
+import json
+import math
+import os
+import re
+import stat
+import time
+import uuid
+
+SHA = re.compile(r'^[0-9a-f]{64}$')
+MAX_TOKEN_BYTES = 8192
+SCOPES = ('ULTRASONIC_COMMISSIONING', 'MOTION_TEST')
+
+
+def finite(value):
+    try:
+        return type(value) in (int, float) and math.isfinite(value)
+    except OverflowError:
+        return False
+
+
+def canonical(value):
+    return json.dumps(value, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()
+
+
+def sign_payload(payload, key):
+    if not isinstance(key, bytes) or len(key) != 32:
+        raise ValueError('Operator key must be exactly32bytes')
+    raw = canonical(payload)
+    if len(raw) > MAX_TOKEN_BYTES:
+        raise ValueError('Approval exceeds bounded token size')
+    return {'payload': copy.deepcopy(payload), 'signature': hmac.new(key, raw, hashlib.sha256).hexdigest()}
+
+
+def read_private_file(path, limit):
+    """No serial; bounded regular file, owning UID, no group/other access."""
+    fd = os.open(path, os.O_RDONLY | os.O_NONBLOCK | getattr(os, 'O_NOFOLLOW', 0))
+    with os.fdopen(fd, 'rb') as stream:
+        info = os.fstat(stream.fileno())
+        if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.geteuid()
+                or stat.S_IMODE(info.st_mode) & 0o077 or info.st_size > limit):
+            raise ValueError('Approval/key must be private bounded regular file owned by this UID')
+        raw = stream.read(limit+1)
+        if len(raw) > limit:
+            raise ValueError('Approval file exceeds size bound')
+        return raw
+
+
+def read_token(path):
+    def pairs(items):
+        result = {}
+        for key, value in items:
+            if key in result:
+                raise ValueError('Duplicate approval JSON field')
+            result[key] = value
+        return result
+    def invalid(value):
+        raise ValueError('Nonfinite approval JSON')
+    return json.loads(read_private_file(path, MAX_TOKEN_BYTES),
+                      object_pairs_hook=pairs, parse_constant=invalid)
+
+
+class AuthorizationGate:
+    def __init__(self, host_boot_id, source_sha256, key=None, clock=time.monotonic, wall=time.time):
+        self.host_boot_id, self.source_sha256 = host_boot_id, source_sha256
+        self.key, self.clock, self.wall = key, clock, wall
+        self.commissioned = self.motion_authorized = False
+        self.commissioning_digest = None
+        self.deadlines = {}
+        self.previous = None
+        self.fresh_until = self.clear_since = None
+        self.relative_lag = 0.
+        self.last_now = None
+        self.reason = 'No operator-approved current-epoch evidence'
+        self.audit = deque(maxlen=64)
+        self.used_tokens = set()
+        self.epoch_nonce = uuid.uuid4().hex
+        self.connection_epoch_nonce = uuid.uuid4().hex
+        self.epoch_wall = wall()
+
+    def context(self):
+        return {'host_boot_id': self.host_boot_id, 'source_sha256': self.source_sha256,
+                'epoch_nonce': self.epoch_nonce, 'connection_epoch_nonce': self.connection_epoch_nonce,
+                'measurement_sequence': None if self.previous is None else self.previous[0],
+                'esp32_uptime_ms': None if self.previous is None else self.previous[1]}
+
+    def revoke(self, reason, *, invalidate_connection=False):
+        self.commissioned = self.motion_authorized = False
+        self.commissioning_digest = None
+        self.deadlines.clear()
+        self.used_tokens.clear()
+        self.previous = None
+        self.fresh_until = self.clear_since = None
+        self.relative_lag = 0.
+        self.epoch_nonce = uuid.uuid4().hex
+        if invalidate_connection:
+            self.connection_epoch_nonce = uuid.uuid4().hex
+        self.epoch_wall = self.wall()
+        self.reason = str(reason)[:160]
+        self.audit.append({'event': 'REVOKED', 'reason': self.reason})
+
+    def _time(self):
+        now = self.clock()
+        wall = self.wall()
+        if (not finite(now) or now < 0 or not finite(wall)
+                or self.last_now is not None and now < self.last_now):
+            self.revoke('Invalid/backward clock')
+            return None
+        self.last_now = now
+        for scope, (deadline, expiry) in list(self.deadlines.items()):
+            if now >= deadline or wall >= expiry:
+                if scope == 'ULTRASONIC_COMMISSIONING':
+                    self.revoke('Commissioning expired')
+                    break
+                self.motion_authorized = False
+                self.deadlines.pop(scope)
+                self.reason = 'Motion approval expired; new operator approval required'
+        return now
+
+    def observe(self, status):
+        now = self._time()
+        was_healthy = self.fresh_until is not None
+        valid = now is not None
+        new_frame = True
+        clear = True
+        budget = .5
+        try:
+            seq, uptime = status['measurement_sequence'], status['esp32_uptime_ms']
+            valid = valid and status['measurement_age_verified'] is True
+            valid = valid and type(seq) is int and 0 <= seq <= 65535 and type(uptime) is int and 0 <= uptime <= 0xffffffff
+            if self.previous is not None:
+                old_seq, old_up, old_at = self.previous
+                ds, du = (seq-old_seq)&0xffff, (uptime-old_up)&0xffffffff
+                new_frame = not (ds == du == 0)
+                if new_frame:
+                    valid = valid and 0 < ds < 0x8000 and 0 < du < 0x80000000
+                    self.relative_lag = max(0., self.relative_lag+now-old_at-du/1000.)
+                valid = valid and now <= self.fresh_until
+            for name in ('left', 'center', 'right'):
+                c = status['channels'][name]
+                age, lag = c['age_sec'], c.get('transport_delay_sec', 0.)
+                distance = c['distance_m']
+                good = (c['state'] == c['source_state'] == 'VALID'
+                        and finite(distance) and .20 <= distance <= 4.2875
+                        and finite(age) and finite(lag) and 0 <= lag <= age)
+                effective = age-lag+max(lag, self.relative_lag) if good else .501
+                valid = valid and good and effective <= .5
+                budget = min(budget, .5-effective)
+                clear = clear and good and distance >= .22
+        except (KeyError, TypeError, ValueError, OverflowError):
+            valid = False
+        if not valid:
+            if was_healthy or self.commissioned or self.motion_authorized:
+                self.revoke('Sensor freshness/order/validity lost')
+            self.fresh_until = self.clear_since = None
+            self.reason = 'Waiting for three valid fresh channels'
+            return False
+        expiry = now+budget
+        self.fresh_until = expiry if new_frame or self.fresh_until is None else min(self.fresh_until, expiry)
+        if new_frame:
+            self.previous = (seq, uptime, now)
+        self.clear_since = (now if self.clear_since is None else self.clear_since) if clear else None
+        return True
+
+    def maintain(self, status):
+        self.observe(status)
+        return self.commissioned and self.motion_authorized
+
+    def accept(self, token, *, scope, stationary):
+        now = self._time()
+        try:
+            if not isinstance(token, dict) or set(token) != {'payload', 'signature'}:
+                raise ValueError('Approval envelope must contain only signed payload and signature')
+            p = token['payload']; signature = token['signature']; wall = self.wall()
+            key_valid = isinstance(self.key, bytes) and len(self.key) == 32
+            valid = key_valid and isinstance(signature, str) and SHA.fullmatch(signature)
+            valid = valid and hmac.compare_digest(signature, hmac.new(self.key, canonical(p), hashlib.sha256).hexdigest())
+            context = p['context']
+            valid = valid and scope in SCOPES and p['scope'] == scope and type(p['version']) is int and p['version'] == 1
+            valid = valid and p['provenance'] == 'LIVE_PHYSICAL_OPERATOR_REVIEW'
+            valid = valid and isinstance(p['operator'], str) and 0 < len(p['operator'].strip()) <= 128
+            valid = valid and isinstance(context, dict) and all(context.get(k) == self.context()[k]
+                for k in ('host_boot_id', 'source_sha256', 'epoch_nonce', 'connection_epoch_nonce'))
+            for k in ('firmware_sha256', 'hardware_sha256', 'evidence_review_sha256'):
+                valid = valid and isinstance(p[k], str) and SHA.fullmatch(p[k])
+            anchor_seq, anchor_up = context['measurement_sequence'], context['esp32_uptime_ms']
+            valid = valid and type(anchor_seq) is int and 0 <= anchor_seq <= 65535 and type(anchor_up) is int and 0 <= anchor_up <= 0xffffffff
+            if self.previous is None:
+                valid = False
+            else:
+                valid = valid and (self.previous[0]-anchor_seq)&0xffff < 0x8000 and (self.previous[1]-anchor_up)&0xffffffff < 0x80000000
+            issued, expiry = p['issued_at_unix'], p['expires_at_unix']
+            valid = valid and finite(issued) and finite(expiry) and self.epoch_wall-5 <= issued <= wall+5
+            valid = valid and 0 < expiry-issued <= 300 and wall < expiry
+            valid = valid and now is not None and stationary is True and self.fresh_until is not None and now <= self.fresh_until
+            valid = valid and self.clear_since is not None and now-self.clear_since >= 1.
+            if scope == 'MOTION_TEST':
+                valid = valid and self.commissioned and p['commissioning_token_sha256'] == self.commissioning_digest
+            if not valid:
+                raise ValueError('Signature/binding/scope/TTL/STOP/fresh window not satisfied')
+        except (ValueError, TypeError, KeyError, AttributeError, OverflowError, RecursionError):
+            self.reason = 'Operator approval rejected; no new permission granted'
+            return False
+        digest = hashlib.sha256(canonical(p)).hexdigest()
+        if digest in self.used_tokens:
+            self.reason = 'Consumed operator approval cannot be replayed'
+            return False
+        if len(self.used_tokens) >= 64:
+            self.revoke('Approval ledger full; new epoch and review required')
+            return False
+        self.used_tokens.add(digest)
+        self.deadlines[scope] = (now+expiry-wall, expiry)
+        if scope == 'ULTRASONIC_COMMISSIONING':
+            self.commissioned = True
+            self.motion_authorized = False
+            self.deadlines.pop('MOTION_TEST', None)
+            self.commissioning_digest = digest
+        else:
+            self.motion_authorized = True
+        self.reason = 'Commissioned; separate motion approval required' if not self.motion_authorized else 'Motion review approved; explicit ARM/ACK still required'
+        self.audit.append({'event': scope, 'operator': p['operator'], 'token_sha256': digest})
+        return True
+
+    def snapshot(self):
+        now = self._time()
+        return {'version': 1, 'context': self.context(), 'operator_key_configured': isinstance(self.key, bytes) and len(self.key)==32,
+                'commissioned': self.commissioned, 'motion_authorized': self.motion_authorized,
+                'commissioning_token_sha256': self.commissioning_digest, 'reason': self.reason,
+                'arm_action_sent': False, 'epoch_binding': 'HOST_OBSERVED_CONNECTION_EPOCH; firmware fingerprint requires external current-boot proof',
+                'audit': list(self.audit)}

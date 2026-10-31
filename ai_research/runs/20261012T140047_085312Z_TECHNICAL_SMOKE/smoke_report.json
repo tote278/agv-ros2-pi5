@@ -1,0 +1,23 @@
+{
+  "purpose": "TECHNICAL_SMOKE",
+  "author": "CODEX_TECHNICAL_SMOKE",
+  "source": "SIMULATION_FIXTURE",
+  "official_operator_models": 0,
+  "robot_commands": 0,
+  "dl": {
+    "status": "PASS_TECHNICAL",
+    "pause_checkpoint": "/home/nhomtote/robot_ws/ai_research/runs/20261012T140049_217902Z_TOTET-DL-V1/resume_checkpoint.pt",
+    "model_run": "/home/nhomtote/robot_ws/ai_research/runs/20261012T140049_217902Z_TOTET-DL-V1",
+    "epochs": 1,
+    "sim_samples": 36
+  },
+  "rl": {
+    "status": "PASS_TECHNICAL",
+    "stop_checkpoint": "/home/nhomtote/robot_ws/ai_research/runs/20261012T140056_765121Z_TOTET-RL-V1/resume_checkpoint.zip",
+    "model_run": "/home/nhomtote/robot_ws/ai_research/runs/20261012T140101_773707Z_TOTET-RL-V1",
+    "steps": 64,
+    "eval_episodes": 2,
+    "max_eval_steps": 20
+  },
+  "status": "PASS_TECHNICAL_NOT_MODEL_QUALITY"
+}

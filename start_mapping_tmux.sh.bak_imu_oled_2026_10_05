@@ -1,0 +1,320 @@
+#!/usr/bin/env bash
+set -eo pipefail
+
+WS="$HOME/robot_ws"
+LIDAR_WS="$HOME/sllidar_ws"
+MODE="${1:-raw}"
+FILTER_CONFIG="$WS/src/pi_esp32_bridge/config/laser_filter_mapping.yaml"
+EKF_CONFIG="$WS/src/pi_esp32_bridge/config/ekf_wheel_test.yaml"
+
+case "$MODE" in
+    raw)
+        SESSION="agv-map"
+        SLAM_PARAMS="$WS/src/pi_esp32_bridge/config/slam_baseline.yaml"
+        SCAN_TOPIC="/scan"
+        START_FILTER=false
+        START_EKF=false
+        ;;
+    filtered)
+        SESSION="agv-map-filtered"
+        SLAM_PARAMS="$WS/src/pi_esp32_bridge/config/slam_filtered.yaml"
+        SCAN_TOPIC="/scan_filtered"
+        START_FILTER=true
+        START_EKF=false
+        ;;
+    tuned)
+        SESSION="agv-map-tuned"
+        SLAM_PARAMS="$WS/src/pi_esp32_bridge/config/slam_tuned.yaml"
+        SCAN_TOPIC="/scan_filtered"
+        START_FILTER=true
+        START_EKF=false
+        ;;
+    ekf_test)
+        SESSION="agv-map-ekf-test"
+        SLAM_PARAMS="$WS/src/pi_esp32_bridge/config/slam_filtered.yaml"
+        SCAN_TOPIC="/scan_filtered"
+        START_FILTER=true
+        START_EKF=true
+        ;;
+    *)
+        echo "Usage: $0 {raw|filtered|tuned|ekf_test}"
+        exit 2
+        ;;
+esac
+
+source /opt/ros/jazzy/setup.bash
+export ROS_DOMAIN_ID=7
+export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+export CYCLONEDDS_URI="file://$HOME/cyclonedds_wsl.xml"
+export ROS2CLI_NO_DAEMON=1
+source "$LIDAR_WS/install/setup.bash"
+source "$WS/install/setup.bash"
+set -u
+
+FULL_ENV="source /opt/ros/jazzy/setup.bash; \
+export ROS_DOMAIN_ID=7; \
+export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp; \
+export CYCLONEDDS_URI=file://$HOME/cyclonedds_wsl.xml; \
+export ROS2CLI_NO_DAEMON=1; \
+source $LIDAR_WS/install/setup.bash; \
+source $WS/install/setup.bash"
+
+echo "======================================"
+echo " MAPPING MODE"
+echo " MODE: $MODE"
+echo " SCAN TOPIC: $SCAN_TOPIC"
+echo " ODOM SOURCE: bridge /odom + bridge TF"
+echo " SLAM CONFIG: $SLAM_PARAMS"
+echo " NAV2 OFF"
+echo " AMCL OFF"
+echo " SLAM ON"
+if [ "$START_EKF" = true ]; then
+    echo " EKF: TEST SIDECAR ONLY (publish_tf=false)"
+fi
+echo "======================================"
+
+tmux_session_exists_exactly() {
+    tmux list-sessions -F '#{session_name}' 2>/dev/null | grep -Fqx -- "$1"
+}
+
+if tmux_session_exists_exactly "$SESSION"; then
+    echo "[OK] Session '$SESSION' already exists; no duplicate nodes started."
+    if [ -n "${TMUX:-}" ]; then
+        tmux switch-client -t "$SESSION"
+    else
+        tmux attach -t "$SESSION"
+    fi
+    exit 0
+fi
+
+for conflicting in agv agv-nav agv-map agv-map-filtered agv-map-tuned agv-map-ekf-test; do
+    [ "$conflicting" = "$SESSION" ] && continue
+    if tmux_session_exists_exactly "$conflicting"; then
+        echo "[ERROR] Conflicting session '$conflicting' exists."
+        echo "Stop that stack cleanly before starting mapping mode."
+        exit 2
+    fi
+done
+
+if [ ! -f "$SLAM_PARAMS" ]; then
+    echo "[ERROR] Missing SLAM params: $SLAM_PARAMS"
+    exit 1
+fi
+if [ "$START_FILTER" = true ] && [ ! -f "$FILTER_CONFIG" ]; then
+    echo "[ERROR] Missing laser filter config: $FILTER_CONFIG"
+    exit 1
+fi
+if [ "$START_EKF" = true ] && [ ! -f "$EKF_CONFIG" ]; then
+    echo "[ERROR] Missing EKF test config: $EKF_CONFIG"
+    exit 1
+fi
+
+find_usb_by_path() {
+    local wanted="$1"
+    local device
+    local path
+
+    for device in /dev/ttyUSB*; do
+        [ -e "$device" ] || continue
+        path="$(
+            udevadm info -q property -n "$device" 2>/dev/null |
+            awk -F= '$1=="ID_PATH"{print $2}'
+        )"
+        if [[ "$path" == *"$wanted"* ]]; then
+            echo "$device"
+            return 0
+        fi
+    done
+    return 1
+}
+
+ESP32_PORT="$(find_usb_by_path 'usb-0:1:1.0' || true)"
+LIDAR_PORT="$(find_usb_by_path 'usb-0:2:1.0' || true)"
+
+if [ -z "$ESP32_PORT" ] || [ ! -e "$ESP32_PORT" ]; then
+    echo "[ERROR] ESP32 not found at physical USB path usb-0:1:1.0"
+    exit 1
+fi
+if [ -z "$LIDAR_PORT" ] || [ ! -e "$LIDAR_PORT" ]; then
+    echo "[ERROR] C1 not found at physical USB path usb-0:2:1.0"
+    exit 1
+fi
+
+echo "[OK] ESP32: $ESP32_PORT"
+echo "[OK] C1:    $LIDAR_PORT"
+echo "[OK] SLAM:  $SLAM_PARAMS"
+echo "[OK] Scan:  $SCAN_TOPIC"
+
+tmux new-session -d -s "$SESSION" -n shell -c "$WS"
+tmux new-window -d -t "$SESSION:1" -n odom -c "$WS"
+tmux new-window -d -t "$SESSION:2" -n lidar -c "$WS"
+tmux new-window -d -t "$SESSION:3" -n nav2 -c "$WS"
+tmux new-window -d -t "$SESSION:4" -n monitor -c "$WS"
+tmux new-window -d -t "$SESSION:5" -n tf -c "$WS"
+tmux new-window -d -t "$SESSION:6" -n safety -c "$WS"
+tmux new-window -d -t "$SESSION:7" -n chassis -c "$WS"
+tmux new-window -d -t "$SESSION:8" -n filter -c "$WS"
+tmux new-window -d -t "$SESSION:9" -n slam_demo -c "$WS"
+tmux new-window -d -t "$SESSION:10" -n teleop -c "$WS"
+if [ "$START_EKF" = true ]; then
+    tmux new-window -d -t "$SESSION:11" -n ekf_test -c "$WS"
+fi
+tmux set-option -t "$SESSION" mouse on
+tmux set-option -t "$SESSION" remain-on-exit on
+
+tmux send-keys -t "$SESSION:0" \
+"$FULL_ENV; cd $WS; clear; \
+echo 'MAPPING MODE: $MODE'; echo 'SCAN TOPIC: $SCAN_TOPIC'; \
+echo 'ODOM SOURCE: bridge /odom + bridge TF'; \
+echo 'SLAM CONFIG: $SLAM_PARAMS'; \
+echo 'NAV2 OFF'; echo 'AMCL OFF'; echo 'SLAM ON'" C-m
+
+tmux send-keys -t "$SESSION:3" \
+"$FULL_ENV; cd $WS; clear; echo '[NAV2 OFF - MAPPING MODE]'; exec bash" C-m
+tmux send-keys -t "$SESSION:6" \
+"$FULL_ENV; cd $WS; clear; echo '[SAFETY SHELL - ROBOT STARTS STOPPED]'; exec bash" C-m
+if [ "$START_FILTER" = false ]; then
+    tmux send-keys -t "$SESSION:8" \
+    "$FULL_ENV; cd $WS; clear; echo '[FILTER OFF - RAW /scan]'; exec bash" C-m
+fi
+tmux send-keys -t "$SESSION:10" \
+"$FULL_ENV; cd $WS; clear; \
+echo '[MANUAL TELEOP SHELL - NOT STARTED AUTOMATICALLY]'; \
+echo 'After the stationary gate passes, the USER may run:'; \
+echo 'ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args -p speed:=0.10 -p turn:=0.30'; \
+exec bash" C-m
+
+start_odom() {
+    tmux send-keys -t "$SESSION:1" \
+    "$FULL_ENV; cd $WS; echo '[ODOM] ESP32=$ESP32_PORT'; \
+ros2 launch pi_esp32_bridge usb_serial_bridge.launch.py esp32_port:=$ESP32_PORT" C-m
+}
+
+odom_healthy() {
+    timeout 5 ros2 topic echo /odom --once >/dev/null 2>&1
+}
+
+start_odom
+sleep 7
+if ! odom_healthy; then
+    echo "[WARN] No /odom sample after first bridge start; restarting bridge once."
+    tmux send-keys -t "$SESSION:1" C-c
+    sleep 4
+    start_odom
+    sleep 8
+fi
+if ! odom_healthy; then
+    echo "[ERROR] /odom health gate failed after one clean bridge restart."
+    echo "SLAM was NOT started. Inspect window 1 for serial/R1 telemetry errors."
+    exit 1
+fi
+echo "[OK] /odom health gate passed before SLAM."
+
+if [ "$START_EKF" = true ]; then
+    tmux send-keys -t "$SESSION:11" \
+    "$FULL_ENV; cd $WS; echo '[EKF TEST ONLY] publish_tf=false; SLAM still uses bridge TF'; \
+ros2 run robot_localization ekf_node --ros-args --params-file $EKF_CONFIG" C-m
+    sleep 4
+    if ! timeout 5 ros2 topic echo /odometry/filtered --once >/dev/null 2>&1; then
+        echo "[ERROR] EKF test output /odometry/filtered health gate failed."
+        exit 1
+    fi
+    echo "[OK] EKF sidecar output exists; it does not publish TF."
+fi
+
+tmux send-keys -t "$SESSION:2" \
+"$FULL_ENV; cd $WS; echo '[LIDAR] C1=$LIDAR_PORT'; \
+ros2 launch sllidar_ros2 sllidar_c1_launch.py serial_port:=$LIDAR_PORT" C-m
+sleep 7
+if ! timeout 5 ros2 topic echo /scan --once >/dev/null 2>&1; then
+    echo "[ERROR] /scan health gate failed. SLAM was NOT started."
+    exit 1
+fi
+echo "[OK] /scan health gate passed."
+
+if [ "$START_FILTER" = true ]; then
+    tmux send-keys -t "$SESSION:8" \
+    "$FULL_ENV; cd $WS; echo '[FILTER] /scan -> /scan_filtered (light range + speckle)'; \
+ros2 run laser_filters scan_to_scan_filter_chain --ros-args \
+--params-file $FILTER_CONFIG -r scan:=/scan -r scan_filtered:=/scan_filtered" C-m
+    sleep 4
+    if ! timeout 5 ros2 topic echo "$SCAN_TOPIC" --once >/dev/null 2>&1; then
+        echo "[ERROR] Selected scan topic $SCAN_TOPIC health gate failed."
+        exit 1
+    fi
+    echo "[OK] Selected scan topic $SCAN_TOPIC is delivering samples."
+fi
+
+tmux send-keys -t "$SESSION:5" \
+"$FULL_ENV; cd $WS; echo '[TF] base_link -> laser z=0.15'; \
+ros2 run tf2_ros static_transform_publisher \
+--x 0 --y 0 --z 0.15 --roll 0 --pitch 0 --yaw 0 \
+--frame-id base_link --child-frame-id laser" C-m
+sleep 4
+
+TF_CHECK="$(mktemp)"
+timeout 5 ros2 run tf2_ros tf2_echo odom base_link -r 1 >"$TF_CHECK" 2>&1 || true
+if ! grep -q -- '- Translation:' "$TF_CHECK"; then
+    echo "[ERROR] TF odom -> base_link health gate failed. SLAM was NOT started."
+    rm -f "$TF_CHECK"
+    exit 1
+fi
+timeout 5 ros2 run tf2_ros tf2_echo base_link laser -r 1 >"$TF_CHECK" 2>&1 || true
+if ! grep -q -- '- Translation: \[0.000, 0.000, 0.150\]' "$TF_CHECK"; then
+    echo "[ERROR] TF base_link -> laser z=0.15 health gate failed."
+    rm -f "$TF_CHECK"
+    exit 1
+fi
+rm -f "$TF_CHECK"
+echo "[OK] TF odom -> base_link -> laser health gate passed."
+
+tmux send-keys -t "$SESSION:7" \
+"$FULL_ENV; cd $WS; echo '[CHASSIS] /chassis_outline'; \
+python3 $WS/chassis_outline_pub.py" C-m
+
+tmux send-keys -t "$SESSION:9" \
+"$FULL_ENV; cd $WS; echo '[SLAM] absolute params path'; \
+ros2 launch slam_toolbox online_async_launch.py \
+use_sim_time:=false slam_params_file:=$SLAM_PARAMS" C-m
+
+SLAM_ACTIVE=false
+for _ in $(seq 1 20); do
+    if timeout 3 ros2 lifecycle get /slam_toolbox 2>/dev/null | grep -q 'active'; then
+        SLAM_ACTIVE=true
+        break
+    fi
+    sleep 1
+done
+if [ "$SLAM_ACTIVE" != true ]; then
+    echo "[ERROR] slam_toolbox did not become active. Inspect window 9."
+    exit 1
+fi
+
+if ! timeout 20 ros2 topic echo --no-daemon \
+    --qos-profile services_default --qos-depth 1 \
+    --qos-reliability reliable --qos-durability transient_local \
+    --once /map nav_msgs/msg/OccupancyGrid >/dev/null 2>&1; then
+    echo "[ERROR] No OccupancyGrid received from /map within 20 seconds."
+    echo "Inspect windows 1 and 9; do not teleop yet."
+    exit 1
+fi
+echo "[OK] slam_toolbox is active and /map delivered an OccupancyGrid."
+
+tmux send-keys -t "$SESSION:4" \
+"$FULL_ENV; cd $WS; clear; \
+echo 'MAPPING MODE: $MODE | $SCAN_TOPIC | NAV2 OFF | AMCL OFF | SLAM ON'; \
+echo 'Stationary health gate passed. No motion command was sent.'; echo; \
+ros2 node list | sort; echo; \
+ros2 topic list | grep -E '^/(chassis_outline|map|odom|scan|tf|tf_static)$' | sort; \
+exec bash" C-m
+
+echo
+echo "[READY] Mapping stack is healthy and robot has not been moved."
+echo "The user may now start conservative teleop manually in window 10."
+tmux list-windows -t "$SESSION"
+
+if [ -n "${TMUX:-}" ]; then
+    tmux switch-client -t "$SESSION"
+else
+    tmux attach -t "$SESSION"
+fi

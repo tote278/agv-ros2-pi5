@@ -1,0 +1,16 @@
+{
+  "scope": "actual Runtime.arm_control/arm_gate/RosBridge.acknowledge_control; synthetic signed state/IO",
+  "endpoint": "/api/v1/control/arm",
+  "http_status": 409,
+  "backend_code": null,
+  "detail": "Transport/approval chưa xác nhận an toàn; không ARM, không gửi chuyển động",
+  "phase": "READY",
+  "armed": true,
+  "command_epoch": 7,
+  "manual_start_ready": false,
+  "cycle_zero_ready": true,
+  "lease_id": "FAKE_LEASE",
+  "zero_commands_sent": [],
+  "revoke": false,
+  "physical": "NOT_VERIFIED"
+}

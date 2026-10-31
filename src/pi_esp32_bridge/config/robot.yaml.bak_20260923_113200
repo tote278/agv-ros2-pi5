@@ -1,0 +1,42 @@
+cmd_vel_usb:
+  ros__parameters:
+    port: /dev/ttyUSB0
+    baudrate: 115200
+    cmd_vel_topic: /cmd_vel
+    command_timeout: 0.5
+    wheel_radius: 0.034
+    wheel_separation: 0.218
+    cpr_left: 193.5
+    cpr_right: 193.5
+    left_sign: 1
+    right_sign: 1
+    odom_frame: odom
+    base_frame: base_link
+    max_tick_jump: 1000
+    serial_timeout: 1.0
+
+cmd_vel_uart:
+  ros__parameters:
+    port: /dev/ttyUSB0
+    baudrate: 115200
+    cmd_vel_topic: /cmd_vel
+    command_timeout: 0.5
+    wheel_radius: 0.034
+    wheel_separation: 0.218
+    cpr_left: 193.5
+    cpr_right: 193.5
+    left_sign: 1
+    right_sign: 1
+    odom_frame: odom
+    base_frame: base_link
+    max_tick_jump: 1000
+    serial_timeout: 1.0
+
+sllidar_node:
+  ros__parameters:
+    channel_type: serial
+    serial_baudrate: 460800
+    frame_id: laser
+    inverted: false
+    angle_compensate: true
+    scan_mode: Standard

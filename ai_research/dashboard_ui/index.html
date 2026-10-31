@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TOTET AI — Training Dashboard</title><link rel="stylesheet" href="/style.css"></head>
+<body><header><div><span class="brand">TOTET AI V1</span><h1>Phòng huấn luyện AI</h1></div>
+<div class="badge">OFFLINE · KHÔNG ĐIỀU KHIỂN ROBOT</div></header>
+<main><section class="card config"><h2>Cấu hình phiên của bạn</h2>
+<p>TRAIN chỉ bắt đầu khi bạn xác nhận. Nên huấn luyện dài trên PC/laptop, không trên Pi đang vận hành.</p>
+<label>Thuật toán<select id="kind"><option value="DL">Deep Learning · CNN LiDAR</option><option value="RL">Reinforcement Learning · PPO</option></select></label>
+<label>Dataset DL<select id="dataset"><option value="SIM_GENERATE">Tạo dataset mô phỏng mới — SIMULATION</option></select></label>
+<label>Nạp dataset NPZ<input id="upload" type="file" accept=".npz"></label><button id="uploadBtn" class="secondary">NẠP DATASET</button>
+<div id="datasetInfo" class="note">Chưa chọn dữ liệu thật.</div>
+<div class="fields"><label>Seed<input id="seed" type="number" min="0" max="2147483647" value="42"></label>
+<label>DL epochs<input id="epochs" type="number" min="1" max="1000" value="15"></label>
+<label>Batch size<input id="batch_size" type="number" min="4" max="512" value="64"></label>
+<label>PPO timesteps<input id="steps" type="number" min="16" max="10000000" value="8192"></label>
+<label>PPO rollout<input id="n_steps" type="number" min="16" max="4096" value="512"></label>
+<label>Episode đánh giá<input id="episodes" type="number" min="1" max="100" value="20"></label>
+<label>Giới hạn thời gian (s)<input id="max_seconds" type="number" min="10" max="86400" value="3600"></label>
+<label>Thiết bị<input value="CPU · 1 thread" disabled></label></div>
+<label class="check"><input id="consent" type="checkbox">Tôi tự bắt đầu phiên AI offline; đây không phải thử nghiệm robot thật.</label>
+<button id="start" class="primary">TRAIN — BẮT ĐẦU</button>
+<p class="note">Nhãn proximity từ bag là nhãn yếu. SIMULATION không xác nhận tránh va chạm trên robot.</p></section>
+<section class="workspace"><div class="card live"><div class="row"><h2>Tiến độ trực tiếp</h2><span id="connection" class="badge">Đang kết nối</span></div>
+<label>Phiên theo dõi<select id="job"><option value="">Chưa có phiên</option></select></label>
+<div class="row"><strong id="status">CHƯA HUẤN LUYỆN</strong><span id="purpose">—</span></div>
+<progress id="progress" max="1" value="0"></progress><div id="progressText">—</div>
+<div class="metrics"><div>Loss<strong id="loss">—</strong></div><div>Accuracy*<strong id="accuracy">—</strong></div>
+<div>Episode reward<strong id="reward">—</strong></div><div>Thời gian<strong id="elapsed">—</strong></div></div>
+<div class="buttons"><button id="pause">PAUSE + CHECKPOINT</button><button id="resume">RESUME</button>
+<button id="stop" class="danger">STOP TRAINING + CHECKPOINT</button></div>
+<p id="checkpoint" class="note">Checkpoint: chưa có</p><a id="checkpointLink" hidden>Tải checkpoint đã xác nhận</a><p class="note">* Accuracy DL theo nhãn dataset, không phải độ an toàn. RL không có accuracy.</p>
+<div id="error" role="alert"></div></div>
+<div class="charts"><div class="card"><h3>Loss / Accuracy</h3><canvas id="dlChart" aria-label="Biểu đồ loss và accuracy"></canvas></div>
+<div class="card"><h3>Reward theo episode</h3><canvas id="rlChart" aria-label="Biểu đồ reward"></canvas></div></div>
+<div class="card"><h3>Môi trường RL · SIMULATION ONLY</h3><canvas id="simCanvas" aria-label="Robot và vật cản trong mô phỏng RL"></canvas><p class="note">Chỉ hiển thị episode mô phỏng từ worker. Không phải pose hoặc cảm biến của robot thật.</p></div>
+<div class="card"><h2>Model & so sánh phiên bản</h2><p class="note">Chỉ so sánh trực tiếp khi cùng dataset/checksum và protocol đánh giá. Smoke test không phải model chính thức.</p>
+<div class="tablewrap"><table><thead><tr><th>Model / phiên</th><th>Nguồn & mục đích</th><th>Precision / Recall</th><th>PPO / Baseline thành công</th><th>Inference CPU p95</th><th>Export</th></tr></thead><tbody id="models"></tbody></table></div>
+<p id="compareNote" class="note"></p></div></section></main>
+<footer>Robot production, ARM/STOP, Ultrasonic Guard và Nav2 không bị kết nối hoặc thay đổi bởi Dashboard này.</footer>
+<script src="/app.js"></script></body></html>

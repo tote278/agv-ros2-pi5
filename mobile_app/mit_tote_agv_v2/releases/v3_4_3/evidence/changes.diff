@@ -1,0 +1,276 @@
+--- mobile_app/mit_tote_agv_v2/build_v342.py
++++ mobile_app/mit_tote_agv_v2/build_v343.py
+@@ -1,8 +1,8 @@
+ #!/usr/bin/env python3
+-"""App-only V3.4.2 P0 lifecycle fix, using preserved V2/V3 MIT schema helpers.
++"""App-only V3.4.3 P0 lifecycle fix, using preserved V2/V3 MIT schema helpers.
+ 
+ No backend import, ROS, build server upload, secret, or previous artifact mutation.
+-Assets live in releases/v3_4_2/source/assets; SCM/BKY are reproducible output.
++Assets live in releases/v3_4_3/source/assets; SCM/BKY are reproducible output.
+ """
+ import hashlib
+ import json
+@@ -17,9 +17,9 @@
+ T, N, B, G, S, C, I, M = b.T, b.N, b.B, b.G, b.S, b.C, b.I, b.M
+ cg, cs, eq, both = b.cg, b.cs, b.eq, b.both
+ HERE = Path(__file__).resolve().parent
+-OUT = HERE / 'releases/v3_4_2'
++OUT = HERE / 'releases/v3_4_3'
+ SOURCE = OUT / 'source'
+-NAME = 'TOTET_AGV_MIT_V3_4_2'
++NAME = 'TOTET_AGV_MIT_V3_4_3'
+ DEFAULT_API = 'http://100.109.41.107:8765'
+ NS = 'https://developers.google.com/blockly/xml'
+ ROUTES = {
+@@ -110,7 +110,7 @@
+     ])
+     scm = {'authURL': ['ai2.appinventor.mit.edu'], 'YaVersion': '233', 'Source': 'Form', 'Properties': {
+         '$Name': 'Screen1', '$Type': 'Form', '$Version': '31', 'Uuid': '0',
+-        'AppName': 'TOTET AGV', 'Title': 'TOTET AGV · V3.4.2', 'TitleVisible': 'False',
++        'AppName': 'TOTET AGV', 'Title': 'TOTET AGV · V3.4.3', 'TitleVisible': 'False',
+         'ShowStatusBar': 'False', 'ActionBar': 'False', 'Sizing': 'Responsive', 'ScreenOrientation': 'portrait',
+         'Scrollable': 'False', 'BackgroundColor': '&HFF0B1220', 'Theme': 'AppTheme',
+         'PrimaryColor': '&HFF2563DB', 'PrimaryColorDark': '&HFF0B1220', 'AccentColor': '&HFF2563DB',
+@@ -240,7 +240,7 @@
+     (package / 'Screen1.bky').write_text(ET.tostring(tree, encoding='unicode') + '\n')
+     project = SOURCE / 'youngandroidproject'
+     project.mkdir(exist_ok=True)
+-    (project / 'project.properties').write_text(f'main=appinventor.ai_nhomtote.{NAME}.Screen1\nname={NAME}\nassets=../assets\nsource=../src\nbuild=../build\nversioncode=342\nversionname=3.4.2\nuseslocation=False\nandroidminsdk=21\nactionbar=false\nsizing=Responsive\nshowlistsasjson=True\ntheme=AppTheme\n')
++    (project / 'project.properties').write_text(f'main=appinventor.ai_nhomtote.{NAME}.Screen1\nname={NAME}\nassets=../assets\nsource=../src\nbuild=../build\nversioncode=343\nversionname=3.4.3\nuseslocation=False\nandroidminsdk=21\nactionbar=false\nsizing=Responsive\nshowlistsasjson=True\ntheme=AppTheme\n')
+     shutil.copyfile(HERE / 'assets/coordinates.js', SOURCE / 'assets/coordinates.js')
+     archive = OUT / (NAME + '.aia')
+     with zipfile.ZipFile(archive, 'w', zipfile.ZIP_DEFLATED) as z:
+--- mobile_app/mit_tote_agv_v2/releases/v3_4_2/source/assets/control.js
++++ mobile_app/mit_tote_agv_v2/releases/v3_4_3/source/assets/control.js
+@@ -38,7 +38,9 @@
+       this.lastPing = -Infinity; this.lastStatus = -Infinity; this.lastState = -Infinity;
+       this.nativeTrip = 0; this.inputGeneration = 0; this.lastZeroSequence = -1;
+       this.leaseUntil = -Infinity; this.transportAt = -Infinity; this.startProofRequired = false;
+-      this.diagnostics = []; this.releaseDiagnostics = []; this.inputFocused = true;
++      this.diagnostics = []; this.releaseDiagnostics = []; this.httpDiagnostics = []; this.inputFocused = true;
++      this.armPendingState = false; this.armOutcomeAt = -Infinity; this.armStateAfterId = 0;
++      this.armReconcile = null;
+       this.netEpoch = 1; this.actionEpoch = 0; this.nextId = 0;
+       this.pending = new Map(); this.channels = new Map(); this.speed = .10;
+       this.held = null; this.pointer = null; this.acquiring = false; this.releasing = false;
+@@ -48,13 +50,23 @@
+     }
+     trace(event, detail = {}) {
+       // Never token/PIN/key/request body/receipt. Connection ID is diagnostic, not authorization.
++      const rs = this.status?.robot_safety?.status, tx = rs?.stop_transaction, mux = this.status?.control?.command_mux;
+       const d = {at_ms: Math.round(this.now()), wall_ms: Date.now(), event, ...detail,
+         native_trip: this.nativeTrip, input_generation: this.inputGeneration,
+         connection_id: this.connection, generation: this.inputGeneration,
+         command_epoch: this.commandEpoch, held: this.held, phase: this.state?.web_authority?.phase,
+-        owner_self: this.isOwned(), armed: this.state?.armed === true};
++        owner_self: this.isOwned(), armed: this.state?.armed === true,
++        source: mux?.active_source, mux_phase: mux?.phase, lease_id: mux?.lease_id,
++        mux_generation: mux?.generation, heartbeat_age_sec: this.state?.web_authority?.heartbeat_age_sec,
++        grant_authorized: rs?.manual_approval?.authorized, grant_profile: rs?.manual_approval?.command_profile,
++        uart_epoch: rs?.context?.connection_epoch_nonce, authorization_epoch: rs?.context?.epoch_nonce,
++        last_stop_sent_mono: tx?.last_stop_sent_mono, last_stop_ack_mono: tx?.last_stop_ack_mono,
++        manual_start_ready: tx?.manual_start_ready, stop_confirmation_pending: rs?.uart?.stop_confirmation_pending};
+       this.diagnostics.push(d); if (this.diagnostics.length > 160) this.diagnostics.shift();
+       if (event.startsWith("RELEASE_")) { this.releaseDiagnostics.push(d); if (this.releaseDiagnostics.length > 128) this.releaseDiagnostics.shift(); }
++      if (["HTTP_REQUEST", "HTTP_RESULT", "HTTP_FAILURE"].includes(event)) {
++        this.httpDiagnostics.push(d); if (this.httpDiagnostics.length > 128) this.httpDiagnostics.shift();
++      }
+       if (typeof window !== "undefined") console.info("TOTET_MIT", JSON.stringify(d));
+     }
+     pauseInput(reason) {
+@@ -107,6 +119,9 @@
+       const p = {channel, url, inputGeneration: this.inputGeneration, at: this.now(), timeout, net: this.netEpoch, action: this.actionEpoch,
+         token: this.token, body, ...extra};
+       this.pending.set(url, p); this.channels.set(channel, url);
++      if (["arm", "authority", "motion", "zero"].includes(channel)) this.trace("HTTP_REQUEST", {
++        channel, endpoint: ROUTES[channel], request_id: request.nonce, action: body?.action,
++        sequence: body?.sequence, request_command_epoch: body?.command_epoch});
+       if (channel === "release") this.trace("RELEASE_DISPATCH", {caller: extra.releaseCaller, trigger: extra.releaseTrigger, kind: extra.releaseKind});
+       this.bridge(request); return true;
+     }
+@@ -128,6 +143,7 @@
+       if (this.connected) return;
+       this.netEpoch++; this.actionEpoch++; this.pending.clear(); this.channels.clear();
+       this.commandEpoch = null; this.leaseUntil = this.transportAt = -Infinity;
++      this.armPendingState = false; this.armReconcile = null; this.startProofRequired = false;
+       this.token = ""; this.state = this.status = this.caps = this.meta = null;
+       this.stateAt = this.statusAt = -Infinity; this.online = false; this.connected = true;
+       this.connection = ""; this.blocked = true; this.releasing = false; this.acquiring = false;
+@@ -166,7 +182,7 @@
+     canDrive() {
+       const s = this.status, c = this.state, w = c?.web_authority, m = s?.control?.command_mux, l = this.limits();
+       return !!(this.tab === "drive" && this.inputFocused && this.fresh() && this.now() - this.lastTick <= 230 && this.token && this.connection
+-        && !this.blocked && !this.startProofRequired && this.now() <= this.leaseUntil && !this.releasing && !this.acquiring && this.physicalChecked
++        && !this.blocked && !this.armPendingState && !this.startProofRequired && this.now() <= this.leaseUntil && !this.releasing && !this.acquiring && this.physicalChecked
+         && c?.session_valid === true && c.arm_owned === true && c.armed === true
+         && c.connection_id === this.connection && Number.isInteger(this.commandEpoch)
+         && w?.source === "WEB" && w.phase === "READY" && w.owned === true && w.ready === true && w.armed === true
+@@ -189,21 +205,42 @@
+       }
+       this.actionEpoch++; this.blocked = true; this.acquiring = true; this.acquiredAt = this.now(); this.permissionError = "";
+       this.nativeRisk(true);
+-      this.request("link", {action: "open", client_id: "TOTET_MIT_V3_4_2"}, {kind: "open", actionBound: true});
++      this.request("link", {action: "open", client_id: "TOTET_MIT_V3_4_3"}, {kind: "open", actionBound: true});
+       this.notify("Đang mở phiên HTTP_APP; chưa ARM."); return true;
+     }
+     prepare() {
+-      if (!this.fresh() || !this.isOwned() || this.releasing || this.channels.has("authority")) return false;
++      if (!this.fresh() || !this.isOwned() || this.releasing || this.armPendingState
++        || this.channels.has("arm") || this.channels.has("authority") || this.channels.has("motion") || this.channels.has("zero")) return false;
+       this.releaseTouch(); this.blocked = true; this.permissionError = "";
+       this.request("authority", {action: "prepare", connection_id: this.connection, command_epoch: this.commandEpoch},
+         {kind: "prepare", actionBound: true});
+       this.notify("Đang yêu cầu STOP ACK mới; cần thao tác ARM riêng nếu backend yêu cầu."); return true;
+     }
++    alreadyArmed() {
++      return this.state?.armed === true || this.state?.web_authority?.armed === true
++        || this.status?.control?.command_mux?.armed === true;
++    }
++    needsStopProof() {
++      const failed = this.state?.arm_gate?.checks?.filter(q => q.state === "FAIL") || [];
++      return !!(this.isOwned() && failed.length && failed.every(q => q.code === "UART_STOP_PROOF"));
++    }
++    canArm() {
++      const w = this.state?.web_authority;
++      return !!(this.fresh() && this.physicalChecked && this.isOwned() && !this.releasing && !this.alreadyArmed()
++        && !this.armPendingState && !this.startProofRequired && !this.held && !this.channels.has("authority")
++        && w?.phase === "READY" && w.ready && this.state?.arm_gate?.ready === true
++        && !["arm", "motion", "zero"].some(k => this.channels.has(k)));
++    }
+     arm() {
+-      const w = this.state?.web_authority;
+-      if (!this.fresh() || !this.physicalChecked || !this.isOwned() || this.releasing || this.channels.has("authority")
+-        || w?.phase !== "READY" || !w.ready || this.channels.has("arm")) return false;
++      if (!this.canArm()) {
++        if (!this.alreadyArmed() && this.needsStopProof()) {
++          this.startProofRequired = true;
++          this.notify("ARM cần STOP ACK mới. Bấm Làm mới STOP ACK, chờ server rồi ARM riêng.");
++        }
++        return false;
++      }
+       this.releaseTouch(); this.blocked = true; this.permissionError = "";
++      this.armPendingState = true; this.armReconcile = null; this.armOutcomeAt = Infinity;
+       this.request("arm", {confirmed: true, physical_stop_released: true,
+         connection_id: this.connection, command_epoch: this.commandEpoch}, {actionBound: true});
+       this.notify("Đã yêu cầu ARM; chờ trạng thái owner/MUX từ server."); return true;
+@@ -238,6 +275,7 @@
+       this.trace("RELEASE_INTENT", {caller: cause.caller, trigger: cause.trigger, kind: cause.kind});
+       const shouldRelease = this.risk(), connection = this.connection;
+       this.manageHeartbeat(false); this.leaseUntil = -Infinity;
++      this.armPendingState = false; this.armReconcile = null;
+       this.releaseTouch(); this.blocked = true; this.acquiring = false; this.actionEpoch++;
+       this.physicalChecked = false; this.startProofRequired = false;
+       if (connection) {
+@@ -283,7 +321,16 @@
+       if (["stop", "release", "close", "logout"].includes(p.channel)) {
+         this.notify("Yêu cầu dừng/trả quyền chưa được xác nhận: " + message + ". Lease/watchdog backend vẫn bắt buộc."); return;
+       }
+-      this.trace("HTTP_FAILURE", {channel: p.channel, code, reason: errorCode});
++      this.trace("HTTP_FAILURE", {channel: p.channel, endpoint: ROUTES[p.channel], code,
++        backend_code: typeof detail === "object" ? detail?.code || null : null,
++        reason: errorCode, detail: message.slice(0, 400), sequence: p.body?.sequence,
++        request_command_epoch: p.body?.command_epoch, request_id: p.url.split("?v34=")[1]});
++      if (p.channel === "arm") {
++        this.armOutcomeAt = this.now();
++        this.armStateAfterId = this.nextId;
++        this.armReconcile = {connection: p.body?.connection_id, epoch: p.body?.command_epoch,
++          action: p.action, afterId: this.nextId};
++      }
+       if (["motion", "zero"].includes(p.channel) && p.body?.sequence < this.lastZeroSequence) return;
+       if (["motion", "zero"].includes(p.channel) && errorCode === "STALE_MOTION_SEQUENCE") {
+         this.permissionError = errorCode;
+@@ -305,8 +352,9 @@
+       // A generic HTTP error is not proof that the owner/ARM was revoked.
+       // Keep its reason visible, clear input, and read actual authority again.
+       if (this.isOwned() && code !== 401 && code !== 403 && !REVOKE_ERRORS.has(errorCode)) {
+-        this.permissionError = errorCode + " · " + message;
+-        this.pauseInput("Request bị từ chối: " + errorCode + "; ZERO, chờ trạng thái server.");
++        this.permissionError = p.channel.toUpperCase() + " · HTTP " + code + " · " + message;
++        this.pauseInput(p.channel === "arm" ? "ARM chưa được xác nhận; giữ input khóa, đọc owner/ARM và STOP ACK mới từ server."
++          : "Request bị từ chối: " + errorCode + "; ZERO, chờ trạng thái server.");
+         this.stateAt = -Infinity; this.request("state"); return;
+       }
+       if (["status", "caps"].includes(p.channel) || code === 0) {
+@@ -339,6 +387,9 @@
+       if (code > 0) { this.transportAt = this.now(); this.online = true; }
+       let data; try { data = typeof raw === "string" ? JSON.parse(raw) : raw; }
+       catch (_) { this.fail(p, 0, {detail: "JSON không hợp lệ"}); return; }
++      if (["arm", "authority", "motion", "zero"].includes(p.channel)) this.trace("HTTP_RESULT", {
++        channel: p.channel, endpoint: ROUTES[p.channel], code, sequence: p.body?.sequence,
++        request_id: p.url.split("?v34=")[1], request_command_epoch: p.body?.command_epoch});
+       // Late success cannot revive motion, authorization or a PIN after its request budget.
+       if (this.now() - p.at > p.timeout) {
+         if (p.channel === "motion") { this.pauseInput("Phản hồi vận tốc quá hạn; đã ZERO, nhấn lại sau khi dữ liệu mới."); return; }
+@@ -361,6 +412,19 @@
+         if (this.connection && data.command_epoch !== this.commandEpoch) this.releaseTouch();
+         this.state = data; this.stateAt = this.now(); this.commandEpoch = data.command_epoch;
+         const w = data.web_authority;
++        if (this.armPendingState && !this.channels.has("arm") && p.at >= this.armOutcomeAt
++          && Number(p.url.split("-").pop()) > this.armStateAfterId) {
++          this.armPendingState = false;
++          const bound = this.armReconcile;
++          this.armReconcile = null;
++          if (bound && bound.connection === this.connection && bound.epoch === data.command_epoch && bound.action === this.actionEpoch
++            && data.session_valid === true && data.arm_owned === true && data.armed === true
++            && data.connection_id === this.connection && w?.connection_id === this.connection
++            && w.owned === true && w.phase === "READY" && w.ready === true && w.armed === true) {
++            this.blocked = false; this.permissionError = "";
++            this.notify("Server xác nhận vẫn giữ owner/ARM; nhấn input mới. Không gửi lại ARM hoặc vận tốc cũ.");
++          }
++        }
+         if (w?.reason && (w.owned === true || w.phase === "NONE")) {
+           this.permissionError = w.reason;
+           this.trace("BACKEND_AUTHORITY_REASON", {reason: w.reason});
+@@ -402,6 +466,8 @@
+         else this.notify("Đang chờ server cấp quyền. Khi READY, kiểm tra vật lý rồi bấm ARM riêng.");
+       } else if (p.channel === "arm") {
+         // HTTP alone cannot set armed. Require fresh, token/connection-bound state afterwards.
++        this.armOutcomeAt = this.now();
++        this.armStateAfterId = this.nextId;
+         this.blocked = false; this.stateAt = -Infinity; this.request("state"); this.lastState = this.now();
+         this.notify("Chờ server xác nhận ARM/owner; chưa phát vận tốc.");
+       } else if (p.channel === "meta") {
+--- mobile_app/mit_tote_agv_v2/releases/v3_4_2/source/assets/app.js
++++ mobile_app/mit_tote_agv_v2/releases/v3_4_3/source/assets/app.js
+@@ -98,7 +98,7 @@
+     text("pinBadge", c.token ? "PIN ĐÃ XÁC THỰC" : "CHƯA ĐĂNG NHẬP"); text("pinDetail", c.pinMessage);
+     text("contractDetail", c.contract); $("selectedSpeed").firstChild.textContent = c.speed.toFixed(2) + " ";
+     text("authorityTitle", releasingView ? "Đang chờ thu hồi quyền" : ready ? "Đã có quyền · Đã ARM" : grantReady ? "Đã nhận quyền · Lái đang khóa" : c.acquiring || owned ? "Đang nhận quyền" : "Chưa có quyền điều khiển");
+-    text("authorityHint", c.permissionError || (w?.reason ? "Server: " + w.reason : releasingView ? "Chờ server hoàn tất STOP/ACK và revoke; chưa xác nhận đã trả quyền." : ready ? "Giữ nút để lái. Nhả hoặc rời vùng nút để gửi ZERO." : grantReady ? "Kiểm tra vùng thử, xác nhận và bấm ARM riêng. Thiếu STOP ACK thì làm mới." : !c.token ? "Kết nối API và đăng nhập PIN trong Cài đặt." : !s?.ros_ready || !mux?.available ? "API có thể kết nối nhưng ROS/MUX chưa sẵn sàng; không cấp vận tốc." : c.acquiring || owned ? "Chờ handshake server. Không tự ARM." : "Nhận quyền trước khi ARM; không tranh quyền Web/Pi."));
++    text("authorityHint", c.permissionError || (w?.reason ? "Server: " + w.reason : releasingView ? "Chờ server hoàn tất STOP/ACK và revoke; chưa xác nhận đã trả quyền." : ready ? "Giữ nút để lái. Nhả hoặc rời vùng nút để gửi ZERO." : grantReady && (c.startProofRequired || c.needsStopProof()) ? "STOP ACK chưa mới. Bấm Làm mới STOP ACK; chỉ ARM nếu server yêu cầu." : grantReady ? "Kiểm tra vùng thử, xác nhận và bấm ARM riêng. Thiếu STOP ACK thì làm mới." : !c.token ? "Kết nối API và đăng nhập PIN trong Cài đặt." : !s?.ros_ready || !mux?.available ? "API có thể kết nối nhưng ROS/MUX chưa sẵn sàng; không cấp vận tốc." : c.acquiring || owned ? "Chờ handshake server. Không tự ARM." : "Nhận quyền trước khi ARM; không tranh quyền Web/Pi."));
+     text("driveBadge", ready ? "SẴN SÀNG" : releasingView ? "CHỜ THU HỒI" : "ĐANG KHÓA");
+     $("driveBadge").className = "badge " + (ready ? "good" : "warning");
+     const driveEnabled = ready || !!c.held;
+@@ -111,8 +111,9 @@
+     $("physicalCheck").checked = c.physicalChecked;
+     $("acquire").disabled = !(c.fresh() && c.token && st?.session_valid && mux?.available && !mux.active_source && !mux.requested_source && !c.connection && !c.acquiring && !c.releasing && (!w?.phase || w.phase === "NONE"));
+     $("release").disabled = !(c.connection || c.acquiring || owned);
+-    $("arm").disabled = !(c.fresh() && owned && w?.ready && !c.releasing && c.physicalChecked && !c.channels.has("arm") && !c.channels.has("authority"));
+-    $("prepare").disabled = !(c.fresh() && owned && w?.phase === "READY" && !c.channels.has("authority"));
++    $("arm").disabled = !c.canArm();
++    $("prepare").disabled = !(c.fresh() && owned && w?.phase === "READY" && !c.armPendingState
++      && !["authority", "arm", "motion", "zero"].some(k => c.channels.has(k)));
+     $("slower").disabled = c.speed <= .02; $("faster").disabled = c.speed >= .10;
+     $("login").disabled = !c.online || !c.connected || !!c.token || c.channels.has("auth");
+     $("logout").disabled = !c.token; $("disconnect").disabled = !c.connected;
+--- mobile_app/mit_tote_agv_v2/releases/v3_4_2/source/assets/index.html
++++ mobile_app/mit_tote_agv_v2/releases/v3_4_3/source/assets/index.html
+@@ -36,7 +36,7 @@
+ 
+   <main id="content">
+     <section id="page-robot" class="page active" aria-labelledby="title-robot">
+-      <div class="page-heading"><div><p class="eyebrow">TRUNG TÂM ĐIỀU KHIỂN</p><h1 id="title-robot">Xin chào, totet<span class="blue">.</span></h1></div><span class="version">V3.4.2</span></div>
++      <div class="page-heading"><div><p class="eyebrow">TRUNG TÂM ĐIỀU KHIỂN</p><h1 id="title-robot">Xin chào, totet<span class="blue">.</span></h1></div><span class="version">V3.4.3</span></div>
+       <article class="hero">
+         <div class="hero-copy"><span class="hero-kicker"><i></i>TOTET MOBILE</span><h2>Robot của bạn.<br>Trong tầm tay.</h2><p id="heroStatus">Kết nối để xem trạng thái thật.</p><button id="heroConnect" class="hero-button">Kết nối robot <span>↗</span></button></div>
+         <svg class="robot-art" viewBox="0 0 150 175" aria-hidden="true"><defs><linearGradient id="chassis" x2=".8" y2="1"><stop stop-color="#e7f0ff"/><stop offset="1" stop-color="#9ab7dc"/></linearGradient></defs><ellipse cx="77" cy="147" rx="55" ry="16" fill="#081b4a" opacity=".4"/><path d="M20 75 77 44l56 31-56 33Z" fill="#3a86f5" opacity=".14"/><g fill="none" stroke="#75b4ff" opacity=".35"><ellipse cx="77" cy="113" rx="65" ry="29"/><ellipse cx="77" cy="113" rx="47" ry="20"/></g><g transform="translate(0 -5)"><rect x="30" y="73" width="18" height="56" rx="7" fill="#0a1e41"/><rect x="105" y="73" width="18" height="56" rx="7" fill="#0a1e41"/><path d="m42 63 35-19 34 19v65l-34 19-35-19Z" fill="url(#chassis)"/><path d="m42 63 35 20 34-20-34-19Z" fill="#f3f7ff"/><path d="M77 83v64l34-19V63Z" fill="#82a8d6"/><path d="m53 67 24 13 23-13-23-13Z" fill="#194c9c"/><ellipse cx="77" cy="58" rx="14" ry="8" fill="#0a2146"/><path d="M63 53v6c0 10 28 10 28 0v-6" fill="#13386a"/><ellipse cx="77" cy="52" rx="14" ry="8" fill="#2676dc"/><ellipse cx="77" cy="51" rx="7" ry="3" fill="#83d7ff"/><path d="m50 105 18 10v7l-18-10Z" fill="#eff6ff"/><path d="m86 109 15-8v5l-15 8Z" fill="#a5edee"/><path d="m73 134 4 2 4-2" fill="none" stroke="#497aa9" stroke-width="2"/></g></svg>
+@@ -87,7 +87,7 @@
+       <article class="card settings-card"><div class="card-title"><svg><use href="#i-link"/></svg><h2>Kết nối robot</h2></div><label class="input-label" for="apiUrl">Địa chỉ API</label><input id="apiUrl" type="url" value="http://100.109.41.107:8765" autocomplete="off" spellcheck="false" inputmode="url"><p id="apiDetail" class="field-hint">HTTP chưa kết nối</p><div class="button-row"><button id="saveApi" class="secondary">Lưu địa chỉ</button><button id="connect" class="primary">Kết nối</button></div><button id="disconnect" class="text-button" disabled>Ngắt kết nối</button></article>
+       <article class="card settings-card"><div class="card-title"><svg><use href="#i-shield"/></svg><h2>Phiên điều khiển</h2><span id="pinBadge" class="mini-badge">CHƯA ĐĂNG NHẬP</span></div><label class="input-label" for="pin">PIN robot</label><div class="pin-row"><input id="pin" type="password" autocomplete="off" placeholder="Nhập PIN của robot" maxlength="128"><button id="login" class="primary" disabled>Đăng nhập</button></div><p id="pinDetail" class="field-hint">PIN không được lưu. Đăng nhập chưa cấp quyền lái.</p><button id="logout" class="text-button" disabled>Đăng xuất phiên PIN</button></article>
+       <article class="card settings-card"><div class="card-title"><svg><use href="#i-sun"/></svg><h2>Giao diện</h2></div><div class="theme-options" role="group" aria-label="Giao diện"><button id="lightTheme" data-theme-choice="light"><svg><use href="#i-sun"/></svg>Sáng<span>LIGHT</span></button><button id="darkTheme" data-theme-choice="dark" class="selected"><svg><use href="#i-moon"/></svg>Tối<span>DARK</span></button></div><p class="field-hint">Địa chỉ API và theme được lưu bằng TinyDB trên thiết bị.</p></article>
+-      <article class="card about-card"><span class="brand-mark"><svg><use href="#i-robot"/></svg></span><div><b>TOTET AGV</b><p>MIT V3.4.2 · Manual first</p><small>HTTP_APP · WEB_MANUAL_SESSION</small></div></article>
++      <article class="card about-card"><span class="brand-mark"><svg><use href="#i-robot"/></svg></span><div><b>TOTET AGV</b><p>MIT V3.4.3 · Manual first</p><small>HTTP_APP · WEB_MANUAL_SESSION</small></div></article>
+       <details class="card diagnostics"><summary>Thông tin kết nối</summary><p id="contractDetail">Chưa kiểm tra API contract.</p><p>Không lưu PIN/token. Không chiếm quyền Web/Pi. Mất mạng: STOP có thể không đến được robot; watchdog/lease backend vẫn bắt buộc.</p></details>
+     </section>
+   </main>

@@ -1,0 +1,7 @@
+{
+  "pid": 92626,
+  "cpu_percent_one_core": 35.458343378446145,
+  "rss_mb_min": 105.97265625,
+  "rss_mb_max": 106.328125,
+  "physical_commands": "NONE; passive process metrics only"
+}

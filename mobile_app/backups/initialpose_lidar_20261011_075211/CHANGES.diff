@@ -1,0 +1,769 @@
+--- a/mobile_app/backend/agv_mobile_api.py
++++ b/mobile_app/backend/agv_mobile_api.py
+@@ -30,7 +30,7 @@
+ import time
+ from typing import Any, Callable
+ 
+-from fastapi import FastAPI, Header, HTTPException, WebSocket, WebSocketDisconnect
++from fastapi import FastAPI, Header, HTTPException, Request, WebSocket, WebSocketDisconnect
+ from fastapi.middleware.cors import CORSMiddleware
+ from fastapi.responses import FileResponse, Response
+ from fastapi.staticfiles import StaticFiles
+@@ -699,6 +699,12 @@
+         self.nav_error_msg = None
+         self.localization_required = False
+         self.initial_pose_requested_at = None
++        self.initial_pose_requested_monotonic = None
++        self.amcl_sequence = 0
++        self.initial_amcl_sequence = 0
++        self.initial_amcl_stamp = None
++        self.amcl_request_candidate = False
++        self.localization_timing: dict[str, Any] = {}
+         self.localization_confirmation = {"state": "WAITING_FOR_INITIAL_POSE", "reason": "Chưa có vị trí AMCL và TF map hợp lệ"}
+         self.stop_status = {'state': 'IDLE', 'confirmed': False}
+         self.nav_parameters = {}
+@@ -910,6 +916,9 @@
+         with self.lock:
+             self.localization_required = True
+             self.initial_pose_requested_at = None
++            self.initial_pose_requested_monotonic = None
++            self.amcl_request_candidate = False
++            self.localization_timing = {}
+             self.amcl_pose = None
+             self.localization_confirmation = {"state": "WAITING_FOR_INITIAL_POSE",
+                 "reason": "Bản đồ đã đổi; cần đặt lại vị trí AMCL"}
+@@ -990,7 +999,9 @@
+                 break
+         payload = {
+             "frame": message.header.frame_id or ("map" if kind == "global" else "odom"),
+-            "points": points, "cell_size": round(resolution * stride, 4),
++            # Decimation is NOT dilation. One retained point is still one native cell.
++            "points": points, "cell_size": resolution, "sample_stride": stride,
++            "cell_yaw_deg": math.degrees(origin_yaw), "encoding": "nav2_occupancy_grid",
+             "timestamp": self._stamp(message), "_received": time.monotonic(),
+         }
+         with self.visual_lock:
+@@ -1032,7 +1043,9 @@
+             self.filtered_pose.update(timestamp=self._stamp(message), source="/odometry/filtered")
+ 
+     def _amcl_callback(self, message: Any) -> None:
++        received = time.monotonic()
+         with self.lock:
++            self.amcl_sequence += 1
+             self.rates["amcl"].add()
+             self.amcl_pose = self._pose_from_ros(message.pose.pose, message.header.frame_id)
+             self.amcl_pose.update(timestamp=self._stamp(message), source="/amcl_pose")
+@@ -1044,8 +1057,36 @@
+             if len(covariance) == 36 and self.amcl_pose["covariance"] is None:
+                 self.amcl_pose["available"] = False
+                 self.amcl_pose["error"] = "AMCL covariance không hợp lệ"
+-            # A publish acknowledgement or an AMCL callback alone cannot prove TF.
+-            # Completion is checked atomically with a fresh map transform below.
++            # AMCL timestamps its pose with LaserScan acquisition, NOT request time.
++            # Require a new measurement delivered after this request, fresh at receipt.
++            requested = self.initial_pose_requested_at
++            if requested is not None and self.initial_pose_requested_monotonic is not None:
++                stamp = self.amcl_pose["timestamp"]
++                self.amcl_request_candidate = bool(
++                    self.amcl_pose.get("available") and self.amcl_pose.get("frame") == "map"
++                    and received >= self.initial_pose_requested_monotonic
++                    and self.amcl_sequence > self.initial_amcl_sequence
++                    and (self.initial_amcl_stamp is None or stamp > self.initial_amcl_stamp)
++                    and stamp >= requested - 1.0 and self._ros_stamp_fresh(self.amcl_pose))
++                if self.amcl_request_candidate:
++                    self._localization_stage("T4_AMCL", received)
++        # Check immediately; the existing 100ms timer remains a TF-arrival fallback.
++        if self.node is not None and self.amcl_request_candidate and self.localization_required:
++            self._pose_timer()
++
++    def _localization_stage(self, name: str, observed: float | None = None) -> None:
++        if self.localization_timing and name not in self.localization_timing["stages"]:
++            self.localization_timing["stages"][name] = time.monotonic() if observed is None else observed
++
++    def localization_trace(self) -> dict[str, Any]:
++        with self.lock:
++            if not self.localization_timing:
++                return {}
++            trace = self.localization_timing
++            start = trace["stages"]["T2_RECEIVED"]
++            return {"request_id": trace["request_id"], "clock": "server_monotonic",
++                    "elapsed_ms": {key: round((value-start)*1000, 3)
++                                   for key, value in trace["stages"].items()}}
+ 
+     def _confirm_localization(self, current: dict[str, Any], map_odom_stamp: float) -> None:
+         """Called under lock: require post-request AMCL AND post-request fresh TF."""
+@@ -1053,9 +1094,9 @@
+         if not self.localization_required or requested is None:
+             return
+         amcl = self.amcl_pose or {}
+-        amcl_valid = (amcl.get("available") and amcl.get("frame") == "map"
+-                      and self._ros_stamp_fresh(amcl)
+-                      and amcl.get("timestamp", 0) >= requested
++        causal = (self.amcl_request_candidate if self.initial_pose_requested_monotonic is not None
++                  else self._ros_stamp_fresh(amcl) and amcl.get("timestamp", 0) >= requested)
++        amcl_valid = (amcl.get("available") and amcl.get("frame") == "map" and causal
+                       and all(isinstance(amcl.get(k), (int, float)) and math.isfinite(amcl[k])
+                               for k in ("x", "y", "yaw_deg")))
+         tf_valid = (current.get("available") and current.get("timestamp", 0) >= requested
+@@ -1065,6 +1106,7 @@
+             self.localization_confirmation = {"state": "CONFIRMED", "requested_at": requested,
+                 "amcl_timestamp": amcl["timestamp"], "tf_timestamp": current["timestamp"],
+                 "reason": "Đã nhận AMCL mới và TF map hợp lệ; không chứng nhận độ chính xác vật lý"}
++            self._localization_stage("T6_LOCALIZED")
+         else:
+             self.localization_confirmation = {"state": "WAITING_FOR_TF" if amcl_valid else "WAITING_FOR_AMCL",
+                 "requested_at": requested, "reason": "Chờ TF map mới" if amcl_valid else "Chưa nhận cập nhật AMCL sau yêu cầu"}
+@@ -1158,9 +1200,15 @@
+                 raise ValueError("Stale/invalid map -> base_link TF")
+             with self.lock:
+                 self.pose = current
++                if (self.initial_pose_requested_at is not None
++                        and current["timestamp"] >= self.initial_pose_requested_at):
++                    self._localization_stage("T5_TF")
+                 if self.localization_required and self.initial_pose_requested_at is not None:
+-                    map_odom = self.tf_buffer.lookup_transform("map", "odom", Time())
+-                    self._confirm_localization(current, self._stamp(map_odom))
++                    try:
++                        map_odom = self.tf_buffer.lookup_transform("map", "odom", Time())
++                        self._confirm_localization(current, self._stamp(map_odom))
++                    except Exception as error:
++                        self.localization_confirmation["reason"] = f"Chờ TF map->odom: {type(error).__name__}"
+                 if self.relative_origin is None:
+                     self.relative_origin = current["yaw_deg"]
+         except Exception:
+@@ -1369,6 +1417,10 @@
+                 "nav_parameters": dict(self.nav_parameters),
+                 "localization_required": self.localization_required,
+                 "localization_confirmation": dict(self.localization_confirmation),
++                "localization_timing": self.localization_trace(),
++                "localization_request_candidate": self.amcl_request_candidate,
++                "localization_age_sec": (max(0.0, time.monotonic()-self.initial_pose_requested_monotonic)
++                                         if self.initial_pose_requested_monotonic is not None else None),
+                 "amcl_observed": bool(self.amcl_pose and self.amcl_pose.get("available")
+                                       and self.amcl_pose.get("frame") == "map"),
+                 "amcl_diagnostics": dict(self.amcl_pose) if self.amcl_pose else None,
+@@ -1424,6 +1476,8 @@
+                                     round(trans.y + s*p[0] + c*p[1], 3), *p[2:]]
+                                    for p in value["points"]]
+                 value["frame"] = "map"
++                if "cell_yaw_deg" in value:
++                    value["cell_yaw_deg"] = normalize_yaw_deg(value["cell_yaw_deg"] + math.degrees(yaw))
+             except Exception:
+                 value["points"] = []
+                 value["unavailable_reason"] = f"TF map <- {frame} unavailable"
+@@ -1589,10 +1643,16 @@
+         with self.lock:
+             self.localization_required = True
+             self.initial_pose_requested_at = requested_time.nanoseconds * 1e-9
++            self.initial_pose_requested_monotonic = time.monotonic()
++            self.initial_amcl_sequence = self.amcl_sequence
++            self.initial_amcl_stamp = (self.amcl_pose or {}).get("timestamp")
++            self.amcl_request_candidate = False
+             self.localization_confirmation = {"state": "WAITING_FOR_AMCL",
+                 "requested_at": self.initial_pose_requested_at,
+                 "reason": "Đã gửi /initialpose; chờ AMCL và TF, chưa xác nhận định vị"}
+         self.initial_pose_pub.publish(message)
++        with self.lock:
++            self._localization_stage("T3_PUBLISHED")
+         return True
+ 
+     def shutdown(self) -> None:
+@@ -1785,6 +1845,7 @@
+ class GoalRequest(PoseRequest):
+     confirmed: bool = False
+     preview_id: str | None = None
++    client_request_id: str | None = Field(default=None, max_length=64)
+     waypoints: list[Waypoint] = Field(default_factory=list, max_length=50)
+ 
+ 
+@@ -2098,7 +2159,7 @@
+         status['loaded_map_yaml'] = loaded_yaml
+         status['map_identity_verified'] = identity and map_matches
+         navigation_mode = status["mode"] == "NAVIGATION"
+-        if navigation_mode and (status.get('localization_required') or getattr(self, 'map_loading', False)):
++        if navigation_mode and getattr(self, 'map_loading', False):
+             status['raw_tf_pose'] = status['pose']
+             status['pose'] = {'available':False,'frame':'map','x':None,'y':None,'yaw_deg':None}
+         status["map_loaded"] = bool(
+@@ -2121,9 +2182,11 @@
+         pending = status.get("localization_confirmation", {})
+         requested = pending.get("requested_at")
+         if status.get("localization_required") and requested is not None:
+-            elapsed = time.time() - requested
++            elapsed = status.get("localization_age_sec")
++            if elapsed is None:
++                elapsed = time.time() - requested  # Legacy diagnostics only; new requests are monotonic.
+             observed = status.get("amcl_diagnostics") or {}
+-            received = observed.get("timestamp", 0) >= requested and observed.get("frame") == "map"
++            received = status.get("localization_request_candidate", False)
+             status["localization_confirmation"] = {**pending, "age_sec": max(0, elapsed),
+                 "state": "UNCONFIRMED" if elapsed > 10 else "WAITING_FOR_TF" if received else "WAITING_FOR_AMCL",
+                 "reason": "Chưa có TF map mới sau cập nhật AMCL" if received else "Chưa nhận AMCL mới sau /initialpose"}
+@@ -2137,12 +2200,21 @@
+         status["nav2_active"] = bool(
+             lifecycle and all(lifecycle.get(name) == "active"
+                               for name in required_lifecycle))
++        if status["nav2_active"] and hasattr(self.bridge, "_localization_stage"):
++            with self.bridge.lock:
++                self.bridge._localization_stage("T8_LIFECYCLE")
+         status["navigation_ready"] = bool(
+             selection["valid"] and identity and map_matches and navigation_mode and status["map_loaded"]
+             and localized and action_ready and status["nav2_active"]
+             and (self.mock or status["ros_ready"]) and not getattr(self, 'map_loading', False)
+             and status.get('stop_status',{}).get('state') not in ('STOPPING','UNCONFIRMED'))
+         status["localization_readiness"] = self.localization_gate(status)
++        if status["navigation_ready"] and hasattr(self.bridge, "_localization_stage"):
++            with self.bridge.lock:
++                self.bridge._localization_stage("T8_NAV_READY")
++            status["localization_timing"] = self.bridge.localization_trace()
++        status["localization_phase"] = ("READY" if status["navigation_ready"] else "LOCALIZING"
++            if status.get("localization_required") or localized else "PREVIEW")
+         status["control"] = {"commands_enabled": self.commands_enabled,
+                              "live_locked": not self.mock and not self.commands_enabled,
+                              "sequence_count": len(self.sequence),
+@@ -2228,6 +2300,14 @@
+         if include_slow is None:
+             include_slow = now - self._visual_slow_time >= 0.5
+         visual = self.bridge.visual_snapshot(include_slow=include_slow)
++        trace = status.get("localization_timing", {})
++        if trace:
++            with self.bridge.lock:
++                current_trace = self.bridge.localization_timing
++                start = (current_trace.get("stages", {}).get("T2_RECEIVED")
++                         if current_trace.get("request_id") == trace["request_id"] else None)
++            if start is not None:
++                trace["elapsed_ms"]["WS_SNAPSHOT"] = round((time.monotonic()-start)*1000, 3)
+         if not include_slow:
+             visual = {key: value for key, value in visual.items() if key == "scan"}
+         else:
+@@ -2273,6 +2353,11 @@
+         lifespan=lifespan if start_runtime else None,
+     )
+     app.state.runtime = runtime
++    @app.middleware("http")
++    async def initialpose_received_clock(request: Request, call_next: Callable) -> Any:
++        if request.method == "POST" and request.url.path == "/api/v1/localization/initial_pose":
++            request.state.initialpose_received = time.monotonic()
++        return await call_next(request)
+     app.add_middleware(
+         CORSMiddleware, allow_origins=["*"], allow_credentials=False,
+         allow_methods=["GET", "POST"], allow_headers=["content-type", "x-agv-token"],
+@@ -2553,9 +2638,12 @@
+     @serialized_command
+     def initial_pose(
+         request: GoalRequest,
++        http_request: Request,
+         x_agv_token: str | None = Header(default=None),
+     ) -> dict[str, Any]:
++        received = getattr(http_request.state, "initialpose_received", time.monotonic())
+         require_auth(x_agv_token)
++        authenticated = time.monotonic()
+         if not runtime.mock and not request.confirmed:
+             raise HTTPException(409, detail='Cần xác nhận vị trí ban đầu')
+         readiness = runtime.status()
+@@ -2585,6 +2673,11 @@
+             raise HTTPException(status_code=503, detail={
+                 "code": "NOT_READY",
+                 "message": "Selected map and active Nav2 map_server are required"})
++        if hasattr(runtime.bridge, "localization_timing"):
++            with runtime.bridge.lock:
++                runtime.bridge.localization_timing = {
++                    "request_id": request.client_request_id or secrets.token_urlsafe(12),
++                    "stages": {"T2_RECEIVED": received, "T2_AUTHORIZED": authenticated}}
+         if not runtime.bridge.set_initial_pose(
+             float(request.x), float(request.y), normalize_yaw_deg(request.yaw_deg)):
+             raise HTTPException(status_code=503, detail={
+@@ -2593,6 +2686,8 @@
+             "INFO", "AMCL", f"Initial pose requested x={request.x:.3f} y={request.y:.3f} yaw={request.yaw_deg:.1f}")
+         return {"ok": True, "published": True, "frame": "map",
+                 "converged": False,
++                "localization_timing": (runtime.bridge.localization_trace()
++                    if hasattr(runtime.bridge, "localization_trace") else {}),
+                 "message": "Đã gửi /initialpose; đang chờ cập nhật AMCL và TF map, chưa xác nhận định vị"}
+ 
+     @app.get("/api/v1/mode")
+--- a/mobile_app/web_control/app.js
++++ b/mobile_app/web_control/app.js
+@@ -12,7 +12,8 @@
+     mapLoading:false, mapRevision:null, events:[], waypoints:[], driveTimer:null,
+     driveGeneration:0, driveRequest:null, driveButton:null, token:null,
+     followRobot:false, measureStart:null, measureEnd:null, eventFilter:"ALL",
+-    initialSelection:null, selectedTarget:null, touches:new Map(), pinch:null};
++    initialSelection:null, selectedTarget:null, touches:new Map(), pinch:null,
++    initialAttempt:null, executing:false, fitScale:1};
+   const layers = {map:true, grid:true, scan:true, global_path:true, local_path:true, global_costmap:false,
+     local_costmap:false, trajectory:true, robot:true, heading:true, goal:true, inflation:true};
+   const layerNames = {map:"Map tĩnh",scan:"LaserScan",global_path:"Global path",local_path:"Local path",
+@@ -215,9 +216,27 @@
+         else if(revision!==state.mapRevision || state.mapNeedsReload) refreshMap();
+       } else if(packet.status.map_loaded && !state.image) refreshMap();
+     }
++    updateLocalizationHUD();
+     if(performance.now()-state.lastHUD>=500) {state.lastHUD=performance.now();updateStatus();}
+     return true;
+   }
++  function updateLocalizationHUD() {
++    const s=displayStatus();if(!s)return;const p=s.pose || {},pending=s.localization_confirmation;
++    const phase=connectionState()==="DISCONNECTED"?"DISCONNECTED":s.navigation_ready?"READY":s.localization_required||s.localization_state==="LOCALIZED"?"LOCALIZING":"PREVIEW";
++    $("robotLive").dataset.phase=phase;$("robotLive").dataset.valid=String(Boolean(p.available));
++    $("robotLivePose").textContent=`X ${fmt(p.x,3)} m · Y ${fmt(p.y,3)} m · Yaw ${fmt(p.yaw_deg,1)}°`;
++    const checking=s.localization_required || !s.amcl_observed;
++    $("robotLiveTF").textContent=p.available?`TF: VALID · ${fmt(serverNowSec()-p.timestamp,2)} s · ${phase=== "LOCALIZING"?(checking?"ĐỊNH VỊ ĐANG KIỂM TRA":"ĐỊNH VỊ HỢP LỆ — NAV2 CHƯA SẴN SÀNG"):"+X phía trước"}`:"MẤT ĐỊNH VỊ — CHƯA CÓ TF MAP HỢP LỆ";
++    $("localizationProgress").textContent=phase+" — "+(pending?.reason || "Chưa gửi vị trí robot");
++    if(!s.localization_required && s.amcl_observed) $("localizationProgress").textContent=p.available?`${phase} — AMCL và TF thật hợp lệ; ${s.nav2_active?"lifecycle Nav2 active":"Nav2 lifecycle chưa READY"}. Kiểm tra scan khớp map. Không tự ARM hoặc gửi Goal.`:"AMCL đã có dữ liệu nhưng TF mất/quá cũ; Goal bị khóa.";
++    if(pending?.state==="UNCONFIRMED") $("localizationProgress").textContent="LOCALIZING / CHƯA XÁC NHẬN SAU 10 s: "+pending.reason+". Không tự gửi lại vị trí.";
++    const a=state.initialAttempt,trace=s.localization_timing;
++    if(a && trace?.request_id===a.id) {
++      if(p.available && a.tfPacket===null)a.tfPacket=performance.now();
++      if(s.navigation_ready && a.navPacket===null)a.navPacket=performance.now();
++      $("localizationLatency").textContent="Server từ T2 (ms): "+JSON.stringify(trace.elapsed_ms)+"\nBrowser từ T1 (ms): "+JSON.stringify({HTTP:a.httpReturned===null?null:+(a.httpReturned-a.t1).toFixed(2),T7:a.painted===null?null:+(a.painted-a.t1).toFixed(2),WS_to_draw:a.painted===null||a.tfPacket===null?null:+(a.painted-a.tfPacket).toFixed(2),T8:a.navPacket===null?null:+(a.navPacket-a.t1).toFixed(2)})+"\nHai miền monotonic riêng; không trừ clock browser và Pi.";
++    } else if(trace?.request_id) $("localizationLatency").textContent="Trace server (ms từ T2): "+JSON.stringify(trace.elapsed_ms)+". T1/T7 không đo ở phiên trình duyệt này.";
++  }
+   function updateStatus() {
+     const connection=connectionState();
+     $("connection").textContent=connection;$("connection").dataset.state=connection;
+@@ -296,6 +315,7 @@
+     }
+     for(const button of document.querySelectorAll("[data-drive]")) button.disabled=!canCommand();
+     if(age>1 && state.driveTimer) stopManual();
++    updateLocalizationHUD();
+   }
+   function connect() {
+     if(demo) return;
+@@ -348,6 +368,7 @@
+     if(p?.available && p.frame==="map")for(const q of C.robotGeometry(p).chassis){const v=C.mapToPixel(state.meta,q.x,q.y);points.push({x:v.x+.5,y:v.y+.5});}
+     const minX=Math.min(...points.map(q=>q.x)),minY=Math.min(...points.map(q=>q.y)),maxX=Math.max(...points.map(q=>q.x)),maxY=Math.max(...points.map(q=>q.y));
+     state.scale=Math.min(r.width/(maxX-minX),r.height/(maxY-minY))*.92;
++    state.fitScale=state.scale;
+     state.ox=(r.width-(maxX-minX)*state.scale)/2-minX*state.scale;state.oy=(r.height-(maxY-minY)*state.scale)/2-minY*state.scale;state.fitted=true;
+   }
+   function screenPoint(x,y) {return C.mapToScreen(state.meta,state,x,y);}
+@@ -376,7 +397,7 @@
+     if(layers.heading || preview){line(geometry.heading.map(q=>[q.x,q.y]),color,2);line(geometry.arrow.map(q=>[q.x,q.y]),color,2);}
+     const center=screenPoint(p.x,p.y);ctx.fillStyle=color;ctx.beginPath();ctx.arc(center.x,center.y,2,0,2*Math.PI);ctx.fill();
+     const laser=displayStatus()?.tf_health?.base_link_to_laser;
+-    if(!preview && laser?.available && [laser.x,laser.y].every(Number.isFinite)) {const l=C.robotPoint(p,laser.x,laser.y),s=screenPoint(l.x,l.y);ctx.beginPath();ctx.arc(s.x,s.y,Math.max(3,.018/state.meta.resolution*state.scale),0,2*Math.PI);ctx.strokeStyle=color;ctx.stroke();}
++    if(!preview && laser?.available && [laser.translation?.[0],laser.translation?.[1]].every(Number.isFinite)) {const l=C.robotPoint(p,laser.translation[0],laser.translation[1]),s=screenPoint(l.x,l.y);ctx.beginPath();ctx.arc(s.x,s.y,Math.max(3,.018/state.meta.resolution*state.scale),0,2*Math.PI);ctx.strokeStyle=color;ctx.stroke();}
+     ctx.setLineDash([]);ctx.font="600 11px system-ui";
+     const label=preview?"VỊ TRÍ DỰ KIẾN":"TOTET AGV",w=ctx.measureText(label).width;
+     ctx.fillText(label,Math.max(4,Math.min(canvas.clientWidth-w-4,center.x+12)),Math.max(90,Math.min(canvas.clientHeight-48,center.y-12)));
+@@ -386,6 +407,7 @@
+     canvas.dataset.view=JSON.stringify({scale:state.scale,ox:state.ox,oy:state.oy});
+     canvas.dataset.mapAvailable=String(Boolean(state.image && state.meta));
+     canvas.dataset.realRobot="false";canvas.dataset.previewKind="none";
++    canvas.dataset.laserCount="0";
+     const r=canvas.getBoundingClientRect();ctx.fillStyle="#0b1520";ctx.fillRect(0,0,r.width,r.height);
+     if(state.image && state.meta) {
+       ctx.imageSmoothingEnabled=false;if(layers.map)ctx.drawImage(state.image,state.ox,state.oy,state.meta.width*state.scale,state.meta.height*state.scale);
+@@ -398,11 +420,22 @@
+         if((value.timestamp && Math.abs(serverNowSec()-value.timestamp)>maximumAge) ||
+            (Number.isFinite(value.age_sec) && value.age_sec+(performance.now()-value.receivedAt)/1000>maximumAge)) continue;
+         let points=value.points.filter(p=>Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1]));
+-        if(kind.includes("costmap") && !layers.inflation) points=points.filter(p=>p[2]>=99);
++        if(kind.includes("costmap") && !layers.inflation) points=points.filter(p=>p[2]===100);
+         if(value.frame==="base_link" && (demo || state.status?.mock) && pose?.available && pose.frame==="map") points=points.map(p=>{const q=C.relativeTarget(pose,p[0],p[1],0);return [q.x,q.y,...p.slice(2)];});
+         else if(value.frame!=="map") continue;
+         if(kind.includes("path")) line(points,kind==="global_path"?"#1c9fce":"#d39c00",2);
+-        else {ctx.fillStyle=kind==="scan"?"#e45a25":kind==="global_costmap"?"#8065c4":"#d09220";ctx.globalAlpha=kind==="scan"?1:Number($("costmapOpacity").value)/100;const size=kind==="scan"?2:Math.max(2,(value.cell_size || .05)/state.meta.resolution*state.scale);for(const p of points) {const q=screenPoint(p[0],p[1]);ctx.fillRect(q.x-size/2,q.y-size/2,size,size);}ctx.globalAlpha=1;}
++        else if(kind==="scan") {
++          const style=C.lidarStyle($("laserSize").value,Number($("laserBrightness").value),$("laserContrast").checked,state.scale,state.fitScale);
++          ctx.save();ctx.globalAlpha=style.opacity;ctx.fillStyle=style.color;
++          for(const p of points) {const q=screenPoint(p[0],p[1]);if($("laserContrast").checked){ctx.fillStyle="#16465a";ctx.fillRect(q.x-style.size/2-.5,q.y-style.size/2-.5,style.size+1,style.size+1);ctx.fillStyle=style.color;}ctx.fillRect(q.x-style.size/2,q.y-style.size/2,style.size,style.size);}
++          ctx.restore();canvas.dataset.laserSize=String(style.size);canvas.dataset.laserOpacity=String(style.opacity);canvas.dataset.laserColor=style.color;canvas.dataset.laserCount=String(points.length);
++        } else {
++          const opacity=Number($("costmapOpacity").value)/100;
++          for(const [category,color,alpha] of [["inflation",kind==="global_costmap"?"#8065c4":"#ce9a4b",opacity],["inscribed","#d16c23",Math.min(.7,opacity+.15)],["lethal","#9c3535",Math.min(.9,opacity+.3)]]) {
++            ctx.save();ctx.globalAlpha=alpha;ctx.fillStyle=color;ctx.beginPath();
++            for(const p of points) {if(C.costmapClass(p[2])!==category)continue;const vertices=C.cellCorners(p[0],p[1],value.cell_size || .05,value.cell_yaw_deg || 0);vertices.forEach((v,i)=>{const q=screenPoint(v.x,v.y);if(i)ctx.lineTo(q.x,q.y);else ctx.moveTo(q.x,q.y);});ctx.closePath();}ctx.fill();ctx.restore();
++          }
++        }
+       }
+       if(layers.trajectory) line(state.trajectory,"#869aa2",1);
+       const initialMode=$("mapMode").value==="initial";
+@@ -415,7 +448,11 @@
+       canvas.dataset.previewKind=initialMode&&state.initialSelection?"initial_pose":state.selectedTarget||state.preview?.kind==="goal"?"goal":"none";
+       canvas.dataset.realRobot=String(Boolean(layers.robot && pose?.available && fresh));
+       if(state.measureStart && state.measureEnd) {line([[state.measureStart.x,state.measureStart.y],[state.measureEnd.x,state.measureEnd.y]],"#d8ae58",2);marker({...state.measureStart,yaw_deg:0},"#d8ae58","A");marker({...state.measureEnd,yaw_deg:0},"#d8ae58","B");}
+-      if((layers.robot || layers.heading) && pose?.available && pose.frame==="map" && fresh) drawRobot(pose);
++      if((layers.robot || layers.heading) && pose?.available && pose.frame==="map" && fresh) {
++        drawRobot(pose);
++        const a=state.initialAttempt;
++        if(a && a.tfPacket!==null && a.painted===null && shown?.localization_timing?.request_id===a.id){a.painted=performance.now();canvas.dataset.localizationDrawMs=String(a.painted-a.tfPacket);updateLocalizationHUD();}
++      }
+     }
+     requestAnimationFrame(draw);
+   }
+@@ -447,14 +484,17 @@
+     $("confirmationText").textContent=$("previewText").textContent+"\n"+(demo || state.status.mock?"DEMO DATA — KHÔNG GỬI ROS":"READINESS PASS");$("confirmation").showModal();
+   }
+   async function execute() {
++    if(state.executing)return;state.executing=true;$("executeConfirmed").disabled=true;
+     const p=state.preview;$("confirmation").close();
+-    validatePreview(p);
+-    const point=p.points[0], body={...point,preview_id:p.preview_id,confirmed:true};if(p.kind==="goal" && (p.points.length>1 || point.wait_sec)) body.waypoints=p.points;
+-    $("executeConfirmed").disabled=true;
+-    try {const gate=await api(p.kind==="initial_pose"?"/api/v1/localization/readiness":"/api/v1/nav/readiness");if(!gate.ready) throw new Error(gate.reasons.join("\n"));
++    try {validatePreview(p);
++      const point=p.points[0],body={...point,preview_id:p.preview_id,confirmed:true};if(p.kind==="goal" && (p.points.length>1 || point.wait_sec))body.waypoints=p.points;
++      if(p.kind==="initial_pose") {const id="web-"+(globalThis.crypto?.randomUUID?.() || Date.now().toString(36)+Math.random().toString(36).slice(2));state.initialAttempt={id,t1:performance.now(),httpReturned:null,tfPacket:null,painted:null,navPacket:null};body.client_request_id=id;message("LOCALIZING — đang gửi vị trí; chưa xác nhận AMCL/TF.");}
++      // Initial-pose POST already rechecks authoritative localization safety.
++      // Only Goal needs the existing cached passive Nav2 readiness script here.
++      if(p.kind==="goal"){const gate=await api("/api/v1/nav/readiness");if(!gate.ready)throw new Error(gate.reasons.join("\n"));}
+       validatePreview(p);
+-      const result=await api(p.kind==="initial_pose"?"/api/v1/localization/initial_pose":"/api/v1/nav/goal",body);message(result.message || "Đã nhận lệnh");event("INFO",demo?"DEMO":"CONTROL",p.label);invalidate();if(p.kind==="initial_pose"){state.initialSelection=null;$("localizationProgress").textContent="Đã gửi /initialpose; chờ AMCL và TF. Chưa xác nhận định vị.";}}
+-    finally {$("executeConfirmed").disabled=false;}
++      const result=await api(p.kind==="initial_pose"?"/api/v1/localization/initial_pose":"/api/v1/nav/goal",body);if(p.kind==="initial_pose")state.initialAttempt.httpReturned=performance.now();message(result.message || "Đã nhận lệnh");event("INFO",demo?"DEMO":"CONTROL",p.label);invalidate();if(p.kind==="initial_pose"){state.initialSelection=null;$("localizationProgress").textContent="Đã gửi /initialpose; chờ AMCL và TF. Chưa xác nhận định vị.";}}
++    finally {state.executing=false;$("executeConfirmed").disabled=false;}
+   }
+   async function startManual(button,direction,isPressed) {
+     await stopManual();if(!isPressed() || !canCommand()) return;
+@@ -547,8 +587,12 @@
+   canvas.addEventListener("wheel",e=>{e.preventDefault();const r=canvas.getBoundingClientRect();zoom(e.deltaY<0?1.15:.87,e.clientX-r.left,e.clientY-r.top);},{passive:false});
+   $("zoomIn").onclick=()=>zoom(1.25);$("zoomOut").onclick=()=>zoom(.8);$("fitMap").onclick=()=>{state.followRobot=false;$("centerRobot").textContent="THEO ROBOT: TẮT";$("centerRobot").setAttribute("aria-pressed","false");fit();};$("centerRobot").onclick=run(()=>{const p=freshPose();state.followRobot=!state.followRobot;$("centerRobot").textContent=`THEO ROBOT: ${state.followRobot?"BẬT":"TẮT"}`;$("centerRobot").setAttribute("aria-pressed",String(state.followRobot));if(state.followRobot){const scale=44*state.meta.resolution/.26;if(state.scale<scale)zoom(scale/state.scale);}centerOnRobot(p);});
+   $("toggleGrid").onclick=()=>{layers.grid=!layers.grid;$("toggleGrid").textContent=`LƯỚI: ${layers.grid?"BẬT":"TẮT"}`;$("toggleGrid").setAttribute("aria-pressed",String(layers.grid));};
+-  document.querySelectorAll("[data-layer-button]").forEach(button=>button.onclick=()=>{const key=button.dataset.layerButton,keys=key==="paths"?["global_path","local_path"]:key==="costmaps"?["global_costmap","local_costmap"]:[key],enabled=!keys.every(name=>layers[name]);keys.forEach(name=>layers[name]=enabled);button.textContent=`${key==="scan"?"LASER":key==="paths"?"PATH":"COSTMAP"}: ${enabled?"BẬT":"TẮT"}`;button.setAttribute("aria-pressed",String(enabled));});
+-  for(const [key,label] of Object.entries(layerNames)) {const wrapper=document.createElement("label"),checkbox=document.createElement("input");checkbox.type="checkbox";checkbox.checked=layers[key];checkbox.onchange=()=>layers[key]=checkbox.checked;wrapper.append(checkbox,document.createTextNode(label));$("layers").append(wrapper);}
++  function syncLayerControls() {
++    document.querySelectorAll('[data-layer-check]').forEach(input=>input.checked=layers[input.dataset.layerCheck]);
++    document.querySelectorAll('[data-layer-button]').forEach(button=>{const key=button.dataset.layerButton,keys=key==='paths'?['global_path','local_path']:key==='costmaps'?['global_costmap','local_costmap']:[key],enabled=keys.every(name=>layers[name]);button.textContent=`${key==='scan'?'LASER':key==='paths'?'PATH':'COSTMAP'}: ${enabled?'BẬT':'TẮT'}`;button.setAttribute('aria-pressed',String(enabled));});
++  }
++  document.querySelectorAll("[data-layer-button]").forEach(button=>button.onclick=()=>{const key=button.dataset.layerButton,keys=key==="paths"?["global_path","local_path"]:key==="costmaps"?["global_costmap","local_costmap"]:[key],enabled=!keys.every(name=>layers[name]);keys.forEach(name=>layers[name]=enabled);syncLayerControls();});
++  for(const [key,label] of Object.entries(layerNames)) {const wrapper=document.createElement("label"),checkbox=document.createElement("input");checkbox.type="checkbox";checkbox.dataset.layerCheck=key;checkbox.checked=layers[key];checkbox.onchange=()=>{layers[key]=checkbox.checked;syncLayerControls();};wrapper.append(checkbox,document.createTextNode(label));$("layers").append(wrapper);}
+   document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(t=>t.setAttribute("aria-selected",String(t===b)));document.querySelectorAll(".tab-panel").forEach(p=>p.hidden=p.id!==b.dataset.tab);if(b.dataset.tab==="map")$("mapCanvas").scrollIntoView({block:"center"});});
+   $("mapTabToGoal").onclick=()=>{$("mapMode").value="goal";$("mapMode").onchange();document.querySelector("[data-tab=controls]").click();};
+   document.querySelectorAll("[data-preset]").forEach(button=>button.onclick=()=>{const slow=button.dataset.preset==="slow";$("linearSpeed").value=slow?"0.05":"0.10";$("angularSpeed").value=slow?"0.20":"0.30";message(`Preset ${slow?"CHẬM":"BÌNH THƯỜNG"}; chưa gửi lệnh`);});
+@@ -580,7 +624,7 @@
+   document.querySelector('.target-card').after(document.querySelector('.preview-panel'));
+   const manager=document.querySelector('.map-management'),managerFold=document.createElement('details'),managerTitle=document.createElement('summary');
+   managerFold.className='panel manager-fold';managerTitle.textContent='BẢN ĐỒ ĐANG DÙNG';manager.before(managerFold);manager.classList.remove('panel');managerFold.append(managerTitle,manager);
+-  for(const [key,label] of Object.entries(layerNames)) {const wrapper=document.createElement("label"),input=document.createElement("input");input.type="checkbox";input.checked=layers[key];input.onchange=()=>layers[key]=input.checked;wrapper.append(input,document.createTextNode(label));operatorLayers.append(wrapper);}
++  for(const [key,label] of Object.entries(layerNames)) {const wrapper=document.createElement("label"),input=document.createElement("input");input.type="checkbox";input.dataset.layerCheck=key;input.checked=layers[key];input.onchange=()=>{layers[key]=input.checked;syncLayerControls();};wrapper.append(input,document.createTextNode(label));operatorLayers.append(wrapper);}
+   let libraryMaps=[];
+   function librarySelection(){return libraryMaps.find(m=>m.id===$("mapLibrary").value);}
+   function showLibrarySelection(){const m=librarySelection();$("libraryMetadata").textContent=m?`${m.name} · ${m.width} × ${m.height} · ${m.resolution} m/cell\n${m.selected?"ĐƯỢC CHỌN CHO NAV2":"CHƯA CHỌN"} · ${new Date(m.mtime*1000).toLocaleString("vi-VN")}`:"Chưa có map hợp lệ";$("libraryPreview").hidden=!m;if(m)$("libraryPreview").src=`/api/v1/maps/preview?id=${encodeURIComponent(m.id)}`;}
+--- a/mobile_app/web_control/index.html
++++ b/mobile_app/web_control/index.html
+@@ -32,12 +32,13 @@
+   <section class="map-panel panel" aria-label="Bản đồ vận hành">
+     <div class="panel-title map-title"><div><span class="eyebrow">KHÔNG GIAN VẬN HÀNH</span><h1>BẢN ĐỒ THỜI GIAN THỰC</h1></div><span id="mapSource">CHƯA CÓ BẢN ĐỒ</span></div>
+     <div class="map-toolbar" aria-label="Công cụ bản đồ">
+-      <button id="zoomIn">PHÓNG TO</button><button id="zoomOut">THU NHỎ</button><button id="fitMap">VỪA MAP</button><button id="centerRobot">THEO ROBOT: TẮT</button><button id="toggleGrid" aria-pressed="true">LƯỚI: BẬT</button><button data-layer-button="scan" aria-pressed="true">LASER: BẬT</button><button data-layer-button="paths" aria-pressed="true">PATH: BẬT</button><button data-layer-button="costmaps" aria-pressed="false">COSTMAP: TẮT</button><button id="fullscreen">TOÀN MÀN HÌNH</button>
++      <button id="zoomIn">PHÓNG TO</button><button id="zoomOut">THU NHỎ</button><button id="fitMap">VỪA MAP</button><button id="centerRobot">THEO ROBOT: TẮT</button><button id="toggleGrid" aria-pressed="true">LƯỚI: BẬT</button><button data-layer-button="scan" aria-pressed="true">LASER: BẬT</button><details class="laser-display"><summary>ĐỘ RÕ LiDAR</summary><label>ĐỘ SÁNG<input id="laserBrightness" type="range" min="30" max="100" value="95"></label><label>KÍCH THƯỚC ĐIỂM<select id="laserSize"><option value="small">Nhỏ</option><option value="medium" selected>Vừa</option><option value="large">Lớn</option></select></label><label><input id="laserContrast" type="checkbox" checked>TƯƠNG PHẢN CAO</label></details><button data-layer-button="paths" aria-pressed="true">PATH: BẬT</button><button data-layer-button="costmaps" aria-pressed="false">COSTMAP: TẮT</button><button id="fullscreen">TOÀN MÀN HÌNH</button>
+     </div>
+     <div class="mode-bar"><span>CHẾ ĐỘ TƯƠNG TÁC</span><select id="mapMode" aria-label="Chế độ tương tác bản đồ"><option value="pan">XEM</option><option value="goal">CHỌN ĐÍCH</option><option value="initial">ĐẶT VỊ TRÍ ROBOT</option><option value="measure">ĐO KHOẢNG CÁCH</option></select><span id="interactionState">XEM BẢN ĐỒ, KÉO ĐỂ PAN</span></div>
+     <div class="canvas-wrap"><canvas id="mapCanvas" aria-label="Bản đồ, robot và dữ liệu ROS"></canvas><div id="robotLive" class="robot-live" aria-live="polite"><b>ROBOT LIVE · TOTET AGV</b><span id="robotLivePose">X — m · Y — m · Yaw —°</span><span id="robotLiveTF">TF: CHƯA CÓ ĐỊNH VỊ</span></div><div class="map-axes">TRỤC MAP: +X / +Y<br>Yaw +90° hướng +Y</div><p id="mapMessage">KHÔNG CÓ DỮ LIỆU ROBOT</p><div class="map-readout"><span id="cursor">X — · Y —</span><span id="measureResult">ĐO —</span></div></div>
+     <div class="map-footer"><span id="telemetryAge">TELEMETRY AGE —</span><span id="latency">WS — ms · API — ms</span><span>+X TIẾN · +Y TRÁI</span></div>
+     <div class="map-legend" aria-label="Chú giải bản đồ"><span data-legend="robot">ROBOT</span><span data-legend="scan">LASER</span><span data-legend="global">GLOBAL PATH</span><span data-legend="local">LOCAL PATH</span><span data-legend="global-cost">GLOBAL COSTMAP</span><span data-legend="local-cost">LOCAL COSTMAP</span><span data-legend="goal">GOAL</span></div>
++    <p class="costmap-note">LiDAR: điểm đo thật · Đỏ: cell lethal · Cam: vùng inscribed · Tím: chi phí Inflation, không phải kích thước vật cản cứng.</p>
+     <details class="engineering-only layer-details"><summary>LỚP HIỂN THỊ VÀ QUY ƯỚC</summary><div id="layers" class="layers"></div><p>Footprint X ±0.07 m, Y ±0.13 m. Dữ liệu quá cũ hoặc thiếu TF sẽ không được vẽ.</p></details>
+   </section>
+ 
+@@ -61,7 +62,7 @@
+         <section id="initialPanel" class="subpanel initial-panel" hidden>
+           <h3>ĐẶT VỊ TRÍ ROBOT — AMCL</h3><p>Click vị trí thật rồi kéo theo đầu xe; hoặc click vị trí, click lần hai để chọn hướng. Nét đứt cam chỉ là preview.</p>
+           <div class="fields three"><label>X<input id="initialX" type="number" step="0.01" placeholder="Chọn trên map"><small>m</small></label><label>Y<input id="initialY" type="number" step="0.01" placeholder="Chọn trên map"><small>m</small></label><label>YAW<input id="initialYaw" type="number" value="0" step="1"><small>độ</small></label></div>
+-          <button id="reviewInitial" class="primary" disabled>XÁC NHẬN VỊ TRÍ ROBOT</button><p id="initialReadiness">Chưa chọn vị trí. Không yêu cầu Planner/Controller active.</p><p id="localizationProgress" role="status">Chưa gửi /initialpose.</p>
++          <button id="reviewInitial" class="primary" disabled>XÁC NHẬN VỊ TRÍ ROBOT</button><p id="initialReadiness">Chưa chọn vị trí. Không yêu cầu Planner/Controller active.</p><p id="localizationProgress" role="status">Chưa gửi /initialpose.</p><pre id="localizationLatency">CHƯA CÓ PHÉP ĐO INITIAL POSE</pre>
+         </section>
+       </div>
+       <details class="subpanel motion-panel">
+--- a/mobile_app/web_control/style.css
++++ b/mobile_app/web_control/style.css
+@@ -186,6 +186,11 @@
+ 
+ .map-toolbar { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+ .map-toolbar button { min-height: 34px; padding: 5px 9px; font-size: 9px; }
++.laser-display { position: relative; font-size: 10px; padding: 0; }
++.laser-display summary { min-height: 34px; padding: 8px; border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer; }
++.laser-display[open] { width: min(240px,100%); padding: 6px; background: var(--surface-alt); border: 1px solid var(--border); }
++.laser-display label { margin-top: 5px; }
++#localizationLatency { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 10px; }
+ .mode-bar { display: grid; grid-template-columns: auto minmax(145px,220px) minmax(0,1fr); align-items: center; gap: 8px; padding: 5px 8px; border: 1px solid var(--border); border-bottom: 0; background: var(--surface-alt); color: var(--text-muted); font-size: 9px; letter-spacing: .055em; }
+ .mode-bar select { min-height: 34px; padding: 4px 7px; font-size: 10px; }
+ .mode-bar > span:last-child { text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@@ -203,7 +208,8 @@
+ .map-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; min-height: 29px; padding: 7px 2px 3px; color: var(--text-muted); font: 9px ui-monospace, monospace; letter-spacing: .03em; }
+ .map-legend { display: flex; flex-wrap: wrap; gap: 5px 14px; padding: 5px 7px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 8px; letter-spacing: .07em; }
+ .map-legend span::before { display: inline-block; width: 14px; height: 3px; margin: 0 5px 2px 0; background: var(--accent); content: ""; }
+-.map-legend [data-legend="scan"]::before { background: #ee7a35; }
++.map-legend [data-legend="scan"]::before { background: #00e5ff; }
++.costmap-note { flex-shrink: 0; margin: 2px 0 0; color: var(--text-muted); font-size: 10px; line-height: 1.4; }
+ .map-legend [data-legend="global"]::before { background: #39a8d0; }
+ .map-legend [data-legend="local"]::before { background: #e4b246; }
+ .map-legend [data-legend="global-cost"]::before { background: #b65ab5; }
+@@ -390,6 +396,7 @@
+   .map-title, .mode-bar, .map-footer, .map-legend { flex-shrink: 0; }
+   .mode-bar select { min-height: 44px; }
+   .map-toolbar button { min-height: 44px; }
++  .laser-display summary { min-height: 44px; }
+   .brand-block time { font-size: 8px; }
+ }
+ body.map-fullscreen .topbar { display: grid; }
+--- a/mobile_app/web_map/coordinates.js
++++ b/mobile_app/web_map/coordinates.js
+@@ -23,6 +23,19 @@
+     screenToMap(m, view, x, y) {
+       return api.pixelToMap(m, (x-view.ox)/view.scale-.5, (y-view.oy)/view.scale-.5);
+     },
++    costmapClass(value) {
++      // OccupancyGrid translation: lethal=100, inscribed=99, inflation=1..98.
++      return value===100?"lethal":value===99?"inscribed":value>0&&value<99?"inflation":"none";
++    },
++    cellCorners(x,y,size,yaw=0) {
++      return [[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>api.robotPoint({x,y,yaw_deg:yaw},a*size/2,b*size/2));
++    },
++    lidarStyle(size,brightness,contrast,scale,fitScale) {
++      const nominal=size==="small"?2.5:size==="large"?5:3.5;
++      const zoom=Math.sqrt(Math.max(.5,Math.min(2,scale/Math.max(.01,fitScale))));
++      return {size:Math.max(2,Math.min(6,nominal*zoom)),opacity:Math.max(.3,Math.min(1,brightness/100)),
++              color:contrast?"#00e5ff":"#ff872c"};
++    },
+     normalizeYaw(angle) {
+       const value = ((angle + 180) % 360 + 360) % 360 - 180;
+       return Math.abs(value + 180) < 1e-12 && angle > 0 ? 180 : value;
+--- a/mobile_app/tests/test_pose_chassis_web.py
++++ b/mobile_app/tests/test_pose_chassis_web.py
+@@ -155,3 +155,95 @@
+     f.bridge._amcl_callback(NS(header=f.header('map',age=-20),pose=NS(pose=f.pose(),covariance=[.1]*36)))
+     f.bridge._confirm_localization({'available':True,'timestamp':time.time()},time.time())
+     assert f.bridge.localization_required
++
++
++def test_scan_stamp_before_request_can_confirm_new_amcl(localizer):
++    """Jazzy AMCL pose carries last laser acquisition time (observed -79ms)."""
++    f,c,h=localizer
++    f.bridge._amcl_callback(NS(header=f.header('map',age=.2),pose=NS(pose=f.pose(),covariance=[.1]*36)))
++    body=plan(c,h);body['client_request_id']='regression-scan-clock'
++    r=c.post('/api/v1/localization/initial_pose',headers=h,json=body)
++    assert r.status_code==200 and not r.json()['converged']
++    f.state['tf_before_amcl']=True
++    f.bridge._amcl_callback(NS(header=f.header('map',age=.079),pose=NS(pose=f.pose(),covariance=[.1]*36)))
++    assert f.bridge.amcl_pose['timestamp'] < f.bridge.initial_pose_requested_at
++    assert not f.bridge.localization_required  # callback checks TF immediately, no fixed sleep.
++    trace=f.bridge.localization_trace()
++    assert trace['request_id']=='regression-scan-clock'
++    assert all(k in trace['elapsed_ms'] for k in ('T2_RECEIVED','T2_AUTHORIZED','T3_PUBLISHED','T4_AMCL','T5_TF','T6_LOCALIZED'))
++    assert trace['elapsed_ms']['T6_LOCALIZED'] < 500
++    assert len(f.initial_messages)==1
++    assert c.post('/api/v1/localization/initial_pose',headers=h,json=body).status_code==409
++    assert len(f.initial_messages)==1  # consumed preview token prevents request replay.
++
++
++def test_fresh_tf_paints_but_cannot_unlock_goal_before_amcl(localizer):
++    f,c,h=localizer
++    c.post('/api/v1/localization/initial_pose',headers=h,json=plan(c,h))
++    f.state['tf_before_amcl']=True;f.tick()
++    s=c.get('/api/v1/status').json()
++    assert s['pose']['available'] and s['pose']['source'].startswith('TF')
++    assert s['localization_required'] and not s['navigation_ready']
++    assert s['localization_phase']=='LOCALIZING'
++    assert len(f.initial_messages)==1
++
++
++def test_latched_amcl_replay_never_confirms(localizer):
++    f,c,h=localizer
++    msg=NS(header=f.header('map'),pose=NS(pose=f.pose(),covariance=[.1]*36))
++    f.bridge._amcl_callback(msg)
++    c.post('/api/v1/localization/initial_pose',headers=h,json=plan(c,h))
++    f.state['tf_before_amcl']=True;f.bridge._amcl_callback(msg)
++    assert f.bridge.localization_required and not f.bridge.amcl_request_candidate
++
++
++def test_amcl_candidate_persists_while_waiting_for_tf(localizer):
++    f,c,h=localizer
++    c.post('/api/v1/localization/initial_pose',headers=h,json=plan(c,h))
++    f.bridge._amcl_callback(NS(header=f.header('map',age=.05),pose=NS(pose=f.pose(),covariance=[.1]*36)))
++    assert f.bridge.amcl_request_candidate and f.bridge.localization_required
++    # Stationary AMCL need not republish. Fresh at receipt remains causal evidence.
++    f.bridge.amcl_pose['timestamp']-=2
++    f.state['tf_before_amcl']=True;f.bridge._pose_timer()
++    assert not f.bridge.localization_required
++
++
++def test_missing_map_odom_confirmation_does_not_hide_real_tf(localizer):
++    f,c,h=localizer
++    c.post('/api/v1/localization/initial_pose',headers=h,json=plan(c,h))
++    f.state['tf_before_amcl']=True
++    lookup=f.bridge.tf_buffer.lookup_transform
++    def transform(target,source,when):
++        if target=='map' and source=='odom':raise ValueError('map/odom pending')
++        return lookup(target,source,when)
++    f.bridge.tf_buffer.lookup_transform=transform;f.bridge._pose_timer()
++    s=c.get('/api/v1/status').json()
++    assert s['pose']['available'] and not s['navigation_ready']
++
++
++def test_costmap_decimation_is_not_dilation(localizer):
++    f,_,_=localizer
++    a=math.pi/2
++    grid=NS(header=f.header('map'),info=NS(width=104,height=105,resolution=.05,
++        origin=NS(position=NS(x=1,y=2,z=0),orientation=NS(x=0,y=0,z=math.sin(a/2),w=math.cos(a/2)))),data=[100]*(104*105))
++    f.bridge._costmap_callback(grid,'global')
++    v=f.bridge.global_costmap
++    assert v['sample_stride']>1 and v['cell_size']==.05
++    assert math.isclose(v['cell_yaw_deg'],90)
++    assert v['points'][0]==[.975,2.025,100]
++    assert len(v['points'])<=f.bridge.max_costmap_points
++
++
++def test_t8_requires_real_lifecycle_not_initialpose_publish(localizer):
++    f,c,h=localizer
++    c.post('/api/v1/localization/initial_pose',headers=h,json=plan(c,h))
++    f.state.update(pose_confirmed=True);f.tick()
++    s=c.get('/api/v1/status').json()
++    assert not s['navigation_ready']
++    assert 'T8_LIFECYCLE' not in s['localization_timing']['elapsed_ms']
++    f.state['nav']=True;f.tick()
++    s=c.get('/api/v1/status').json()
++    assert s['nav2_active'] and s['navigation_ready']
++    assert s['localization_phase']=='READY'
++    assert all(k in s['localization_timing']['elapsed_ms'] for k in ('T8_LIFECYCLE','T8_NAV_READY'))
++    assert len(f.initial_messages)==1
+--- a/mobile_app/tests/live_web_fixture.py
++++ b/mobile_app/tests/live_web_fixture.py
+@@ -23,7 +23,8 @@
+         self.runtime = self.app.state.runtime
+         self.bridge = self.runtime.bridge
+         self.state = dict(on=False, map=False, nav=False, localization_active=False, pose_confirmed=False,
+-                          pose_yaw=0., goal_active=False, stale_pose=False, stale_scan=False, stale_odom=False, silent=False, legacy=False)
++                          pose_yaw=0., goal_active=False, stale_pose=False, stale_scan=False, stale_odom=False, silent=False, legacy=False,
++                          tf_before_amcl=False)
+         self.runtime.config['safety']['live_commands_enabled'] = os.getenv('TOTE_FIXTURE_COMMANDS') == '1'
+         self.runtime.auth.pin_env = 'TOTE_FIXTURE_PIN'
+         self.runtime.auth._stored_pin = lambda: None  # Never read production secrets.
+@@ -87,7 +88,7 @@
+ 
+     def transform(self,target,source,_):
+         if not self.state["on"]: raise ValueError("Core OFF in test fixture")
+-        if target=="map" and not (self.state["nav"] or self.state['pose_confirmed']):
++        if target=="map" and not (self.state["nav"] or self.state['pose_confirmed'] or self.state['tf_before_amcl']):
+             raise ValueError("Localization intentionally absent")
+         if source=="laser":
+             return NS(header=self.header(target),transform=NS(translation=NS(x=0,y=0,z=.15),rotation=self.pose().orientation))
+@@ -115,6 +116,11 @@
+             grid=NS(header=self.header("map"),info=NS(width=width,height=20,resolution=.1,origin=NS(position=NS(x=-1.,y=-1.,z=0.),orientation=self.pose().orientation)),data=[0]*(width*20))
+             b._map_callback(grid);self.map_published=True
+         if not s["map"]: self.map_published=False
++        if s['map']:
++            grid=NS(header=self.header('map'),info=NS(width=10,height=10,resolution=.1,
++                origin=NS(position=NS(x=-.5,y=-.5,z=0),orientation=NS(x=0,y=0,z=0,w=1))),
++                data=[100,99,60,20,0]*20)
++            b._costmap_callback(grid,'global');b._costmap_callback(grid,'local')
+         b._graph_timer();b._lifecycle_timer();b._tf_health_timer();b._pose_timer()
+         if s["stale_pose"]:
+             b.pose=dict(available=True,frame="map",x=.125,y=.45,yaw_deg=0.,timestamp=time.time()-2,source="TEST_ONLY_STALE")
+--- a/mobile_app/tests/browser_navigation.py
++++ b/mobile_app/tests/browser_navigation.py
+@@ -138,17 +138,53 @@
+                     evaluate('document.getElementById("confirmPreview").click()');time.sleep(.3)
+                     assert evaluate('document.getElementById("confirmation").open')
+                     assert json.load(urllib.request.urlopen(BASE+'/__fixture/info'))['initial_messages']==0
+-                    evaluate('document.getElementById("executeConfirmed").click()');time.sleep(.4)
++                    evaluate('document.getElementById("executeConfirmed").click();document.getElementById("executeConfirmed").click()');time.sleep(.4)
+                     assert json.load(urllib.request.urlopen(BASE+'/__fixture/info'))['initial_messages']==1
+                     assert evaluate('document.getElementById("mapCanvas").dataset.realRobot')=='false'
+                     progress=evaluate('document.getElementById("localizationProgress").textContent').lower()
+                     assert 'chờ' in progress or 'chưa nhận' in progress,progress
+                     assert not any('/nav/readiness' in r['url'] for r in requests), 'Initial pose must not invoke Nav2 goal gate'
+                     workflow['initial_publish_confirmation_no_fake_convergence']='PASS'
++                    fixture_state({'tf_before_amcl':True});time.sleep(.35)
++                    assert evaluate('document.getElementById("mapCanvas").dataset.realRobot')=='true'
++                    assert 'ĐỊNH VỊ ĐANG KIỂM TRA' in evaluate('document.getElementById("robotLiveTF").textContent')
++                    assert 'LOCALIZING' in evaluate('document.getElementById("localizationProgress").textContent')
++                    assert evaluate('document.getElementById("confirmPreview").disabled')
++                    packet_to_draw=evaluate('Number(document.getElementById("mapCanvas").dataset.localizationDrawMs)')
++                    assert 0<=packet_to_draw<250,packet_to_draw
++                    workflow['fresh_tf_before_amcl_draw_ms']=packet_to_draw
++                    workflow['amcl_pending_does_not_block_render_or_unlock_goal']='PASS'
++                    workflow['latency_browser']=evaluate('document.getElementById("localizationLatency").textContent')
+                     fixture_state({'pose_confirmed':True});time.sleep(.8)
+                     assert evaluate('document.getElementById("mapCanvas").dataset.realRobot')=='true'
+                     assert 'VALID' in evaluate('document.getElementById("robotLiveTF").textContent')
+                     workflow['actual_amcl_fixture_and_tf_required']='PASS'
++                    trace=json.load(urllib.request.urlopen(BASE+'/api/v1/status'))['localization_timing']
++                    assert all(k in trace['elapsed_ms'] for k in ('T2_RECEIVED','T3_PUBLISHED','T4_AMCL','T5_TF','T6_LOCALIZED'))
++                    assert 'T8_NAV_READY' not in trace['elapsed_ms']  # controller lifecycle OFF.
++                    workflow['server_latency_fixture']=trace
++                    evaluate('for(const key of ["scan","costmaps"]){const b=document.querySelector(`[data-layer-button="${key}"]`);if(b.getAttribute("aria-pressed")!=="true")b.click()}document.getElementById("laserBrightness").value=95;document.getElementById("laserSize").value="medium";document.getElementById("laserContrast").checked=true;')
++                    time.sleep(.3)
++                    laser=evaluate('({...document.getElementById("mapCanvas").dataset})')
++                    assert float(laser['laserCount'])>0 and float(laser['laserOpacity'])==.95
++                    assert laser['laserColor']=='#00e5ff' and 2<=float(laser['laserSize'])<=6,laser
++                    workflow['laser_visible_over_costmaps']='PASS'
++                    evaluate('document.getElementById("laserSize").value="large";document.getElementById("laserBrightness").value=70;document.getElementById("laserContrast").checked=false');time.sleep(.15)
++                    adjusted=evaluate('({...document.getElementById("mapCanvas").dataset})')
++                    assert float(adjusted['laserSize'])>float(laser['laserSize']) and float(adjusted['laserOpacity'])==.7
++                    assert adjusted['laserColor']=='#ff872c'
++                    workflow['laser_size_brightness_contrast']='PASS'
++                    evaluate('document.querySelector("[data-layer-button=scan]").click()');time.sleep(.15)
++                    assert evaluate('document.getElementById("mapCanvas").dataset.laserCount')=='0'
++                    assert evaluate('[...document.querySelectorAll("[data-layer-check=scan]")].every(i=>!i.checked)')
++                    evaluate('document.querySelector("[data-layer-check=scan]").click()');time.sleep(.2)
++                    assert evaluate('document.querySelector("[data-layer-button=scan]").getAttribute("aria-pressed")')=='true'
++                    fixture_state({'stale_scan':True});time.sleep(.3)
++                    assert evaluate('document.getElementById("mapCanvas").dataset.laserCount')=='0'
++                    fixture_state({'stale_scan':False});time.sleep(.3)
++                    assert int(evaluate('document.getElementById("mapCanvas").dataset.laserCount'))>0
++                    workflow['laser_toggle_sync_and_stale_points_removed']='PASS'
++                    evaluate('document.getElementById("laserSize").value="medium";document.getElementById("laserBrightness").value=95;document.getElementById("laserContrast").checked=true')
+                     for yaw in (90,-90,180,-180):
+                         fixture_state({'pose_yaw':yaw});time.sleep(.6)
+                         assert abs(field('initialYaw'))<.01  # Real yaw never overwrites preview fields.
+@@ -170,10 +206,13 @@
+                     workflow['mobile_pinch_and_fit']='PASS'
+                     image=call('Page.captureScreenshot',{'format':'png'})
+                     (OUT/'amcl_chassis_mobile.png').write_bytes(base64.b64decode(image['data']))
+-                    fixture_state({'pose_confirmed':False,'nav':False});time.sleep(.6)
++                    fixture_state({'pose_confirmed':False,'nav':False,'tf_before_amcl':False});time.sleep(.6)
+                     assert evaluate('document.getElementById("mapCanvas").dataset.realRobot')=='false'
+                     assert evaluate('document.getElementById("confirmPreview").disabled')
+                     workflow['tf_loss_goal_locked']='PASS'
++                    call('Page.reload');time.sleep(.8)
++                    assert json.load(urllib.request.urlopen(BASE+'/__fixture/info'))['initial_messages']==1
++                    workflow['refresh_never_republishes_initial_pose']='PASS'
+                     fixture_state({'localization_active':False,'pose_yaw':0.})
+                 # Exercise true absence of TF; UI must remove robot pose.
+                 if not live:
+@@ -203,6 +242,9 @@
+                     assert all(r['method']=='GET' for r in requests),requests
+                     report['mode']='PRODUCTION_GET_ONLY';report['fixture_control_posts_only']=False
+                     report['no_pose_when_tf_absent']='NOT FORCED ON PRODUCTION; verified on fixture'
++                    report['live_render']=evaluate('({...document.getElementById("mapCanvas").dataset})')
++                    report['live_pose_text']=evaluate('document.getElementById("robotLivePose").textContent')
++                    report['live_tf_text']=evaluate('document.getElementById("robotLiveTF").textContent')
+                 (OUT/('live_browser_report.json' if live else 'browser_report.json')).write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))
+         finally:
+             process.terminate();process.wait(timeout=10)
+--- a/mobile_app/docs/CONTROL_CENTER.md
++++ b/mobile_app/docs/CONTROL_CENTER.md
+@@ -1,5 +1,30 @@
+ # TOTE AGV Control Center — tiếp tục công việc Codex
+ 
++## Initial Pose/LiDAR — checkpoint mới nhất 2026-10-11 08:05 UTC
++
++Phần này ưu tiên hơn các checkpoint lịch sử bên dưới. Backend/Web đã reload
++riêng khi robot IDLE và RPM/PWM0; ROS core không restart. Runtime hiện có map,
++AMCL và TF thật, robot xanh đã hiển thị X=.335,Y=−1.483,yaw90.7°. Nav2 vẫn
++NOT READY vì bt_navigator inactive; không tự ARM/activate/resume.
++
++Đã sửa timestamp confirmation: AMCL pose dùng stamp scan nên có thể trước
++request79ms. Chỉ callback AMCL mới/causal/fresh cộng TF mới xác nhận định vị.
++TF hợp lệ được vẽ ngay khi AMCL đang kiểm tra, không mở Goal sớm. Preview
++cam luôn riêng với robot xanh. Xem trace T1–T8 ở panel Initial Pose; 10s là
++mốc cảnh báo, không minimum wait hay auto-resend. Refresh không gửi pose lại.
++
++Toolbar ĐỘ RÕ LiDAR: cyan mặc định3.5px/.95, chỉnh brightness/size/contrast;
++Laser render trên Costmap, không giữ scan stale. Costmap cell giữ.05m thật,
++không dilation do downsample; đỏ lethal, cam inscribed, tím inflation, không
++nhầm toàn bộ vùng chi phí với vật cản cứng. Nav2 radius.18/factor4 giữ nguyên;
++factor7 chỉ so sánh offline, chưa persist. Không thay đổi PIN/STOP/live lock.
++
++141 Python PASS; JS math/syntax và Chromium5 viewports fixture/production
++PASS. Runtime Initial Pose mới, convergence/obstacle avoidance khi chạy chưa
++test trên robot. Báo cáo/rollback:
++`WEB_INITIALPOSE_LIDAR_OPTIMIZATION_20261011.md`,
++`OBSTACLE_COSTMAP_REVIEW_20261011.md`.
++
+ ## Vị trí thật / AMCL / chassis — cập nhật 2026-10-11
+ 
+ Phần này bổ sung và ưu tiên hơn các hướng dẫn lịch sử bên dưới. PIN operator

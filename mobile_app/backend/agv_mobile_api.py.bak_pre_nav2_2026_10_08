@@ -1,0 +1,1210 @@
+#!/usr/bin/env python3
+"""Safe FastAPI/ROS 2 bridge for the TOTE AGV mobile controller.
+
+The HTTP server deliberately remains available when ROS is absent.  It never
+starts or stops a robot stack, and mode-changing endpoints are disabled until
+the final map and the operational switching procedure have been validated.
+"""
+
+from __future__ import annotations
+
+import argparse
+from contextlib import asynccontextmanager
+import io
+import json
+import logging
+from logging.handlers import RotatingFileHandler
+import math
+import os
+from pathlib import Path
+import threading
+import time
+from typing import Any, Callable
+
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse, Response
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field, field_validator
+from PIL import Image
+import psutil
+import yaml
+
+
+API_NAME = "TOTE AGV Mobile API"
+API_VERSION = "1.0"
+MAX_LINEAR = 0.30
+MAX_ANGULAR = 0.80
+DEFAULT_TTL_MS = 350
+MIN_TTL_MS = 100
+MAX_TTL_MS = 1000
+WORKSPACE = Path(__file__).resolve().parents[2]
+MOBILE_ROOT = Path(__file__).resolve().parents[1]
+WEB_ROOT = MOBILE_ROOT / "web_map"
+# Future designation point, deliberately not the existing temporary/demo map.
+# Live /map always takes precedence.  Once accepted, the classroom map can be
+# placed/symlinked here or selected with AGV_MOBILE_MAP_YAML.
+DEFAULT_MAP_YAML = WORKSPACE / "maps" / "final_nav2_map.yaml"
+BATTERY_PROVIDER_PATH = (
+    WORKSPACE / "src" / "pi_esp32_bridge" / "tools" / "battery_provider.py"
+)
+BATTERY_CONFIG_PATH = (
+    WORKSPACE / "src" / "pi_esp32_bridge" / "config" / "oled_battery.yaml"
+)
+
+
+def _finite(value: float, name: str) -> float:
+    value = float(value)
+    if not math.isfinite(value):
+        raise ValueError(f"{name} must be finite")
+    return value
+
+
+def normalize_yaw_deg(angle: float) -> float:
+    """Normalize degrees to [-180, 180), preserving an exact positive 180."""
+    value = (_finite(angle, "yaw") + 180.0) % 360.0 - 180.0
+    if math.isclose(value, -180.0, abs_tol=1e-12) and angle > 0.0:
+        return 180.0
+    return value
+
+
+def yaw_to_quaternion(yaw_deg: float) -> tuple[float, float, float, float]:
+    half = math.radians(_finite(yaw_deg, "yaw_deg")) / 2.0
+    return 0.0, 0.0, math.sin(half), math.cos(half)
+
+
+def quaternion_to_yaw_deg(x: float, y: float, z: float, w: float) -> float:
+    yaw = math.atan2(
+        2.0 * (w * z + x * y),
+        1.0 - 2.0 * (y * y + z * z),
+    )
+    return normalize_yaw_deg(math.degrees(yaw))
+
+
+def pixel_to_map(
+    px: float,
+    py: float,
+    width: int,
+    height: int,
+    resolution: float,
+    origin_x: float,
+    origin_y: float,
+    origin_yaw: float,
+) -> tuple[float, float]:
+    """Convert top-left image pixel coordinates to a ROS map coordinate."""
+    if width <= 0 or height <= 0 or resolution <= 0.0:
+        raise ValueError("invalid map geometry")
+    local_x = (float(px) + 0.5) * resolution
+    local_y = (height - float(py) - 0.5) * resolution
+    cosine = math.cos(origin_yaw)
+    sine = math.sin(origin_yaw)
+    return (
+        origin_x + cosine * local_x - sine * local_y,
+        origin_y + sine * local_x + cosine * local_y,
+    )
+
+
+def map_to_pixel(
+    x: float,
+    y: float,
+    width: int,
+    height: int,
+    resolution: float,
+    origin_x: float,
+    origin_y: float,
+    origin_yaw: float,
+) -> tuple[float, float]:
+    """Convert a ROS map coordinate to top-left image pixel coordinates."""
+    if width <= 0 or height <= 0 or resolution <= 0.0:
+        raise ValueError("invalid map geometry")
+    dx = float(x) - origin_x
+    dy = float(y) - origin_y
+    cosine = math.cos(origin_yaw)
+    sine = math.sin(origin_yaw)
+    local_x = cosine * dx + sine * dy
+    local_y = -sine * dx + cosine * dy
+    return (
+        local_x / resolution - 0.5,
+        height - local_y / resolution - 0.5,
+    )
+
+
+def clamp_teleop(linear: float, angular: float) -> tuple[float, float]:
+    linear = _finite(linear, "linear")
+    angular = _finite(angular, "angular")
+    return (
+        max(-MAX_LINEAR, min(MAX_LINEAR, linear)),
+        max(-MAX_ANGULAR, min(MAX_ANGULAR, angular)),
+    )
+
+
+class TeleopSafety:
+    """Server-side command clamp and deadman, independent of ROS for tests."""
+
+    def __init__(self, publish: Callable[[float, float], None]):
+        self._publish = publish
+        self._lock = threading.Lock()
+        self._active = False
+        self._deadline = 0.0
+
+    @property
+    def active(self) -> bool:
+        with self._lock:
+            return self._active
+
+    def command(
+        self,
+        linear: float,
+        angular: float,
+        ttl_ms: int = DEFAULT_TTL_MS,
+        now: float | None = None,
+    ) -> tuple[float, float, int]:
+        linear, angular = clamp_teleop(linear, angular)
+        ttl_ms = max(MIN_TTL_MS, min(MAX_TTL_MS, int(ttl_ms)))
+        now = time.monotonic() if now is None else float(now)
+        with self._lock:
+            self._active = True
+            self._deadline = now + ttl_ms / 1000.0
+        self._publish(linear, angular)
+        return linear, angular, ttl_ms
+
+    def tick(self, now: float | None = None) -> bool:
+        now = time.monotonic() if now is None else float(now)
+        expired = False
+        with self._lock:
+            if self._active and now >= self._deadline:
+                self._active = False
+                expired = True
+        if expired:
+            self._publish(0.0, 0.0)
+        return expired
+
+    def stop(self) -> None:
+        with self._lock:
+            self._active = False
+            self._deadline = 0.0
+        self._publish(0.0, 0.0)
+
+
+def empty_battery(detail: str = "not sampled") -> dict[str, Any]:
+    return {
+        "available": False,
+        "voltage": None,
+        "percent": None,
+        "current": None,
+        "power": None,
+        "detail": detail,
+    }
+
+
+def serialize_battery(reading: Any) -> dict[str, Any]:
+    available = str(getattr(reading, "state", "")).upper().endswith("AVAILABLE")
+    # UNAVAILABLE also ends with AVAILABLE, so check it explicitly.
+    if "UNAVAILABLE" in str(getattr(reading, "state", "")).upper():
+        available = False
+    def safe(name: str) -> float | None:
+        value = getattr(reading, name, None)
+        if value is None:
+            return None
+        value = float(value)
+        return value if math.isfinite(value) else None
+    return {
+        "available": available,
+        "voltage": safe("voltage") if available else None,
+        "percent": safe("percent") if available else None,
+        "current": safe("current") if available else None,
+        "power": safe("power") if available else None,
+        "detail": str(getattr(reading, "detail", "")),
+    }
+
+
+def default_status(mock: bool = False) -> dict[str, Any]:
+    return {
+        "connected": True,
+        "ros_ready": False,
+        "mock": bool(mock),
+        "mode": "IDLE",
+        "pose": {"available": False, "frame": "map", "x": None, "y": None,
+                 "yaw_deg": None},
+        "heading": {"yaw_from_x_deg": None, "angle_to_y_deg": None,
+                    "relative_yaw_deg": None},
+        "velocity": {"linear": 0.0, "angular": 0.0},
+        "nav_state": "NOT_READY",
+        "nav_feedback": {"message": "Nav2 is not ready",
+                         "distance_remaining": None,
+                         "navigation_time_sec": None},
+        "active_goal": None,
+        "safety_stop": True,
+        "rates": {"odom_hz": 0.0, "scan_hz": 0.0,
+                  "scan_filtered_hz": 0.0, "imu_hz": 0.0,
+                  "filtered_odom_hz": 0.0, "map_hz": 0.0},
+        "sensors": {"lidar": False, "imu": False, "encoder": False,
+                    "ina219": False},
+        "system": {"pi_temp_c": None, "cpu_percent": 0.0,
+                   "ram_percent": 0.0},
+        "battery": empty_battery(),
+    }
+
+
+class RateCounter:
+    def __init__(self, window: float = 3.0):
+        self.window = window
+        self.samples: list[float] = []
+
+    def add(self, now: float | None = None) -> None:
+        now = time.monotonic() if now is None else now
+        self.samples.append(now)
+        self._trim(now)
+
+    def _trim(self, now: float) -> None:
+        cutoff = now - self.window
+        while self.samples and self.samples[0] < cutoff:
+            self.samples.pop(0)
+
+    def hz(self, now: float | None = None) -> float:
+        now = time.monotonic() if now is None else now
+        self._trim(now)
+        if len(self.samples) < 2:
+            return 0.0
+        duration = self.samples[-1] - self.samples[0]
+        return (len(self.samples) - 1) / duration if duration > 0 else 0.0
+
+    def fresh(self, age: float = 2.0, now: float | None = None) -> bool:
+        now = time.monotonic() if now is None else now
+        return bool(self.samples and now - self.samples[-1] <= age)
+
+
+class MapCache:
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.meta: dict[str, Any] | None = None
+        self.png: bytes | None = None
+        self.revision = 0
+
+    def update_grid(self, message: Any) -> None:
+        width = int(message.info.width)
+        height = int(message.info.height)
+        if width <= 0 or height <= 0 or len(message.data) != width * height:
+            return
+        origin = message.info.origin
+        origin_yaw = math.radians(quaternion_to_yaw_deg(
+            origin.orientation.x, origin.orientation.y,
+            origin.orientation.z, origin.orientation.w,
+        ))
+        stamp = message.header.stamp.sec + message.header.stamp.nanosec / 1e9
+        pixels = bytearray(width * height)
+        for image_y in range(height):
+            source_y = height - 1 - image_y
+            source = source_y * width
+            target = image_y * width
+            for x in range(width):
+                occupancy = int(message.data[source + x])
+                if occupancy < 0:
+                    gray = 127
+                elif occupancy >= 65:
+                    gray = 20
+                elif occupancy <= 25:
+                    gray = 245
+                else:
+                    gray = int(245 - occupancy * 2.25)
+                pixels[target + x] = max(0, min(255, gray))
+        image = Image.frombytes("L", (width, height), bytes(pixels))
+        output = io.BytesIO()
+        image.save(output, format="PNG", optimize=True)
+        with self.lock:
+            self.revision += 1
+            self.meta = {
+                "available": True,
+                "source": "live",
+                "width": width,
+                "height": height,
+                "resolution": float(message.info.resolution),
+                "origin_x": float(origin.position.x),
+                "origin_y": float(origin.position.y),
+                "origin_yaw": origin_yaw,
+                "timestamp": stamp,
+                "revision": self.revision,
+            }
+            self.png = output.getvalue()
+
+    def update_saved(self, yaml_path: Path) -> bool:
+        try:
+            stat = yaml_path.stat()
+            signature = f"{yaml_path}:{stat.st_mtime_ns}:{stat.st_size}"
+            with self.lock:
+                if self.meta and self.meta.get("signature") == signature:
+                    return True
+            with yaml_path.open("r", encoding="utf-8") as stream:
+                config = yaml.safe_load(stream) or {}
+            image_path = Path(str(config["image"]))
+            if not image_path.is_absolute():
+                image_path = yaml_path.parent / image_path
+            image = Image.open(image_path).convert("L")
+            output = io.BytesIO()
+            image.save(output, format="PNG", optimize=True)
+            origin = [float(item) for item in config["origin"]]
+            with self.lock:
+                self.revision += 1
+                self.meta = {
+                    "available": True,
+                    "source": "saved",
+                    "width": image.width,
+                    "height": image.height,
+                    "resolution": float(config["resolution"]),
+                    "origin_x": origin[0],
+                    "origin_y": origin[1],
+                    "origin_yaw": origin[2],
+                    "timestamp": stat.st_mtime,
+                    "revision": self.revision,
+                    "signature": signature,
+                }
+                self.png = output.getvalue()
+            return True
+        except (OSError, KeyError, TypeError, ValueError, yaml.YAMLError):
+            return False
+
+    def snapshot(self) -> tuple[dict[str, Any] | None, bytes | None]:
+        with self.lock:
+            meta = dict(self.meta) if self.meta else None
+            if meta:
+                meta.pop("signature", None)
+            return meta, self.png
+
+
+def build_sample_map(cache: MapCache) -> None:
+    width, height = 240, 180
+    image = Image.new("L", (width, height), 242)
+    pixels = image.load()
+    for x in range(12, width - 12):
+        pixels[x, 12] = pixels[x, height - 13] = 18
+    for y in range(12, height - 12):
+        pixels[12, y] = pixels[width - 13, y] = 18
+    for x in range(55, 180):
+        pixels[x, 78] = 35
+    for y in range(78, 145):
+        pixels[180, y] = 35
+    output = io.BytesIO()
+    image.save(output, format="PNG")
+    with cache.lock:
+        cache.revision += 1
+        cache.meta = {
+            "available": True, "source": "mock", "width": width,
+            "height": height, "resolution": 0.05, "origin_x": -6.0,
+            "origin_y": -4.5, "origin_yaw": 0.0,
+            "timestamp": time.time(), "revision": cache.revision,
+        }
+        cache.png = output.getvalue()
+
+
+class BatterySampler:
+    def __init__(self, logger: logging.Logger, mock: bool = False):
+        self.logger = logger
+        self.mock = mock
+        self.value = empty_battery("initializing")
+        self.provider: Any = None
+        self._stop = threading.Event()
+        self._thread: threading.Thread | None = None
+
+    def start(self) -> None:
+        if self.mock:
+            self.value = {"available": True, "voltage": 11.7,
+                          "percent": 75.0, "current": 0.13, "power": 1.52,
+                          "detail": "MOCK INA219"}
+        else:
+            self._load_provider()
+        self._thread = threading.Thread(
+            target=self._loop, name="battery-sampler", daemon=True)
+        self._thread.start()
+
+    def _load_provider(self) -> None:
+        try:
+            import importlib.util
+            spec = importlib.util.spec_from_file_location(
+                "agv_existing_battery_provider", BATTERY_PROVIDER_PATH)
+            if spec is None or spec.loader is None:
+                raise ImportError("provider spec unavailable")
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            self.provider = module.load_battery_provider(
+                str(BATTERY_CONFIG_PATH), self.logger)
+            self.logger.info("Using existing battery provider: %s",
+                             BATTERY_PROVIDER_PATH)
+        except Exception as error:  # provider failure must not stop API
+            self.value = empty_battery(f"provider load error: {error}")
+            self.logger.warning("Battery provider unavailable: %s", error)
+
+    def _loop(self) -> None:
+        while not self._stop.is_set():
+            if self.provider is not None:
+                try:
+                    self.value = serialize_battery(self.provider.sample())
+                except Exception as error:
+                    self.value = empty_battery(f"sample error: {error}")
+            self._stop.wait(2.0)
+
+    def stop(self) -> None:
+        self._stop.set()
+        if self._thread:
+            self._thread.join(timeout=2.5)
+
+
+class RosBridge:
+    """Owns ROS entities while exposing thread-safe snapshots to FastAPI."""
+
+    def __init__(self, logger: logging.Logger, map_cache: MapCache):
+        self.logger = logger
+        self.map_cache = map_cache
+        self.lock = threading.RLock()
+        self.node: Any = None
+        self.executor: Any = None
+        self.thread: threading.Thread | None = None
+        self.started = False
+        self.ros_error = "ROS not started"
+        self.pose = {"available": False, "frame": "map", "x": None,
+                     "y": None, "yaw_deg": None}
+        self.odom_pose: dict[str, Any] | None = None
+        self.velocity = {"linear": 0.0, "angular": 0.0}
+        self.relative_origin: float | None = None
+        self.safety_stop = True
+        self.nav_state = "NOT_READY"
+        self.nav_message = "Nav2 is not ready"
+        self.distance_remaining: float | None = None
+        self.navigation_time: float | None = None
+        self.active_goal: dict[str, float] | None = None
+        self.goal_handle: Any = None
+        self.stop_repeats = 0
+        self.node_names: set[str] = set()
+        self.rates = {name: RateCounter() for name in (
+            "odom", "scan", "scan_filtered", "imu", "filtered_odom", "map",
+            "encoder",
+        )}
+        self.teleop = TeleopSafety(self._publish_twist)
+
+    def start(self) -> None:
+        try:
+            import rclpy
+            from action_msgs.msg import GoalStatusArray
+            from action_msgs.srv import CancelGoal
+            from geometry_msgs.msg import PoseWithCovarianceStamped, Twist
+            from nav2_msgs.action import NavigateToPose
+            from nav_msgs.msg import OccupancyGrid, Odometry
+            from rclpy.action import ActionClient
+            from rclpy.executors import MultiThreadedExecutor
+            from rclpy.qos import DurabilityPolicy, HistoryPolicy, QoSProfile, ReliabilityPolicy
+            from sensor_msgs.msg import Imu, LaserScan
+            from std_msgs.msg import Bool, Int32
+            from tf2_ros import Buffer, TransformListener
+
+            self.types = {
+                "rclpy": rclpy, "Twist": Twist,
+                "PoseWithCovarianceStamped": PoseWithCovarianceStamped,
+                "NavigateToPose": NavigateToPose, "CancelGoal": CancelGoal,
+            }
+            if not rclpy.ok():
+                rclpy.init(args=None)
+            self.node = rclpy.create_node("agv_mobile_api")
+            self.twist_pub = self.node.create_publisher(Twist, "/cmd_vel", 10)
+            self.initial_pose_pub = self.node.create_publisher(
+                PoseWithCovarianceStamped, "/initialpose", 10)
+            self.action_client = ActionClient(
+                self.node, NavigateToPose, "/navigate_to_pose")
+            self.cancel_client = self.node.create_client(
+                CancelGoal, "/navigate_to_pose/_action/cancel_goal")
+            regular = QoSProfile(depth=20)
+            map_qos = QoSProfile(
+                history=HistoryPolicy.KEEP_LAST, depth=1,
+                reliability=ReliabilityPolicy.RELIABLE,
+                durability=DurabilityPolicy.TRANSIENT_LOCAL,
+            )
+            self.node.create_subscription(
+                Odometry, "/odom", self._odom_callback, regular)
+            self.node.create_subscription(
+                Odometry, "/odometry/filtered", self._filtered_callback, regular)
+            self.node.create_subscription(
+                LaserScan, "/scan", lambda msg: self._rate("scan"), regular)
+            self.node.create_subscription(
+                LaserScan, "/scan_filtered",
+                lambda msg: self._rate("scan_filtered"), regular)
+            self.node.create_subscription(
+                Imu, "/imu/data_raw", lambda msg: self._rate("imu"), regular)
+            self.node.create_subscription(
+                OccupancyGrid, "/map", self._map_callback, map_qos)
+            self.node.create_subscription(
+                Bool, "/esp32_safety", self._safety_callback, regular)
+            self.node.create_subscription(
+                Int32, "/encoder_left_raw", lambda msg: self._rate("encoder"), regular)
+            self.node.create_subscription(
+                GoalStatusArray, "/navigate_to_pose/_action/status",
+                self._nav_status_callback, regular)
+            self.tf_buffer = Buffer()
+            self.tf_listener = TransformListener(self.tf_buffer, self.node)
+            self.node.create_timer(0.05, self._safety_timer)
+            self.node.create_timer(0.10, self._pose_timer)
+            self.node.create_timer(1.0, self._graph_timer)
+            self.executor = MultiThreadedExecutor(num_threads=3)
+            self.executor.add_node(self.node)
+            self.thread = threading.Thread(
+                target=self.executor.spin, name="ros2-executor", daemon=True)
+            self.thread.start()
+            self.started = True
+            self.ros_error = ""
+            self.logger.info("ROS 2 bridge started; waiting for live topics")
+        except Exception as error:
+            self.ros_error = str(error)
+            self.logger.exception("ROS 2 unavailable; HTTP API remains active")
+
+    def _rate(self, name: str) -> None:
+        with self.lock:
+            self.rates[name].add()
+
+    @staticmethod
+    def _pose_from_ros(pose: Any, frame: str) -> dict[str, Any]:
+        return {
+            "available": True, "frame": frame,
+            "x": float(pose.position.x), "y": float(pose.position.y),
+            "yaw_deg": quaternion_to_yaw_deg(
+                pose.orientation.x, pose.orientation.y,
+                pose.orientation.z, pose.orientation.w),
+        }
+
+    def _odom_callback(self, message: Any) -> None:
+        with self.lock:
+            self.rates["odom"].add()
+            self.odom_pose = self._pose_from_ros(message.pose.pose, "odom")
+            self.velocity = {
+                "linear": float(message.twist.twist.linear.x),
+                "angular": float(message.twist.twist.angular.z),
+            }
+
+    def _filtered_callback(self, message: Any) -> None:
+        with self.lock:
+            self.rates["filtered_odom"].add()
+
+    def _map_callback(self, message: Any) -> None:
+        with self.lock:
+            self.rates["map"].add()
+        self.map_cache.update_grid(message)
+
+    def _safety_callback(self, message: Any) -> None:
+        with self.lock:
+            self.safety_stop = bool(message.data)
+
+    def _pose_timer(self) -> None:
+        try:
+            from rclpy.time import Time
+            transform = self.tf_buffer.lookup_transform("map", "base_link", Time())
+            trans = transform.transform.translation
+            rot = transform.transform.rotation
+            current = {
+                "available": True, "frame": "map", "x": float(trans.x),
+                "y": float(trans.y),
+                "yaw_deg": quaternion_to_yaw_deg(rot.x, rot.y, rot.z, rot.w),
+            }
+            with self.lock:
+                self.pose = current
+                if self.relative_origin is None:
+                    self.relative_origin = current["yaw_deg"]
+        except Exception:
+            with self.lock:
+                # Odom coordinates are exposed for diagnostics but are not drawn
+                # over a map as if they were map coordinates.
+                self.pose = dict(self.odom_pose) if self.odom_pose else {
+                    "available": False, "frame": "map", "x": None,
+                    "y": None, "yaw_deg": None,
+                }
+
+    def _graph_timer(self) -> None:
+        try:
+            names = set(self.node.get_node_names())
+        except Exception:
+            names = set()
+        with self.lock:
+            self.node_names = names
+            ready = bool(self.action_client.server_is_ready())
+            if not ready and self.nav_state == "NOT_READY":
+                self.nav_message = "NavigateToPose action server is not ready"
+            elif ready and self.nav_state == "NOT_READY":
+                self.nav_state = "IDLE"
+                self.nav_message = "Nav2 ready; no active goal"
+
+    def _safety_timer(self) -> None:
+        self.teleop.tick()
+        with self.lock:
+            repeats = self.stop_repeats
+            if repeats:
+                self.stop_repeats -= 1
+        if repeats:
+            self._publish_twist(0.0, 0.0)
+
+    def _publish_twist(self, linear: float, angular: float) -> None:
+        if self.node is None:
+            return
+        try:
+            message = self.types["Twist"]()
+            message.linear.x = float(linear)
+            message.angular.z = float(angular)
+            self.twist_pub.publish(message)
+        except Exception as error:
+            # rclpy can invalidate its context before the API shutdown hook.
+            self.logger.debug("Twist publish unavailable: %s", error)
+
+    def _nav_status_callback(self, message: Any) -> None:
+        if not message.status_list:
+            return
+        latest = max(
+            message.status_list,
+            key=lambda item: (item.goal_info.stamp.sec,
+                              item.goal_info.stamp.nanosec),
+        )
+        status = int(latest.status)
+        with self.lock:
+            if status in (1, 2, 3):
+                self.nav_state = "NAVIGATING"
+                self.nav_message = "NavigateToPose goal active"
+            elif status == 4:
+                self.nav_state = "SUCCEEDED"
+                self.nav_message = "NavigateToPose succeeded"
+            elif status == 5:
+                self.nav_state = "CANCELED"
+                self.nav_message = "NavigateToPose canceled"
+            elif status == 6:
+                self.nav_state = "FAILED"
+                self.nav_message = "NavigateToPose aborted"
+
+    def mode(self) -> str:
+        with self.lock:
+            names = set(self.node_names)
+        if any("slam_toolbox" in name for name in names):
+            return "MAPPING"
+        if any(name in names for name in (
+            "/bt_navigator", "bt_navigator", "/amcl", "amcl",
+            "/controller_server", "controller_server",
+        )) or (self.node is not None and self.action_client.server_is_ready()):
+            return "NAVIGATION"
+        return "IDLE"
+
+    def ros_ready(self) -> bool:
+        now = time.monotonic()
+        with self.lock:
+            return self.started and self.rates["odom"].fresh(now=now) and (
+                self.rates["scan"].fresh(now=now)
+                or self.rates["scan_filtered"].fresh(now=now)
+            )
+
+    def snapshot(self) -> dict[str, Any]:
+        now = time.monotonic()
+        with self.lock:
+            pose = dict(self.pose)
+            yaw = pose.get("yaw_deg") if pose.get("available") else None
+            relative = (
+                normalize_yaw_deg(yaw - self.relative_origin)
+                if yaw is not None and self.relative_origin is not None else None
+            )
+            rates = {
+                "odom_hz": self.rates["odom"].hz(now),
+                "scan_hz": self.rates["scan"].hz(now),
+                "scan_filtered_hz": self.rates["scan_filtered"].hz(now),
+                "imu_hz": self.rates["imu"].hz(now),
+                "filtered_odom_hz": self.rates["filtered_odom"].hz(now),
+                "map_hz": self.rates["map"].hz(now),
+            }
+            return {
+                "ros_ready": self.ros_ready(), "mode": self.mode(),
+                "pose": pose,
+                "heading": {
+                    "yaw_from_x_deg": yaw,
+                    "angle_to_y_deg": normalize_yaw_deg(90.0 - yaw)
+                    if yaw is not None else None,
+                    "relative_yaw_deg": relative,
+                },
+                "velocity": dict(self.velocity),
+                "nav_state": self.nav_state,
+                "nav_feedback": {
+                    "message": self.nav_message,
+                    "distance_remaining": self.distance_remaining,
+                    "navigation_time_sec": self.navigation_time,
+                },
+                "active_goal": dict(self.active_goal) if self.active_goal else None,
+                "safety_stop": self.safety_stop,
+                "rates": rates,
+                "sensors": {
+                    "lidar": self.rates["scan"].fresh(now=now)
+                    or self.rates["scan_filtered"].fresh(now=now),
+                    "imu": self.rates["imu"].fresh(now=now),
+                    "encoder": self.rates["encoder"].fresh(now=now)
+                    or self.rates["odom"].fresh(now=now),
+                    "ina219": False,
+                },
+                "ros_error": self.ros_error or None,
+            }
+
+    def send_goal(self, x: float, y: float, yaw_deg: float) -> tuple[bool, str]:
+        if self.node is None or not self.action_client.wait_for_server(0.2):
+            return False, "NavigateToPose action server is not ready"
+        with self.lock:
+            if self.nav_state == "NAVIGATING":
+                return False, "A navigation goal is already active"
+            self.nav_state = "NAVIGATING"
+            self.nav_message = "Submitting goal"
+            self.active_goal = {"x": x, "y": y, "yaw_deg": yaw_deg}
+            self.distance_remaining = None
+            self.navigation_time = None
+        goal = self.types["NavigateToPose"].Goal()
+        goal.pose.header.frame_id = "map"
+        goal.pose.header.stamp = self.node.get_clock().now().to_msg()
+        goal.pose.pose.position.x = x
+        goal.pose.pose.position.y = y
+        _, _, goal.pose.pose.orientation.z, goal.pose.pose.orientation.w = (
+            yaw_to_quaternion(yaw_deg)
+        )
+        future = self.action_client.send_goal_async(
+            goal, feedback_callback=self._goal_feedback)
+        future.add_done_callback(self._goal_response)
+        return True, "Goal request submitted"
+
+    def _goal_feedback(self, message: Any) -> None:
+        feedback = message.feedback
+        duration = feedback.navigation_time
+        with self.lock:
+            self.distance_remaining = float(feedback.distance_remaining)
+            self.navigation_time = duration.sec + duration.nanosec / 1e9
+
+    def _goal_response(self, future: Any) -> None:
+        try:
+            handle = future.result()
+            if not handle.accepted:
+                with self.lock:
+                    self.nav_state = "FAILED"
+                    self.nav_message = "Goal rejected by Nav2"
+                    self.active_goal = None
+                return
+            with self.lock:
+                self.goal_handle = handle
+                self.nav_message = "Goal accepted by Nav2"
+            result_future = handle.get_result_async()
+            result_future.add_done_callback(self._goal_result)
+        except Exception as error:
+            with self.lock:
+                self.nav_state = "FAILED"
+                self.nav_message = f"Goal request failed: {error}"
+
+    def _goal_result(self, future: Any) -> None:
+        try:
+            status = int(future.result().status)
+            state = {4: "SUCCEEDED", 5: "CANCELED", 6: "FAILED"}.get(
+                status, "FAILED")
+        except Exception:
+            state = "FAILED"
+        with self.lock:
+            self.nav_state = state
+            self.nav_message = f"NavigateToPose result: {state}"
+            self.goal_handle = None
+            self.active_goal = None
+
+    def cancel(self) -> tuple[bool, str]:
+        if self.node is None:
+            return False, "ROS is not available"
+        with self.lock:
+            active = self.nav_state == "NAVIGATING" or self.goal_handle is not None
+        if not active:
+            return True, "No active goal"
+        if self.goal_handle is not None:
+            self.goal_handle.cancel_goal_async()
+        elif self.cancel_client.service_is_ready():
+            # A zero GoalInfo requests cancellation of all goals accepted before now.
+            request = self.types["CancelGoal"].Request()
+            self.cancel_client.call_async(request)
+        else:
+            return False, "Nav2 cancel service is not ready"
+        with self.lock:
+            self.nav_message = "Cancel requested"
+        return True, "Cancel requested"
+
+    def stop(self) -> dict[str, Any]:
+        self.teleop.stop()
+        with self.lock:
+            self.stop_repeats = 5
+        canceled, message = self.cancel()
+        return {"ok": True, "stopped": True,
+                "cancel_requested": canceled and message == "Cancel requested",
+                "message": message}
+
+    def set_initial_pose(self, x: float, y: float, yaw_deg: float) -> bool:
+        if self.node is None:
+            return False
+        message = self.types["PoseWithCovarianceStamped"]()
+        message.header.frame_id = "map"
+        message.header.stamp = self.node.get_clock().now().to_msg()
+        message.pose.pose.position.x = x
+        message.pose.pose.position.y = y
+        _, _, message.pose.pose.orientation.z, message.pose.pose.orientation.w = (
+            yaw_to_quaternion(yaw_deg)
+        )
+        message.pose.covariance[0] = 0.25
+        message.pose.covariance[7] = 0.25
+        message.pose.covariance[35] = math.radians(15.0) ** 2
+        self.initial_pose_pub.publish(message)
+        return True
+
+    def shutdown(self) -> None:
+        try:
+            self.teleop.stop()
+            if self.executor:
+                self.executor.shutdown(timeout_sec=2.0)
+            if self.node:
+                self.node.destroy_node()
+            if self.thread:
+                self.thread.join(timeout=2.5)
+        except Exception:
+            self.logger.exception("ROS shutdown warning")
+
+
+class MockBridge:
+    def __init__(self, map_cache: MapCache):
+        self.map_cache = map_cache
+        self.started_at = time.monotonic()
+        self.teleop = TeleopSafety(lambda linear, angular: None)
+        self.nav_state = "IDLE"
+
+    def start(self) -> None:
+        build_sample_map(self.map_cache)
+
+    def snapshot(self) -> dict[str, Any]:
+        elapsed = time.monotonic() - self.started_at
+        yaw = normalize_yaw_deg(25.0 + elapsed * 2.0)
+        return {
+            "ros_ready": False, "mode": "MAPPING",
+            "pose": {"available": True, "frame": "map",
+                     "x": 0.6 * math.cos(elapsed / 8.0),
+                     "y": 0.4 * math.sin(elapsed / 8.0), "yaw_deg": yaw},
+            "heading": {"yaw_from_x_deg": yaw,
+                        "angle_to_y_deg": normalize_yaw_deg(90.0 - yaw),
+                        "relative_yaw_deg": normalize_yaw_deg(yaw - 25.0)},
+            "velocity": {"linear": 0.0, "angular": 0.0},
+            "nav_state": self.nav_state,
+            "nav_feedback": {"message": "MOCK MODE", "distance_remaining": None,
+                             "navigation_time_sec": None},
+            "active_goal": None, "safety_stop": True,
+            "rates": {"odom_hz": 20.0, "scan_hz": 10.0,
+                      "scan_filtered_hz": 10.0, "imu_hz": 19.5,
+                      "filtered_odom_hz": 20.0, "map_hz": 0.5},
+            "sensors": {"lidar": True, "imu": True, "encoder": True,
+                        "ina219": True},
+            "ros_error": "mock mode; no live ROS data",
+        }
+
+    def send_goal(self, x: float, y: float, yaw_deg: float) -> tuple[bool, str]:
+        self.nav_state = "NAVIGATING"
+        return True, "Mock goal accepted (no robot command)"
+
+    def cancel(self) -> tuple[bool, str]:
+        self.nav_state = "CANCELED" if self.nav_state == "NAVIGATING" else "IDLE"
+        return True, "Mock goal canceled"
+
+    def stop(self) -> dict[str, Any]:
+        self.teleop.stop()
+        self.nav_state = "CANCELED" if self.nav_state == "NAVIGATING" else "IDLE"
+        return {"ok": True, "stopped": True, "cancel_requested": False,
+                "message": "Mock stop"}
+
+    def set_initial_pose(self, x: float, y: float, yaw_deg: float) -> bool:
+        return True
+
+    def shutdown(self) -> None:
+        self.teleop.stop()
+
+
+def system_status() -> dict[str, Any]:
+    temperature = None
+    for path in (
+        Path("/sys/class/thermal/thermal_zone0/temp"),
+        Path("/sys/class/hwmon/hwmon0/temp1_input"),
+    ):
+        try:
+            temperature = float(path.read_text(encoding="ascii").strip()) / 1000.0
+            break
+        except (OSError, ValueError):
+            continue
+    return {
+        "pi_temp_c": temperature,
+        "cpu_percent": float(psutil.cpu_percent(interval=None)),
+        "ram_percent": float(psutil.virtual_memory().percent),
+    }
+
+
+def configure_logging() -> logging.Logger:
+    logger = logging.getLogger("agv_mobile_api")
+    if logger.handlers:
+        return logger
+    logger.setLevel(logging.INFO)
+    formatter = logging.Formatter(
+        "%(asctime)s %(levelname)s %(threadName)s %(message)s")
+    log_dir = WORKSPACE / "logs" / "mobile_api"
+    log_dir.mkdir(parents=True, exist_ok=True)
+    file_handler = RotatingFileHandler(
+        log_dir / "agv_mobile_api.log", maxBytes=2_000_000, backupCount=3,
+        encoding="utf-8")
+    file_handler.setFormatter(formatter)
+    logger.addHandler(file_handler)
+    stream_handler = logging.StreamHandler()
+    stream_handler.setFormatter(formatter)
+    logger.addHandler(stream_handler)
+    return logger
+
+
+class TeleopRequest(BaseModel):
+    linear: float = 0.0
+    angular: float = 0.0
+    ttl_ms: int = Field(default=DEFAULT_TTL_MS, ge=1, le=10000)
+
+    @field_validator("linear", "angular")
+    @classmethod
+    def finite_values(cls, value: float) -> float:
+        if not math.isfinite(value):
+            raise ValueError("value must be finite")
+        return value
+
+
+class PoseRequest(BaseModel):
+    x: float
+    y: float
+    yaw_deg: float
+
+    @field_validator("x", "y", "yaw_deg")
+    @classmethod
+    def finite_values(cls, value: float) -> float:
+        if not math.isfinite(value):
+            raise ValueError("value must be finite")
+        return value
+
+
+class Runtime:
+    def __init__(self, mock: bool, map_yaml: Path):
+        self.mock = mock
+        self.map_yaml = map_yaml
+        self.logger = configure_logging()
+        self.map_cache = MapCache()
+        self.bridge: RosBridge | MockBridge = (
+            MockBridge(self.map_cache) if mock
+            else RosBridge(self.logger, self.map_cache)
+        )
+        self.battery = BatterySampler(self.logger, mock=mock)
+
+    def start(self) -> None:
+        self.battery.start()
+        self.bridge.start()
+        self.logger.info("Mobile API runtime started (mock=%s)", self.mock)
+
+    def stop(self) -> None:
+        self.bridge.shutdown()
+        self.battery.stop()
+
+    def ensure_saved_map(self) -> None:
+        meta, _ = self.map_cache.snapshot()
+        if meta is None or meta.get("source") == "saved":
+            self.map_cache.update_saved(self.map_yaml)
+
+    def status(self) -> dict[str, Any]:
+        status = default_status(mock=self.mock)
+        status.update(self.bridge.snapshot())
+        status["connected"] = True
+        status["mock"] = self.mock
+        status["system"] = system_status()
+        status["battery"] = dict(self.battery.value)
+        status["sensors"]["ina219"] = bool(self.battery.value["available"])
+        def number(value: Any, digits: int = 1) -> str:
+            return "—" if value is None else f"{float(value):.{digits}f}"
+        pose = status["pose"]
+        rates = status["rates"]
+        system = status["system"]
+        battery = status["battery"]
+        status["pose_text"] = (
+            f'POSE: X {number(pose["x"], 3)} · Y {number(pose["y"], 3)} · '
+            f'YAW {number(pose["yaw_deg"], 1)}°'
+        )
+        status["rates_text"] = (
+            f'ROS: ODOM {number(rates["odom_hz"])} Hz · LiDAR '
+            f'{number(rates["scan_hz"])} · Filtered '
+            f'{number(rates["scan_filtered_hz"])} · IMU '
+            f'{number(rates["imu_hz"])} · EKF '
+            f'{number(rates["filtered_odom_hz"])} · MAP '
+            f'{number(rates["map_hz"])}'
+        )
+        status["system_text"] = (
+            f'SYSTEM: Pi {number(system["pi_temp_c"])} °C · CPU '
+            f'{number(system["cpu_percent"])}% · RAM '
+            f'{number(system["ram_percent"])}%'
+        )
+        status["battery_text"] = (
+            f'BATTERY: {number(battery["voltage"], 2)} V · '
+            f'{number(battery["percent"], 1)}% · '
+            f'{number(battery["current"], 3)} A · '
+            f'{number(battery["power"], 2)} W'
+            if battery["available"] else "BATTERY: N/A"
+        )
+        status["safety_text"] = (
+            "SAFETY: STOP" if status["safety_stop"] else "SAFETY: SAFE"
+        )
+        return status
+
+
+def create_app(
+    mock: bool | None = None,
+    map_yaml: str | Path | None = None,
+    start_runtime: bool = True,
+) -> FastAPI:
+    if mock is None:
+        mock = os.getenv("AGV_MOBILE_MOCK", "0") == "1"
+    path = Path(map_yaml or os.getenv("AGV_MOBILE_MAP_YAML", DEFAULT_MAP_YAML))
+    runtime = Runtime(bool(mock), path.expanduser().resolve())
+    @asynccontextmanager
+    async def lifespan(_app: FastAPI):
+        runtime.start()
+        try:
+            yield
+        finally:
+            runtime.stop()
+
+    app = FastAPI(
+        title=API_NAME,
+        version=API_VERSION,
+        lifespan=lifespan if start_runtime else None,
+    )
+    app.state.runtime = runtime
+    app.add_middleware(
+        CORSMiddleware, allow_origins=["*"], allow_credentials=False,
+        allow_methods=["GET", "POST"], allow_headers=["content-type"],
+    )
+
+    @app.get("/api/v1/health")
+    def health() -> dict[str, Any]:
+        return {"ok": True, "api": API_NAME, "version": API_VERSION,
+                "ros_ready": runtime.bridge.snapshot()["ros_ready"],
+                "mock": runtime.mock}
+
+    @app.get("/api/v1/status")
+    def status() -> dict[str, Any]:
+        return runtime.status()
+
+    @app.post("/api/v1/teleop")
+    def teleop(request: TeleopRequest) -> dict[str, Any]:
+        linear, angular, ttl = runtime.bridge.teleop.command(
+            request.linear, request.angular, request.ttl_ms)
+        return {"ok": True, "linear": linear, "angular": angular,
+                "ttl_ms": ttl, "deadman": True}
+
+    @app.post("/api/v1/stop")
+    def stop() -> dict[str, Any]:
+        return runtime.bridge.stop()
+
+    @app.get("/api/v1/map/meta")
+    def map_meta() -> dict[str, Any]:
+        runtime.ensure_saved_map()
+        meta, _ = runtime.map_cache.snapshot()
+        if meta is None:
+            raise HTTPException(status_code=404, detail="Map is not available")
+        return meta
+
+    @app.get("/api/v1/map/image.png")
+    def map_image() -> Response:
+        runtime.ensure_saved_map()
+        meta, png = runtime.map_cache.snapshot()
+        if meta is None or png is None:
+            raise HTTPException(status_code=404, detail="Map is not available")
+        return Response(
+            content=png, media_type="image/png",
+            headers={"ETag": f'"map-{meta["revision"]}"',
+                     "Cache-Control": "no-cache"},
+        )
+
+    @app.post("/api/v1/nav/goal", status_code=202)
+    def nav_goal(request: PoseRequest) -> dict[str, Any]:
+        ok, message = runtime.bridge.send_goal(
+            float(request.x), float(request.y), normalize_yaw_deg(request.yaw_deg))
+        if not ok:
+            raise HTTPException(status_code=503, detail={
+                "code": "NOT_READY", "message": message})
+        return {"ok": True, "state": "NAVIGATING", "message": message}
+
+    @app.post("/api/v1/nav/cancel")
+    def nav_cancel() -> dict[str, Any]:
+        ok, message = runtime.bridge.cancel()
+        if not ok:
+            raise HTTPException(status_code=503, detail={
+                "code": "NOT_READY", "message": message})
+        return {"ok": True, "state": runtime.bridge.snapshot()["nav_state"],
+                "message": message}
+
+    @app.post("/api/v1/localization/initial_pose")
+    def initial_pose(request: PoseRequest) -> dict[str, Any]:
+        if runtime.bridge.snapshot()["mode"] != "NAVIGATION" and not runtime.mock:
+            raise HTTPException(status_code=503, detail={
+                "code": "NOT_READY",
+                "message": "Localization/Nav2 mode is not active"})
+        if not runtime.bridge.set_initial_pose(
+            float(request.x), float(request.y), normalize_yaw_deg(request.yaw_deg)):
+            raise HTTPException(status_code=503, detail={
+                "code": "NOT_READY", "message": "ROS publisher is unavailable"})
+        return {"ok": True, "published": True, "frame": "map",
+                "converged": False,
+                "message": "Initial pose published; AMCL convergence is not assumed"}
+
+    @app.get("/api/v1/mode")
+    def get_mode() -> dict[str, Any]:
+        snapshot = runtime.bridge.snapshot()
+        return {"ok": True, "mode": snapshot["mode"],
+                "switching_enabled": False,
+                "reason": "Final map and safe mode switching are not validated"}
+
+    def mode_not_ready(operation: str) -> None:
+        raise HTTPException(status_code=503, detail={
+            "code": "NOT_READY",
+            "message": f"{operation} is disabled until the final map and mode transition are validated",
+        })
+
+    @app.post("/api/v1/mode/mapping")
+    def mapping_mode() -> None:
+        mode_not_ready("Remote mapping mode switch")
+
+    @app.post("/api/v1/mode/navigation")
+    def navigation_mode() -> None:
+        mode_not_ready("Remote navigation mode switch")
+
+    @app.post("/api/v1/mapping/save")
+    def mapping_save() -> None:
+        mode_not_ready("Remote map save")
+
+    @app.post("/api/v1/lidar/on")
+    def lidar_on() -> None:
+        mode_not_ready("Remote LiDAR control")
+
+    @app.post("/api/v1/lidar/off")
+    def lidar_off() -> None:
+        mode_not_ready("Remote LiDAR control")
+
+    @app.get("/map", include_in_schema=False)
+    def web_map() -> FileResponse:
+        return FileResponse(WEB_ROOT / "index.html")
+
+    app.mount("/web", StaticFiles(directory=WEB_ROOT), name="web")
+    return app
+
+
+app = create_app()
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=API_NAME)
+    parser.add_argument("--host", default="0.0.0.0")
+    parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--mock", action="store_true",
+                        help="serve clearly labeled fake data; never connect to ROS")
+    parser.add_argument("--map-yaml", default=str(DEFAULT_MAP_YAML))
+    args = parser.parse_args()
+    import uvicorn
+    uvicorn.run(create_app(mock=args.mock, map_yaml=args.map_yaml),
+                host=args.host, port=args.port, log_level="info")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,26 @@
+const {spawn}=require('child_process');const fs=require('fs');
+const chrome=spawn('/home/nhomtote/.cache/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell',['--no-sandbox','--disable-gpu','--remote-debugging-port=9336','--remote-allow-origins=*','--user-data-dir=/tmp/totet-registry-browser-check','about:blank'],{stdio:'ignore'});
+const delay=ms=>new Promise(r=>setTimeout(r,ms));let id=0,ws,pending=new Map(),posts=[],errors=[];
+async function cmd(method,params={}){const n=++id;const p=new Promise((resolve,reject)=>pending.set(n,{resolve,reject}));ws.send(JSON.stringify({id:n,method,params}));return p;}
+async function connect(url){ws=new WebSocket(url);await new Promise(r=>ws.onopen=r);ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id){const p=pending.get(m.id);pending.delete(m.id);m.error?p.reject(m.error):p.resolve(m.result);}else if(m.method==='Network.requestWillBeSent'&&m.params.request.method!=='GET')posts.push(m.params.request.url);else if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.text);};await cmd('Runtime.enable');await cmd('Network.enable');}
+async function val(expression){const r=await cmd('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value;}
+const snapshot=`Object.fromEntries([...document.querySelectorAll('[id^="navPath_"]')].map(e=>{const k=e.id.slice(8);return[k,{path:e.value,sha:document.getElementById('navSha_'+k).value,checked:document.getElementById('navCheck_'+k).checked,status:document.getElementById('navEvidenceStatus_'+k)?.textContent}]}))`;
+async function ready(){for(let n=0;n<50;n++){try{const s=await val(snapshot);if(Object.keys(s).length===6&&Object.values(s).every(x=>x.path&&x.sha))return s;}catch{}await delay(200);}throw Error('autofill timeout');}
+function check(s){if(Object.keys(s).length!==6||Object.values(s).some(x=>x.checked))throw Error('six/autocheck failure');if(Object.values(s).some(e=>!e.status.startsWith('VALID')))throw Error('not allVALID');}
+(async()=>{try{
+ let list;for(let n=0;n<50;n++){try{list=await(await fetch('http://127.0.0.1:9336/json/list')).json();break;}catch{await delay(200);}}
+ await connect(list[0].webSocketDebuggerUrl);await cmd('Page.navigate',{url:'http://127.0.0.1:8765/control'});let first=await ready();check(first);
+ await cmd('Page.reload',{ignoreCache:true});await delay(700);let reload=await ready();check(reload);if(JSON.stringify(first)!==JSON.stringify(reload))throw Error('reload changed');
+ // No PIN supplied or login POST: evidence independently available before authentication.
+ await val(`document.getElementById('navigationAcceptance').open=true`);await delay(400);check(await ready());
+ // Preserve newer operator edit; no server mutation.
+ await val(`document.getElementById('navPath_odometry_validated').value='/new/operator/value';document.getElementById('navigationAcceptance').open=false`);await delay(100);await val(`document.getElementById('navigationAcceptance').open=true`);await delay(500);if((await val(snapshot)).odometry_validated.path!=='/new/operator/value')throw Error('overwrite operatoredit');
+ ws.close();const tab=await(await fetch('http://127.0.0.1:9336/json/new?http://127.0.0.1:8765/control',{method:'PUT'})).json();await connect(tab.webSocketDebuggerUrl);const fresh=await ready();check(fresh);if(JSON.stringify(first)!==JSON.stringify(fresh))throw Error('newtab differs');
+ // Simulate map change only in browser fetch; never change production map.
+ const originalManifest=await(await fetch('http://127.0.0.1:8765/api/v1/navigation/evidence')).json();
+ const fake=JSON.parse(JSON.stringify(originalManifest));fake.map_sha256='SIMULATED_OTHER_MAP';fake.entries.map_environment_verified={path:'',sha256:'',status:'MISSING',missing_required_facts:['Simulated unknownmap'],requires_operator_confirmation:true};
+ await val(`window.__originalFetch=window.fetch;window.fetch=(...args)=>String(args[0]).includes('/navigation/evidence')?Promise.resolve(new Response(JSON.stringify(${JSON.stringify(fake)}),{status:200})):window.__originalFetch(...args);document.getElementById('navCheck_map_environment_verified').checked=true;document.getElementById('navigationAcceptance').open=true`);
+ await delay(500);const switched=await val(snapshot);if(switched.map_environment_verified.path||switched.map_environment_verified.checked)throw Error('mapmix/autocheck');
+ await val(`window.fetch=window.__originalFetch;document.getElementById('navigationAcceptance').open=false`);await delay(100);await val(`document.getElementById('navigationAcceptance').open=true`);await delay(500);check(await ready());
+ if(posts.length||errors.length)throw Error(JSON.stringify({posts,errors}));fs.writeFileSync('logs/nav2_odom_acceptance_20261024/browser_result.json',JSON.stringify({first,refresh:true,new_tab:true,drawer:true,operator_edit_preserved:true,no_auto_checkbox:true,nonGET:posts,errors,simulated_map_change:true,real_login:'NOT EXECUTED; manifest auth-independent'},null,2));console.log('PASS liveChromium sixautofill/F5/newtab/drawer/operator-edit/6VALID/noautoattest; zeroPOST');
+ }finally{if(ws)ws.close();chrome.kill('SIGTERM');}})().catch(e=>{console.error(e);process.exitCode=1;});

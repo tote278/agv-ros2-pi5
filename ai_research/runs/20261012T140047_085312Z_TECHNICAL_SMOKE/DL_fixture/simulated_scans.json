@@ -1,0 +1,9 @@
+{
+  "source": "SIMULATION",
+  "seed": 42,
+  "sessions": 3,
+  "samples": 36,
+  "labels": "SIMULATED_GEOMETRIC_PROXIMITY_NOT_REAL_COLLISION_GROUND_TRUTH",
+  "sha256": "647dbf507b92d7537a9a5a9923767b3051e69a7b46205a37a3458e71140ec4ec",
+  "robot_geometry": "TOTET dimensional reference; simulated scene/sensor"
+}

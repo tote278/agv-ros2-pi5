@@ -1,0 +1,1288 @@
+# TOTET — 17/10/2026: GIỮ KIẾN TRÚC CŨ, không Detector/Authority mới
+
+Quyết định mới của totet supersedes đề xuất hazard/authority/validator trước.
+Không triển khai mới, không commissioning sonar/encoder/power/UI/AI; no tests/build.
+9Oct operator teleop thật thành công trong agv-map-ekf; core topology vẫn phù hợp.
+Hiện bootf8ee0216... API988 IDLE, Bridge/MUX chưa thấy chạy; không startup/restart.
+Các gate mới OPTIONAL cố định từ chối motor ở Bridge+MUX+API, không chỉ lỗi config;
+live_commands_enabledfalse đã có từ10Oct. Old mapping keyboard khác Web authority.
+Ít thay đổi nhất: giữ buildR1/MUX/OPTIONAL và mapping, nghiệm thu runtime zero/STOP
+đúngowner; sau khi operator xác minh/duyệt điều kiện supervised manual thay thế,
+review policygate hiện có (không lớp mới) trước bất kỳ movement. Chưa mở khóa.
+Không rollback UARTlegacy CMD hoặc bỏ sole publisher/STOP/watchdog/deadman/ACK.
+Giám sát/LiDAR mapping không tự thay automatic collision protection. MOTOR OFF/
+ARMfalse/MOTION_NO_GO. Evidence logs/motion_binding_20261016/existing_architecture_review_20261017.json.
+
+---
+
+# TOTET — 16/10/2026: milestone offline motion binding hoàn tất
+
+Tiếp checkpoint OPTIONAL; không triển khai lại sonar. Chỉ MUX.health context
+validation:4identity fields phải string không trắng; không coi binding cùng
+thiếu ID/None hoặc sai kiểu là motion-health hợp lệ. RED3→GREEN5 targeted mới,
+old test1deselected; syntaxPASS, build riêng MUX1pkgPASS4.54s.
+Giữ Bridge/API/optional/safety interfaces, STOP/ACK/watchdog/deadman/ARM/lease
+unchanged. Không serial/ROS node/command/commissioning/runtime restart/deploy.
+MOTOR OFF theo operator/ARMfalse/MOTION_NO_GO; synthetic unit health không grant.
+Hazard detector + hazard→independentSTOP + independent motion authority chưa
+implemented/physicallyvalidated. Không mở motion; không sửa safetyarchitecture.
+Checkpoint append trong docs/TOTET_ULTRASONIC_OPTIONAL_2026-10-16.md;
+evidence logs/motion_binding_20261016/{progress.json,red.log,green.log,build.log}.
+13optionalunit/1ROS reused/SHA matched trước sửa, no old/full-suite reruns.
+Next: review phạm vi module hazard/STOP độc lập theo thiết kế trước khi tích hợp;
+không quay lại commissioning/encoder/power/AI.
+
+---
+
+# TOTET — 16/10/2026: SONAR OPTIONAL, commissioning STOPPED
+
+Quyết định mới của totet supersedes toàn bộ TODO CENTER/ultrasonic commissioning.
+Source staged: OPTIONAL_TELEMETRY, independent /robot/safety_status cho MUX/API;
+UST faults không revoke transport lease context; optional telemetry failures
+không làm mất core/status. Sonar commissioning NOT_REQUIRED trong profile mới.
+Motor vẫn hard NO_GO: INDEPENDENT_STOP_NOT_VALIDATED, không có nhánh enable.
+Giữ STOP/watchdog/deadman/ACK/latch/strict boundary; no encoder/power/AI/Web UI.
+13 new targeted unitPASS + domain181 fake-serial ROS1PASS; build2pkgPASS6.38s,
+finalBridgePASS3.31s; no old suites rerun. Independent review Float32 boundary closed.
+Chưa migrate production/restart: runtime Bridge11931/MUX10248/API6630 legacy,
+protected EKF/LiDAR/SLAM giữ PIDs; ARMfalse, live_commands_enabledfalse/MOTOR_OFF.
+Không nói robot optional-runtime đã PASS. Không tiếp tục request đặt vật CENTER;
+no sonar key/cert provisioning. Còn thiếu hazard STOP độc lập Nav2/coverage và
+physical stopping validation + motion authorization boot/connection độc lập.
+Report docs/TOTET_ULTRASONIC_OPTIONAL_2026-10-16.md;
+checkpoint/backup/diff/SHA logs/ultrasonic_optional_20261016/.
+Next=owner-safe optional locked-profile migration/review và độc lập protectiveSTOP;
+không sonar commissioning, không motion hay flag bypass.
+
+---
+
+# TOTET — 16/10/2026: mapping LIVE + ultrasonic tĩnh đã khởi động
+
+Updated 2026-10-16T20:37:49.219755+07:00; boot65023022...; motor OFF theo operator, ARM=false/MOTION_NO_GO.
+`agv-map-ekf` ekf_promoted + `agv-command` MUX hoạt động; Bridge11931 soleUSB0,
+MUX10248 sole/cmd_vel, EKF12334, C1/USB1 12560, SLAM13349; API6630 giữ nguyên.
+New built Bridge diagnostics overlay được nạp, strict boundarytrue, BridgeTFfalse;
+TF/map/scan_filtered/odom/IMU LIVE, noNav2/noAMCL/noautomaticteleop.
+Steady20s99guard + additional65s320guard:3kênh đềuVALID, measurementage<=.250s.
+Snapshot Web LEFT43.7cm CENTER47.1cm RIGHT63.0cm,
+RPC-adjustedage 0.26/0.39/0.325s.
+R1/STOPACK/stationaryPASS (~18.94ms); startup1BAD_FRAMEseq0, count1không tăng,
+rootcausechưa verified, không fakecleanUART. Nonzero không ghi nhận; noapproval/ARM.
+Guard/cert/key vẫnNOT_PROVISIONED, COMMISSIONING_PENDING/STOP_LATCHED;
+UART_ERR historicalreasonkhông bịxóa. CENTER operatorđã chỉnhxuống, coveragevậtthấp
+chưa test: chờ operator đặtvật30cm và báoheight/handdistance, không giảPASS.
+Source production/hash unchanged, no build/tests rerun; launcher copy logs pin
+correctoverlays/boundedprobes, khôngencoder-inclusivepreflight hoặcmotionREADY.
+Runtime tĩnhPASSkhônglàcommissioning/motionGO. ENCODER_DEFERRED_NOT_VERIFIED.
+Report docs/TOTET_ULTRASONIC_LIVE_MAPPING_2026-10-16.md;
+evidence logs/ultrasonic_live_20261016/; next=operator lowobject LIVE phases only.
+
+---
+
+# TOTET — 16/10/2026: ultrasonic tách khỏi quyền Web/source/SLAM quan sát
+
+Scope hiện tại chỉ ultrasonic/phân quyền; không encoder/power/AI, không whole audit.
+Giữ MOTOR OFF, ARM=false, MOTION_NO_GO, COMMISSIONING_PENDING và encoder DEFERRED.
+Web/PIN/source selection/SLAM quan sát không cần sonar commissioning; đây là
+boundary có sẵn được giữ, không viết lại Web/MUX hoặc nới gate motor. Guard vẫn
+bắt buộc cho chuyển động mapping; LiDAR STOP độc lập Nav2 chỉ DESIGN_NOT_DEPLOYED.
+Đã sửa chẩn đoán missing/stale guard = commissioning UNKNOWN và false READY khi
+sample age cộng cache/frame quá .5s. Web hiện nói rõ chỉ khóa CHUYỂN ĐỘNG.
+Latest diagnostic/API7PASS + new permission characterization3PASS; browser live
+API desktop/mobile2PASS, noPOST/noARM/noMotion. Một browser attempt sát reload
+không nhận UI trong timeout, lưu FAIL; HTTP readiness harness thêm, retryPASS;
+nguyên nhân attempt cũ chưa verified. Independent review freshness finding closed.
+Receipt trước guard/launch6PASS, affected guard subset12PASS, staged Bridge build
+1pkgPASS/5.46s còn hợp lệ; không rerun UART192/commissioning41/arbiter50.
+Boot65023022...: chỉ API hiện chạy, không tmux/Bridge/MUX/SLAM/EKF. Không gọi đây
+là sonar lỗi/khóa nguồn: runtime transport OFFLINE. API reload đúng service;
+PIN không đổi, đăng nhập lại sau reload; Bridge diagnostics build chưa triển khai.
+Không tạo key/cert/approval/motion grant, serial/stack chưa mở/start trong chặng này.
+Còn thiếu physical CENTER coverage + current firmware/context approval; sử dụng
+receipts12–15Oct hợp lệ, không yêu cầu lặp toàn bộ hardware tests. Giữ guard thật.
+Report docs/TOTET_ULTRASONIC_CONTROL_SEPARATION_2026-10-16.md;
+evidence logs/ultrasonic_blocker_20261016/{progress.json,separation/}; backups/SHA/diff.
+Next: owner-safe static startup khi cần, verify new diagnostics/zero STOP ACK;
+chỉ bổ sung physical proof thiếu và approval motion riêng. Không LiDAR replacement.
+
+---
+
+# TOTET — 16/10/2026: Web mode gates deployed, static validation
+
+Ưu tiên hơn snapshots cũ. Boot205ebba6..., API19406; stack mapping đã phục hồi
+sau cold UART retry/EKF wait timeout. MAPPING_MANUAL không cần AMCL/Nav2;
+NAVIGATION_AUTO giữ gate cũ; MONITOR_ONLY không cần PIN/lease/ARM để xem.
+Web có bảng6nhóm/HTTP-code-hint; PIN giữ qua STOP/source/reconnect hợp lệ,
+owner loss thu hồi lease/ARM, nonowner monitor disconnect không STOP controller.
+27 targeted PASS + synthetic/live desktop/mobile PASS; không full suites rerun.
+Một unchanged scan fixture bị chọn kèm filter; ledger ghi rõ, không repeat.
+SoleMUX /cmd_vel, STOPACK settled, nonzero0. R1 startup1TOO_LONG/cold corruption
+chưa có root cause verified; không fakecleanPASS. Real PIN source-switch PENDING.
+MOTION_NO_GO/COMM_PENDING/ENCODER_DEFERRED_NOT_VERIFIED, Pi supply chưa motion-accepted;
+config live_commands_enabled=false, chưa cấp hardware/commissioning/motion.
+URL http://192.168.137.189:8765/control; đăng nhập PIN lại sau reload, thử3nguồn
+KHÔNG ARM/lái, sau đó chỉ bổ sung CENTER/release/fw/approval evidence còn thiếu.
+Report docs/TOTET_WEB_CONTROL_MODES_2026-10-16.md; logs/web_control_modes_20261016/.
+Scope chỉ Web/API/static startup; no AI/encoder audit/motion/flash/map overwrite.
+
+Independent review đóng action-lock finding bằng RED2→GREEN2; NAVIGATING/UNKNOWN
+luôn chặn, mapping chỉ bỏ Nav2 readiness. Protected4nodes giữ PID/startticks.
+
+---
+
+# TOTET — tiếp tục sau reboot 16/10/2026: runtime tĩnh, nguồn lệnh độc lập ARM
+
+Ưu tiên mục này hơn các snapshot trước. Boot hiện tại 06c209a1-3ec1-4cc3-8b3f-a2dcccdecd30.
+Operator xác nhận motor OFF, quyền startup/restart tĩnh thường trực; không cần hỏi lại.
+MOTION_NO_GO / COMMISSIONING_PENDING / ENCODER_DEFERRED_NOT_VERIFIED; không audit encoder/AI.
+
+API PID1213 đã nạp bản sửa sau reboot; MUX4821 + adapter4822, Bridge6361 (USB0
+sole owner), EKF6599, LiDAR6882 (USB1 sole owner), SLAM7674. Một keyboard-static
+owner4408 chỉ phát private zero; phải dừng trước keyboard teleop thật.
+Một publisher /cmd_vel: /totet_command_arbiter; API/keyboard/Nav2 adapter chỉ input riêng.
+Startup helper retry riêng Bridge một lần khi cold UART thiếu odom; SLAM/EKF/TF/map
+đã hoạt động, không thêm startup service. Existing mapping preflight PASS là graph/startup,
+KHÔNG chứng minh encoder, commissioning hoặc motion.
+
+Bản sửa đang nạp: lease chưa ARM theo được sensor approval epoch, vẫn ràng buộc
+boot/source SHA/connection/generation; context đã ARM không được rebind. Web/API
+chọn nguồn chỉ yêu cầu PIN + MUX/key/graph + một authenticated WebSocket mới;
+không yêu cầu ARM, không cấp motion. Mất owner/heartbeat STOP; reconnect không auto-resume.
+PIN giữ nguyên, live_commands_enabled=false, hardware_verified/commissioned/motion_authorized=false.
+
+Receipt mới: ROS domain181 loopback zero-only 1PASS/5.83s; disconnect2PASS/.94s;
+Chromium synthetic WEB→KEYBOARD→monitor trên desktop/mobile PASS, ARM disabled,
+không /arm,/teleop,Goal. Giữ receipt cũ selection node6/API3 và buildselection1pkgPASS;
+không chạy lại các test đã PASS, không full-suite claim. Syntax/import staged PASS.
+Live browser hai layouts PASS: live map77x103, scan~10Hz, heading TF, safetySTOP.
+Capture12s:120scan/5map/79guards, nonzero0; STOP ACK settled (~11.6ms), stationary=true.
+UART vẫn có 1 TOO_LONG seq0 lúc cold start: chưa chứng minh chữa tận gốc; pendingSTOP=false.
+
+Chuyển nguồn authenticated trên robot sau reboot CHƯA được nghiệm thu: trace chưa
+nhận select. Totet cần mở PIN tại http://192.168.137.189:8765/control (IP đổi sau reboot),
+thử WEB→đợi2–3s→KEYBOARD→đợi2–3s→CHỈ GIÁM SÁT; KHÔNG ARM/nút lái.
+Commissioning vẫn thiếu current-boot firmware proof/CENTER pitch-low-beam-release
+và approval hợp lệ. RIGHT có mẫu CAUTION/INVALID/-1, không coi safe hoặc hạ ngưỡng.
+Tái dùng bằng chứng vật lý12–15Oct phù hợp; không lặp kiểm tra đã có proof.
+Chi tiết/rollback: docs/TOTET_COMMAND_ARBITER_RUNTIME_2026-10-16.md.
+Evidence: logs/command_arbiter_runtime_20261016/reboot_resume/; next=real source phases/STOP trace,
+sau đó phần commissioning còn thiếu; không cấp motion tự động.
+
+---
+
+# TOTET — 16/10/2026 UTC+7: command arbiter OFFLINE_VERIFIED, migration pending
+
+Ưu tiên mục này hơn lịch sử bên dưới. Scope mới của totet: chỉ sửa offline
+phân quyền WEB/KEYBOARD/NAV2; không restart production/serial/motion/AI/encoder.
+Đã thêm package totet_command_arbiter: sole Twist /cmd_vel, input riêng String,
+HMAC operator lease/generation, STOP/revoke, switch đợi new STOP ACK/stationary,
+deadman/bounds và commissioning/ARM/Bridge owner gates fail-closed.
+API monitor không cấp lease; chọn nguồn explicit/PIN/current epoch, disarm;
+keyboard và API không trực tiếp publish /cmd_vel. Nav2 launch có output opt-in;
+preflight kiểm graph/status/boundary thật, legacy chưa migrate phải FAIL.
+Web giữ 2D /map/TF/robotstate, ưu tiên fresh /scan_filtered, desktop/mobile.
+
+50 unique targeted tests PASS (aggregate49 + targeted4 sau sửa Web generation,
+trong đó1 mới); ROS domain181 loopback3PASS (SYNTHETIC_TEST_ONLY); Chromium
+1366x768/390x844 PASS, không ARM/teleop/Goal; staged colcon2packages PASS9.51s;
+syntax25files/staged imports PASS. Reviewer independent đóng R1/R2/R3,
+không là motion/deployment approval. Old192 UART/41commissioning không rerun.
+
+Chưa deploy/restart hoặc cấp key/commissioning/ARM. Production config/install
+không rebuild, class code đang chạy chưa reload; static Web assets trên disk
+đã sửa nên có thể được phục vụ khi refresh, không coi đó là migration runtime.
+MOTION_NO_GO; COMMISSIONING_PENDING; ENCODER_DEFERRED/NOT_VERIFIED giữ nguyên.
+Web ARM gate Nav2READY cũ chưa nới cho mapping; runtime migration/sensor
+commissioning/fw/CENTERproof/motion approvals vẫn riêng. Không audit encoder.
+
+Runbook/sơ đồ/commands/rollback: docs/TOTET_COMMAND_ARBITER_MIGRATION_2026-10-16.md.
+Evidence/diff/backup/SHA/checkpoint: logs/command_arbiter_20261016/.
+UTC7newday: chỉ scoped changed/new documents theo user; auditready=false,
+không khai full120Markdown đọc mới. Tiếp theo operator review migration;
+không tự chạy wrapper legacy rồi bỏ qua preflight hoặc tạo Bridge trùng.
+
+---
+
+# TOTET P0 — 16/10/2026 UTC+7: runtime static, preflight chặn publisher Web
+
+Ưu tiên hơn snapshotsOFFLINE/badactor/pendingpermission bên dưới. Operator chủ
+động tắt phiên trước, KHÔNG crash, không điều tra. Quyền Bridge-onlyrestart và
+fullagv-map-ekf ekf_promoted startup tĩnh thường trực/motorOFF đã lưu runbook;
+không hỏi lại scope này. Hostboot mới ec7f1f88..., evidence boot4b... chỉ lịch sử.
+
+Stack đang chạy sau startup được duyệt: Bridge8864/oneUSB0owner, EKF5197,
+LiDAR5342/USB1owner, SLAM5903. Protectednodes giữstartticks khi configBridgepaths.
+Current39status/8s R1error0/STOP ACKsettled/PWM0/safetytrue/ARMfalse/grantsfalse,
+3channelsVALID/>=.22/maxage.2276. ColdfirststartupnonASCII/noodom/retry1 và
+BAD_FRAMEseq0 từng xảy ra, causeunverified, không claim chữa vĩnh viễn.
+
+**MAPPING_PREFLIGHT_FAIL: existingagv_mobile_api /cmd_vel publisher1 expected0idle.**
+API PID1209/agv-mobile-api.service alwayscreatepublisher; 0messages observed.
+Không relaxcount/duplicatekeyboard hoặc tự dừng WebSTOP ngoài scope. Proposal
+review tạmstop đúngAPIunit cho keyboardmapping và restore sau; needsdecision.
+FWreadback0x10000/296400byte plan chuẩn bị, chưa reset/read/flash; separate
+ESP32readback/reset approval needed. Mount/CENTERlowbeam proof chưa có, reuse
+oldphysical12Oct phù hợp không retest. Commission/ARM/motion chưa cấp.
+
+MOTION_NO_GO; COMMISSIONING_PENDING; ENCODER_DEFERRED/NOT VERIFIED, không audit.
+No productsourcechange/testsuite/buildrerun/AI. Operator explicitly không full
+projectreaudit; UTC7newday16 chỉ đọcchangeddeltas, không autoackold77docs PASS.
+Report docs/TOTET_TELEOP_COMMISSIONING_2026-10-15.md bổ sung16Oct; checkpoint và
+evidence logs/teleop_commissioning_20261015/mapping_stationary/.
+
+---
+
+# P0 cuối 15/10/2026 14:35 UTC — STACK OFFLINE, UART stationary receipt giữ
+
+Ưu tiên hơn mục runtime32968 bên dưới: sessionagv-map-ekf/tmux và toànBridge/
+EKF/SLAM/LiDAR không còn, ttyUSB0free. Samehostboot/APIIDLE; nguyên nhân/actor
+dừng NOT_VERIFIED. Codex không killtmux/protectednodes/reboot; không tự fullstartup.
+R1/STOP patch đã validatedstationary123records trước khi stack dừng, không claim
+robotcurrentREADY. MotorOFF standingBridge-onlypermission được operator cấp
+và lưu runbook, không xin lại quyền đó. Cần quyết định riêng để dựng fullmapping
+stack hiệnOFFLINE; mount/FWproof/commission/motion/encoderDEFERRED vẫnblock.
+
+---
+
+# TOTET P0 — runtime stationary checkpoint 15/10/2026
+
+Ưu tiên mục này hơn pendingrestart/owner cũ bên dưới. Operator totet đã cấp
+**PHÊ DUYỆT THƯỜNG TRỰC** motorOFF/staticprogramming + restart RIÊNG ESP32Bridge
+và kiểm thử UART/STOP/ultrasonic; không hỏi lại quyền này khi điều kiện còn giữ.
+Permission không bao gồm ARM/motion/flash/bypass hoặc tự cấpcommission. Canonical
+runbook: docs/TOTET_TELEOP_COMMISSIONING_2026-10-15.md, mục approval/runtime.
+
+Đã SIGINT đúnglaunch15595, chờ owner15598release, newstagedBridge32968 trong
+agv-map-ekf:1.0; one ttyUSB0owner. EKF15741/SLAM16213/LiDAR15841 startticksunchanged.
+Patchsourcefingerprint1c8436cdd11febf890fdbfde54304ae010f3f55d33deee9f4e0607f3cc553fa2
+loadPROVEN/newstatusfield; TFfalse/baud115200/guardfalse verifiedparameters.
+R1/STOP ACK settled123records ở15s+10s, error0, UART log14:26–14:31 không
+BAD_FRAME/TOO_LONG/IO/oversized. Không claim rootcause historical đã xác minh.
+ARMfalse, safetytrue, PWMzero, không cmd_vel/nonzero trong observewindows.
+
+**RUNTIME_VALIDATED_STATIONARY (UART/STOP scope); COMMISSIONING_PENDING; MOTION_NO_GO.**
+15s ba channelsVALID/>=.22, age<=.2321; 10s sau CENTER6CAUTION/min.1615 và
+RIGHTmin.2148<release nên chưa continuousclear bảo đảm. Physicalrange target chưa
+operator xác nhận. Giữ historical12Octcritical/recovery evidence, không retest.
+CurrentFWbinaryproof/geometryCENTERlowbeam/operatorcommission chưa đủ; key absent
+khóa đúng thiết kế. Không key/token thật/commission service/ARM/flash/motion.
+ENCODER DEFERRED / NOT VERIFIED; không audit/debug/test, không claim livefault mới
+hoặc PASS. Không DL/RL/testsuite/buildrerun. Evidence: logs/teleop_commissioning_20261015/
+stationary_runtime/. Next bổ sung đúngmissingphysicalproof và motionconditions
+operator quyết định riêng; không xin lại Bridge-only restart permission.
+
+---
+
+# TOTET — UART / commissioning offline: checkpoint mới 15/10/2026
+
+Ưu tiên mục này hơn lịch sử bên dưới. Nhiệm vụ hiện hành chỉ UART/ultrasonic/
+teleop mapping; không DL/RL. **OFFLINE_VERIFIED; COMMISSIONING_PENDING;
+MOTION_NO_GO. ENCODER DEFERRED / NOT VERIFIED**, không audit/code/tests hoặc PASS.
+
+Đã tích hợp operator authorization vào USB source hiện có và optional launchpaths
+(defaultempty): HMAC private localreview, hostboot/source/connection+approvalnonce,
+UST anchor/evidenceSHA, separate ULTRASONIC_COMMISSIONING và MOTION_TEST,
+TTL<=300s, single-use, bounded audit64, failclosed sensor/UART/HELLO/reconnect/expiry.
+Commission-only không mở legacyhardwarebool/ARM/ACK; motion approval vẫn latch,
+cachezero/STOP only, không ARM/resume. Không tạo key/receipt thật hoặc cấp quyền.
+Issuer reuse historical physical channelproof nếu operator xác nhận electronics
+continuity; currentconnection FWreadback/geometry và currentapproval stationaryproof
+vẫn cần thật. Cachedkey xóa file không revoke memory; explicitrevoke/TTL cần dùng.
+
+50 tests mới PASS/1,30s; reviewer6 PASS/0,77s gồm2 overlap +4new. R1unsignedenvelope
+replay/R2STOPretrybudget RED→GREEN/independently FIXED_VERIFIED. Syntax PASS,
+stagedcolcon pi_esp32_bridge PASS package3,92s/total4,88s, import-only PASS.
+192UART/41workflow cũ không rerun; không claim toànpackage currentSHA192PASS.
+
+**Runtime khác snapshot06:38 bên dưới:** externallystarted agv-map-ekf12:59:53UTC,
+Bridge15598/launch15595/pane1.0 one ttyUSB0 owner; EKF15741/LiDAR15841/SLAM16213.
+Read-only status hardwarefalse/blocked/latched, STOP ACK settled, newcommissioning
+fieldabsent => patchactivation chưa nạp. Snapshot sonarLEFT.3644/CENTER.3123/
+RIGHT.2054mVALID; RIGHT<release.22m, mountingUNVERIFIED. R1errorcount1/BAD_FRAMEseq0
+lúcstartup; có oversizedunterminatednonASCII RX trước externalreconnect. Nhiễu/
+BAD_FRAME/TOO_LONG historical rootcause hardware NOT_VERIFIED, chưaTX/RXtrace.
+Các số/PID chỉ snapshot: recheck ownership trước action. MotorOFF chưa được
+operator xác nhận trong nhiệm vụ; không suy diễn ARMfalse từ snapshot cũ.
+
+Không restart/serialopen/firmwareflash/ARM/Goal/nonzero/realcommission bởi Codex.
+Giữ robot.yaml/guardthresholds/UARTbase/encoder/TF/EKF/SLAM/DWB/maps/startmapping.
+Productioneditable source thay USB+launch có backup; process RAM chưa cập nhật.
+
+Runbook: docs/TOTET_TELEOP_COMMISSIONING_2026-10-15.md. Evidence/checkpoint/diff/
+SHA/backup: logs/teleop_commissioning_20261015/. NEXT xin totet xác nhận motorOFF
+và duyệt restart CHỈ Bridge trong paneodom hiện có, giữ EKF/SLAM/LiDAR, không
+start fullmapping/session trùng. Sau patchload cần stationaryUART/STOP/sonarproof,
+commissioning approval riêng; encoderDEFERRED vẫn không certifymotion. Teleop
+và map mới cần approvalmotion riêng sau các blockers; không ghi đè map cũ.
+
+---
+
+# TOTET Master — offline checkpoint 2026-10-15
+
+Ưu tiên mục này hơn snapshot/IN_PROGRESS bên dưới. Operator đã dừng toàn bộ
+nhánh encoder: **DEFERRED / NOT VERIFIED**, không audit/code/tests tiếp hoặc báo
+PASS. Giữ bảo vệ; lỗi phụ thuộc encoder là BLOCKED, tiếp AI offline độc lập.
+**OFFLINE_VERIFIED; COMMISSIONING_PENDING; MOTION_NO_GO; DL_MODEL_BLOCKED;
+RL_MODEL_BLOCKED. RUNTIME_VALIDATED_STATIONARY chưa đạt.**
+
+UART patch192PASS/stagedbuild4,54s giữ SHA, không rerun. Hybrid34file SHA khớp
+Phase2/116PASS/build4,49s, không rerun106/116 hoặc browser. Không production
+source/config/firmware/maps/TF/EKF/DWB/services/autostart/ROS startup/serial/ARM/
+Goal/motor/flash. Runtime06:38UTC sau externalboot06:24 chỉ là snapshot cuối;
+không claim live hiện tại; motorOFF cần operator xác nhận riêng.
+
+Workflow offline version1 có currentboot FW/HW/source binding, named review,
+TTL/audit/revoke/freshwindow, mọi grantsfalse/không Bridge activation. Independent
+review backlog/hugeclock RED→fix; source-age guard bổ sung. Receipt41PASS gồm
+39workflow+2review reproducers; không rerun. Final toànworkflow độc lập sau sửa
+chưa reviewclosure. UART validator trướcresume19PASS; resume2FAIL đượcfix,
+4newregressionPASS/19deselected, không claim23 fullsuite currentSHA.
+Observer permission-gated chuẩn bị, chưa chạy live; default chỉ JSON offline.
+
+RL tool mới ai_research/rl_offline.py:19PASS/7,18s/independentreviewCLOSED;
+700paired/1400records, 7nhóm đềxuất, same seed+scenarioSHA, boundartifact/split,
+Wilson95/stratifiedpairedbootstrap/McNemar, no automaticPASS. ActualV2.3A10Beta
+300032/manifest/evaluator/final700 NOT_FOUND trong localroots; localtotet_aiV1
+không actualWSL. UserreportedV2.2/V2.3metrics chưa verified, không promoteV1smoke.
+Khôngtraining/testholdouttuning hoặc tạoPPOproject mới.
+
+DLresearch thêm DROWlegacyofficialreleaseURLs/S3authorLFSmetadata/LegNav contract.
+0weightsdownload/0acceptedmanifest/realinferenceNOT_TESTED.1489scan bag thật
+counterfactual1,431s/4arithmeticchecks; rawTFyaw0/upstream≈π/2, invalidbin/history
+mismatch; groundtruthfalse, khôngfakepadding/trainedinput. UnderNav2load/thermal/
+pretrainedbenchmark NOT_TESTED; fixturePi5 receipts giữnhãnTEST_ONLY.
+
+Reports: docs/TOTET_MASTER_INTEGRATION_2026-10-15.md và
+ docs/TOTET_HYBRID_AI_PHASE3_PROGRESS.md. Evidence/backup/diff/SHA/checkpoint:
+logs/master_integration_20261015/. Newtools syntax verified, ROSpackageskhôngđổi
+nên dùng buildreceipts; không rerun testPASS. NEXT actualWSLV2.3export/frozen
+pairedrecords và DLcompatibility/legal/parity; runtime/hardware/commissioning/
+motion vẫn cần operator duyệt riêng. Không mở encoder lại.
+
+---
+
+# Ultrasonic / UART / Mapping — checkpoint 2026-10-15 UTC+7
+
+Ưu tiên mục này hơn PID/runtime/IN_PROGRESS bên dưới. Nhiệm vụ hiện hành đã
+chuyển từ Hybrid sang ultrasonic/UART/mapping theo yêu cầu operator.
+**OFFLINE_PATCH_VERIFIED; RUNTIME_NOT_VALIDATED; MOTION_NO_GO.**
+
+USB đã finite/clamp trước encode, partial-write failclosed, hủy cachedmotion
+khi ERR/reconnect/HELLO; STOP pending retry dùng chung0,5sdeadline, ACK đúngseq
+OK/OUTPUT_DISABLED chỉ settlewire; warning budget2s. Hardwaregate vẫnfalse,
+ignore initialtrue/read_only, bootrevoke. Legacywatchdog đã R1dispatch đúng từ
+trước, chỉ đổi log gâyhiểunhầm. Keyboard reverse-.08. Không sửa guard/config/
+firmware/launch/EKF/TF/Nav2/DWB/maps. Productionbaseline14:12unchanged,
+USB/UART2authorizedsourcechanges; không dùng lại claim14unchanged của Hybrid.
+
+192testsPASS/1,40s; newtransport17/evidence72 +existing103. ROSconstructor
+isolateddomain181/fakeserial, initialfalse/true:1fakeowner/no cmdpublisher/no
+BridgeTF. Syntax/selftestPASS; stagedcolconPASS/4,54s, sourceinstallimportPASS.
+Independent closure review R1/R2resolved, no new blockingfinding trong phạmvi.
+Diff/backup/SHA/logs: logs/ultrasonic_uart_mapping_20261015/. NoGitrepository.
+
+04:23UTC agv-map-ekf có Bridge15225/EKF15502/LiDAR15604/SLAM15982. Readonly
+10samples:hardwarefalse/latched, RIGHT~.114mCAUTION, CENTER~.216m<release.22,
+LEFTtimeout; USTage/seq/uptime có, lag~.0206s, HELLOunknown. Encoder discontinuity
+nhiều, nguyênnhân chưa xácminh. Historical12/10flash/staticPASS vẫn làhistory;
+8/8candidateSHAunchanged, exactcurrentbinary/mounting chưa xácminh.
+
+**Externally boot06:24:03UTC**, Codexkhôngreboot/kill/restart. Handoff06:38UTC:
+khôngtmux/Bridge/SLAM/EKF/LiDAR; API984/OLED976, GETARMfalse/IDLE/STOPtrue/noGoal,
+scan/odom/imu pubs0. ExistingAPIcmdvelpub1; Codexkhôngtạo, subreadonly5,016s0msgs.
+Ultrasonicservicename discovery khôngchứngminhserver, service_is_readyfalse.
+Khônglấy sốđo04:23 làmkhoảngcách hiệntại sau reboot. MotorOFF làđiềukiệnoperator,
+khôngđođiện. Hybrid/dashboard8787OFFLINE, khôngtựmở AI/sensors/stack.
+
+Production editableinstall trỏsource, startupđượcduyệt tiếp cóthể nạpcode mới;
+không cóprocesspatchruntimeđãverified. Không thực hiện serial/command/ACKguard/
+ARM/Goal/flash/service/autostart/mapoverwrite. No physicalcommissioning PASS.
+ValidatorJSON chỉ GO_FOR_OPERATOR_REVIEW/NO_GO, grant luônfalse. **Đường activation
+commissioning chưa triểnkhai**, cần currentbootFW/HW/mount/fault evidence +operator
+approval +review/test cơchếcấp/revoke; restartkhôngtựchochạy.
+
+NEXT: operator duyệt riêng startupmapping ekf_promoted motorOFF (stackhiệnOFFLINE),
+hoặc đúngBridgerestart nếuoperator đãmởstack; readonlyUART/odom/TF validation.
+Sauđó stationarymount/beam/currentbootcommissioning theo scope riêng; chỉ khi
+đủgate/evidence/encoderstable vàoperator duyệt motion mớiteleop tạo map.
+Báocáo: docs/TOTET_ULTRASONIC_UART_MAPPING_INTEGRATION_2026-10-15.md.
+Dailyinventory cuối106Markdown/74project/32listedexclusions; unchangedsame-day
+receipts reused, report/master/daily thayđổi cần EOF/SHAack. Không fakePASS.
+
+---
+
+Final audit ngày15:101Markdown =73projectEOF/ackSHA +28listedexclusions; required=[], ready=true. Five Phase2reports đã được reader khác đọcEOF, kiểm facts vàackcurrentSHA.
+
+# HYBRID AI PHASE 2 — checkpoint 2026-10-15 UTC+7
+
+Ưu tiên checkpoint này hơn các trạng thái/PID/IN_PROGRESS bên dưới.
+**SOFTWARE_SHADOW_HARDENED; DL_MODEL_BLOCKED / RL_MODEL_BLOCKED.**
+Independent reviewer hoàn tất, 7 findings xác nhận đã sửa (F4 remapping retracted).
+5 module riêng hybrid đổi, thêm10regressions;116PASS/12.73s, colconPASS/4.49s,
+Chromium desktop/mobile/stale/disconnectPASS. Final suite/build15/10 sau sửa
+fixture regression syncwindow để RED/GREEN thật;5modules giữ nguyên. Browser/
+benchmark14/10 trước reboot, không lặp oldrobot PASS.
+
+15nhóm pretrained được khảo sát,0DIRECTLY_COMPATIBLE,0binaryweights tải/accepted
+manifest. Không converter/pickle/train trên Pi. Schema scan.v1/context.v1 giữ nguyên;
+real pretrained inference/parity/quality/Nav2-under-load NOT_TESTED. LegNav có
+technical fit nhưng license/mounting/history/dynamics/export gate BLOCKED.
+
+Pi5 fixture TEST_ONLY IPC p99DL1.468ms/RL1.391ms, sampled workerRSS≈68.3MiB;
+isolatedROSdomain1818192beams50Hz fulltickp99 11.031ms, parentRSS60.520MiB,
+CPU≈21.38%mộtcore. Heartbeatp99 22.185ms vượt20ms, không real-time certificate.
+40OFFLINE_RECORDED scans có720beams360°; không fake sensors/groundtruth.
+
+Ngoài Codex có boot14/10 22:53:29UTC, API/OLEDstart22:55:57UTC; read-only mới API993/OLED985,
+ARMfalse/noGoal, /scan /odom /imu/data_raw pubs0. Hybrid/dashboard8787STOPPED,
+no control publishers; motorOFF operator-asserted, không đo điện.14productionSHA
+khớp, không đổi DWB/Nav2/Bridge/ESP32/STOP/watchdog/services/autostart/serial.
+Không tự bật production sensors để vượt blocker. Live sensor testing cần operator
+duyệt riêng bước bật stack; motion/integration-control chưa được duyệt.
+
+Audit ngày15 đọcEOF68project docs trước báo cáo,28dependency/generatedexcluded
+có danh sách/lý do và canonicalaliases;5báo cáo mới phải nhận SHA receipt riêng.
+Báo cáo: HYBRID_AI_PHASE2_AUDIT.md, HYBRID_AI_PRETRAINED_MODEL_RESEARCH.md,
+HYBRID_AI_ARTIFACT_VERIFICATION.md, HYBRID_AI_PHASE2_BENCHMARK.md,
+HYBRID_AI_PHASE2_NEXT_STEPS.md. Evidence logs/hybrid_ai_phase2_20261014/;
+source_before.tar.gz, source_final_ledger.json, runtime_final.json, production_final.log.
+NoGit repository, không reset/clean/xóa source/checkpoints. Bước tiếp: legal/model
+contract → sandbox parity → real Pi benchmark → operator-approved live sensors.
+
+---
+
+# TOTET AGV V2 — checkpoint 2026-10-12
+
+## HYBRID SHADOW SOFTWARE bàn giao — 2026-10-14T23:05+07:00
+
+Ưu tiên mục này hơn IN_PROGRESS cũ. Package riêng src/totet_hybrid_ai đã
+hoàn thiện sensor/model adapters/supervisor/guardedROS/readonlydashboard/tools.
+106Python testsPASS/10.43s,syntaxPASS,ament symlinkbuildPASS/2.94s/indexPASS,
+Chromium1440/390/stale/disconnectPASS,actuallaunchdomain181 cleanexit.
+Fixturedomain181 SYNTHETIC_TEST_ONLY, không đưa fixture vào productiongraph.
+Liveobserverdomain7PID24603:10WAITING_FOR_SENSORS snapshots,đúng8AIpubs
+DiagnosticArray/MarkerArray;controlpubowners khôngđổi/ARMfalse/noGoal. Đã
+stop exactpidfdowner,không orphan/8787listener. API986/OLED978 giữ nguyên;
+14productionSHA unchanged. MotorOFF theooperator,khôngđo côngtắc. No commands,
+Goal/InitialPose/ARM,training,serial,flash/reboot,productionrestart/autostart.
+
+DL_MODEL_BLOCKED/RL_MODEL_BLOCKED: chưa weights/schema/license/mountingreview
+đủđiều kiện. OfficialDROW3/DRSPAAM làperson task;DRLVO cầnpedestrian/subgoal,
+chưa artifact chấp nhận. KhôngpromoteSMOKE/V2.2/V2.3. AIavoidance/Nav2improvement
+NOT_TESTED. BenchmarkCPUfixtures chỉtechnical:DLp99.281ms/RLp99.236ms;IPC
+DL1.554ms/RL1.370ms;geometryvectorp50.053ms/32.08×;khôngreal-timeclaim.
+
+NEXT: operator chọnweights/compatibilityreview hoặc tựtrainPC theoV1;bag≥3
+sessions/groundtruth;benchmarkartifactthật;observer khioperator mởstack;valid
+TF/gyro/sonarmounting/stampedNav2proposal;mọiControlintegration cầnduyệt riêng.
+Không đổiDWB→MPPI hoặc mởlạiultrasonic/chassis/TF/STOP/watchdog đãPASS.
+Báocáo6HYBRID_AI_* ởroot;guide cóbuild/start/stop/envcommands;dashboardURL
+localhost8787 chỉ khistart boundedobserver(default30s). Evidence/diff/checksum/
+backup/ledger logs/hybrid_ai_20261014/. NoGit;finalreviewself doagentusagelimit.
+
+## Hybrid AI FULL SHADOW — 2026-10-14 22:02 UTC+7 (IN_PROGRESS)
+
+Task1 software PASS:26 RED→GREENtests, bounded sensorstore/source-age/QoS/
+temporal validation và vectorized scan/body geometry. No ROSnode started.
+NEXT Task2 manifest integrity/schema/TEST_ONLY rejection +deadline worker/
+supervisor. Evidence logs/hybrid_ai_20261014/task1_*.log. Models vẫnBLOCKED.
+
+Operator duyệt package độc lập totet_hybrid_ai vàdashboardreadonly localhost8787,
+khôngproductioncontroller/motor/Goal/ARM/train/service restart/sensor startup.
+PASS intake: toàn59projectMarkdownEOF/86total/27exclusions,checkreadytrue trước
+chỉnh. Backup/SHA/evidence/ledger logs/hybrid_ai_20261014/; noGit/worktree.
+Kiến trúc HYBRID_AI_FULL_ARCHITECTURE.md; plan docs/superpowers/plans/
+2026-10-14-hybrid-ai.md. Runtime API986/OLED978,Bridge/Nav2/LiDAROFF,ARMfalse.
+DL/RL model BLOCKED: chưaweights/schema/license tương thích; khôngpromote
+technicalsmoke/V2.2/V2.3. NEXT TDDsensor/geometry->modelworker/supervisor->
+guardedROSdiagnostics/readonlydashboard->build/isolatedtests/benchmark/report.
+Không làm lại oldPASS hoặc thayNav2/Bridge/Web/firmware/TF/modelsWSL.
+
+## TOTET AI V1 / Training Dashboard bàn giao — 2026-10-12 21:12 UTC+7
+
+Chỉoperator tựtrain chínhthức. Codexkhông chạytrainingdài hoặcmodeloperator.
+Đãhoànthiệnai_research độc lập: bagpipeline/CNN/PPO/Gym/registry/SHA/ONNX/
+CPUinference/shadowoffline/TrainingDashboardStart/Pause/Stop/Resume/checkpoint/
+plots/comparison/exportbundle. Dashboardlocalhost8785, không robotWeb8765,
+khôngservice/autostart/trainingtựđộng. Source/readme/progress/evaluationtrongAI.
+
+Audit18bags/433009indexedmessages;1phiênLiDAR1489raw+1489filtered/cap1000sample,
+realtrain/validation/testBLOCKEDthiếu≥3sessions/groundtruth. Khôngfakesensor.
+54AItestsPASS/syntax/strictdesktopmobileChromiumPASS,khôngrerunoldultra/Nav2tests.
+TinyTECHNICAL_SMOKE36SIMsamples1epochDL/PPO64steps;pause/stop/checkpoint/resume/
+ONNXCPU verified. AuthorCODEX_TECHNICAL_SMOKE,notofficialoperatortraining.
+DLprecision~.188/báoRISKmọisector, PPOtinytimeout; khôngmodelquality hoặcrobotPASS.
+Replayfile1000scans thật chỉweaklabelagreement, khôngrealcollisiongroundtruth.
+
+ProductionBridge87039/API52194giữnguyên/PIDsreadonlyverified; khôngrestartROS,
+flash/motion/Goal/InitialPose/ARM/serial hoặc sửaproductionWeb/Nav2/Guard.
+Dashboard khôngcótrainingjob lúcbàn giao;liveROSshadow NOT_DEPLOYED.
+NEXT: totetcopyAI source/dataset sangPC,tạo venvPC vàmởDashboard→tựTRAIN.
+KhôngcopyvenvPi/GPUchưa kiểmthử. GiữrobotARMfalse/guardBLOCKEDtheocheckpoint trước;
+khôngtựcommission hoặc suy luậnAI làmrobotready. AI hỗ trợofflinekhôngchữa
+blockerultrasonic/Range/physicalbraking. Khôngmởlại phầnPASSngoàiAI.
+Evidence ai_research/evidence/20261012,progress/modelmetrics/rollback README.
+
+## TOTET AI V1 — IN_PROGRESS (2026-10-12, chỉ offline)
+
+Operator cập nhật: OPERATOR tự train chính thức qua Training Dashboard;
+Codex chỉ pipeline/environment/dashboard và smoke kỹ thuật ngắn, không train
+dài hạn. Chưa khởi chạy training. Mã hiện có giữ nguyên, dashboard cònTODO.
+
+Operator yêu cầu module độc lập ai_research/: audit bag, DL LiDAR, RL mô phỏng,
+model registry/export/benchmark/shadow replay. Không mở lại ultrasonic/encoder/
+Web/Nav2. Không triển khai ROS shadow node lên Pi, không motion/ARM/Goal.
+Đã tìm MCAP motion/diagnostic/ultrasonic lịch sử; dependencies AI chưa có trong
+systemPython, đang cài vào ai_research/.venv riêng, không sudo/cài hệ thống.
+NEXT theo ai_research/AI_TRAINING_PROGRESS.md; tất cả training/evaluation phải
+ghi provenance, session split, ground-truth limitations; smokeCPU một thread.
+Trạng thái production bàn giao dưới đây giữ nguyên, không restart thành phần nào.
+
+## Restart duy nhất hoàn tất — freshness đã nạp / guard giữ BLOCKED (2026-10-12 20:07 UTC+7)
+
+Trạng thái này thay thế IN_PROGRESS/RUNTIME_PATCH:NOT_APPLIED bên dưới;
+lịch sử và kết quả trước sửa được giữ nguyên, không dùng chúng làm kết luận sau sửa.
+
+- PASS_REAL: dừng sạch supervisor50488/launch51137/Bridge51142 đã xác định
+  ownership lúc12:58:16UTC;12:58:22 xác nhận nhóm cũ thoát và serial giải phóng.
+  Chỉ khởi động lại qua uart_startup_guard.py/launch hiện có, --attempts1
+  --timeout18, sessionagv-uart-check:1/pane%7. Không chạy startupNav2 đầy đủ.
+- Runtime mới: supervisor86937 → launch87027 → Bridge87039; chỉ87039 giữ
+  CP2102/ttyUSB0. API52194 không reload. Observer87003 hết300s lúc13:04:07UTC.
+- Startupattempt1 PASS12:59:10UTC: /odom20.001Hz, /imu/data_raw20.194Hz.
+  GET/status có transport_delay_sec và relativeUARTlag: PATCH_RUNTIME_LOADED:PASS_REAL.
+- HELLO mới: NOT_OBSERVED_THIS_RESTART (ESP32 không reboot; không reset để ép
+  HELLO). Uptime4121524ms trước stop →4186324 sau startup →4474574 lúc snapshot
+  cuối, không có uptime_decrease. HELLO111 trước đó là evidence boot cũ riêng.
+- Ba số thực lúc snapshot cuối: LEFT11.07cm/CAUTION, CENTER23.82cm/VALID,
+  RIGHT16.66cm/CAUTION; source_stateVALID cả3. Đây không phải toàn vùng CLEAR.
+- RetestSTALE đúng1lần13:00:21UTC: pidfdSIGSTOP/guardianSIGCONT cùngBridge,
+  pause2.599560s;21pausedsamples allSTALE/null/guard_freshfalse. GateSTALE
+  quan sát sau0.429071s; nguồn mới hồi phục sau0.244990s từguardianresume.
+  CONTROLLED_STALE_RECOVERY:PASS_REAL_OBSERVED;0false-fresh trong mẫu đã thu.
+- UART_BACKLOG_ON_FRESH_RPC:UNVERIFIED_NOT_CAPTURED_IN_SINGLE_TRIAL: không bắt
+  được RPC mới chứa UST lag>0.5s như lỗi cũ1.838s. Không lặp thử; replayoffline
+  đãPASS vẫn chỉ là evidenceoffline cho trường hợp đó. Relativeclockdrift và
+  initialanchor absoluteage còn cần xác minh, không tuyên bố toànfreshness nghiệmthu.
+- Log hiện24invalidR1(23checksum/1frame-too-long),1sequencegap,0I/Oerror;
+  malformedframe bị loại đúng; không claim UART sạch hoặc che warnings.
+- Giữ motorOFF theo xác nhận operator (không đo công tắc), ARMfalse, IDLE,
+  noGoal, PWMfresh0/0, STOPtrue trước/sau thử; hardware_verifiedfalse/guardBLOCKED.
+  PWM khi pause là cached, không gọi fresh. Không flash/rebootESP/Pi/Nav2/motion/ACK.
+- Không sửa sourcecore trong bước này, không rerun108/293/15tests đãPASS.
+  Chỉ diagnostic analyzer mới syntaxPASS và phân tích dữ liệu thật.
+
+Evidence/backup/diff: logs/ultrasonic_deployment_20261012_1142/bridge_restart_20261012_1258/.
+Report: AGV_PROGRESS_2026-10-12_ULTRASONIC_FINAL.md mục20:07. backup/*.before
+trong runfolder; sourcepatchbackup nằm flash_20261012_1148/backup/stale_pause/.
+NEXT: không restart/retest tự động thêm. Giữ commissioning/BLOCKED và chuẩn bị
+phép đo backlog/clockage bổ sung read-only; chỉ can thiệp lại khi được duyệt riêng.
+RangeNav2/vậtthấp vẫnBLOCKED thiếu mountXYZ/yaw/FOV; phanh/né động NOT_TESTED.
+
+## Restart Bridge riêng được duyệt — IN_PROGRESS (2026-10-12 19:59 UTC+7)
+
+Operator duyệt1restartUSBBridge vàSTALE/backlogretesttốiđa1lần, motorOFF.
+Precheck12:57UTC:ARMfalse/IDLE/noGoal/freshPWM0/STOP,portonlyowner51142,
+parentlaunch51137/supervisor50488 thuộcagv-uart-check:1;APIs52194 giữnguyên.
+Sourcepatch/offline108tests/build đãPASS, khôngrerun. Evidence/backup mới:
+logs/ultrasonic_deployment_20261012_1142/bridge_restart_20261012_1258/.
+NEXT SIGINT đúngsupervisor50488→ownedgroupcleanup→xác minhserialfree/deadpane,
+dùngcùnguart_startup_guard.py/launch cũtrongpane1 với--attempts1--timeout18
+đểkhôngvi phạm1restart. KhôngfullstartNav2/scriptdefault3retries. Sauready
+kiểmHELLO/uptime/sonar/transportfield rồiretestpause1lần<=3s vàbáokếtquả.
+Khôngflash/rebootPi/Nav2/ACK/ARM/nonzeroCMD/Goal hoặcserialownerthứhai.
+
+## STALE thử thật: mất dữ liệu PASS / resume freshness BUG — patch offline PASS (2026-10-12 19:44 UTC+7)
+
+Operator cho phép pauseBridge<=3s, không cho phép restart trongbước này.
+ActualSIGSTOP51142 lúc12:37:20.573829 UTC; guardianpidfdSIGCONT sau2.599758s,
+cùngPID/starttime, serialownerduynhất51142, launch51137/supervisor50488 unchanged.
+Web3kênhSTALE/null sau≈.431s; guard_freshfalse sau≈.537s,20pausedsamples
+STALE/guard_freshfalse, mọi snapshotBLOCKED/ARMfalse/noGoal/PWM0/STOP.
+ESPuptime2865774→2873274 khôngreset. CONTROLLED_WEB_STALE: PASS_REAL.
+
+BUG quan sát12:37:23.260980 UTC: hostprogress2.688028s nhưngUSTprogress.85s,
+lag1.838028s; cachedfreshRPC báo3kênhfresh/VALID hoặcCAUTION sai. Tuổi đo
+cũ chỉ tínhsourceage+hostage sauRECEIVE, bỏUARTbacklog. MEASUREMENT_FRESHNESS
+AFTER_RESUME: FAIL_REAL_BEFORE_FIX, khôngđánhfullPASS từSUMMARYprobe.passed.
+MộtUARTframe-too-long/1sequence-discontinuouspair saupause đượcgiữ tronglog,
+khôngclaimtransportsequenceclean. Khôngtựfilter/drop encoder hoặc UARTrecovery.
+
+Sửa2file: ultrasonic_guard.py thêmrelativetransportdelay từhostelapsed−ESP
+elapsed liên tiếp, cộngvàoage; test_ultrasonic_measurements.py thêm6regressions.
+Threshold .05/.20/.50s, latch/ACK/commission/PIN/ARM/source values khôngđổi;
+khôngfirmware/encoder/UARTpoller/Web/TF/Nav2 changes. Backup/diff stalerun.
+Tests mới6FAILtrướcsửa→6PASSsau; lầnđầucollectionFAILdoPYTHONPATHtestdir thiếu
+đãkhắcphụccommand, khôngbỏtests. Relatedregression108PASS/1dependencywarning,
+syntax/realtraceoffline replay/colconpi_esp32_bridge3.10s/import PASS. Không293/15rerun.
+
+RUNTIME_PATCH: NOT_APPLIED. Bridge51142 importclasscũ, GETkhôngcótransport_delay_sec;
+buildsymlink khôngreloadprocess. GiữmotorOFF/ARMfalse/commissionfalse/BLOCKED.
+Observer71452 đã tựhết12:40:42, không khởiđộngobserver khác. API52194 unchanged.
+NEXT xin phêduyệt restartRIÊNGBRIDGE quaownerUART-onlysupervisor/session hiệncó,
+dừngsạchowner→portfree→startUART-onlycũ mộtBridge→kiểmtransportfield/freshness.
+KhôngSPI/ESPreset/flash/Nav2/motion/ARM/ACK; khôngđượcclaimafterpatchREALPASS.
+Sau duyệtrestart cầnphêduyệt/retestboundedSTALE1lần đểxác minhbacklogfixthật,
+giám sát clockdrift/initialepochuncertainty. KhônglặpcriticalvậtchuẩnđãPASS.
+Evidence flash_20261012_1148/stale_pause_20261012_1239.jsonl vàstale_result_analysis.json;
+rawSUMMARY.passed chỉscopepause/restore, derivativeanalysis nêuFAILresume rõ.
+Relativelagkhôngphảiabsoluteclocksync; positiveclockdrift cóthểoverestimate
+failclosed, initialUSTkhôngtựxác minhabsoluteage. Nav2Rangegeometry/brakingBLOCKED.
+
+## ControlledSTALE được duyệt — IN_PROGRESS (2026-10-12 19:39 UTC+7)
+
+Operator "cho phep" cho pauseBridge<=3s/khôi phụccùngPID; motorOFF/ARMfalse.
+ĐúngBridge51142/parent51137/supervisor50488, chỉ1FDownerCP2102→ttyUSB0.
+Webadapter/guard hếtfresh>.5s; supervisor saureadiness chỉwaitownedlaunch,
+không tựrecoverykhi3sROSgap. UARTđọcbacklogkhiresume: chưacertifyagebacklog.
+stale_pause_probe.py syntax/pidfdcapabilityPASS, independentpidfdguardian
+SIGCONTabsolute2.6s +finallyCONT; GET-onlypre/during/post, khôngserial/ROSpub.
+NEXT chạy1lầnbounded→inspectactualSTALE/restore/PID/port/seq/uptime/PWM/ARM,
+khôngARM/ACK/Goal/motor/ESPreset/flash hoặc restartBridge. Evidence stalerun.
+
+## Multi-recovery PASS tĩnh — chưa commissioning/né động (2026-10-12 19:32 UTC+7)
+
+Operator ĐÃ NHẤC CẢ HAI VẬT. ROS12:30:45.188928–12:31:04.938563 UTC:
+80/80 cặpLEFT+CENTERsourceVALID, khôngDANGER/INVALID/STALE. LEFT11.09cm
+median/CAUTION80; CENTER23.82cm/VALID80; RIGHT16.65cm/CAUTION80.
+MaxageLEFT201.59ms/CENTER201.96ms/RIGHT203.47ms, USTmeasurementageverified.
+GuardBLOCKED/latched80/80; WebGET12:31:25 đồngnhất/ARMfalse/noGoal/PWM0/STOP.
+MULTI_STATIC_NONCRITICAL_RECOVERY: PASS_REAL_OBSERVED, khôngwholeCLEAR:
+LEFT/RIGHT<20cm, hardware_verifiedfalse; khôngACK/resume hoặccommission.
+Evidence flash_20261012_1148/multi_recovery_20261012_1231.json; dùnganalyzer
+cũ, assertionscặp/sourceages/controlstatePASS. SourceFW/Bridge/Web/Nav2 khôngđổi.
+Đãquan sát criticalriêng3kênh,2kênhcriticalđồngthời và hồi phục tĩnh sau nhấc;
+LEFT trước đó cóTIMEOUT→INVALID đãgiữ trongevidence, khôngsensor100%claim.
+NEXT còn controlledSTALE/mấttelemetry/invalidtimeoutfaultmatrix: NOT_TESTED
+đầyđủtrênhardware. Không tạo fault bằng sửa dây/GPIO hoặc dùng mockproduction.
+Nếu cầncan thiệpBridge ngắn đểtạoSTALE, phải chuẩn bị đúngowner/PID/bounded
+finallyresume/serialbacklogrisk, motorOFF/ARMfalse/noGoal, khôngrestartESP32,
+khôngtựmởBridgekhác. Chưa thực hiệnpause/stopBridge phiên này.
+Nav2Range/vậtthấpBLOCKEDmountXYZ/yaw/FOV; physicalbraking/avoidanceNOT_TESTED.
+RuntimeBridge51142/API52194/observer71452 unchanged (observerhết≈12:40:42 UTC).
+GiữmotorOFF/ARMfalse/STOP; khôngmotion/Goal/initialpose/ACK hoặc retestPASS.
+
+## LEFT + CENTER cùng dưới5cm PASS tĩnh — chờ nhấc cả hai (2026-10-12 19:29 UTC+7)
+
+Operator ĐÃ ĐẶT LEFT + CENTER <5CM. ROS12:27:53.188831–12:28:12.938765 UTC:
+80/80 cặp mẫu LEFT vàCENTER cùngDANGER/sourceVALID, median cảhai2.31cm.
+LEFT1.92–3.25cm/maxage200.38ms; CENTER1.66–2.65cm/maxage203.44ms.
+RIGHT80CAUTION/median16.65cm, khôngDANGER; guardBLOCKED/latched80/80,
+measurementageverifiedtrue. WebGET12:28:32 phản ánhcảhaiDANGER/ARMfalse/
+noGoal/PWM0/STOP. MULTI_STATIC_CRITICAL_RESPONSE: PASS_REAL_OBSERVED,
+khôngphanh/commission hoặc thử nonzeroCMDhardware. Analyzercũ chọn primary
+channelleft nhưng toànbộguardrecords/stats vàoperatorconfirmation giữ cảhai.
+Evidence flash_20261012_1148/multi_critical_20261012_1228.json; assertions
+đồngthời2kênh/passiveWeb/blockedPASS, khôngsửa firmware/Bridge/Web/Nav2.
+NEXT operator nhấc cả2vậtLEFT/CENTER/tayngoài3sensor, báo ĐÃ NHẤC CẢ HAI VẬT.
+Đối chứngrecovery xong mới controlledfreshness/faultmatrix; Range/Nav2FOV/
+mounting vàmovingavoidance vẫnBLOCKED/NOT_TESTED. MotorOFF/ARMfalse/noACK.
+Observer71452 đến≈12:40:42 UTC, Bridge51142/API52194 giữnguyên, khôngserial/
+publisherđiềukhiển hoặc Bridge/Navsessionmới.
+
+## RIGHT phục hồi noncritical PASS tĩnh — chờ multi-critical (2026-10-12 19:26 UTC+7)
+
+Operator ĐÃ NHẤC VẬT RIGHT. Observer61860 tự hết, xác minhexit trước mở
+observerduynhất71452/session15049/duration900s/static_sonar_ros_3.jsonl;
+bắt đầu12:25:42 UTC,hết≈12:40:42 UTC, không restartBridge51142/API52194.
+12:25:42.439031–12:26:02.438916 UTC:81/81 RIGHTsourceVALID, guardCAUTION,
+16.60–16.68cm, median16.65cm, maxage213.70ms; khôngDANGER/INVALID/STALE.
+LEFTmedian11.09cm/81CAUTION,CENTER23.82cm/81VALID. GuardBLOCKED/latched81/81,
+hardware_verifiedfalse/ARMfalse/PWM0/STOP/noGoal; RIGHTCAUTION đúngearly20cm.
+WebGET12:26:03 đồngnhất; hồi phụcnoncritical KHÔNG CLEAR/resume/toànrobotready.
+Evidence flash_20261012_1148/right_recovery_20261012_1226.json; analyzerđãcó
+khôngsửa, dataassertionsPASS; sourcefirmware/Bridge/Web/Nav2unchanged.
+Ba kênhcriticaltĩnh PASS_REAL_OBSERVED; hồi phụcLEFTOBSERVED cóTIMEOUTđãgiữ,
+CENTER/RIGHTnoncriticalrecoveryPASS trongcửa sổ, khôngbraking/accuracycert.
+NEXT operator đặt2vậtphẳngriêng trướcLEFT vàCENTER cách3–4cm, khôngchắnRIGHT
+nếu cóthể, báo ĐÃ ĐẶT LEFT + CENTER <5CM. GiữmotorOFF/noARM/noACK/noMotion.
+Multi-critical/controlledfreshness/faultmatrix cònTODO; Nav2Range/FOV/mounting
+vàmovingavoidance vẫnBLOCKED/NOT_TESTED, khôngtựcommission hoặcgiảgeometry.
+
+## RIGHT <5 cm PASS tĩnh — ba kênh critical đã quan sát (2026-10-12 19:24 UTC+7)
+
+Operator ĐÃ ĐẶT RIGHT <5CM. ROS12:23:20.132580–12:23:39.883676 UTC:
+80/80 RIGHT DANGER/sourceVALID, 2.36–2.46cm, median2.41cm, maxage213.96ms.
+LEFT median11.09cm/80CAUTION; CENTER23.82cm/80VALID, khôngDANGER cùngcửa sổ.
+GuardBLOCKED/latched80/80; WebGET12:23:53 khớpDANGER/ARMfalse/noGoal/PWM0/STOP.
+LEFT/CENTER/RIGHT_STATIC_CRITICAL_RESPONSE: PASS_REAL_OBSERVED từngtest riêng;
+khôngcommission, khôngtestbraking/movingavoidance hoặc nonzeroCMDhardware.
+Evidence flash_20261012_1148/right_critical_20261012_1224.json giữ80guardrecords
++6raw/SIsonartopics/WebGET; dùnganalyzer đãcó, khôngsourcechanges/rerunoldtests.
+NEXT operator nhấcRIGHT/tayngoài3sensor, báo ĐÃ NHẤC VẬT RIGHT để đối chứng.
+Sau đó multi-critical/controlledfreshness cònTODO, Nav2RangegeometryBLOCKED.
+Bridge51142/API52194/observer61860 giữnguyên, observerhết≈12:24:48 UTC;
+phải kiểmPID trước mởobserver outputmới khi hết, khôngBridge/serialsong song.
+MotorOFF/ARMfalse/hardware_verifiedfalse/STOP, khôngACK/Goal/initialpose/motion.
+
+## CENTER phục hồi PASS tĩnh — chờ RIGHT (2026-10-12 19:22 UTC+7)
+
+Operator ĐÃ NHẤC VẬT CENTER. Cửa sổ ROS 12:21:28.132519–12:21:47.882911 UTC:
+80/80 CENTER VALID/source VALID, 23.71–24.74 cm, trung vị23.82 cm, age max
+222.76 ms; không DANGER/INVALID/STALE trong cửa sổ. Trước đặt median2.64cm
+DANGER, nay noncritical. LEFT median11.11cm/80CAUTION; RIGHT16.66cm/79CAUTION
+và1VALID. Guard vẫn BLOCKED/latched80/80, commissioningfalse/ARMfalse,
+không tự release/resume. WebGET12:22:03 khớpCENTERVALID/noGoal/PWM0/STOP.
+CENTER_STATIC_RECOVERY: PASS_REAL_OBSERVED, không chứng nhận toàn hệ thống
+CLEAR, phanh khi chạy hoặc độ chính xác tuyệt đối. Không đo latency nhấc vật.
+Evidence flash_20261012_1148/center_recovery_20261012_1222.json (80guardrecords
++rawmm/SIm cùng cửa sổ), analyzer có sẵn dùng lại; no source/core changes.
+Bridge51142/API52194/observer61860 không restart; observer hết≈12:24:48 UTC.
+NEXT operator đặt vật phẳng RIGHT/US3 cách3–4cm từ mặt sensor, giữtay/vật
+ngoàiLEFT/CENTER nếu có thể, báo ĐÃ ĐẶT RIGHT <5CM. MotorOFF/noARM/noACK.
+SauRIGHTcritical/recovery mới multichannel/freshness; Range/Nav2/braking vẫn
+BLOCKED/NOT_TESTED, không tự commission hay giả hình học sensor.
+
+## CENTER <5 cm — phản hồi tĩnh PASS, chờ nhấc vật (2026-10-12 19:20 UTC+7)
+
+Operator ĐÃ ĐẶT CENTER <5CM. 12:18:40.132395–12:18:59.884925 UTC:
+80/80 CENTER DANGER/source VALID, 1.69–3.94cm, median2.64cm, age max219.63ms.
+LEFT median11.45cm vàRIGHT16.65cm:80/80 CAUTION mỗi kênh, khôngDANGER
+trong cùng cửa sổ. Guard BLOCKED/latched80/80, verifiedmeasurementage true.
+WebGET12:19:38 UTC xác nhậnCENTER DANGER, ARMfalse/noGoal/PWM0/STOP.
+CENTER_STATIC_CRITICAL_RESPONSE: PASS_REAL_OBSERVED, khôngphải motion/braking
+hoặc chứng nhận độ chính xác sensor; không đo latency vì thời điểm đặt thiếu.
+Evidence flash_20261012_1148/center_critical_20261012_1219.json lưu guard và
+6raw/SIsonartopics; analyze_sonar_stage.py chỉ đọc log/HTTPGET, syntaxPASS.
+Source firmware/Bridge/Web khôngđổi; khôngflash/reset/ARM/ACK/CMD/Goal.
+Observer61860/Bridge51142/API52194 giữ nguyên, observerhết≈12:24:48 UTC.
+NEXT operator NHẤC VẬT CENTER/tay ngoài mặt cácsensor, báo ĐÃ NHẤC VẬT CENTER;
+đối chứng recovery rồiRIGHT3–4cm. RIGHTcritical/multi/STALE/controlledtimeout
+vàNav2vậtthấp chưa nghiệmthu; motorOFF/hardware_verifiedfalse/guardBLOCKED.
+
+## LEFT nhấc vật — noncritical recovery OBSERVED, chờ CENTER (2026-10-12 19:16 UTC+7)
+
+Operator ĐÃ NHẤC VẬT LEFT. Observer cũ đã tự hết, PID54639 không còn;
+chỉ khởi động observer read-only mới PID61860, session90082, duration900s,
+file static_sonar_ros_2.jsonl (bắt đầu12:09:48 UTC, hết≈12:24:48 UTC).
+Không restart Bridge51142/API52194 hoặc mở serial/publisher điều khiển.
+12:09:48.632553–12:10:08.132460 UTC:79 guard samples; LEFT78VALID/1INVALID,
+source78VALID/1TIMEOUT, khôngDANGER. Khoảng cách hợp lệ36.23–65.58cm,
+median40.22cm; age max211.28ms. CENTER median21.02cm, RIGHT14.98cm.
+TIMEOUT12:09:50.132553 được chuyển INVALID/null; BLOCKED/latched79/79,
+không autoARM/resume. Một TIMEOUT LEFT khác12:13:35 UTC cũng được quan sát
+trong log đầy đủ; không gọi sensor availability ổn định100% hoặc fakeCLEAR.
+WebGET12:15:38 lưu cùng guardrecords, ARMfalse/noGoal/PWM0/ESPSTOP.
+Evidence flash_20261012_1148/left_recovery_20261012_1210.json;
+analysis assertions +syntax PASS, source firmware/Bridge/Web không đổi.
+Recovery tới khoảng cách khôngcritical OBSERVED; không trở lại baseline9.41cm
+chính xác, không đo response latency vì loggergap/removaltime thiếu.
+NEXT operator đặt vật trước CENTER/US2 cách3–4cm, giữ vật/tay ngoài hướng
+LEFT/RIGHT nếu có thể, báo ĐÃ ĐẶT CENTER <5CM. MotorOFF/ARMfalse/noACK.
+CENTER/RIGHT independentcritical/multi/stale/controlledtimeout vàlowobstacle
+Nav2 vẫn pending; khôngcommission hoặc chứng nhận braking từstaticresults.
+
+## LEFT <5 cm — phản hồi tĩnh PASS, chờ đối chứng nhấc vật (2026-10-12 19:05 UTC+7)
+
+Operator xác nhận ĐÃ ĐẶT LEFT <5CM. Không motion/ARM/ACK hoặc thay source.
+ROS 12:01:44.216739–12:02:03.966524 UTC: 80/80 LEFT DANGER, source VALID,
+3.00–4.27 cm, median 4.23 cm; measurement age max 229.45 ms.
+Baseline LEFT median 9.41 cm, 1171/1171 CAUTION. First DANGER 12:01:40.716529 UTC.
+Guard BLOCKED ở cả 80 mẫu; đã BLOCKED trước đó bởi early-stop/commissioning,
+không gọi đây là thử kích hoạt phanh từ trạng thái được ARM.
+Web GET 12:04:42 UTC cũng phản ánh DANGER, ARM=false/noGoal/PWM=0/STOP.
+CENTER đồng thời median 2.64 cm/DANGER; RIGHT hai mẫu DANGER trong cửa sổ,
+chưa biết do vật/tay nằm trong vùng nhận, xuyên âm hay hình học. Không gán
+nghiệm thu riêng CENTER/RIGHT, không kết luận lỗi wiring hoặc tự sửa nguồn.
+Evidence flash_20261012_1148/left_critical_20261012_1204.json chứa 80 guard records
+và snapshot Web thật; analyze_left_static.py chỉ đọc log + HTTP GET.
+NEXT: operator nhấc riêng vật khỏi LEFT, đưa tay ra khỏi mặt ba sensor, báo
+ĐÃ NHẤC VẬT LEFT để đối chứng recovery trước khi đặt CENTER 3–4 cm.
+Observer read-only 54639 tự hết 12:06:07 UTC; nếu hết phải xác minh PID rồi
+mở observer kế tiếp với output mới, KHÔNG khởi động Bridge thứ hai.
+Runtime Bridge51142/API52194 giữ nguyên, hardware_verified=false/ARM=false,
+nguồn motor OFF. CENTER/RIGHT/multi/timeout/invalid/stale và Nav2 avoidance
+còn NOT_TESTED/BLOCKED; không dùng kết quả tĩnh để chứng nhận khoảng dừng.
+
+## ULTRASONIC THẬT ĐÃ LÊN ROS/WEB — C5cm CHỜ VẬT CHUẨN (2026-10-12 18:57 UTC+7)
+
+Chỉultrasonic. Flashapp0 approvedSHA3acf70a0...06f0d7d/296400bytes PASS,
+erase0x10000..0x58fff/hashverified; APP/HELLO111/355TEL+355USTvalid thực.
+UARTsourceL93.8..95.5mm/C113.8..118.3mm/R148.8..150mm, ageVALIDmax188ms,
+noCRCerror/seqgap/uptimereset; TEL vàUST sameuptime/samedistances.
+MộtBridgeUART-only từstartupcũagv-uart-check: supervisor50488,launch51137,
+Bridge51142; readinessattempt1PASS. Không Nav2/LiDAR/AMCL/EKF, không source
+startup/TF/calibration thay đổi. Guardhardware_verifiedfalse/ARMfalse.
+Webreloadriêng1212→52194 sauIDLE/noGoal/ARMfalse: outermeasurementageverified
+true,3actualranges vàsourceages. ChromiumGET-onlyDOM9.4/11.8/14.9cmCAUTION
+PASS/noJSerrors/noAPIwrites/fakevaluesNONE. SourceWeb không sửa phiên này.
+LiveguardCAUTION/BLOCKED vì3ranges<.20m vàchưacommission; chưaDANGER5cmPASS.
+Observerread-only54639 (duration600s từ11:56UTC), khôngserialowner/publisher,
+file flash_20261012_1148/static_sonar_ros.jsonl ghi6topics+status4Hz.
+NEXToperatorđặt vậtphẳngLEFT/US1 cách3–4cm rồi báoĐÃĐẶTLEFT<5CM; sau đó
+CENTER/RIGHT/multi/timeout/stale/recovery tĩnh. Đã hỏi, đangchờphysicalstep.
+KhôngARM/ack/motorpowerON/nonzeroCMD/Goal/initialpose hoặc nhiệm vụ khác.
+Không mởBridge/Navsession khác khiagv-uart-check còn giữserial. Kết thúc
+commissioningtĩnh phải dừng đúngsupervisor/ownedgroup trướcagv-nav sau này.
+Runningfirmwaresource làcandidate/esp32_robot (canonicalcũdisabled chỉhistory),
+rollbackbackupappfa720497...08f7c4 tạireadbackrun0646, khôngfullflashrestore.
+LOW_OBSTACLE_NAV2 / MOVING_AVOIDANCE: NOT_TESTED/BLOCKED, khônggiảRangegeometry.
+
+## ULTRASONIC APP0 FLASH PASS — ROS/Web IN_PROGRESS (2026-10-12 18:50 UTC+7)
+
+Đã ghi đúng approvedapp296400bytes/SHA3acf70a0...06f0d7d tại0x10000,
+esptoolhashverified/exit0; erasechỉ0x10000..0x58fff. Không NVS/OTA/table/bootloader.
+Source tương ứng runningfirmware là candidate logs/ultrasonic_firmware_prep_20261012_0725/candidate/esp32_robot/;
+canonical /home/nhomtote/esp32_robot vẫn bản historicaldisabled, KHÔNG build/upload
+từ đó để tránh vô tình tắtsonar. Backupoldappfa720497...08f7c4 giữ nguyên.
+Apprestore/capture18sPASS: actualHELLOesp32_robot/protocol2/flags111,
+355TEL/355UST/355IMU,3kênhmmpositiveL≈94/C≈114/R≈149, PWM0/watchdogSTOP,
+captureSerial.write0/portclosed. NoARM/noGoal/noinitialpose/nonzero/motion.
+NEXT mộtBridgeUART-only theo startupcũ→ROS/Web→tĩnhmanualtarget5cm.
+Guardhardware_verifiedfalse/ARMfalse, không dùng3positivereadings để mở điều khiển.
+
+## ULTRASONIC FLASH ĐƯỢC DUYỆT — IN_PROGRESS (2026-10-12 18:48 UTC+7)
+
+Operator "cho phep" sau yêu cầu flashcandidateapp0only/resetESP32, nguồn
+motor vẫn ngắt/ARMfalse. PrecheckIDLE/ARMfalse/noGoal, serialCP2102free,
+source/candidate8SHAkhớp; chỉAPI/OLED, không Bridge/driver phụ.
+Chỉ flashappSHA3acf70a0...06f0d7d vào0x10000; không NVS/mergedbin/eraseall.
+Evidence logs/ultrasonic_deployment_20261012_1142/flash_20261012_1148/.
+NEXT flash bounded→hashverify→restoreapp/captureHELLO/TEL/UST→mộtUART-only
+Bridge→ROS/Web read-only. Không motion/ARM hoặc nhiệm vụ ngoàiultrasonic.
+
+## ULTRASONIC ONLY — chờ duyệt flash (2026-10-12 18:42 UTC+7)
+
+Operator thu hẹp phạm vi CHỈ3ultrasonic; không tiếp nhiệm vụ ngoài ultrasonic
+ở lịch sử bên dưới. Reporthiện hành `AGV_PROGRESS_2026-10-12_ULTRASONIC_FINAL.md`.
+PASS mới:8candidate/source/artifactSHAmatch; image-info checksum/hash VALID;
+app296400bytes khớp SHA3acf70a0ece42efe3ea1ac287a5d1c9c6748db5a6ad691bfaed36ce6b06f0d7d;
+vừaapp0 0x10000..0x150000, sectorwriteerase dự kiến0x10000..0x59000exclusive.
+Backupappcũ294368bytes hashfa720497...08f7c4 còn nguyên, planrollbackapp0only.
+Không write NVS/bootloader/partitiontable/otadata, không eraseall/mergedbin.
+Không build/rerun293Python/15native/JS/browser; source vàcandidate không đổi.
+RuntimeGETIDLE/armedfalse/noactiveGoal;3UNAVAILABLE/guardnull; serialfree,
+không mởcổng hoặc reset/flash/startBridge. Evidence logs/ultrasonic_deployment_20261012_1142/.
+BLOCKED_PENDING_OPERATOR_APPROVAL: flashcandidate app0 +ESPbootloader/restore
+reset riêng. Sau duyệt mới actualHELLO111/TEL/UST, UART-onlyBridge/ROS/Web,
+staticmanualtargets5cm/timeout/stale. GiữmotorOFF/ARMfalse/noCMD/noGoal.
+Nav2lowobstacle/physicalavoid NOT_TESTED; không giả geometry/FOV hoặc autoresume.
+NEXT xin một phép duyệt flashngắngọn; không đào lại nhiệm vụ ngoàiultrasonic.
+
+## ULTRASONIC CANDIDATE — OFFLINE PASS / HARDWARE BLOCKED (2026-10-12 14:36 UTC+7)
+
+Evidence `logs/ultrasonic_firmware_prep_20261012_0725/`, báo cáo mới
+`AGV_PROGRESS_2026-10-12_ULTRASONIC_FIRMWARE_PREP.md`.
+PASS: audit/encoder capture analysis, Arduino ESP32 core3.3.12 build candidate,
+293 Python tests và15 native groups ASan/UBSan. Không flash/reset/serial/motion.
+Candidate riêng: confirmed L13/36,C21/39,R22/23, enable1, ECHO IRQ/stagger/25ms
+timeout/measurement expiry400ms; legacyTEL14fields mm giữ nguyên; optional UST
+status/age từng phép đo. Source gốc và firmware đang chạy không đổi.
+Bridge hiện có: UST parser, measurement age guard, SI Float32 adapters (mm topics
+vẫn giữ), HELLO resets measurement epoch/latch; Web chỉ adapter age, PIN/STOP/
+ARM/yaw/UI/Nav2 không đổi. Commissioning false, không tự ARM/ack.
+Encoder LEFT:354TEL uptime74→17724ms/seq0→353 liên tục;111steps tổng-1478,
+RIGHT0, PWM0/STOP/noCMD. Không overflow/reset/parserdelta; nguyên nhân tín hiệu
+vật lý hay ISR sampling chưa đủ chứng minh. Không sửa encoder.
+PASS final regression/syntax/Arduino/colcon/import,5JSsuites, Chromiumpose/ARM
+fixtures5viewports từng bộ vàproductionGET-only5viewports/noJSerrors. Backup,
+firmware/software/newfilediffs vàSHA đã lưu; candidateappSHA3acf70a0ece42efe3ea1ac287a5d1c9c6748db5a6ad691bfaed36ce6b06f0d7d.
+Không reloadAPI, không dùngfixture/mock để cấp commissioning. Canonical3FWfiles
+hashunchanged. Fixtureloopback đã stop đúngownedPID33757; không server phụ còn lại.
+NEXT: operator duyệt candidate/flash riêng +read-only đo encoderVCC/A/B khi
+motorOFF; giải quyết ghostcounter trướcARM. Chưa flash hoặc đo thêm trênhardware.
+Sau đượcduyệtflash mớicommissiontĩnhUS/timeout/critical/freshness vàpipeline;
+không motor/Goal/Nav2/safetybypass. Rollback đầy đủ trong báo cáo mới.
+BLOCKED: sensor thật/critical5cm hardware, left stationary signal, braking,
+mounting/FOV và commissioning. Giữ motor nguồn OFF/ARMfalse/coreOFF.
+Runtimecuối: chỉAPI PID1212/OLED, commandIDLE/armedfalse/ARMgatereadyfalse,
+Bridge/Nav/LiDAR OFF,3UNAVAILABLE/guardnull/freshfalse/serialportfree.
+Không gọi guardnull là guardtelemetryliveINVALID; motionreadinessBLOCKED.
+
+## READBACK COMPLETE — 2026-10-12 14:05 UTC+7
+
+Operator motorpowerOFFindependent/robotstationary/ESP32powered; readback/reset
+đã thực hiện có phép.02dump4MiB identical SHA59200cb6...198012, actualOTAseq1/
+CRCvalid chọnapp0; image294368bytes hashfa720497...08f7c4 khớp candidate.
+ActualHELLOchecksumvalid esp32_robot/protocol2/flags110,354TEL3US=-1,
+PWM0/safetySTOP. MatchedELF chứng minh TEL3double hằng-1.0/Uflag0.
+RUNNING_FIRMWARE_IDENTIFIED:YES; MINUS_ONE_CAUSE:ULTRASONIC_DISABLED.
+Source/cacheconstants L-1/36,C23/39,R-1/-1 compile-out; NO ACTIVE US GPIO,
+không gọi constantsunused là activepinout. Doc L13/36,C21/39,R22/23CONFIRMED.
+Chưa sửa/flash firmware,3real distancesNOT_RESTORED.
+
+NEW passive evidence: LEFTraw0→-1478,111nonzero steps(-96..0), RPM−116.34..0
+trong18s khiPWM0/motorpowerOFF; RIGHTraw0/RPM0. FinalRPM0/0. CauseUNRESOLVED
+(encoderpower khi motorOFF chưa xác minh), không retest/retune/ẩn cảnh báo.
+Giữ nguồn động cơ ngắt/ARMfalse; không đủ motioncommissioning chỉ sau sonarfix.
+
+PASS09analyzerunit/capturemock/syntax/02realhashes/actualimage/HELLO/TEL;
+source_identity core/Web/firmware/Navunchanged. Capture đóng sạch, appcũ đã
+restore/HELLO+TEL+IMU; serialfree, chỉAPI/OLED, Bridge/Nav/LiDAR vẫnOFF,
+GETIDLE/ARMfalse/armgatefalse/guard_freshfalse. No motion/Goal/ARM/Pi reboot.
+Evidence/report/backup/diff: logs/firmware_readback_20261012_0646/REPORT.md.
+NEXT: trình firmwareenable/pinoutpatch đểphêduyệt riêng; không tựflash.
+Staticsonarcommissioning và newencoder-signal evidence trướcARM, không dùng
+mock/raw-1/bypasshardware_verified để mở điều khiển.
+
+## READBACK IN_PROGRESS — 2026-10-12 13:46 UTC+7
+
+Operator xác nhận nguồn động cơ riêng đã ngắt, robot đứng yên, ESP32 còn
+nguồn; tiếp tục readback theo phương án đã trình. Cho phép reset/bootloader
+cho phép đọc, KHÔNG flash/erase/motion. Precheck portCP2102_0001free/noBridge,
+GET ARMfalse/IDLE/arm_gatefalse. Candidate bin/ELF đã snapshot/hash trước đọc.
+Evidence/backup: logs/firmware_readback_20261012_0646/ (permission0700).
+NEXT flash-id/security-info bounded, hai dumpflash, compare/parseactiveimage,
+resetthoátbootloader/thuHELLO và giữ motors ngắt. Không startupNav/LiDAR.
+Nếu mismatch/security/readfail: giữ UNKNOWN, không flash để sửa.
+
+### 13:54 — dump1 PASS, dump2 IN_PROGRESS
+
+ChipMAC đúng, flash4MiB; ROMget-security-infounsupported, read-onlyefuse
+summary PASS (flashencryptcnt0/securebootfalse), không burn. Dump1 đủ4MiB,
+384.2s, SHA59200cb6...198012. Provisionalapp0 valid/hashfa720497...08f7c4
+khớp candidate, OTAseq1/stateFFFF/CRCvalid chọnapp0; chưa códump2/HELLO.
+09unitanalyzer vàmockcapture PASS; bytearray lỗiởmock đã fixbytes trước
+serial thật. No firmware/corepatch. Dump2 đang chạy115200/timeout600.
+NEXT verifytwohashes/activeimage, resetthoátbootloader +captureHELLOpassive.
+
+## READBACK PREPARATION — 2026-10-12 13:42 UTC+7
+
+Operator yêu cầu tiếp tục. Offline ELF direct evidence: candidate setup
+snprintf HELLO flags1/1/0 (a14=1,a15=1,stack0=0), format tại3f40012d;
+cachebin/ELF hashes giữ nguyên. Chỉ chứng minh candidate ultrasonicflag0,
+RUNNING FIRMWARE UNKNOWN/pinoutactualUNVERIFIED/-1causeUNRESOLVED.
+Không missing-symbol=>disable hoặc lấy cachedGPIO làm runningpins.
+
+READBACK NOT_RUN: đã hỏi xác nhận nguồn động cơ ngắt độc lập/ESP32 còn nguồn;
+chưa có xác nhận này. Cổngfree không chứng minh motorisolated; chưa mở serial,
+reset/flash/erase. GET IDLE/ARMfalse, guardnull/freshfalse/3UNAVAILABLE,
+ARMgate false: motion readiness BLOCKED. API PID1212start06:38:14UTC,
+khác snapshot trước; Codex không reload, BridgeOFF/noowner.
+Chỉ3docs+offline evidence; backup/diff trong firmware_provenance run0253/
+offline_20261012_0642/. NEXT: nhận xác nhận physicalcutoff rồi mới readback
+bounded theo kế hoạch report; không flash/testmotion/retunecalibration.
+
+## FIRMWARE PROVENANCE — 2026-10-12 09:53 UTC+7
+
+PASS read-only: tìm uploader receipts gốc05 lần main upload06/10, cuối
+02:22:28UTC, exit0/hashverified, MAC20:50:0d:14:bd:bc/pathesp32_robot.bin.
+Không có literal imagehash trong receipts. Cache main hashfa720497...08f7c4,
+ELF13a5953b...42ccf80 khớp descriptor; sourceconfigenable0/pin khác tài liệu.
+Compile-only02:28 sau upload nên không dùng hash hiện có làm receipt lịch sử.
+Source và workspace không Git;08Arduino metadata, không thấyPlatformIO ở
+paths khảo sát. Backup firmware có hash đầy đủ, không tự restore.
+
+RUNNING FIRMWARE UNKNOWN; pinoutactualNOT_YET_VERIFIED; -1causeUNRESOLVED.
+Chuẩn bị readback có kiểm soát (02dump, parseactualpartition/OTAactive,
+compareimagehash) CHƯA CHẠY: cần cho phép reset/bootloader/interruptUART và
+operator ngắt động cơ vật lý. Không mở serial/reset/flash/erase/ARM/motion.
+GET ARMfalse/IDLE/guardblocked/freshfalse, BridgeOFF/portfree. Coreunchanged.
+Report/bằng chứng/backup/diff: logs/firmware_provenance_20261012_0253/REPORT.md.
+NEXT: xin phê duyệt readback; không xin xác nhận lại pinout hoặc retestPASS.
+
+## ĐÍNH CHÍNH ƯU TIÊN — 2026-10-12 09:36 UTC+7
+
+Operator xác nhận PINOUT TÀI LIỆU: CONFIRMED — L TRIG13/ECHO36,
+C TRIG21/ECHO39, R TRIG22/ECHO23. Không yêu cầu xác nhận lại bảng này.
+PINOUT FIRMWARE ĐANG CHẠY: NOT_YET_VERIFIED. NGUYÊN NHÂN -1mm: UNRESOLVED.
+Source disk enable0, L-1/36,C23/39,R-1/-1 khác bảng đã xác nhận; không sửa.
+Cache Arduino build esp32_robot có cùng khai báo; config chỉ thêm #line.
+Bin và _flashed.bin cache cùng SHA fa72049735e89663bf30748c760c0f840645d1d1b20202d2ff8299208f08f7c4.
+Báo cáo06/10 ghi upload PASS, nhưng không liên kết hash đó với image hiện
+đang trên ESP32. Tên _flashed.bin/mtime không chứng minh flash hiện tại.
+Không đọc flash trực tiếp/reset ESP để lấy HELLO; boot HELLO lần đo thiếu.
+
+GET production: IDLE/control.armed=false, guard blocked=true/releasable=false;
+ba mẫu cuối INVALID, hiện STALE/guard_fresh=false vì Bridge đã OFF.
+Không làm giả INVALID mới/freshness, không coi dữ liệu này CLEAR.
+Chỉ cập nhật4 tài liệu, backup *.before tại logs/ultrasonic_revalidation_20261012_0150/
+pinout_confirmation_20261012_0236/. Không đổi core/firmware/GPIO/dây/nguồn,
+không start stack/reload/ARM/Goal/initialpose/nonzero/motion.
+NEXT: cần provenance image đang flash (build/upload gắn hash và source),
+không cần kiểm tra lại hardware/calibration. Nếu thiếu provenance vẫn
+UNVERIFIED; không flash hoặc enable dựa trên suy đoán. Chi tiết REPORT cùng run.
+
+## KẾT QUẢ UART-ONLY — 2026-10-12 08:55 UTC+7
+
+PASS trên Pi: startup cũ --uart-check tự recovery lần2, odom~20/IMU~19.45Hz.
+Lần1 oversized input/0samples, dừng sạch owned child trước retry; giữ logs.
+Đã ghi690samples/kênh trong34.44s: L/C/R đều-1mm, không số dương. Diagnostic
+TEL2740frames accepted đều sentinel3kênh; seq/uptime liên tục, HELLO thiếu.
+ROS→Web→guard truyền đúng: INVALID/null, blocked=true/releasable=false,
+ARMfalse. Không phải parser bỏ dữ liệu hoặc Web mất số dương. Exact cause
+phía ESP32 disable/timeout/image UNKNOWN; disk enable0 không chứng minh flash.
+
+Runtime sau cleanup: supervisor/Bridge dừng sạch, cổng tự do, diagnostic tmux
+đã xóa riêng; API active PID9003/OLED giữ nguyên. Sonar pub0, WebSTALE,
+guard_fresh=false/ARMfalse. Không để Bridge diagnostic trùng startup sau.
+Core edits/firmware/GPIO/Goal/initialpose/ARM/nonzero/reboot: NONE.
+Tests analyzer syntax+2bag assertions/realWeb consistency PASS;272tests cũ
+giữ evidence, không rerun calibration. Khoảng cách sonar thật INVALID,
+critical5cm vật lý NOT_TESTED; không bypass hardware_verified.
+
+Report/evidence: logs/ultrasonic_revalidation_20261012_0150/REPORT.md.
+Backup3docs trước append: thư mục backup/*.before cùng run; no core patch.
+NEXT: operator xác nhận TRIG/ECHO hiện hành, reference lịch sử L13/36,C21/39,
+R22/23; đối chiếu flashed firmware. Nếu cần enable/pin constants phải chuẩn
+bị patch/test offline và xin quyền firmware riêng, không tự flash/update.
+
+## UART-ONLY ĐƯỢC PHÉP — 2026-10-12 08:50 UTC+7
+
+Operator đã trả lời "cho phep" cho UART-only giữ STOP, không LiDAR/Nav2/motion.
+IN_PROGRESS: port ESP32 CP2102_0001→ttyUSB0 không owner, không tmux/core.
+API IDLE/ARMfalse nhưng có publisher cmd_vel: đã stop riêng service hiện có
+trước start Bridge; /cmd_vel không publisher. OLED giữ nguyên. Dùng startup
+cũ --uart-check, supervisor3x18s, không manually start Bridge thứ hai.
+TODO: chờ readiness, ghi ba sonar/guard/safety/RPM/PWM/command bằng ROS;
+thu evidence HELLO/TEL, không reset ESP để lấy HELLO. Sau phép đo stop đúng
+supervisor/process group sở hữu rồi khôi phục API, kiểm tra zero/ARMfalse.
+Backup trước append: logs/ultrasonic_revalidation_20261012_0150/backup/.
+Firmware/GPIO/core code/guard/config, ARM/Goal/initialpose/motion: NONE.
+
+## BÀN GIAO MỚI NHẤT — 2026-10-12 08:45 UTC+7
+
+- PASS: kiểm tra đầu ngày mới; ban đầu58 Markdown/48 tài liệu dự án/10 exclusions.
+  Sau tạo3 backup tài liệu:61 Markdown/51 tài liệu dự án/10 exclusions.
+  Nội dung đã đọc/đối chiếu đầy đủ, receipts SHA ngày12; check ready=true.
+  Phương pháp và danh sách trong docs/AGV_DAILY_CONTEXT_AUDIT.md.
+- PASS_SOURCE_UNCHANGED: firmware/config/Nav2/Web khớp source_identity.txt
+  phiên11; diagnostic HELLO/TEL vẫn hiện hữu. Không đổi phần đã PASS.
+- Tests272Python/build/JS/browser PASS là evidence ngày11, không phải test
+  mới ngày12 hoặc chứng nhận bảo vệ vật lý. Không chạy lại calibration.
+- BLOCKED_RUNTIME_OFF: chỉ API/OLED; không tmux, Bridge/Nav2/LiDAR OFF.
+  Ba sonar Web UNAVAILABLE, publisher0, status Trigger provider0; ARMfalse.
+  Firmware trên ESP UNKNOWN; disk enable0/-1 cũ không chứng minh hardware hỏng.
+- Đính chính: Node không trên PATH nhưng binary còn tại
+  /home/nhomtote/.local/share/pi-node/current/bin/node. Ghi chú ngày11
+  "Node CLI không còn" không chính xác; không cài toolchain mới.
+- TODO: đợi operator cho phép UART-only hiện có hoặc khởi động stack cũ.
+  Lệnh có điều kiện: `AGV_NO_ATTACH=1 ./start_nav2_tmux.sh --uart-check`.
+  Trước chạy xác minh port/PID ownership; dùng supervisor3x18s, không duplicate.
+  Chỉ đọc3topics + /ultrasonic/status + GETstatus; không ARM/Goal/initialpose/
+  motion. Thiếu HELLO=UNKNOWN; không reset ESP để ép HELLO hoặc tự flash.
+- Backup/evidence: logs/ultrasonic_revalidation_20261012_0145/.
+  Chỉ docs/receipt/evidence thay đổi hôm nay; core edits, runtime starts/
+  reloads, serial opens, robot commands, firmware flash và reboot: NONE.
+- NEXT: nhận quyền UART-only rồi thu dữ liệu thực TEL→ROS→Web→guard.
+  Nếu chưa có quyền thì giữ nguyên runtime OFF và không bypass commissioning.
+
+## TIẾP PHIÊN — audit đầy đủ, 2026-10-11 ~23:21 UTC+7
+
+Phần này ưu tiên hơn kết luận pinout/hardware lịch sử bên dưới.
+PASS: đã kiểm kê57 Markdown, đọc đủ47 tài liệu dự án kể cả backup;10
+dependency/build/cache được liệt kê lý do. AGENTS đã bổ sung quy trình đầu
+phiên; daily audit/ledger SHA trong docs. Không có job tự chạy khi Codex nghỉ.
+Operator xác nhận chassis/hướng đúng và3ultrasonic đấu dây/cấp nguồn/physical
+hoạt động: giữ nguyên hardware, chassis/TF/calibration/Web đã PASS.
+Phát hiện tài liệu09-24 ghi pinout L13/36,C21/39,R22/23. Không còn kết luận
+"không có tài liệu pinout"; đây là reference lịch sử, chưa chứng minh firmware
+đang flash hoặc wiring hiện hành. Diskfirmwareenable0 khác reference.
+Runtime read-only: chỉ API/OLED, Bridge/Nav2/tmux OFF; /ultrasonic_left pub0,
+3kênh WebUNAVAILABLE, ARMfalse. Không startstack/serial/reboot/motion.
+IN_PROGRESS: tests audit và diagnostic firmware/TEL trong Bridge hiện có.
+Chưa đủ bằng chứng kết luận sensor/wiring hỏng, parser sai hoặc firmware flash
+disabled. Guard default commissioning giữ nguyên; không dùng physical
+confirmation để tự bypass nguồn telemetry/freshness chưa xác minh.
+Backup phiên: logs/ultrasonic_revalidation_20261011_1628/backup/*.before.
+Bước kế: bổ sung lưu identity HELLO và thống kê TEL vào status guard hiện có,
+test bằng fake transport; khi Bridge đã chạy mới đọc status/sensor thật.
+Không flash firmware hoặc tự khởi động robot để lấy bằng chứng.
+
+### Giai đoạn diagnostic/TEL — 23:23 UTC+7
+
+PASS offline:59 tests tập trung, parser10/14fields, mappingmm/m/cm,4.8cm
+critical, checksumreject, stale/noautoARM, auditnewdayUTC+7/changedhash.
+Sửa nhỏ CmdVelUSB: HELLO checksumvalid lưu3featuredigits M/E/U và TEL thống
+kê từng kênh vào /ultrasonic/status hiện có. Không thêmROSnode/topic/publisher,
+không đổi controlpath, guardthreshold/commissioning. HELLO vắng=UNKNOWN;
+TEL -1=invalid/disabled/timeout chưa phân biệt; không quy hardwarehỏng.
+IN_PROGRESS: toàn bộ regression/build; service không cần reload vì API/Web
+không sửa. Bridge mới chưa runtime-test, chỉ cóAPI/OLED. Bước tiếp đọc kết
+quả build/test, appendreport/rootcheckpoint và lưudiff/rollback.
+
+### Tổng kiểm thử — 23:26 UTC+7
+
+PASS:272 Python (253baseline+11diagnostics+8audit),1warningdeprecation.
+Syntax/buildsymlink/importPASS. JS5bộ cũ chạy offlineChromiumPASS:75screen/
+720geometry/48laser/180yaw; Nodekhông còntrênPATH sau reboot, không càiOS.
+ProductionGET-onlyChromium5viewportPASS; mapTFabsent nên realrenderNOT_TESTED.
+Browserposefixture lần đầuFAIL do dùng sai biến env PIN/commands test; đã
+xác định fixture dùng TOTE_FIXTURE_PIN/COMMANDS, không dùng AGV_CONTROL_PIN.
+Đã dừng đúngtestPID20083 và khởi độngfixture đúngconfig, đang chạy lại.
+Không sửaPIN/Webproduction để ép testPASS; no actualcommands/sourcefwchanges.
+
+### BÀN GIAO MỚI NHẤT — 2026-10-11 23:29 UTC+7
+
+PASS: audit toàn bộ tài liệu và cơ chế đầu phiên; diagnostic HELLO/TEL đã
+triển khai, build/import và 272 Python tests PASS. JS5 bộ chạy trên Chromium
+PASS (Node CLI không còn sau reboot). Browser pose/ARM fixtures và production
+GET-only đều PASS 5 viewports. Lỗi fixture PIN ban đầu đã giải quyết bằng
+đúng biến TOTE_FIXTURE_*, không sửa PIN production. Test server đã dừng.
+
+Đã sửa: AGENTS.md; cmd_vel_usb.py (chỉ diagnostic); checkpoint và báo cáo root.
+Đã tạo: tools/agv_context_audit.py, tools/tests/test_agv_context_audit.py,
+src/pi_esp32_bridge/pi_esp32_bridge/ultrasonic_diagnostics.py,
+src/pi_esp32_bridge/test/test_ultrasonic_diagnostics.py,
+mobile_app/tests/run_js_chromium.py, docs/AGV_DAILY_CONTEXT_AUDIT.md và ledger.
+Không sửa firmware, pinout, Web production, source guard, TF hoặc Nav2 YAML.
+
+BLOCKED_RUNTIME_OFF: Bridge/Nav2/LiDAR chưa chạy; 3 sonar UNAVAILABLE, guard
+service provider0; API/OLED vẫn chạy, ARM false. Actual firmware identity
+UNKNOWN. Source disk enable0 giải thích -1 NẾU image đang chạy trùng source,
+nhưng không được kết luận firmware thực tế disable hoặc dây/sensor hỏng.
+Pinout lịch sử L13/36,C21/39,R22/23 đã tìm thấy; không tự áp GPIO này.
+
+TODO chính xác: khi operator khởi động bằng quy trình cũ, giữ STOP/không ARM;
+đọc ba topic, Trigger /ultrasonic/status và API GET. Chẩn đoán mới lưu HELLO
+capability M/E/U và raw TEL mm/counters/age; thiếu HELLO=UNKNOWN. Không reboot
+hay reset ESP để ép HELLO. Nếu evidence thật yêu cầu firmware update, trình
+bản sửa theo firmware/pinout thực và đợi phép flash. Không yêu cầu lại chassis.
+
+Backup/diff/evidence: logs/ultrasonic_revalidation_20261011_1628/;
+rollback chỉ restore cmd_vel_usb.py.before rồi build, giữ guard và baseline.
+Tests: python_regression.txt, javascript_regression.json, build.txt,
+browser_pose_verified/browser_arm_verified/browser_production. Daily receipt
+check phải được ack lại sau khi đọc các tài liệu vừa đổi, không autoack.
+
+NOT_TESTED: 3 sonar thật sau reboot, measurement age, commissioning và bảo vệ
+va chạm trên robot. Firmware flash/Goal/Initial Pose/ARM/nonzero cmd_vel/reboot/
+motion thật do Codex: NONE. Không tự khởi động stack hoặc sửa gate để ép PASS.
+Chi tiết/rollback: mục tiếp phiên trong AGV_PROGRESS_2026-10-11_ULTRASONIC_WEB_YAW.md.
+
+## Mục tiêu / quy tắc
+
+Inflation 0.15 m, yaw/preview Web nhất quán ROS/RViz, telemetry ba ultrasonic,
+bảo vệ dưới 5 cm, regression và bàn giao. Không tự motion/Goal/initialpose/ARM,
+flash firmware, GPIO, reboot, đổi calibration/TF/map/OPEN_LOOP hoặc tạo stack mới.
+Không mất UART recovery 3 lần ×18 s, PIN/STOP/ARM và Web thật.
+
+## Giai đoạn hiện tại
+
+1. Audit: PASS — đã đọc sáu báo cáo yêu cầu và source tương ứng.
+2. Inflation: PASS source — đã lưu đúng hai radius .15, deep YAML diff chỉ
+   hai giá trị; scaling4/padding.02/footprint/Obstacle/OPEN_LOOP giữ nguyên.
+   Install YAML symlink và launch FindPackageShare nạp file này. Runtime
+   read-only lúc kiểm tra: Local .18 / Global .15 (mixed runtime), không gửi
+   SetParameters. YAML/install đúng cả hai .15 cho startup sau.
+   Padded inscribed .09, circumscribed .17493 >.15: không chứng nhận an toàn.
+3. Web yaw: PASS offline — immediate down/move, anchor map cố định, bỏ
+   quantization .1°, resize không xóa Canvas khi kích thước0; JS180 round
+   trip +DPR PASS. Chromium5size/Initial Pose/Laser/chassis/mode exclusivity
+   PASS: logs/master_v2_20261011_140409/browser_yaw/browser_report.json.
+   Bản thử đầu FAIL vì fixture thiếu env PIN; khởi động lại đúng fixture-only
+   PIN thì PASS. Không thay PIN production.
+4. Ultrasound thật: BLOCKED — source firmware enable0, L TRIG=-1/ECHO36,
+   C TRIG23/ECHO39, R=-1/-1. Kênh logical không chứng minh hướng lắp vật lý.
+   TEL fields5/6/7 là mm; ROS Float32 legacy mm; runtime fresh -1 cả ba.
+5. Guard: PASS offline 15 tests — pure policy +UART boundary/service đã viết,
+   chưa deploy/restart Bridge. Source guard fail-closed sẽ khóa motion vì raw -1.
+   Không thêm cmd_vel publisher;
+   unknown/invalid/stale không phải vùng trống. Không auto reverse/turn/resume.
+6. Web telemetry: PASS software/production UNAVAILABLE — adapter mm→m/cm +UNAVAILABLE/INVALID/STALE/
+   CAUTION/DANGER; poll guard async250ms, ARM ack hữu hạn, không tự resume.
+   13 test Web ultrasonic PASS, tổng mới28 PASS. Không vẽ sensor geometry giả.
+7. Regression/build/browser: PASS offline — tổng253 Python, JS tọa độ75/
+   chassis720/Laser48/yaw180, syntax/compile/build/installed import PASS.
+   Browser pose/ARM tách biệt5size/DPR1.25 PASS; production GET-only PASS,
+   production map/TF thiếu nên live sonar/motion/ROS guard NOT_TESTED.
+8. Report/diff/rollback: PASS — báo cáo root và CONTROL_CENTER append;
+   CHANGES.diff928lines, production_readonly_final.json và browser reports.
+
+## Checkpoint tổng kiểm thử 15:59 UTC
+
+Python toàn bộ253 PASS, 1 warning Starlette deprecated không phải lỗi test.
+Guard16 tests (bao gồm hardware chưa commissioning dù số dương, UART zero),
+Web ultrasonic/yaw/STOP preempt mới24 tests; Inflation1 test. Tổng baseline212.
+Build package PASS, installed import PASS. Browser pose và ARM riêng PASS
+5 viewports/DPR1.25, yaw9góc preview ngay, Canvas hide/restore, density, LiDAR,
+STOP/reconnect/refresh/timeout. Fake ROS adapters chỉ trên127.0.0.1:18766.
+Tolerances: pure math<1e-9 degree, Chromium<.002 degree do PointerEvent float32;
+không suy ra độ chính xác physical từ fixture. No production commands.
+
+Bridge thêm commissioning gate read-only `ultrasonic_hardware_verified=false`
+mặc định: số dương thôi không đủ mở latch, chưa verified vẫn khóa cả motion.
+Không có switch bypass Web; firmware vẫn giữ nguyên enable0/pins thiếu.
+Không triển khai RangeSensorLayer/CollisionMonitor khi không biết mounting/FOV.
+Không auto steering; sẵn policy STOP .20 /critical<.05, stale>.5 s,
+release≥.22 liên tục1s và explicit ARM. Early STOP chưa đo braking thật.
+
+API reload15:53:10 và15:58:03 (chỉ API, ARMfalse/activeGoalnull/coreOFF). Hiện chỉ
+API/OLED, không tmux, noBridge/Nav2/LiDAR; sonarUNAVAILABLE, ARM khóa có lý do.
+Không phải Codex reboot; không khởi động stack để thay operator. Frontend đang
+serve trực tiếp file sửa. Final GET-only browser PASS sau reload cuối.
+
+## Checkpoint 15:54 UTC — runtime đổi do reboot bên ngoài
+
+Pi uptime10min, không có tmux/Bridge/LiDAR/Nav2; chỉ API/OLED. Codex không
+reboot và không khởi động stack mới. Build PASS sau COLCON_IGNORE. Python
+240 PASS. API đã reload riêng15:53 sau GET xác nhận ARMfalse/noactiveGoal;
+production trả ba UNAVAILABLE, guard null/freshfalse, ARM bị khóa có lý do.
+Bridge guard mới đã build cho lần startup sau, CHƯA kiểm thử hardware.
+Browser production GET-only5size PASS (map/TF thiếu nên realrender NOT_TESTED).
+Browser pose workflow PASS; ARM riêng đang tiếp tục. Lần thử combined flags
+không được hỗ trợ và fixture giữ counters làm FAIL; đã thêm resetfixture
+test-only, không thay API production. Chạy pose/ARM tách biệt, không song song
+hai fixture workflow. Phần firmware/geometry vẫn BLOCKED.
+
+## Kiến trúc/runtime xác minh 14:04 UTC
+
+agv-nav đang chạy do operator khởi động lúc13:33, một Bridge PID33508,
+LiDAR33654, AMCL/Nav2/map_server/velocity_smoother hiện có. TF Nav: AMCL
+map→odom, Bridge odom→base_link, static laser yawpi; EKF không cần bật.
+Web API8765 có TF thật, selected map totet_20261010_102243, Action SUCCEEDED
+không active goal, RPM/PWM0. Đã thấy ARM true rồi false do heartbeat; không
+reload/đụng runtime khi ARM hoặc lệnh đang active. Không chạy test motion.
+
+## File/backup
+
+Backup đúng file trước sửa: `logs/master_v2_20261011_140409/backup/`:
+Nav YAML, cmd_vel_usb.py, backend API, app.js/index/style, coordinates.js.
+Chưa sửa firmware; không backup/overwrite toàn workspace.
+File sửa: Nav YAML/chính CmdVelUSB/package.xml, API, app.js/style.css,
+coordinates.js, fixture/browser tests, CONTROL_CENTER.md. index.html không sửa.
+File mới: ultrasonic_guard.py, web_ultrasonic.py, guard/Web/Inflation/yaw tests,
+checkpoint/báo cáo root; full diff và backup dưới logs/master_v2_20261011_140409.
+
+## Lỗi còn thiếu / bước tiếp
+
+Không đủ pinout/hình học/firmware enable để có ba sonar thật; đã hỏi operator
+ảnh/bảng dây/model/ECHO level shifting, không xin phép đổi dây hay flash.
+Tiếp chính xác: lấy bảng/ảnh US1/2/3 model/vị trí/hướng/TRIG/ECHO/VCC/GND và
+ECHO level shifting từ operator; đối chiếu firmware đang flash và xin phép
+riêng nếu cần enable/pinout/measurement age. Không tự sửa/flash. Trước khi bật
+hardware_verified phải commissioning thật và được operator duyệt; không ép
+true để bypass ARM. Sau đó mới kiểm thử3sonar thật/nguy hiểm/timeout tĩnh,
+hình học Range integration và stopping distance cần motion permission riêng.
+Chưa đủ để đánh dấu toàn bộ dự án hoàn tất hoặc Nav2 READY.
+
+Firmware/3real sonars/directional low obstacle avoidance: BLOCKED.
+No production Goal/initialpose/ARM/nonzero cmdvel. No Codex reboot/motion.
+
+## Lệnh
+
+`source ./agv_env.sh`; `mobile_app/.venv/bin/python -m pytest -q mobile_app/tests`;
+Bridge tests: `mobile_app/.venv/bin/python -m pytest -q src/pi_esp32_bridge/test`.
+Build nếu package thay đổi: `colcon build --symlink-install --packages-select pi_esp32_bridge`.
+Khởi động về sau vẫn `source ~/.bashrc; agv-nav`; không chạy lúc session đang có.
+Lưu ý guard mới default hardware_verified=false khóa motion ở startup sau;
+không dùng teleop/RViz để lách. Web http://tote-pi.local:8765/control đang active.
+Tests/evidence: browser_pose_final/browser_arm_final/browser_production_final
+trong logs/master_v2_20261011_140409; báo cáo đầy đủ và rollback ở
+AGV_PROGRESS_2026-10-11_ULTRASONIC_WEB_YAW.md. Không làm lại253 tests/yaw nếu
+source không đổi; xác minh source/runtime với checkpoint khi tiếp phiên mới.
+Không test lại calibration/encoder/PWM/LiDAR yaw/teleop đã PASS.
+
+## FINAL 16:02 UTC
+
+Tổng test chạy lại lần cuối253 PASS/11.70s; TEST_RESULTS.md đã lưu. Fixture
+loopback đã dừng đúng PID10237, không còn test server. Production API active,
+core OFF, ARMfalse; no motion/Goal/initialpose/firmware/reboot bởi Codex.
+Không còn code/test TODO độc lập cần operator; còn BLOCKED sensor commissioning,
+measurement freshness/hình học và thử hardware/motion có phép. Tiếp phiên sau
+đọc checkpoint + báo cáo root, lấy pinout/model thực; không tự bật gate.
+# Phiên tiếp tục 2026-10-12 — firmware candidate / encoder (IN_PROGRESS)
+
+Ưu tiên mục này hơn lịch sử bên dưới. Evidence:
+`logs/ultrasonic_firmware_prep_20261012_0725/`;
+tiến độ `AGV_PROGRESS_2026-10-12_ULTRASONIC_FIRMWARE_PREP.md`.
+Đã đọc checkpoint/daily audit/progress/readback; check đầu phiên ready=true,
+64 Markdown/54 project/10 excluded, cùng ngày UTC+7. Không đọc lại phần không đổi.
+Đang audit ISR/counter và UART capture LEFT 0→-1478; chưa xác định nguyên nhân.
+Được chuẩn bị candidate và build offline theo pinout đã xác nhận, KHÔNG flash.
+Firmware đang chạy vẫn original image sonar disabled; source gốc không sửa.
+TODO: candidate non-blocking/timeout/freshness, build/regression, bàn giao patch.
+BLOCKED: sensor thật, encoder ổn định, commissioning. ARM=false/motor nguồn OFF;
+không khởi động Bridge/Nav2/LiDAR, không reset ESP, không command chuyển động.
+Backup checkpoint/daily/source gốc đã lưu trong evidence/backup.
+

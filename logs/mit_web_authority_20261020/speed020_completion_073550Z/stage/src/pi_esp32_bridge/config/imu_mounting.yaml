@@ -1,0 +1,8 @@
+# Fill measured translation (metres) and rotation (radians) before shadow EKF.
+# Rotation maps imu_link board axes into base_link. Aligned: roll/pitch/yaw=0.
+# null means unmeasured; never silently replaced by fictitious zero offsets.
+confirmed: false
+parent: base_link
+child: imu_link
+xyz: [null, null, null]
+rpy: [null, null, null]

@@ -1,0 +1,10 @@
+{
+  "src/pi_esp32_bridge/config/nav2_conservative.yaml": true,
+  "src/pi_esp32_bridge/config/totet_nav_direct.xml": true,
+  "src/pi_esp32_bridge/launch/nav2_conservative.launch.py": true,
+  "src/totet_command_arbiter/totet_command_arbiter/core.py": true,
+  "mobile_app/backend/agv_mobile_api.py": true,
+  "mobile_app/web_control/app.js": true,
+  "maps/totet_20261010_102243.yaml": true,
+  "maps/totet_20261010_102243.pgm": true
+}

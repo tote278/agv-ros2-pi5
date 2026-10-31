@@ -1,0 +1,68 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../mobile_app/web_control/style.css"><body><h1>MOCK OFFLINE — Integration review</h1><p>Không API/ROS/robot thật</p><canvas id="map" width="400" height="180"></canvas><select id="mapMode"><option value="mission">mission</option></select><input id="goalX" value="1"><input id="goalY" value="2"><input id="goalYaw" value="0"><div id="cursor"></div><button id="centerRobot"></button><section id="host"></section><pre id="result">RUNNING</pre><script src="../mobile_app/web_control/mission.js"></script><script>
+let poller;window.setInterval=f=>(poller=f,1);window.clearInterval=()=>{};
+const $=id=>document.getElementById(id),run=f=>async e=>f(e),message=()=>{},state={touches:new Map(),ox:0,oy:0,mapNeedsReload:false,initStage:0};
+const canvas=$('map');canvas.setPointerCapture=()=>{};
+const screenToMap=(x,y)=>({x:x/100,y:-y/100}),fmt=(x,n)=>x.toFixed(n),displayStatus=()=>null,number=id=>Number($(id).value);
+const C={headingFromMapPoints:(a,b,f)=>Math.hypot(b.x-a.x,b.y-a.y)>1e-6?Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI:f};
+const zoom=()=>{},setInitial=()=>{throw Error('Initial Pose modified');},setFields=()=>{throw Error('single Goal modified');};
+let backend={state:'IDLE',waypoints:[]},calls=[],confirms=0;window.confirm=()=>{confirms++;return true;};
+const api=async(route,body)=>{calls.push({route,body});if(route.endsWith('/preview'))return {preview_id:'mock',segments:[{path:body.points,length_m:3}],length_m:3};if(route.endsWith('/start')){backend={state:'RUNNING_WAYPOINT',mission_id:'mock',index:0,completed:0,home:{x:0,y:0,yaw_deg:20},waypoints:[...missionUI.draft.points.map((p,i)=>({...p,status:i?'PENDING':'RUNNING'})),{x:0,y:0,yaw_deg:20,is_home:true,status:'PENDING'}]};return backend;}if(route.endsWith('/cancel')){backend={...backend,state:'CANCELED',waypoints:backend.waypoints.map(w=>({...w,status:w.status==='SUCCEEDED'?'SUCCEEDED':'CANCELED'}))};return backend;}return {mission:backend};};
+const missionUI=TotetMissionUI.mount({api,run,message,selectMode:()=>{},host:$('host'),stop:()=>api('/api/v1/stop',{})});
+  canvas.addEventListener("pointerdown",e=>{
+    if(e.button!==0)return;canvas.setPointerCapture(e.pointerId);state.touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(state.touches.size===2){const [a,b]=[...state.touches.values()];state.pinch={distance:Math.hypot(a.x-b.x,a.y-b.y),x:(a.x+b.x)/2,y:(a.y+b.y)/2};state.pointer=null;return;}
+    const mode=$("mapMode").value,p=screenToMap(e.clientX,e.clientY);
+    const orientationOnly=mode==="initial"&&state.initStage===1&&state.initialSelection;
+    const anchor=orientationOnly?{...state.initialSelection}:p;
+    const yaw=displayStatus()?.pose?.available?displayStatus().pose.yaw_deg:number(mode==="initial"?"initialYaw":"goalYaw");
+    state.pointer={id:e.pointerId,x:e.clientX,y:e.clientY,ox:state.ox,oy:state.oy,moved:false,mode,anchor,yaw,orientationOnly};
+    if(anchor && !state.mapNeedsReload && ["initial","goal"].includes(mode)) {
+      state.followRobot=false;$("centerRobot").textContent="THEO ROBOT: TẮT";$("centerRobot").setAttribute("aria-pressed","false");
+      const selected={...anchor,yaw_deg:orientationOnly?C.headingFromMapPoints(anchor,p,anchor.yaw_deg):yaw};
+      if(mode==="initial")setInitial(selected);else setFields(selected);
+    }
+  });
+  canvas.addEventListener("pointermove",e=>{
+    const p=screenToMap(e.clientX,e.clientY);if(p)$("cursor").textContent=`X ${fmt(p.x,3)} m · Y ${fmt(p.y,3)} m`;
+    if(state.touches.has(e.pointerId))state.touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(state.pinch && state.touches.size===2){const [a,b]=[...state.touches.values()],distance=Math.hypot(a.x-b.x,a.y-b.y),x=(a.x+b.x)/2,y=(a.y+b.y)/2,r=canvas.getBoundingClientRect();if(state.pinch.distance>0)zoom(distance/state.pinch.distance,state.pinch.x-r.left,state.pinch.y-r.top);state.ox+=x-state.pinch.x;state.oy+=y-state.pinch.y;state.pinch={distance,x,y};state.followRobot=false;return;}
+    const pointer=state.pointer;if(!pointer || pointer.id!==e.pointerId)return;const dx=e.clientX-pointer.x,dy=e.clientY-pointer.y;if(Math.hypot(dx,dy)>7)pointer.moved=true;
+    if(pointer.moved && $("mapMode").value==="pan"){state.ox=pointer.ox+dx;state.oy=pointer.oy+dy;state.fitted=false;state.followRobot=false;}
+    if(pointer.moved && pointer.anchor && p && pointer.mode===$("mapMode").value && ["initial","goal"].includes(pointer.mode)) {
+      const selected={...pointer.anchor,yaw_deg:C.headingFromMapPoints(pointer.anchor,p,pointer.yaw)};
+      if(pointer.mode==="initial")setInitial(selected);else setFields(selected);
+    }
+  });
+  canvas.addEventListener("pointerup",run(e=>{
+    state.touches.delete(e.pointerId);if(state.pinch){if(!state.touches.size)state.pinch=null;state.pointer=null;return;}
+    const pointer=state.pointer;state.pointer=null;const mode=$("mapMode").value;
+    if(!pointer || pointer.id!==e.pointerId || mode==="pan" || state.mapNeedsReload)return;
+    const end=screenToMap(e.clientX,e.clientY),start=pointer.anchor;if(!start||!end||pointer.mode!==mode)return;
+    if(mode==="measure"){if(!state.measureStart||state.measureEnd){state.measureStart=start;state.measureEnd=null;}else{state.measureEnd=end;$("measureResult").textContent=`ĐO ${fmt(Math.hypot(end.x-state.measureStart.x,end.y-state.measureStart.y),3)} m`;}return;}
+    const yaw=pointer.moved||pointer.orientationOnly?C.headingFromMapPoints(start,end,pointer.yaw):pointer.yaw;
+    if(mode==='mission'){if(!missionUI)throw new Error('Mission chưa được bật');missionUI.add({...start,yaw_deg:yaw});return;}
+    if(mode==="initial")setInitial({...start,yaw_deg:yaw});else setFields({...start,yaw_deg:yaw});
+    state.initStage=mode==="initial"&&!pointer.moved&&!pointer.orientationOnly?1:0;
+    message(mode==="initial"?"Đã chọn vị trí ban đầu; xem trước và xác nhận riêng.":"Đã chọn đích; kéo chỉ đặt hướng, không thay đổi quãng đường. Chưa gửi lệnh.");
+  }));
+  canvas.addEventListener("pointercancel",e=>{state.touches.delete(e.pointerId);state.pinch=null;state.pointer=null;});canvas.addEventListener("lostpointercapture",e=>{state.touches.delete(e.pointerId);state.pointer=null;if(!state.touches.size)state.pinch=null;});
+
+(async()=>{let checks=[];const check=(name,value)=>{if(!value)throw Error(name);checks.push(name);};
+try{
+function drag(x,y,xx,yy,id){for(const [type,a,b] of [['pointerdown',x,y],['pointermove',xx,yy],['pointerup',xx,yy]])canvas.dispatchEvent(new PointerEvent(type,{clientX:a,clientY:b,pointerId:id,button:0}));}
+drag(100,100,100,20,1);drag(200,100,250,100,2);await Promise.resolve();
+check('actual app pointer handlers choose two points and heading',missionUI.draft.points.length===2&&missionUI.draft.points[0].yaw_deg===90&&missionUI.draft.points[0].x===1);
+let input=$('missionRows').querySelector('input');input.focus();input.value='1.25';backend={state:'EDITING',waypoints:[]};await poller();check('poll preserves focused coordinate input',document.activeElement===input&&input.value==='1.25');await input.onchange();input.blur();check('coordinate edit applied',missionUI.draft.points[0].x===1.25);
+await $('missionRows').querySelectorAll('button')[1].onclick();check('reorder',missionUI.draft.points[0].x===2);
+await $('missionRows').querySelectorAll('button')[2].onclick();check('remove',missionUI.draft.points.length===1);
+await $('missionAdd').onclick();check('add XYZ',missionUI.draft.points.length===2);
+$('missionReturn').value='POSE';$('missionReturn').onchange();await $('missionPreview').onclick();check('whole preview no goal',missionUI.draft.preview&&calls.filter(c=>c.route.endsWith('/start')).length===0);
+await $('missionStart').onclick();await $('missionStart').onclick();check('one confirmation one start',confirms===1&&calls.filter(c=>c.route.endsWith('/start')).length===1);
+check('running row and HOME visible',$('missionResults').textContent.includes('RUNNING')&&$('missionResults').textContent.includes('HOME'));
+backend={...backend,completed:1,index:1,waypoints:backend.waypoints.map((w,i)=>({...w,status:i===0?'SUCCEEDED':i===1?'RUNNING':'PENDING'}))};await poller();check('waypoint result telemetry visible',$('missionResults').textContent.includes('SUCCEEDED'));
+await $('missionCancel').onclick();check('cancel route',calls.some(c=>c.route.endsWith('/cancel')));await $('missionStop').onclick();check('official STOP route',calls.some(c=>c.route==='/api/v1/stop'));
+check('no credentials/ARM/source requests',calls.every(c=>!/\/(arm|source|review|login)(?:\/|$)/.test(c.route)));
+check('responsive panel within viewport',$('missionPanel').getBoundingClientRect().right<=innerWidth+2);
+$('result').textContent=JSON.stringify({pass:true,checks,mock:true,no_network:true});
+}catch(e){$('result').textContent=JSON.stringify({pass:false,error:e.message,checks});}
+})();</script></body></html>

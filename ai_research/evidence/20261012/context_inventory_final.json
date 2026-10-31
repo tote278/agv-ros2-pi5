@@ -1,0 +1,821 @@
+{
+  "time_vn": "2026-10-12T21:25:57.144170+07:00",
+  "files": [
+    {
+      "path": ".pytest_cache/README.md",
+      "category": "GENERATED",
+      "sha256": "73fd6fccdd802c419a6b2d983d6c3173b7da97558ac4b589edec2dfe443db9ad",
+      "mtime_ns": 1791343938014740056,
+      "bytes": 302,
+      "lines": 8,
+      "excluded_reason": "Build/install/cache artifact; source docs remain required"
+    },
+    {
+      "path": "AGENTS.md",
+      "category": "PROJECT",
+      "sha256": "63d8138c44f6bcdba10ad6bc9b49c4442114414bc5541dd47d18288eecf6b9a3",
+      "mtime_ns": 1791814300450224493,
+      "bytes": 4321,
+      "lines": 68,
+      "excluded_reason": null
+    },
+    {
+      "path": "AGV_MAPPING_FIX_2026-09-29.md",
+      "category": "HISTORICAL",
+      "sha256": "fe2fe2060d3704f830890136e2c347924f48eb8aee9af7f624164b496c0d4f3e",
+      "mtime_ns": 1790668938684619659,
+      "bytes": 6646,
+      "lines": 193,
+      "excluded_reason": null
+    },
+    {
+      "path": "AGV_MASTER_PROGRESS_LATEST.md",
+      "category": "PROJECT",
+      "sha256": "c16628d13ce8f91256049c27addd83b010aab65aff0f9f9a31479521511ae750",
+      "mtime_ns": 1791814646824600258,
+      "bytes": 55457,
+      "lines": 790,
+      "excluded_reason": null
+    },
+    {
+      "path": "AGV_PROGRESS_2026-09-23.md",
+      "category": "HISTORICAL",
+      "sha256": "084579262535838d3e3500ba5eb5541a69eb4a59f3129da3b337d0bd18fd9dd4",
+      "mtime_ns": 1790236634140403310,
+      "bytes": 8721,
+      "lines": 200,
+      "excluded_reason": null
+    },
+    {
+      "path": "AGV_PROGRESS_2026-09-24.md",
+      "category": "HISTORICAL",
+      "sha256": "b89f1ef5f2f4ab95feb615636298f703103333200230040250a3b7db0bf55f89",
+      "mtime_ns": 1790247027165216745,
+      "bytes": 46095,
+      "lines": 929,
+      "excluded_reason": null
+    },
+    {
+      "path": "AGV_PROGRESS_2026-09-25.md",
+      "category": "HISTORICAL",
+      "sha256": "b215d75afa15145a2747a8f659ed91ae6acdd8dcbb0abf22bd95e5bf06beac80",
+      "mtime_ns": 1790336491755165145,
+      "bytes": 17655,
+      "lines": 334,
+      "excluded_reason": null
+    },
+    {
+      "path": "AGV_PROGRESS_2026-09-26.md",
+      "category": "HISTORICAL",
+      "sha256": "4f6c25a1cbd7278bcea96addd9ab15f29983d9d8221e49cf1fb01d2381371bbd",
+      "mtime_ns": 1790403624228674014,
+      "bytes": 4734,
+      "lines": 226,
+      "excluded_reason": null
+    },
+    {
+      "path": "AGV_PROGRESS_2026-10-06.md",
+      "category": "HISTORICAL",
+      "sha256": "5113076049f46ed4f90b0257333def920c86e98597df04c0ab63fd95c723670d",
+      "mtime_ns": 1791336109772766609,
+      "bytes": 36961,
+      "lines": 550,
+      "excluded_reason": null
+    },
+    {
+      "path": "AGV_PROGRESS_2026-10-07.md",
+      "category": "HISTORICAL",
+      "sha256": "518a8ef67942ff0422c14c4f5ac2a9800d1dc30e90b1b8702552bba9102348d8",
+      "mtime_ns": 1791344330234835614,
+      "bytes": 13242,
+      "lines": 329,
+      "excluded_reason": null
+    },
+    {
+      "path": "AGV_PROGRESS_2026-10-08.md",
+      "category": "HISTORICAL",
+      "sha256": "1dd885e68294b5450005746ddfe63ad977d62c20dd4ceffac5a47ef2acb460ff",
+      "mtime_ns": 1791475304361904237,
+      "bytes": 31031,
+      "lines": 567,
+      "excluded_reason": null
+    },
+    {
+      "path": "AGV_PROGRESS_2026-10-09.md",
+      "category": "HISTORICAL",
+      "sha256": "00a4336f91636f07ce795f53c7c1800097ce127f541d0f997bebc0ce35de88e0",
+      "mtime_ns": 1791567846684987467,
+      "bytes": 5404,
+      "lines": 101,
+      "excluded_reason": null
+    },
+    {
+      "path": "AGV_PROGRESS_2026-10-11_UART_AUTOSTART.md",
+      "category": "PROJECT",
+      "sha256": "ea89ac9d787efeb9abe3253c15f78917fe5bf5ff5f7ea195dcd663efa3628d40",
+      "mtime_ns": 1791721080399883110,
+      "bytes": 11374,
+      "lines": 188,
+      "excluded_reason": null
+    },
+    {
+      "path": "AGV_PROGRESS_2026-10-11_ULTRASONIC_WEB_YAW.md",
+      "category": "PROJECT",
+      "sha256": "b667c7ad9e6da2451e2fe01cd31b5132d31fffddf94c06610ff8c58fbc4fcac5",
+      "mtime_ns": 1791788817685339358,
+      "bytes": 29435,
+      "lines": 458,
+      "excluded_reason": null
+    },
+    {
+      "path": "AGV_PROGRESS_2026-10-12_ULTRASONIC_FINAL.md",
+      "category": "PROJECT",
+      "sha256": "098662f410bb68c2affd7afd69993dfcd88bb5bdaa6fbebf4c22fc4921db55fe",
+      "mtime_ns": 1791810458642520662,
+      "bytes": 47551,
+      "lines": 735,
+      "excluded_reason": null
+    },
+    {
+      "path": "AGV_PROGRESS_2026-10-12_ULTRASONIC_FIRMWARE_PREP.md",
+      "category": "PROJECT",
+      "sha256": "6a0d9c64274fdc51972f5c33b922eca6f1c4daa7ff86f70771fe45c14d121f19",
+      "mtime_ns": 1791790690973839738,
+      "bytes": 14071,
+      "lines": 216,
+      "excluded_reason": null
+    },
+    {
+      "path": "AGV_SLAM_TUNING_2026-09-29.md",
+      "category": "HISTORICAL",
+      "sha256": "7ffc022e0bce0c06dbf27f69a5cc4817c0cc0c09e2ac199819e2ae3515c95144",
+      "mtime_ns": 1790673638263530046,
+      "bytes": 9241,
+      "lines": 166,
+      "excluded_reason": null
+    },
+    {
+      "path": "ai_research/.venv/lib/python3.12/site-packages/numpy-2.5.4.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md",
+      "category": "THIRD_PARTY",
+      "sha256": "211e7d737d6179a08f791ebb0a99897ce7cd2457410c542876d125576edfe910",
+      "mtime_ns": 1791813196152399044,
+      "bytes": 1514,
+      "lines": 28,
+      "excluded_reason": "Dependency/license/VCS metadata; no robot truth"
+    },
+    {
+      "path": "ai_research/.venv/lib/python3.12/site-packages/numpy-2.5.4.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md",
+      "category": "THIRD_PARTY",
+      "sha256": "a85ca13fdf90160b64a0698215868c13b74d835ad0a4e2ba44713b8c5058a056",
+      "mtime_ns": 1791813196153399022,
+      "bytes": 1498,
+      "lines": 25,
+      "excluded_reason": "Dependency/license/VCS metadata; no robot truth"
+    },
+    {
+      "path": "ai_research/.venv/lib/python3.12/site-packages/numpy-2.5.4.dist-info/licenses/numpy/random/LICENSE.md",
+      "category": "THIRD_PARTY",
+      "sha256": "103166b62b80443afb9eb3488e052ea06be0cff566b908f199e561fde49af19f",
+      "mtime_ns": 1791813196153399022,
+      "bytes": 3511,
+      "lines": 71,
+      "excluded_reason": "Dependency/license/VCS metadata; no robot truth"
+    },
+    {
+      "path": "ai_research/.venv/lib/python3.12/site-packages/numpy-2.5.4.dist-info/licenses/numpy/random/src/distributions/LICENSE.md",
+      "category": "THIRD_PARTY",
+      "sha256": "469778be8f33d54e1bcaab28c281cc472916d2d273f835e55bc487d30503face",
+      "mtime_ns": 1791813196153399022,
+      "bytes": 2745,
+      "lines": 61,
+      "excluded_reason": "Dependency/license/VCS metadata; no robot truth"
+    },
+    {
+      "path": "ai_research/.venv/lib/python3.12/site-packages/numpy-2.5.4.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md",
+      "category": "THIRD_PARTY",
+      "sha256": "0e111337b25494a773106695f0e799f642b8567aaacca4f116a74a8177179156",
+      "mtime_ns": 1791813196154399000,
+      "bytes": 2926,
+      "lines": 61,
+      "excluded_reason": "Dependency/license/VCS metadata; no robot truth"
+    },
+    {
+      "path": "ai_research/.venv/lib/python3.12/site-packages/numpy-2.5.4.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md",
+      "category": "THIRD_PARTY",
+      "sha256": "e7d4f4fb20358f314210a892ae17351e04993813646f697ec387385ca2a36918",
+      "mtime_ns": 1791813196154399000,
+      "bytes": 1154,
+      "lines": 22,
+      "excluded_reason": "Dependency/license/VCS metadata; no robot truth"
+    },
+    {
+      "path": "ai_research/.venv/lib/python3.12/site-packages/numpy-2.5.4.dist-info/licenses/numpy/random/src/philox/LICENSE.md",
+      "category": "THIRD_PARTY",
+      "sha256": "6f5828a57223d4cc7f8ea505a2623e7b978b242752c1515e355f46ba2cec1800",
+      "mtime_ns": 1791813196154399000,
+      "bytes": 1509,
+      "lines": 31,
+      "excluded_reason": "Dependency/license/VCS metadata; no robot truth"
+    },
+    {
+      "path": "ai_research/.venv/lib/python3.12/site-packages/numpy-2.5.4.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md",
+      "category": "THIRD_PARTY",
+      "sha256": "9d4098846018319cd68e228ee6220361787f73bccbf00237a85e4fc9621b998f",
+      "mtime_ns": 1791813196154399000,
+      "bytes": 1226,
+      "lines": 27,
+      "excluded_reason": "Dependency/license/VCS metadata; no robot truth"
+    },
+    {
+      "path": "ai_research/.venv/lib/python3.12/site-packages/numpy-2.5.4.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md",
+      "category": "THIRD_PARTY",
+      "sha256": "268b0ca06759d31ea3ca68dd35f20e877916e927b1c2a835e4592a3c4354b1f9",
+      "mtime_ns": 1791813196154399000,
+      "bytes": 332,
+      "lines": 9,
+      "excluded_reason": "Dependency/license/VCS metadata; no robot truth"
+    },
+    {
+      "path": "ai_research/.venv/lib/python3.12/site-packages/numpy/random/LICENSE.md",
+      "category": "THIRD_PARTY",
+      "sha256": "103166b62b80443afb9eb3488e052ea06be0cff566b908f199e561fde49af19f",
+      "mtime_ns": 1791813195892404707,
+      "bytes": 3511,
+      "lines": 71,
+      "excluded_reason": "Dependency/license/VCS metadata; no robot truth"
+    },
+    {
+      "path": "ai_research/.venv/lib/python3.12/site-packages/onnx/backend/test/data/light/README.md",
+      "category": "THIRD_PARTY",
+      "sha256": "798410d7e01d93b4afe2da15516ea90ee75daeaaaf3a6620cbd158f3c55414ca",
+      "mtime_ns": 1791813230725658876,
+      "bytes": 466,
+      "lines": 16,
+      "excluded_reason": "Dependency/license/VCS metadata; no robot truth"
+    },
+    {
+      "path": "ai_research/.venv/lib/python3.12/site-packages/onnxruntime/Privacy.md",
+      "category": "THIRD_PARTY",
+      "sha256": "9a15f9fd9d4c7b6dfc35f237f461863f84f8f73cf6189e330818a674d3828871",
+      "mtime_ns": 1791813228329709379,
+      "bytes": 2469,
+      "lines": 21,
+      "excluded_reason": "Dependency/license/VCS metadata; no robot truth"
+    },
+    {
+      "path": "ai_research/.venv/lib/python3.12/site-packages/onnxruntime/tools/mobile_helpers/coreml_supported_mlprogram_ops.md",
+      "category": "THIRD_PARTY",
+      "sha256": "a9c211bf540175dbd2f4ef3feb383f8d5fd087def73a211a9ca24221d6311dd0",
+      "mtime_ns": 1791813228599703683,
+      "bytes": 2353,
+      "lines": 50,
+      "excluded_reason": "Dependency/license/VCS metadata; no robot truth"
+    },
+    {
+      "path": "ai_research/.venv/lib/python3.12/site-packages/onnxruntime/tools/mobile_helpers/coreml_supported_neuralnetwork_ops.md",
+      "category": "THIRD_PARTY",
+      "sha256": "7c160969aa62d276a3a27a663c39090512d7c835db4d878869128c8527acf376",
+      "mtime_ns": 1791813228599703683,
+      "bytes": 1915,
+      "lines": 43,
+      "excluded_reason": "Dependency/license/VCS metadata; no robot truth"
+    },
+    {
+      "path": "ai_research/.venv/lib/python3.12/site-packages/onnxruntime/tools/mobile_helpers/nnapi_supported_ops.md",
+      "category": "THIRD_PARTY",
+      "sha256": "e4ca3f87eb530f357ccb5cced6a39b8816e7e00ba40bff4bd181260a11543825",
+      "mtime_ns": 1791813228600703661,
+      "bytes": 2327,
+      "lines": 58,
+      "excluded_reason": "Dependency/license/VCS metadata; no robot truth"
+    },
+    {
+      "path": "ai_research/.venv/lib/python3.12/site-packages/pyparsing/ai/best_practices.md",
+      "category": "THIRD_PARTY",
+      "sha256": "aa53ca4e679311869a005446930477133ba43fe4de2052f3a18389ce85417086",
+      "mtime_ns": 1791813193355460047,
+      "bytes": 8472,
+      "lines": 75,
+      "excluded_reason": "Dependency/license/VCS metadata; no robot truth"
+    },
+    {
+      "path": "ai_research/.venv/lib/python3.12/site-packages/torchgen/packaged/autograd/README.md",
+      "category": "THIRD_PARTY",
+      "sha256": "846894cc1682b34c33061117077be45945d4e0b8a66bacb9ff03ca8c0a0a43e4",
+      "mtime_ns": 1791813209019120642,
+      "bytes": 147,
+      "lines": 3,
+      "excluded_reason": "Dependency/license/VCS metadata; no robot truth"
+    },
+    {
+      "path": "ai_research/AI_MODEL_EVALUATION.md",
+      "category": "PROJECT",
+      "sha256": "0e3b5e3f5ef5e1dd17428c86cc25cf734bd6f1c5927d2948f5536340f489ea43",
+      "mtime_ns": 1791814646822600496,
+      "bytes": 4740,
+      "lines": 81,
+      "excluded_reason": null
+    },
+    {
+      "path": "ai_research/AI_TRAINING_PROGRESS.md",
+      "category": "PROJECT",
+      "sha256": "81710c9ff9f4c80fbbf3b6864d9ac083019ad169ca48e31018e78598682c70d5",
+      "mtime_ns": 1791814646822600496,
+      "bytes": 5620,
+      "lines": 83,
+      "excluded_reason": null
+    },
+    {
+      "path": "ai_research/README.md",
+      "category": "PROJECT",
+      "sha256": "31a7947b23169a50513f785b40a88654d73c3ee0e3438fb27e8da31edaa3da65",
+      "mtime_ns": 1791815038973971285,
+      "bytes": 8619,
+      "lines": 171,
+      "excluded_reason": null
+    },
+    {
+      "path": "build/pi_esp32_bridge/ROBOT_PARAMETERS.md",
+      "category": "GENERATED",
+      "sha256": "ae0f9dadc1af312610432d8ffb365fe096310f26f006ffda02b64ffe2cc9507c",
+      "mtime_ns": 1790163120474771879,
+      "bytes": 3445,
+      "lines": 74,
+      "excluded_reason": "Build/install/cache artifact; source docs remain required"
+    },
+    {
+      "path": "build/pi_esp32_bridge/USB_SERIAL_ROS2.md",
+      "category": "GENERATED",
+      "sha256": "cbbf057b0b02b69a1d8c537ecf8021e077aee2a9954174fa3a62b8e1a42ff379",
+      "mtime_ns": 1790163120475771872,
+      "bytes": 2307,
+      "lines": 64,
+      "excluded_reason": "Build/install/cache artifact; source docs remain required"
+    },
+    {
+      "path": "docs/AGV_DAILY_CONTEXT_AUDIT.md",
+      "category": "PROJECT",
+      "sha256": "701f9b7070a6a526eb81c389072b2c4d63e477484f73772d9b53d37ee43d87f2",
+      "mtime_ns": 1791814646825600138,
+      "bytes": 39925,
+      "lines": 488,
+      "excluded_reason": null
+    },
+    {
+      "path": "docs/EKF_MAPPING_RUNBOOK.md",
+      "category": "PROJECT",
+      "sha256": "61b993794cc6951568128ba45f90b29127a8c5d9499f8461853928086a4dffff",
+      "mtime_ns": 1791335980427942049,
+      "bytes": 2633,
+      "lines": 74,
+      "excluded_reason": null
+    },
+    {
+      "path": "docs/NAV2_STARTUP_RUNBOOK.md",
+      "category": "PROJECT",
+      "sha256": "113edc6aee1155128e9539dca591b9960c5db535ef688bcb85be1a024987d30c",
+      "mtime_ns": 1791439426234163962,
+      "bytes": 1447,
+      "lines": 48,
+      "excluded_reason": null
+    },
+    {
+      "path": "install/pi_esp32_bridge/share/pi_esp32_bridge/doc/ROBOT_PARAMETERS.md",
+      "category": "GENERATED",
+      "sha256": "ae0f9dadc1af312610432d8ffb365fe096310f26f006ffda02b64ffe2cc9507c",
+      "mtime_ns": 1790163120474771879,
+      "bytes": 3445,
+      "lines": 74,
+      "excluded_reason": "Build/install/cache artifact; source docs remain required"
+    },
+    {
+      "path": "install/pi_esp32_bridge/share/pi_esp32_bridge/doc/USB_SERIAL_ROS2.md",
+      "category": "GENERATED",
+      "sha256": "cbbf057b0b02b69a1d8c537ecf8021e077aee2a9954174fa3a62b8e1a42ff379",
+      "mtime_ns": 1790163120475771872,
+      "bytes": 2307,
+      "lines": 64,
+      "excluded_reason": "Build/install/cache artifact; source docs remain required"
+    },
+    {
+      "path": "logs/diagnostics/autonomous_mapping_probe_20261010/REPORT.md",
+      "category": "TEST_REPORT",
+      "sha256": "12557da8e8f4193bc06defa4e0e5f7eb59159cceb0cd81bfc3d6e2d6cebbfc3a",
+      "mtime_ns": 1791608445598985027,
+      "bytes": 25978,
+      "lines": 475,
+      "excluded_reason": null
+    },
+    {
+      "path": "logs/diagnostics/heading_lidar_teleop_20261009/FORWARD_RVIZ_DIRECTION_FIX.md",
+      "category": "TEST_REPORT",
+      "sha256": "79270863ffcf37ec86d9818e0fad4919d99fb9ef861ec5cfa11592b5d1d2b1a7",
+      "mtime_ns": 1791567846682987479,
+      "bytes": 12076,
+      "lines": 248,
+      "excluded_reason": null
+    },
+    {
+      "path": "logs/diagnostics/heading_lidar_teleop_20261009/HEADING_DISPLAY_180_FIX.md",
+      "category": "TEST_REPORT",
+      "sha256": "c5153333b0a8016c9af6d7a094138752620071cb7d8bff789169b65228cf3adf",
+      "mtime_ns": 1791567846682987479,
+      "bytes": 8962,
+      "lines": 181,
+      "excluded_reason": null
+    },
+    {
+      "path": "logs/diagnostics/heading_lidar_teleop_20261009/REPORT.md",
+      "category": "TEST_REPORT",
+      "sha256": "d6ded8332e094384cf470c1b5763530c6e337a04794d120503cd152c3b9992c8",
+      "mtime_ns": 1791562700713692703,
+      "bytes": 10894,
+      "lines": 200,
+      "excluded_reason": null
+    },
+    {
+      "path": "logs/diagnostics/heading_lidar_teleop_20261009/TF_ODOM_NAV2_READINESS.md",
+      "category": "TEST_REPORT",
+      "sha256": "59f06912ff8e12861765d1271907009b2feda30168be4f96e278a48eea75847a",
+      "mtime_ns": 1791566348194704755,
+      "bytes": 10123,
+      "lines": 205,
+      "excluded_reason": null
+    },
+    {
+      "path": "logs/diagnostics/rviz_forward_mapping_20261010/REPORT.md",
+      "category": "TEST_REPORT",
+      "sha256": "0d0aa1e9208fd198914d4994c53a2061a03428918f1cf2ae8569c7a3fee87b99",
+      "mtime_ns": 1791606594082458238,
+      "bytes": 30580,
+      "lines": 559,
+      "excluded_reason": null
+    },
+    {
+      "path": "logs/diagnostics/rviz_forward_mapping_20261010/ROBOT_DIRECTION_ROOT_CAUSE.md",
+      "category": "TEST_REPORT",
+      "sha256": "e1bda0ddd13e14139deff404d8ba6a1023b65d422c02ea9f17a399a150d12038",
+      "mtime_ns": 1791625810786796404,
+      "bytes": 22108,
+      "lines": 414,
+      "excluded_reason": null
+    },
+    {
+      "path": "logs/firmware_provenance_20261012_0253/REPORT.md",
+      "category": "TEST_REPORT",
+      "sha256": "b8601d071dfee9eaa22f504e9d462defca24bee88e50dae294630360bea3f0d9",
+      "mtime_ns": 1791788817666339745,
+      "bytes": 16262,
+      "lines": 249,
+      "excluded_reason": null
+    },
+    {
+      "path": "logs/firmware_readback_20261012_0646/REPORT.md",
+      "category": "TEST_REPORT",
+      "sha256": "22be91c923369fad709ed5f21cdd698bdbcaa1946c7e6f3bf790517fd0610637",
+      "mtime_ns": 1791788817661339846,
+      "bytes": 8632,
+      "lines": 147,
+      "excluded_reason": null
+    },
+    {
+      "path": "logs/master_v2_20261011_140409/TEST_RESULTS.md",
+      "category": "TEST_REPORT",
+      "sha256": "17f95123bfc56281ebd6d1319c47bcac6b5c1cd3c8f78066ade07adf509eb875",
+      "mtime_ns": 1791734563041749089,
+      "bytes": 1674,
+      "lines": 43,
+      "excluded_reason": null
+    },
+    {
+      "path": "logs/master_v2_20261011_140409/backup/mobile_app/docs/CONTROL_CENTER.md",
+      "category": "BACKUP",
+      "sha256": "d18acbfdb6c0273b47dbec3563de225a6cc2ab46c115b1fce3dcb49da7ee785d",
+      "mtime_ns": 1791715907163887299,
+      "bytes": 38232,
+      "lines": 587,
+      "excluded_reason": null
+    },
+    {
+      "path": "logs/ultrasonic_revalidation_20261012_0145/backup/AGV_DAILY_CONTEXT_AUDIT.md",
+      "category": "BACKUP",
+      "sha256": "f29c9f6874a5d6b30011531df1466eeee0319cfb0b656b1e5d5fa2befad96333",
+      "mtime_ns": 1791736020439217858,
+      "bytes": 15825,
+      "lines": 139,
+      "excluded_reason": null
+    },
+    {
+      "path": "logs/ultrasonic_revalidation_20261012_0145/backup/AGV_MASTER_PROGRESS_LATEST.md",
+      "category": "BACKUP",
+      "sha256": "a03cb25cd12f50fb4e7cd714afcb6a3cd8b14ca599dfc123a8e3a51447feeba4",
+      "mtime_ns": 1791736126519266540,
+      "bytes": 14413,
+      "lines": 216,
+      "excluded_reason": null
+    },
+    {
+      "path": "logs/ultrasonic_revalidation_20261012_0145/backup/AGV_PROGRESS_2026-10-11_ULTRASONIC_WEB_YAW.md",
+      "category": "BACKUP",
+      "sha256": "2227ed7fbdc72069e60b4c9e56b7eb1ef5bbd000c3003b0f8afba89e64dbfe95",
+      "mtime_ns": 1791736093299953337,
+      "bytes": 22561,
+      "lines": 346,
+      "excluded_reason": null
+    },
+    {
+      "path": "logs/ultrasonic_revalidation_20261012_0150/REPORT.md",
+      "category": "TEST_REPORT",
+      "sha256": "7c186beee6b3be36405ef647432f0d880c7beda312fcd12bff941606d0e03bea",
+      "mtime_ns": 1791772635889023258,
+      "bytes": 10586,
+      "lines": 179,
+      "excluded_reason": null
+    },
+    {
+      "path": "mobile_app/.venv/lib/python3.12/site-packages/httpcore-1.0.9.dist-info/licenses/LICENSE.md",
+      "category": "THIRD_PARTY",
+      "sha256": "fdcb59154c74cbaba16a11242f7740bea9f23d6feb5547917d8c5f94a80392a5",
+      "mtime_ns": 1791343929616050936,
+      "bytes": 1518,
+      "lines": 27,
+      "excluded_reason": "Dependency/license/VCS metadata; no robot truth"
+    },
+    {
+      "path": "mobile_app/.venv/lib/python3.12/site-packages/httpx-0.28.1.dist-info/licenses/LICENSE.md",
+      "category": "THIRD_PARTY",
+      "sha256": "4ec59d544f12b5f539a3a716fd321ac58ccd8030b465221f2c880200cdf28d8d",
+      "mtime_ns": 1791343930397021208,
+      "bytes": 1508,
+      "lines": 12,
+      "excluded_reason": "Dependency/license/VCS metadata; no robot truth"
+    },
+    {
+      "path": "mobile_app/.venv/lib/python3.12/site-packages/starlette-0.46.2.dist-info/licenses/LICENSE.md",
+      "category": "THIRD_PARTY",
+      "sha256": "dcb95677a02240243187e964f941847d19b17821cf99e5afae684fab328c19bf",
+      "mtime_ns": 1791343929870041232,
+      "bytes": 1518,
+      "lines": 27,
+      "excluded_reason": "Dependency/license/VCS metadata; no robot truth"
+    },
+    {
+      "path": "mobile_app/.venv/lib/python3.12/site-packages/uvicorn-0.34.2.dist-info/licenses/LICENSE.md",
+      "category": "THIRD_PARTY",
+      "sha256": "efe1acf3e62fb99c288b0ec73e5a773b7268ef4320fe757ea994214e4b63c371",
+      "mtime_ns": 1791343929455057088,
+      "bytes": 1526,
+      "lines": 27,
+      "excluded_reason": "Dependency/license/VCS metadata; no robot truth"
+    },
+    {
+      "path": "mobile_app/README.md",
+      "category": "PROJECT",
+      "sha256": "22e8f919ee2ddf7e16adbef3cfe36b8026683071dfe17a65e19d4d371f91303a",
+      "mtime_ns": 1791456635680380051,
+      "bytes": 4297,
+      "lines": 128,
+      "excluded_reason": null
+    },
+    {
+      "path": "mobile_app/backups/arm_goal_20261011_083420/mobile_app/docs/CONTROL_CENTER.md",
+      "category": "BACKUP",
+      "sha256": "7ed91a894bd7c3f28419ecc92f4bfabb4eb2c7ea382061791151018a8dc0441a",
+      "mtime_ns": 1791706101594484909,
+      "bytes": 36369,
+      "lines": 559,
+      "excluded_reason": null
+    },
+    {
+      "path": "mobile_app/backups/initialpose_lidar_20261011_075211/mobile_app/docs/CONTROL_CENTER.md",
+      "category": "BACKUP",
+      "sha256": "e9abb688108161089ac9cd2ffc40feb112a968e3fa61ad77dad963ffc108a957",
+      "mtime_ns": 1791695636504838944,
+      "bytes": 34788,
+      "lines": 534,
+      "excluded_reason": null
+    },
+    {
+      "path": "mobile_app/backups/navigation_web_20261010_1452/mobile_app/docs/CONTROL_CENTER.md",
+      "category": "BACKUP",
+      "sha256": "babcab85eb54c071184be7ba0ea7172f460f0d82dd4142aeadc86febf15b47c1",
+      "mtime_ns": 1791643857289720648,
+      "bytes": 24224,
+      "lines": 391,
+      "excluded_reason": null
+    },
+    {
+      "path": "mobile_app/backups/pose_chassis_20261010_155516/mobile_app/docs/CONTROL_CENTER.md",
+      "category": "BACKUP",
+      "sha256": "5f278bdf2d722a1012416dff9aa979b1c7684171afb0de4ba311010da7bac6c1",
+      "mtime_ns": 1791645370145916188,
+      "bytes": 31166,
+      "lines": 489,
+      "excluded_reason": null
+    },
+    {
+      "path": "mobile_app/backups/pose_chassis_20261010_155516/mobile_app/docs/NAVIGATION_WEB_REPORT_20261010.md",
+      "category": "BACKUP",
+      "sha256": "10c454e7fb4f2a4e578be6546cea1cad9fcc6716499098a11004ebe4792b367d",
+      "mtime_ns": 1791645370156916240,
+      "bytes": 7027,
+      "lines": 114,
+      "excluded_reason": null
+    },
+    {
+      "path": "mobile_app/docs/API.md",
+      "category": "PROJECT",
+      "sha256": "5b3301c025266f654e2b067874214c3ae3ae7274be3c3ad89b26c8e543a113a5",
+      "mtime_ns": 1791456678077388402,
+      "bytes": 7587,
+      "lines": 152,
+      "excluded_reason": null
+    },
+    {
+      "path": "mobile_app/docs/CONTROL_CENTER.md",
+      "category": "PROJECT",
+      "sha256": "c921b8426f8c96935e78a14bdb76ee02d9a8ddf2a0a9c44c08a82ab311511ce0",
+      "mtime_ns": 1791734265191300674,
+      "bytes": 39895,
+      "lines": 614,
+      "excluded_reason": null
+    },
+    {
+      "path": "mobile_app/docs/NAVIGATION_WEB_REPORT_20261010.md",
+      "category": "PROJECT",
+      "sha256": "f0d4668546ecd2ba20cfe6452c1156160b61e2dd87281d34ca1fc9ebb798fdd9",
+      "mtime_ns": 1791695636515839159,
+      "bytes": 8438,
+      "lines": 134,
+      "excluded_reason": null
+    },
+    {
+      "path": "mobile_app/docs/OBSTACLE_COSTMAP_REVIEW_20261011.md",
+      "category": "PROJECT",
+      "sha256": "3b12796946996a6bc0d021f7c312b6ece13f228cdf892b585b4495da383b0242",
+      "mtime_ns": 1791706101593484919,
+      "bytes": 5378,
+      "lines": 91,
+      "excluded_reason": null
+    },
+    {
+      "path": "mobile_app/docs/POSE_CHASSIS_WEB_REPORT_20261011.md",
+      "category": "PROJECT",
+      "sha256": "cc30fd69f847aaab77abfb5c675e750e7ae035e23c2f4559886932ff60ee79da",
+      "mtime_ns": 1791695636526839373,
+      "bytes": 7785,
+      "lines": 130,
+      "excluded_reason": null
+    },
+    {
+      "path": "mobile_app/docs/WEB_ARM_GOAL_FIX_20261011.md",
+      "category": "PROJECT",
+      "sha256": "67f191ca3cd0ddd1e54686e2c22d9bafdfbd3e2ec1e8f3e78b1d369b7c7caed7",
+      "mtime_ns": 1791715907162887305,
+      "bytes": 8691,
+      "lines": 138,
+      "excluded_reason": null
+    },
+    {
+      "path": "mobile_app/docs/WEB_HARDENING_2026_10_08.md",
+      "category": "PROJECT",
+      "sha256": "78f7a6594ad87270e33dff98991081ea4cd85555946807633a1965ca415b8885",
+      "mtime_ns": 1791472358928667398,
+      "bytes": 7581,
+      "lines": 130,
+      "excluded_reason": null
+    },
+    {
+      "path": "mobile_app/docs/WEB_INITIALPOSE_LIDAR_OPTIMIZATION_20261011.md",
+      "category": "PROJECT",
+      "sha256": "5f29b8ca03724dd9f14638a80cbdf021e47f3517572ac9ec8ffb0905297e75ed",
+      "mtime_ns": 1791706197311628406,
+      "bytes": 11725,
+      "lines": 180,
+      "excluded_reason": null
+    },
+    {
+      "path": "mobile_app/encoder_diag_backend/README.md",
+      "category": "PROJECT",
+      "sha256": "bd9b3aa0238f3802076828a994dc709dc058c1f359a1ad04a10cd268de20307d",
+      "mtime_ns": 1791480925465700214,
+      "bytes": 8351,
+      "lines": 137,
+      "excluded_reason": null
+    },
+    {
+      "path": "mobile_app/encoder_diag_backend/VALIDATION.md",
+      "category": "PROJECT",
+      "sha256": "da214105b4b561f66b3592fd4d639c3c260d9345be9ea7f8bfc2240a1c1383f5",
+      "mtime_ns": 1791481358314642128,
+      "bytes": 4949,
+      "lines": 96,
+      "excluded_reason": null
+    },
+    {
+      "path": "mobile_app/mit_tote_agv_v2/API_CONTRACT.md",
+      "category": "PROJECT",
+      "sha256": "2d3a240c12f38a046d44d8e2fac03aa8c1eaa2b877700a0391056282c1364e3d",
+      "mtime_ns": 1791546475995731344,
+      "bytes": 6080,
+      "lines": 109,
+      "excluded_reason": null
+    },
+    {
+      "path": "mobile_app/mit_tote_agv_v2/BUILD_REPORT.md",
+      "category": "PROJECT",
+      "sha256": "b37193c772726d7437bab8a57cefd0f5daea65625e7956453d2021bcdcd55006",
+      "mtime_ns": 1791547024135055115,
+      "bytes": 4418,
+      "lines": 92,
+      "excluded_reason": null
+    },
+    {
+      "path": "mobile_app/mit_tote_agv_v2/README.md",
+      "category": "PROJECT",
+      "sha256": "0bc8ebdb406e55b856169705f7871346d7b87512a3dd9e2a265853ca38f884ab",
+      "mtime_ns": 1791547024135055115,
+      "bytes": 6948,
+      "lines": 115,
+      "excluded_reason": null
+    },
+    {
+      "path": "src/pi_esp32_bridge/.pytest_cache/README.md",
+      "category": "GENERATED",
+      "sha256": "73fd6fccdd802c419a6b2d983d6c3173b7da97558ac4b589edec2dfe443db9ad",
+      "mtime_ns": 1790230906401601910,
+      "bytes": 302,
+      "lines": 8,
+      "excluded_reason": "Build/install/cache artifact; source docs remain required"
+    },
+    {
+      "path": "src/pi_esp32_bridge/ROBOT_PARAMETERS.md",
+      "category": "PROJECT",
+      "sha256": "ae0f9dadc1af312610432d8ffb365fe096310f26f006ffda02b64ffe2cc9507c",
+      "mtime_ns": 1790163120474771879,
+      "bytes": 3445,
+      "lines": 74,
+      "excluded_reason": null
+    },
+    {
+      "path": "src/pi_esp32_bridge/USB_SERIAL_ROS2.md",
+      "category": "PROJECT",
+      "sha256": "cbbf057b0b02b69a1d8c537ecf8021e077aee2a9954174fa3a62b8e1a42ff379",
+      "mtime_ns": 1790163120475771872,
+      "bytes": 2307,
+      "lines": 64,
+      "excluded_reason": null
+    },
+    {
+      "path": "src/pi_esp32_bridge/network/README.md",
+      "category": "PROJECT",
+      "sha256": "d7e2ecb48601e5483d9c919e0935f0912dc9a34105c721139ba8d08a46a1c41e",
+      "mtime_ns": 1789918165109951380,
+      "bytes": 2851,
+      "lines": 91,
+      "excluded_reason": null
+    }
+  ],
+  "symlink_directories": [
+    {
+      "path": "mobile_app/.venv/lib64",
+      "target": "lib",
+      "reason": "Directory alias not recursively followed; canonical source inventoried"
+    },
+    {
+      "path": "build/pi_esp32_bridge/pi_esp32_bridge",
+      "target": "/home/nhomtote/robot_ws/src/pi_esp32_bridge/pi_esp32_bridge",
+      "reason": "Directory alias not recursively followed; canonical source inventoried"
+    },
+    {
+      "path": "ai_research/.venv/lib64",
+      "target": "lib",
+      "reason": "Directory alias not recursively followed; canonical source inventoried"
+    },
+    {
+      "path": "log/latest",
+      "target": "latest_build",
+      "reason": "Directory alias not recursively followed; canonical source inventoried"
+    },
+    {
+      "path": "log/latest_build",
+      "target": "build_2026-10-12_12-43-12",
+      "reason": "Directory alias not recursively followed; canonical source inventoried"
+    },
+    {
+      "path": "log/latest_list",
+      "target": "list_2026-09-13_16-05-48",
+      "reason": "Directory alias not recursively followed; canonical source inventoried"
+    },
+    {
+      "path": "log/latest_test",
+      "target": "test_2026-10-06_02-28-11",
+      "reason": "Directory alias not recursively followed; canonical source inventoried"
+    },
+    {
+      "path": "log/latest_test-result",
+      "target": "test-result_2026-09-25_10-20-43",
+      "reason": "Directory alias not recursively followed; canonical source inventoried"
+    }
+  ]
+}

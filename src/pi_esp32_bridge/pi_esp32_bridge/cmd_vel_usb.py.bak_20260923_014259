@@ -1,0 +1,126 @@
+"""ROS 2 adapter for the checksummed R1 USB-serial protocol."""
+
+import math
+
+import rclpy
+from std_msgs.msg import Bool, Float32
+from serial import SerialException
+
+from .cmd_vel_uart import CmdVelUART
+from .protocol import ProtocolError, decode_frame, encode_frame, parse_telemetry
+
+
+class CmdVelUSB(CmdVelUART):
+    """Reuse odometry/watchdog behavior while replacing the legacy wire codec."""
+
+    def __init__(self):
+        self.tx_sequence = 0
+        super().__init__('cmd_vel_usb')
+
+    def next_sequence(self):
+        sequence = self.tx_sequence
+        self.tx_sequence = (self.tx_sequence + 1) & 0xFFFF
+        return sequence
+
+    def send_command(self, linear, angular):
+        if self.ser is None:
+            return False
+        packet = encode_frame(
+            'CMD', self.next_sequence(), (float(linear), float(angular))
+        )
+        try:
+            self.ser.write(packet)
+            self.get_logger().debug(
+                f'TX -> ESP32 | {packet.decode("ascii").rstrip()}'
+            )
+            return True
+        except (SerialException, OSError) as error:
+            self.close_serial_after_error('write', error)
+            return False
+
+    def handle_serial_line(self, line):
+        if not line.startswith(chr(36)):
+            self.get_logger().debug(
+                f'Ignoring non-R1 serial line: {line}'
+            )
+            return
+        try:
+            frame = decode_frame(line)
+        except ProtocolError as error:
+            self.get_logger().warning(f'Ignoring invalid R1 frame: {error}')
+            return
+
+        if frame.frame_type == 'TEL':
+            self.handle_telemetry_frame(frame)
+        elif frame.frame_type == 'ERR':
+            detail = ','.join(frame.fields)
+            self.get_logger().warning(
+                f'ESP32 error for seq={frame.sequence}: {detail}'
+            )
+        elif frame.frame_type == 'HELLO':
+            self.get_logger().info(
+                f'ESP32 hello: {",".join(frame.fields)}'
+            )
+        elif frame.frame_type == 'ACK':
+            self.get_logger().debug(
+                f'ESP32 ACK seq={frame.sequence}: {",".join(frame.fields)}'
+            )
+        else:
+            self.get_logger().debug(
+                f'Ignoring R1 frame type {frame.frame_type}'
+            )
+
+    def handle_telemetry_frame(self, frame):
+        try:
+            telemetry = parse_telemetry(frame)
+        except ProtocolError as error:
+            self.get_logger().warning(f'Ignoring invalid telemetry: {error}')
+            return
+        numeric_values = (
+            telemetry.rpm_left,
+            telemetry.rpm_right,
+            telemetry.ultrasonic_left_mm,
+            telemetry.ultrasonic_center_mm,
+            telemetry.ultrasonic_right_mm,
+        )
+        if not all(math.isfinite(value) for value in numeric_values):
+            return
+        self.encoder_left = telemetry.encoder_left
+        self.encoder_right = telemetry.encoder_right
+        self.left_rpm_publisher.publish(Float32(data=telemetry.rpm_left))
+        self.right_rpm_publisher.publish(Float32(data=telemetry.rpm_right))
+        self.ultrasonic_left_publisher.publish(
+            Float32(data=telemetry.ultrasonic_left_mm)
+        )
+        self.ultrasonic_center_publisher.publish(
+            Float32(data=telemetry.ultrasonic_center_mm)
+        )
+        self.ultrasonic_right_publisher.publish(
+            Float32(data=telemetry.ultrasonic_right_mm)
+        )
+        self.safety_publisher.publish(Bool(data=telemetry.safety_stop))
+        self.update_odometry(
+            telemetry.encoder_left,
+            telemetry.encoder_right,
+            telemetry.rpm_left,
+            telemetry.rpm_right,
+        )
+
+
+def main(args=None):
+    rclpy.init(args=args)
+    node = None
+    try:
+        node = CmdVelUSB()
+        rclpy.spin(node)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        if node is not None:
+            node.destroy_node()
+        if rclpy.ok():
+            rclpy.shutdown()
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,46 @@
+[
+  {
+    "utc": "2026-10-21T02:47:29.085959+00:00",
+    "event": {
+      "reason": "OPERATOR_RELEASE",
+      "at_mono": 5344.931894436,
+      "idle_age_sec": 0.9441992090005442,
+      "ttl_remaining_sec": 293.83981504700023,
+      "heartbeat_age_sec": 0.02228305700009514,
+      "connection_id": "5bdfe5f58c44db9aae57fcd60f742909",
+      "source": "WEB",
+      "from_phase": "READY",
+      "pin_valid": true,
+      "armed": true,
+      "lease_id": "be641da39b07404c8e4c05dc27ed2576",
+      "mux_phase": "SELECTED",
+      "mux_reason": "Selected; requires ARM, safety and fresh input",
+      "mux_generation": "2345ba277ab947aea7cd73c58009b30b",
+      "command_epoch": 3,
+      "stop_sent_mono": 5344.617418677,
+      "stop_ack_mono": 5344.638492397
+    }
+  },
+  {
+    "utc": "2026-10-21T02:53:01.137112+00:00",
+    "event": {
+      "reason": "WEB_CONNECTION_LOST",
+      "at_mono": 5676.9863913,
+      "idle_age_sec": 0.6392244959997697,
+      "ttl_remaining_sec": 299.36077550400023,
+      "heartbeat_age_sec": 0.5457491569995909,
+      "connection_id": "3bab74e81321d81c65a9daa5e1d9c363",
+      "source": "WEB",
+      "from_phase": "WAIT_AUTH",
+      "pin_valid": true,
+      "armed": false,
+      "lease_id": null,
+      "mux_phase": "STOPPED",
+      "mux_reason": "Priority STOP",
+      "mux_generation": "924251c96ddd4c3f869d1b510692ac84",
+      "command_epoch": 18,
+      "stop_sent_mono": 5676.937198826,
+      "stop_ack_mono": 5676.956752148
+    }
+  }
+]

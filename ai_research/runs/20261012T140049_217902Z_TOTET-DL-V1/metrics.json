@@ -1,0 +1,100 @@
+{
+  "train": {
+    "known_sector_labels": 141,
+    "unknown_sector_labels": 3,
+    "confusion_matrix_tn_fp_fn_tp": [
+      [
+        0,
+        117
+      ],
+      [
+        0,
+        24
+      ]
+    ],
+    "precision": 0.1702127659574468,
+    "recall": 1.0,
+    "false_negative_count": 0,
+    "false_negative_rate": 0.0,
+    "brier_score": 0.24390332400798798,
+    "threshold": 0.45000000000000007
+  },
+  "validation": {
+    "known_sector_labels": 140,
+    "unknown_sector_labels": 4,
+    "confusion_matrix_tn_fp_fn_tp": [
+      [
+        0,
+        107
+      ],
+      [
+        0,
+        33
+      ]
+    ],
+    "precision": 0.2357142857142857,
+    "recall": 1.0,
+    "false_negative_count": 0,
+    "false_negative_rate": 0.0,
+    "brier_score": 0.2452012151479721,
+    "threshold": 0.45000000000000007
+  },
+  "test": {
+    "known_sector_labels": 138,
+    "unknown_sector_labels": 6,
+    "confusion_matrix_tn_fp_fn_tp": [
+      [
+        0,
+        112
+      ],
+      [
+        0,
+        26
+      ]
+    ],
+    "precision": 0.18840579710144928,
+    "recall": 1.0,
+    "false_negative_count": 0,
+    "false_negative_rate": 0.0,
+    "brier_score": 0.24436630308628082,
+    "threshold": 0.45000000000000007
+  },
+  "source": "SIMULATION",
+  "labels": "GEOMETRIC_PROXIMITY_WEAK_LABEL_NOT_REAL_COLLISION_GROUND_TRUTH",
+  "physical_ground_truth": false,
+  "training_sec": 0.24858236099680653,
+  "parameters": 977,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.1539254188537598,
+      "validation_brier": 0.2452012151479721
+    }
+  ],
+  "session_split": {
+    "SIM_seed_44": "test",
+    "SIM_seed_43": "validation",
+    "SIM_seed_42": "train"
+  },
+  "split_samples": {
+    "train": 12,
+    "validation": 12,
+    "test": 12
+  },
+  "confidence": "Entropy-derived certainty; NOT safety probability/calibrated confidence",
+  "purpose": "TECHNICAL_SMOKE",
+  "author": "CODEX_TECHNICAL_SMOKE",
+  "onnx": {
+    "host": "aarch64",
+    "provider": "CPUExecutionProvider",
+    "threads": 1,
+    "batch": 1,
+    "onnx_parity_max_abs": 1.862645149230957e-08,
+    "latency_ms_p50": 0.039823,
+    "latency_ms_p95": 0.055592,
+    "latency_ms_max": 0.08024,
+    "scope": "MODEL_ONLY_not_full_ROS_pipeline",
+    "iterations": 300
+  },
+  "onnx_status": "PASS"
+}

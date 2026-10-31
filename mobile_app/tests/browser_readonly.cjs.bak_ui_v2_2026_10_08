@@ -1,0 +1,32 @@
+/* Production UI read-only smoke: ALL API POSTs are intercepted and aborted. */
+"use strict";
+const {chromium}=require("playwright");
+const assert=require("node:assert/strict");
+(async()=>{
+  const base="http://127.0.0.1:8765";
+  const response=await fetch(base+"/api/v1/status"),status=await response.json();
+  assert.equal(status.mock,false);assert.equal(status.control.live_locked,true);
+  const browser=await chromium.launch({headless:true});
+  const context=await browser.newContext({viewport:{width:1280,height:900}});
+  const blocked=[];
+  await context.route("**/api/**",route=>{
+    if(route.request().method()!=="GET"){blocked.push(route.request().url());return route.abort();}
+    return route.continue();
+  });
+  const page=await context.newPage(),errors=[];page.on("pageerror",error=>errors.push(String(error)));
+  try{
+    await page.goto(base+"/control");
+    await page.waitForFunction(()=>document.getElementById("connection").textContent==="CONNECTED");
+    assert.ok((await page.locator("#safetyBanner").textContent()).includes("READ-ONLY"));
+    for(const button of await page.locator("[data-drive]").all())assert.equal(await button.isDisabled(),true);
+    await page.locator("[data-tab=diagnostics]").click();
+    assert.ok((await page.locator("#health").textContent()).includes("OFF"));
+    await page.locator("[data-tab=status]").click();
+    assert.ok((await page.locator("#batteryStatus").textContent()).includes("INA219"));
+    await page.locator("#checkReadiness").click();
+    await page.waitForFunction(()=>document.getElementById("readiness").textContent.includes("NOT READY"));
+    assert.deepEqual(blocked,[]);assert.deepEqual(errors,[]);
+    await page.screenshot({path:"/tmp/tote-control-browser/production-readonly.png",fullPage:false});
+    console.log("PRODUCTION READ-ONLY: PASS — /control, live lock, WS, actual INA219, negative readiness; no command POSTs");
+  }finally{await context.close();await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

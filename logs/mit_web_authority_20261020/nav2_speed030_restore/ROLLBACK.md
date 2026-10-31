@@ -1,0 +1,1 @@
+No production changes or reload. No runtime rollback required. Inactive candidate YAMLs are outside launcher/config paths. Do not install them. Existing backend rollback: ../nav2_backend_authorization/ROLLBACK.md, not executed. Maps, firmware and prior fixes unchanged.

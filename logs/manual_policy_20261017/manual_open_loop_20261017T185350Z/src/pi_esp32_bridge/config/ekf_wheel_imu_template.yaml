@@ -1,0 +1,46 @@
+# FUTURE TEMPLATE ONLY. Do not launch until a real IMU is mounted and its
+# frame/axis conventions are verified. The bridge TF must be disabled before
+# setting publish_tf=true in a production EKF architecture.
+ekf_filter_node:
+  ros__parameters:
+    frequency: 30.0
+    sensor_timeout: 0.20
+    two_d_mode: true
+    transform_time_offset: 0.0
+    transform_timeout: 0.0
+    print_diagnostics: true
+    debug: false
+
+    map_frame: map
+    odom_frame: odom
+    base_link_frame: base_link
+    world_frame: odom
+    publish_tf: true
+    publish_acceleration: false
+
+    odom0: /odom
+    # Wheel encoders provide forward velocity. Do not double-count their
+    # integrated pose and twist as independent sensors.
+    odom0_config: [false, false, false,
+                   false, false, false,
+                   true,  false, false,
+                   false, false, false,
+                   false, false, false]
+    odom0_queue_size: 10
+    odom0_nodelay: false
+    odom0_differential: false
+    odom0_relative: false
+
+    imu0: /imu/data
+    # Start with gyro_z only. Enable orientation yaw later only if mounting,
+    # calibration and magnetic interference tests prove it trustworthy.
+    imu0_config: [false, false, false,
+                  false, false, false,
+                  false, false, false,
+                  false, false, true,
+                  false, false, false]
+    imu0_queue_size: 20
+    imu0_nodelay: false
+    imu0_differential: false
+    imu0_relative: false
+    imu0_remove_gravitational_acceleration: true

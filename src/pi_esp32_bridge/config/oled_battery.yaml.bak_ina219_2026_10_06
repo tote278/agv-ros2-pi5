@@ -1,0 +1,24 @@
+battery:
+  # Safe default: no battery hardware is assumed and OLED shows BAT: N/A.
+  enabled: false
+
+  # Supported values: ina219, ina226.
+  type: "ina219"
+  bus: 1
+
+  # Set only after verifying the real device with i2cdetect. Example: 0x40.
+  # INA226 also supports "auto" because its chip ID can be verified.
+  # INA219 has no reliable chip ID, so its address must be explicit.
+  address: null
+
+  # Percentage remains unavailable until the real pack profile is supplied.
+  battery_cells: null
+  battery_full_voltage: null
+  battery_empty_voltage: null
+
+  # Optional: required before current can be derived from shunt voltage.
+  shunt_resistance_ohms: null
+
+  # Exponential voltage smoothing; 0 < alpha <= 1.
+  smoothing_alpha: 0.20
+  retry_seconds: 10.0

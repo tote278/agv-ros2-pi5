@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<robot name="tote_robot">
+  <!-- Odometry is referenced to the differential-drive axle center. -->
+  <link name="base_link"/>
+
+  <!-- Physical lidar mounting frame. The legacy scan frame remains `laser`. -->
+  <link name="laser_link"/>
+  <joint name="lidar_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="laser_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Fixed placeholders until encoders and real wheel joint states are enabled. -->
+  <link name="left_wheel_link"/>
+  <joint name="left_wheel_placeholder_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="left_wheel_link"/>
+    <origin xyz="0 0.070 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="right_wheel_link"/>
+  <joint name="right_wheel_placeholder_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="right_wheel_link"/>
+    <origin xyz="0 -0.070 0" rpy="0 0 0"/>
+  </joint>
+</robot>

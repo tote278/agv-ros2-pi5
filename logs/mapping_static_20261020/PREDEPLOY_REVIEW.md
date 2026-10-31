@@ -1,0 +1,11 @@
+# Predeployment review — 2026-10-20T01:18:24.306061+00:00
+
+NOT_READY_FOR_DEPLOY; no reload/deploy approved or executed. Operator confirms MOTOR OFF. Fresh readings: MAPPING/ROSready true; API/MUX disarmed, no source owner/request/lease, output00, PWM topics0/0, MCU STOPtrue, corefresh, stop confirmation not pending. No command sent. STOP ACK last transaction still1981.120070466→1981.159088878; age1195.99sec at snapshot. Existing staging predeploy script requires ACK age≤5sec and fails STOP_ACK only. This is deployment-script freshness criterion, not proof physical STOP failed. MUX separately healthyfalse/reason Command graph ownership invalid while graph_errors=[]; do not hide mismatch or clear state. Existing authorization reason UART_ERR: TOO_LONG preserved.
+
+All7 production/staging/backup hashes match manifest; three ROS candidate build_src hashes match candidate. Existing45pytest+5JS and2package build evidence reused, not rerun. +356/-18 lines. WEB profile unchanged+.10/-.03m/s/angular.15; keyboard MAPPING_020_V2 unchanged. Running API15400, MUX9410 + adapter9411 under teleop_session_150604Z overlay; Bridge11895 under mcu_stop_152537Z overlay; confirmed /proc environment. No V3.2 runtime load.
+
+Existing API /api/v1/stop calls _safe_stop_worker→agv_stop.sh; agv_stop.sh:39-43 creates a direct /cmd_vel zero publisher. NOT called because it would transiently violate soleMUX topology. No workaround publisher, no reset latch, no new authorization. Needs an existing MUX-compatible STOP handshake path proven to refresh UART ACK without direct /cmd_vel publisher or latch clear before READY claim; outside this read-only review no fixes made.
+
+Future approved reload set: API service15400; existing agv-command:0 MUX9410 plus adapter9411 as one launch; agv-map-ekf:1 Bridge11895. Re-resolve IDs at execution. Keep LiDAR/EKF/SLAM/TF running. Rollback exact7backup files matched beforeSHA, old MUX teleop_session_150604Z and Bridge mcu_stop_152537Z overlays, API same service. No fullstack rollback. Sourcecopy/deploy invalidates client sessions, USB reopening may need UART recovery; no automatic flash/reset authorized. Coldboot launcher old overlays intentionally unchanged.
+
+Evidence: predeploy_review.json, predeploy_gate.json, predeploy_pwm_left.txt, predeploy_pwm_right.txt, predeploy_stop.txt. V3.2 remains staging, physical MIT NOT_VERIFIED.

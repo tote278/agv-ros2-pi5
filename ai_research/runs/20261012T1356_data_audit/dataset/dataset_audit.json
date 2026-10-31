@@ -1,0 +1,1226 @@
+{
+  "bags": [
+    {
+      "session": "logs/motion_tests/20261006_074850_tool_smoke_stationary",
+      "source": "REAL_ROSBAG",
+      "status": "READABLE",
+      "labels": "WEAK_GEOMETRIC_LABEL_NOT_COLLISION_GROUND_TRUTH",
+      "sha256": {
+        "logs/motion_tests/20261006_074850_tool_smoke_stationary/20261006_074850_tool_smoke_stationary_0.mcap": "578444e679099ed229b47e270736ced9cb1cd2a5d5c2d888eeb4910fcd2da781"
+      },
+      "duration_sec": 15.418679923,
+      "topics": [
+        {
+          "name": "/imu/data_raw",
+          "type": "sensor_msgs/msg/Imu",
+          "count": 303
+        },
+        {
+          "name": "/odom",
+          "type": "nav_msgs/msg/Odometry",
+          "count": 308
+        },
+        {
+          "name": "/odometry/filtered",
+          "type": "nav_msgs/msg/Odometry",
+          "count": 309
+        },
+        {
+          "name": "/tf_static",
+          "type": "tf2_msgs/msg/TFMessage",
+          "count": 1
+        },
+        {
+          "name": "/tf",
+          "type": "tf2_msgs/msg/TFMessage",
+          "count": 1080
+        }
+      ],
+      "laser_yaw_recorded_rad": null,
+      "scan_source": null,
+      "scan_quality_counts": {},
+      "bag_header_skew_sec_p95": null
+    },
+    {
+      "session": "logs/motion_tests/20261006_075803_short_straight",
+      "source": "REAL_ROSBAG",
+      "status": "READABLE",
+      "labels": "WEAK_GEOMETRIC_LABEL_NOT_COLLISION_GROUND_TRUTH",
+      "sha256": {
+        "logs/motion_tests/20261006_075803_short_straight/20261006_075803_short_straight_0.mcap": "7d6b2222ebc3408156e93be89551d8d4c4f627a48f973c3f600e8c3a2b1d7d4a"
+      },
+      "duration_sec": 375.340585328,
+      "topics": [
+        {
+          "name": "/tf",
+          "type": "tf2_msgs/msg/TFMessage",
+          "count": 22620
+        },
+        {
+          "name": "/tf_static",
+          "type": "tf2_msgs/msg/TFMessage",
+          "count": 1
+        },
+        {
+          "name": "/odometry/filtered",
+          "type": "nav_msgs/msg/Odometry",
+          "count": 4495
+        },
+        {
+          "name": "/odom",
+          "type": "nav_msgs/msg/Odometry",
+          "count": 3852
+        },
+        {
+          "name": "/imu/data_raw",
+          "type": "sensor_msgs/msg/Imu",
+          "count": 3728
+        }
+      ],
+      "laser_yaw_recorded_rad": null,
+      "scan_source": null,
+      "scan_quality_counts": {},
+      "bag_header_skew_sec_p95": null
+    },
+    {
+      "session": "logs/motion_tests/20261006_110142_short_straight",
+      "source": "REAL_ROSBAG",
+      "status": "READABLE",
+      "labels": "WEAK_GEOMETRIC_LABEL_NOT_COLLISION_GROUND_TRUTH",
+      "sha256": {
+        "logs/motion_tests/20261006_110142_short_straight/20261006_110142_short_straight_0.mcap": "93c356f822b9080b27f5558c871ff83d01377ff465dc6902b5a39d5c174f0a02"
+      },
+      "duration_sec": 53.115728132,
+      "topics": [
+        {
+          "name": "/imu/data_raw",
+          "type": "sensor_msgs/msg/Imu",
+          "count": 1030
+        },
+        {
+          "name": "/odom",
+          "type": "nav_msgs/msg/Odometry",
+          "count": 1062
+        },
+        {
+          "name": "/odometry/filtered",
+          "type": "nav_msgs/msg/Odometry",
+          "count": 1063
+        },
+        {
+          "name": "/tf_static",
+          "type": "tf2_msgs/msg/TFMessage",
+          "count": 1
+        },
+        {
+          "name": "/tf",
+          "type": "tf2_msgs/msg/TFMessage",
+          "count": 3719
+        }
+      ],
+      "laser_yaw_recorded_rad": null,
+      "scan_source": null,
+      "scan_quality_counts": {},
+      "bag_header_skew_sec_p95": null
+    },
+    {
+      "session": "logs/motion_tests/20261006_110629_short_straight_retry",
+      "source": "REAL_ROSBAG",
+      "status": "READABLE",
+      "labels": "WEAK_GEOMETRIC_LABEL_NOT_COLLISION_GROUND_TRUTH",
+      "sha256": {
+        "logs/motion_tests/20261006_110629_short_straight_retry/20261006_110629_short_straight_retry_0.mcap": "020def0900fbf0c72d36f0be87b44cb3fbe6110bbcf369acd850bf436760d9df"
+      },
+      "duration_sec": 63.719741868,
+      "topics": [
+        {
+          "name": "/cmd_vel",
+          "type": "geometry_msgs/msg/Twist",
+          "count": 104
+        },
+        {
+          "name": "/imu/data_raw",
+          "type": "sensor_msgs/msg/Imu",
+          "count": 1232
+        },
+        {
+          "name": "/odom",
+          "type": "nav_msgs/msg/Odometry",
+          "count": 1274
+        },
+        {
+          "name": "/tf",
+          "type": "tf2_msgs/msg/TFMessage",
+          "count": 4460
+        },
+        {
+          "name": "/odometry/filtered",
+          "type": "nav_msgs/msg/Odometry",
+          "count": 972
+        },
+        {
+          "name": "/tf_static",
+          "type": "tf2_msgs/msg/TFMessage",
+          "count": 1
+        }
+      ],
+      "laser_yaw_recorded_rad": null,
+      "scan_source": null,
+      "scan_quality_counts": {},
+      "bag_header_skew_sec_p95": null
+    },
+    {
+      "session": "logs/motion_tests/20261006_122619_encoder_diag_straight",
+      "source": "REAL_ROSBAG",
+      "status": "READABLE",
+      "labels": "WEAK_GEOMETRIC_LABEL_NOT_COLLISION_GROUND_TRUTH",
+      "sha256": {
+        "logs/motion_tests/20261006_122619_encoder_diag_straight/20261006_122619_encoder_diag_straight_0.mcap": "ffe1f2216477402ccd55cd5f0cc9ea46a8e6222b52e404bd86d834f875b86d6c"
+      },
+      "duration_sec": 63.54997109,
+      "topics": [
+        {
+          "name": "/wheel_rpm_right",
+          "type": "std_msgs/msg/Float32",
+          "count": 1270
+        },
+        {
+          "name": "/wheel_rpm_left",
+          "type": "std_msgs/msg/Float32",
+          "count": 1270
+        },
+        {
+          "name": "/odom",
+          "type": "nav_msgs/msg/Odometry",
+          "count": 1270
+        },
+        {
+          "name": "/motor_pwm_right",
+          "type": "std_msgs/msg/Int32",
+          "count": 1270
+        },
+        {
+          "name": "/esp32_safety",
+          "type": "std_msgs/msg/Bool",
+          "count": 1270
+        },
+        {
+          "name": "/encoder_right_raw",
+          "type": "std_msgs/msg/Int32",
+          "count": 1270
+        },
+        {
+          "name": "/tf",
+          "type": "tf2_msgs/msg/TFMessage",
+          "count": 4448
+        },
+        {
+          "name": "/tf_static",
+          "type": "tf2_msgs/msg/TFMessage",
+          "count": 1
+        },
+        {
+          "name": "/motor_pwm_left",
+          "type": "std_msgs/msg/Int32",
+          "count": 1270
+        },
+        {
+          "name": "/odometry/filtered",
+          "type": "nav_msgs/msg/Odometry",
+          "count": 1272
+        },
+        {
+          "name": "/imu/data_raw",
+          "type": "sensor_msgs/msg/Imu",
+          "count": 1228
+        },
+        {
+          "name": "/encoder_left_raw",
+          "type": "std_msgs/msg/Int32",
+          "count": 1270
+        },
+        {
+          "name": "/cmd_vel",
+          "type": "geometry_msgs/msg/Twist",
+          "count": 95
+        }
+      ],
+      "laser_yaw_recorded_rad": null,
+      "scan_source": null,
+      "scan_quality_counts": {},
+      "bag_header_skew_sec_p95": null
+    },
+    {
+      "session": "logs/motion_tests/20261006_123116_turn_90",
+      "source": "REAL_ROSBAG",
+      "status": "READABLE",
+      "labels": "WEAK_GEOMETRIC_LABEL_NOT_COLLISION_GROUND_TRUTH",
+      "sha256": {
+        "logs/motion_tests/20261006_123116_turn_90/20261006_123116_turn_90_0.mcap": "7ad146ea0180c0882c38c83afa9c89c7d73ee2f844781b7998e5d0140c2e21cf"
+      },
+      "duration_sec": 248.858178992,
+      "topics": [
+        {
+          "name": "/cmd_vel",
+          "type": "geometry_msgs/msg/Twist",
+          "count": 257
+        },
+        {
+          "name": "/encoder_left_raw",
+          "type": "std_msgs/msg/Int32",
+          "count": 4977
+        },
+        {
+          "name": "/imu/data_raw",
+          "type": "sensor_msgs/msg/Imu",
+          "count": 4821
+        },
+        {
+          "name": "/encoder_right_raw",
+          "type": "std_msgs/msg/Int32",
+          "count": 4977
+        },
+        {
+          "name": "/esp32_safety",
+          "type": "std_msgs/msg/Bool",
+          "count": 4976
+        },
+        {
+          "name": "/motor_pwm_right",
+          "type": "std_msgs/msg/Int32",
+          "count": 4976
+        },
+        {
+          "name": "/motor_pwm_left",
+          "type": "std_msgs/msg/Int32",
+          "count": 4976
+        },
+        {
+          "name": "/odometry/filtered",
+          "type": "nav_msgs/msg/Odometry",
+          "count": 4977
+        },
+        {
+          "name": "/tf_static",
+          "type": "tf2_msgs/msg/TFMessage",
+          "count": 1
+        },
+        {
+          "name": "/odom",
+          "type": "nav_msgs/msg/Odometry",
+          "count": 4976
+        },
+        {
+          "name": "/wheel_rpm_left",
+          "type": "std_msgs/msg/Float32",
+          "count": 4976
+        },
+        {
+          "name": "/tf",
+          "type": "tf2_msgs/msg/TFMessage",
+          "count": 17419
+        },
+        {
+          "name": "/wheel_rpm_right",
+          "type": "std_msgs/msg/Float32",
+          "count": 4976
+        }
+      ],
+      "laser_yaw_recorded_rad": null,
+      "scan_source": null,
+      "scan_quality_counts": {},
+      "bag_header_skew_sec_p95": null
+    },
+    {
+      "session": "logs/motion_tests/20261006_123630_straight_then_turn90",
+      "source": "REAL_ROSBAG",
+      "status": "READABLE",
+      "labels": "WEAK_GEOMETRIC_LABEL_NOT_COLLISION_GROUND_TRUTH",
+      "sha256": {
+        "logs/motion_tests/20261006_123630_straight_then_turn90/20261006_123630_straight_then_turn90_0.mcap": "8d4503399f51f22197a985526f9aa5ac369c2362b1552f13afc9dbb88604b5fb"
+      },
+      "duration_sec": 168.223487963,
+      "topics": [
+        {
+          "name": "/cmd_vel",
+          "type": "geometry_msgs/msg/Twist",
+          "count": 591
+        },
+        {
+          "name": "/encoder_left_raw",
+          "type": "std_msgs/msg/Int32",
+          "count": 3364
+        },
+        {
+          "name": "/imu/data_raw",
+          "type": "sensor_msgs/msg/Imu",
+          "count": 3255
+        },
+        {
+          "name": "/encoder_right_raw",
+          "type": "std_msgs/msg/Int32",
+          "count": 3364
+        },
+        {
+          "name": "/esp32_safety",
+          "type": "std_msgs/msg/Bool",
+          "count": 3364
+        },
+        {
+          "name": "/motor_pwm_right",
+          "type": "std_msgs/msg/Int32",
+          "count": 3364
+        },
+        {
+          "name": "/motor_pwm_left",
+          "type": "std_msgs/msg/Int32",
+          "count": 3364
+        },
+        {
+          "name": "/odometry/filtered",
+          "type": "nav_msgs/msg/Odometry",
+          "count": 3363
+        },
+        {
+          "name": "/tf_static",
+          "type": "tf2_msgs/msg/TFMessage",
+          "count": 1
+        },
+        {
+          "name": "/odom",
+          "type": "nav_msgs/msg/Odometry",
+          "count": 3365
+        },
+        {
+          "name": "/wheel_rpm_left",
+          "type": "std_msgs/msg/Float32",
+          "count": 3365
+        },
+        {
+          "name": "/tf",
+          "type": "tf2_msgs/msg/TFMessage",
+          "count": 11777
+        },
+        {
+          "name": "/wheel_rpm_right",
+          "type": "std_msgs/msg/Float32",
+          "count": 3365
+        }
+      ],
+      "laser_yaw_recorded_rad": null,
+      "scan_source": null,
+      "scan_quality_counts": {},
+      "bag_header_skew_sec_p95": null
+    },
+    {
+      "session": "logs/motion_tests/20261006_124008_straight_then_turn90_retry",
+      "source": "REAL_ROSBAG",
+      "status": "READABLE",
+      "labels": "WEAK_GEOMETRIC_LABEL_NOT_COLLISION_GROUND_TRUTH",
+      "sha256": {
+        "logs/motion_tests/20261006_124008_straight_then_turn90_retry/20261006_124008_straight_then_turn90_retry_0.mcap": "4f10f6334cbbc95e5e340d887d47a133caae27ad933e612d678900d6aa633d87"
+      },
+      "duration_sec": 46.760745837,
+      "topics": [
+        {
+          "name": "/wheel_rpm_right",
+          "type": "std_msgs/msg/Float32",
+          "count": 936
+        },
+        {
+          "name": "/tf",
+          "type": "tf2_msgs/msg/TFMessage",
+          "count": 3275
+        },
+        {
+          "name": "/tf_static",
+          "type": "tf2_msgs/msg/TFMessage",
+          "count": 1
+        },
+        {
+          "name": "/odometry/filtered",
+          "type": "nav_msgs/msg/Odometry",
+          "count": 934
+        },
+        {
+          "name": "/motor_pwm_left",
+          "type": "std_msgs/msg/Int32",
+          "count": 936
+        },
+        {
+          "name": "/motor_pwm_right",
+          "type": "std_msgs/msg/Int32",
+          "count": 936
+        },
+        {
+          "name": "/esp32_safety",
+          "type": "std_msgs/msg/Bool",
+          "count": 936
+        },
+        {
+          "name": "/encoder_right_raw",
+          "type": "std_msgs/msg/Int32",
+          "count": 936
+        },
+        {
+          "name": "/imu/data_raw",
+          "type": "sensor_msgs/msg/Imu",
+          "count": 901
+        },
+        {
+          "name": "/encoder_left_raw",
+          "type": "std_msgs/msg/Int32",
+          "count": 936
+        },
+        {
+          "name": "/cmd_vel",
+          "type": "geometry_msgs/msg/Twist",
+          "count": 72
+        },
+        {
+          "name": "/odom",
+          "type": "nav_msgs/msg/Odometry",
+          "count": 936
+        },
+        {
+          "name": "/wheel_rpm_left",
+          "type": "std_msgs/msg/Float32",
+          "count": 936
+        }
+      ],
+      "laser_yaw_recorded_rad": null,
+      "scan_source": null,
+      "scan_quality_counts": {},
+      "bag_header_skew_sec_p95": null
+    },
+    {
+      "session": "logs/motion_tests/20261006_124303_turn_90_pure_retry",
+      "source": "REAL_ROSBAG",
+      "status": "READABLE",
+      "labels": "WEAK_GEOMETRIC_LABEL_NOT_COLLISION_GROUND_TRUTH",
+      "sha256": {
+        "logs/motion_tests/20261006_124303_turn_90_pure_retry/20261006_124303_turn_90_pure_retry_0.mcap": "7ac0b28e9ecbae05dbbb978229b187a6051e4ce3be97751867b4066d41240634"
+      },
+      "duration_sec": 68.592895918,
+      "topics": [
+        {
+          "name": "/wheel_rpm_right",
+          "type": "std_msgs/msg/Float32",
+          "count": 1370
+        },
+        {
+          "name": "/motor_pwm_right",
+          "type": "std_msgs/msg/Int32",
+          "count": 1370
+        },
+        {
+          "name": "/esp32_safety",
+          "type": "std_msgs/msg/Bool",
+          "count": 1370
+        },
+        {
+          "name": "/encoder_right_raw",
+          "type": "std_msgs/msg/Int32",
+          "count": 1370
+        },
+        {
+          "name": "/imu/data_raw",
+          "type": "sensor_msgs/msg/Imu",
+          "count": 1331
+        },
+        {
+          "name": "/encoder_left_raw",
+          "type": "std_msgs/msg/Int32",
+          "count": 1370
+        },
+        {
+          "name": "/cmd_vel",
+          "type": "geometry_msgs/msg/Twist",
+          "count": 179
+        },
+        {
+          "name": "/tf",
+          "type": "tf2_msgs/msg/TFMessage",
+          "count": 4800
+        },
+        {
+          "name": "/wheel_rpm_left",
+          "type": "std_msgs/msg/Float32",
+          "count": 1370
+        },
+        {
+          "name": "/odom",
+          "type": "nav_msgs/msg/Odometry",
+          "count": 1370
+        },
+        {
+          "name": "/motor_pwm_left",
+          "type": "std_msgs/msg/Int32",
+          "count": 1370
+        },
+        {
+          "name": "/odometry/filtered",
+          "type": "nav_msgs/msg/Odometry",
+          "count": 1352
+        },
+        {
+          "name": "/tf_static",
+          "type": "tf2_msgs/msg/TFMessage",
+          "count": 1
+        }
+      ],
+      "laser_yaw_recorded_rad": null,
+      "scan_source": null,
+      "scan_quality_counts": {},
+      "bag_header_skew_sec_p95": null
+    },
+    {
+      "session": "logs/motion_tests/20261006_124434_turn_90_pure_retry2",
+      "source": "REAL_ROSBAG",
+      "status": "READABLE",
+      "labels": "WEAK_GEOMETRIC_LABEL_NOT_COLLISION_GROUND_TRUTH",
+      "sha256": {
+        "logs/motion_tests/20261006_124434_turn_90_pure_retry2/20261006_124434_turn_90_pure_retry2_0.mcap": "bed1af65945130b0d21cb9aab6f405a9dc80e0ff9a987bf4293f53fcfe901efa"
+      },
+      "duration_sec": 38.655191551,
+      "topics": [
+        {
+          "name": "/wheel_rpm_right",
+          "type": "std_msgs/msg/Float32",
+          "count": 773
+        },
+        {
+          "name": "/wheel_rpm_left",
+          "type": "std_msgs/msg/Float32",
+          "count": 773
+        },
+        {
+          "name": "/odom",
+          "type": "nav_msgs/msg/Odometry",
+          "count": 773
+        },
+        {
+          "name": "/motor_pwm_right",
+          "type": "std_msgs/msg/Int32",
+          "count": 773
+        },
+        {
+          "name": "/esp32_safety",
+          "type": "std_msgs/msg/Bool",
+          "count": 773
+        },
+        {
+          "name": "/encoder_right_raw",
+          "type": "std_msgs/msg/Int32",
+          "count": 773
+        },
+        {
+          "name": "/imu/data_raw",
+          "type": "sensor_msgs/msg/Imu",
+          "count": 749
+        },
+        {
+          "name": "/encoder_left_raw",
+          "type": "std_msgs/msg/Int32",
+          "count": 773
+        },
+        {
+          "name": "/cmd_vel",
+          "type": "geometry_msgs/msg/Twist",
+          "count": 2
+        },
+        {
+          "name": "/motor_pwm_left",
+          "type": "std_msgs/msg/Int32",
+          "count": 773
+        },
+        {
+          "name": "/odometry/filtered",
+          "type": "nav_msgs/msg/Odometry",
+          "count": 760
+        },
+        {
+          "name": "/tf_static",
+          "type": "tf2_msgs/msg/TFMessage",
+          "count": 1
+        },
+        {
+          "name": "/tf",
+          "type": "tf2_msgs/msg/TFMessage",
+          "count": 2708
+        }
+      ],
+      "laser_yaw_recorded_rad": null,
+      "scan_source": null,
+      "scan_quality_counts": {},
+      "bag_header_skew_sec_p95": null
+    },
+    {
+      "session": "logs/motion_tests/20261006_124606_turn_180_pure",
+      "source": "REAL_ROSBAG",
+      "status": "READABLE",
+      "labels": "WEAK_GEOMETRIC_LABEL_NOT_COLLISION_GROUND_TRUTH",
+      "sha256": {
+        "logs/motion_tests/20261006_124606_turn_180_pure/20261006_124606_turn_180_pure_0.mcap": "3b7e56bce9f835572f0eb3f7debdb8994b43fca2413af4c01c95e1e0d1a55d98"
+      },
+      "duration_sec": 223.83816413,
+      "topics": [
+        {
+          "name": "/wheel_rpm_right",
+          "type": "std_msgs/msg/Float32",
+          "count": 4476
+        },
+        {
+          "name": "/wheel_rpm_left",
+          "type": "std_msgs/msg/Float32",
+          "count": 4476
+        },
+        {
+          "name": "/odom",
+          "type": "nav_msgs/msg/Odometry",
+          "count": 4476
+        },
+        {
+          "name": "/motor_pwm_right",
+          "type": "std_msgs/msg/Int32",
+          "count": 4477
+        },
+        {
+          "name": "/esp32_safety",
+          "type": "std_msgs/msg/Bool",
+          "count": 4477
+        },
+        {
+          "name": "/encoder_right_raw",
+          "type": "std_msgs/msg/Int32",
+          "count": 4477
+        },
+        {
+          "name": "/tf",
+          "type": "tf2_msgs/msg/TFMessage",
+          "count": 15669
+        },
+        {
+          "name": "/imu/data_raw",
+          "type": "sensor_msgs/msg/Imu",
+          "count": 4335
+        },
+        {
+          "name": "/encoder_left_raw",
+          "type": "std_msgs/msg/Int32",
+          "count": 4477
+        },
+        {
+          "name": "/cmd_vel",
+          "type": "geometry_msgs/msg/Twist",
+          "count": 168
+        },
+        {
+          "name": "/odometry/filtered",
+          "type": "nav_msgs/msg/Odometry",
+          "count": 4405
+        },
+        {
+          "name": "/motor_pwm_left",
+          "type": "std_msgs/msg/Int32",
+          "count": 4477
+        },
+        {
+          "name": "/tf_static",
+          "type": "tf2_msgs/msg/TFMessage",
+          "count": 1
+        }
+      ],
+      "laser_yaw_recorded_rad": null,
+      "scan_source": null,
+      "scan_quality_counts": {},
+      "bag_header_skew_sec_p95": null
+    },
+    {
+      "session": "logs/motion_tests/20261006_125041_turn_180_pure_retry",
+      "source": "REAL_ROSBAG",
+      "status": "READABLE",
+      "labels": "WEAK_GEOMETRIC_LABEL_NOT_COLLISION_GROUND_TRUTH",
+      "sha256": {
+        "logs/motion_tests/20261006_125041_turn_180_pure_retry/20261006_125041_turn_180_pure_retry_0.mcap": "4eed7cbdb6efbaed1b4fd5f542e1d6720e54fcd5e692791b62d23a097715f4c5"
+      },
+      "duration_sec": 39.638025018,
+      "topics": [
+        {
+          "name": "/cmd_vel",
+          "type": "geometry_msgs/msg/Twist",
+          "count": 8
+        },
+        {
+          "name": "/encoder_left_raw",
+          "type": "std_msgs/msg/Int32",
+          "count": 792
+        },
+        {
+          "name": "/imu/data_raw",
+          "type": "sensor_msgs/msg/Imu",
+          "count": 769
+        },
+        {
+          "name": "/encoder_right_raw",
+          "type": "std_msgs/msg/Int32",
+          "count": 792
+        },
+        {
+          "name": "/esp32_safety",
+          "type": "std_msgs/msg/Bool",
+          "count": 792
+        },
+        {
+          "name": "/motor_pwm_right",
+          "type": "std_msgs/msg/Int32",
+          "count": 792
+        },
+        {
+          "name": "/motor_pwm_left",
+          "type": "std_msgs/msg/Int32",
+          "count": 792
+        },
+        {
+          "name": "/odometry/filtered",
+          "type": "nav_msgs/msg/Odometry",
+          "count": 782
+        },
+        {
+          "name": "/tf_static",
+          "type": "tf2_msgs/msg/TFMessage",
+          "count": 1
+        },
+        {
+          "name": "/odom",
+          "type": "nav_msgs/msg/Odometry",
+          "count": 792
+        },
+        {
+          "name": "/wheel_rpm_left",
+          "type": "std_msgs/msg/Float32",
+          "count": 792
+        },
+        {
+          "name": "/tf",
+          "type": "tf2_msgs/msg/TFMessage",
+          "count": 2774
+        },
+        {
+          "name": "/wheel_rpm_right",
+          "type": "std_msgs/msg/Float32",
+          "count": 792
+        }
+      ],
+      "laser_yaw_recorded_rad": null,
+      "scan_source": null,
+      "scan_quality_counts": {},
+      "bag_header_skew_sec_p95": null
+    },
+    {
+      "session": "logs/motion_tests/20261006_125222_turn_180_pure_retry2",
+      "source": "REAL_ROSBAG",
+      "status": "READABLE",
+      "labels": "WEAK_GEOMETRIC_LABEL_NOT_COLLISION_GROUND_TRUTH",
+      "sha256": {
+        "logs/motion_tests/20261006_125222_turn_180_pure_retry2/20261006_125222_turn_180_pure_retry2_0.mcap": "d0073eeda556599d2df8f0e86df75e7b9480f9f78c529158628e9ca964434bd4"
+      },
+      "duration_sec": 124.610179438,
+      "topics": [
+        {
+          "name": "/cmd_vel",
+          "type": "geometry_msgs/msg/Twist",
+          "count": 242
+        },
+        {
+          "name": "/encoder_left_raw",
+          "type": "std_msgs/msg/Int32",
+          "count": 2492
+        },
+        {
+          "name": "/imu/data_raw",
+          "type": "sensor_msgs/msg/Imu",
+          "count": 2414
+        },
+        {
+          "name": "/encoder_right_raw",
+          "type": "std_msgs/msg/Int32",
+          "count": 2492
+        },
+        {
+          "name": "/esp32_safety",
+          "type": "std_msgs/msg/Bool",
+          "count": 2493
+        },
+        {
+          "name": "/motor_pwm_right",
+          "type": "std_msgs/msg/Int32",
+          "count": 2493
+        },
+        {
+          "name": "/motor_pwm_left",
+          "type": "std_msgs/msg/Int32",
+          "count": 2493
+        },
+        {
+          "name": "/odometry/filtered",
+          "type": "nav_msgs/msg/Odometry",
+          "count": 2451
+        },
+        {
+          "name": "/tf_static",
+          "type": "tf2_msgs/msg/TFMessage",
+          "count": 1
+        },
+        {
+          "name": "/odom",
+          "type": "nav_msgs/msg/Odometry",
+          "count": 2493
+        },
+        {
+          "name": "/wheel_rpm_left",
+          "type": "std_msgs/msg/Float32",
+          "count": 2493
+        },
+        {
+          "name": "/tf",
+          "type": "tf2_msgs/msg/TFMessage",
+          "count": 8724
+        },
+        {
+          "name": "/wheel_rpm_right",
+          "type": "std_msgs/msg/Float32",
+          "count": 2493
+        }
+      ],
+      "laser_yaw_recorded_rad": null,
+      "scan_source": null,
+      "scan_quality_counts": {},
+      "bag_header_skew_sec_p95": null
+    },
+    {
+      "session": "logs/motion_tests/20261006_125546_turn_360_pure",
+      "source": "REAL_ROSBAG",
+      "status": "READABLE",
+      "labels": "WEAK_GEOMETRIC_LABEL_NOT_COLLISION_GROUND_TRUTH",
+      "sha256": {
+        "logs/motion_tests/20261006_125546_turn_360_pure/20261006_125546_turn_360_pure_0.mcap": "94fc49010a07c7b0871334481eeeca4501789b676515e6b15e3fe909d5349a5c"
+      },
+      "duration_sec": 80.098626468,
+      "topics": [
+        {
+          "name": "/wheel_rpm_right",
+          "type": "std_msgs/msg/Float32",
+          "count": 1601
+        },
+        {
+          "name": "/wheel_rpm_left",
+          "type": "std_msgs/msg/Float32",
+          "count": 1602
+        },
+        {
+          "name": "/odom",
+          "type": "nav_msgs/msg/Odometry",
+          "count": 1602
+        },
+        {
+          "name": "/odometry/filtered",
+          "type": "nav_msgs/msg/Odometry",
+          "count": 1575
+        },
+        {
+          "name": "/tf_static",
+          "type": "tf2_msgs/msg/TFMessage",
+          "count": 1
+        },
+        {
+          "name": "/motor_pwm_left",
+          "type": "std_msgs/msg/Int32",
+          "count": 1602
+        },
+        {
+          "name": "/motor_pwm_right",
+          "type": "std_msgs/msg/Int32",
+          "count": 1602
+        },
+        {
+          "name": "/esp32_safety",
+          "type": "std_msgs/msg/Bool",
+          "count": 1602
+        },
+        {
+          "name": "/encoder_right_raw",
+          "type": "std_msgs/msg/Int32",
+          "count": 1602
+        },
+        {
+          "name": "/imu/data_raw",
+          "type": "sensor_msgs/msg/Imu",
+          "count": 1551
+        },
+        {
+          "name": "/encoder_left_raw",
+          "type": "std_msgs/msg/Int32",
+          "count": 1602
+        },
+        {
+          "name": "/cmd_vel",
+          "type": "geometry_msgs/msg/Twist",
+          "count": 145
+        },
+        {
+          "name": "/tf",
+          "type": "tf2_msgs/msg/TFMessage",
+          "count": 5608
+        }
+      ],
+      "laser_yaw_recorded_rad": null,
+      "scan_source": null,
+      "scan_quality_counts": {},
+      "bag_header_skew_sec_p95": null
+    },
+    {
+      "session": "logs/motion_tests/20261009_173059_forward_rviz_current",
+      "source": "REAL_ROSBAG",
+      "status": "READABLE",
+      "labels": "WEAK_GEOMETRIC_LABEL_NOT_COLLISION_GROUND_TRUTH",
+      "sha256": {
+        "logs/motion_tests/20261009_173059_forward_rviz_current/20261009_173059_forward_rviz_current_0.mcap": "c85b37c4d9c37bd769d86fc074c622677fc9569072b4f1dbd677e4252d3c9e3c"
+      },
+      "duration_sec": 148.824994719,
+      "topics": [
+        {
+          "name": "/agv_heading_markers",
+          "type": "visualization_msgs/msg/MarkerArray",
+          "count": 744
+        },
+        {
+          "name": "/cmd_vel",
+          "type": "geometry_msgs/msg/Twist",
+          "count": 2970
+        },
+        {
+          "name": "/imu/data_raw",
+          "type": "sensor_msgs/msg/Imu",
+          "count": 2887
+        },
+        {
+          "name": "/odom",
+          "type": "nav_msgs/msg/Odometry",
+          "count": 2976
+        },
+        {
+          "name": "/rosout",
+          "type": "rcl_interfaces/msg/Log",
+          "count": 50
+        },
+        {
+          "name": "/odometry/filtered",
+          "type": "nav_msgs/msg/Odometry",
+          "count": 2977
+        },
+        {
+          "name": "/scan_filtered",
+          "type": "sensor_msgs/msg/LaserScan",
+          "count": 1489
+        },
+        {
+          "name": "/tf_static",
+          "type": "tf2_msgs/msg/TFMessage",
+          "count": 1
+        },
+        {
+          "name": "/scan",
+          "type": "sensor_msgs/msg/LaserScan",
+          "count": 1489
+        },
+        {
+          "name": "/tf",
+          "type": "tf2_msgs/msg/TFMessage",
+          "count": 10419
+        }
+      ],
+      "laser_yaw_recorded_rad": 0.0,
+      "scan_source": "/scan",
+      "scan_quality_counts": {
+        "scans_seen": 1489,
+        "scans_accepted": 1000
+      },
+      "bag_header_skew_sec_p95": 0.1010851454
+    },
+    {
+      "session": "logs/ultrasonic_revalidation_20261012_0150/passive_uart_bag",
+      "source": "REAL_ROSBAG",
+      "status": "READABLE",
+      "labels": "WEAK_GEOMETRIC_LABEL_NOT_COLLISION_GROUND_TRUTH",
+      "sha256": {
+        "logs/ultrasonic_revalidation_20261012_0150/passive_uart_bag/passive_uart_bag_0.mcap": "c97c507f7680c9e87921260197a4097fca5abb21ab050dcffcec8b6a12505b66"
+      },
+      "duration_sec": 36.330863795,
+      "topics": [
+        {
+          "name": "/esp32_safety",
+          "type": "std_msgs/msg/Bool",
+          "count": 690
+        },
+        {
+          "name": "/motor_pwm_right",
+          "type": "std_msgs/msg/Int32",
+          "count": 690
+        },
+        {
+          "name": "/imu/data_raw",
+          "type": "sensor_msgs/msg/Imu",
+          "count": 670
+        },
+        {
+          "name": "/motor_pwm_left",
+          "type": "std_msgs/msg/Int32",
+          "count": 690
+        },
+        {
+          "name": "/odom",
+          "type": "nav_msgs/msg/Odometry",
+          "count": 690
+        },
+        {
+          "name": "/rosout",
+          "type": "rcl_interfaces/msg/Log",
+          "count": 38
+        },
+        {
+          "name": "/ultrasonic_right",
+          "type": "std_msgs/msg/Float32",
+          "count": 690
+        },
+        {
+          "name": "/wheel_rpm_left",
+          "type": "std_msgs/msg/Float32",
+          "count": 690
+        },
+        {
+          "name": "/ultrasonic_center",
+          "type": "std_msgs/msg/Float32",
+          "count": 690
+        },
+        {
+          "name": "/ultrasonic_left",
+          "type": "std_msgs/msg/Float32",
+          "count": 690
+        },
+        {
+          "name": "/wheel_rpm_right",
+          "type": "std_msgs/msg/Float32",
+          "count": 690
+        }
+      ],
+      "laser_yaw_recorded_rad": null,
+      "scan_source": null,
+      "scan_quality_counts": {
+        "ultrasonic_invalid": 2070
+      },
+      "bag_header_skew_sec_p95": null
+    },
+    {
+      "session": "logs/ultrasonic_revalidation_20261012_0150/passive_web_bag",
+      "source": "REAL_ROSBAG",
+      "status": "READABLE",
+      "labels": "WEAK_GEOMETRIC_LABEL_NOT_COLLISION_GROUND_TRUTH",
+      "sha256": {
+        "logs/ultrasonic_revalidation_20261012_0150/passive_web_bag/passive_web_bag_0.mcap": "afa50010f470540f8702f39e4800782a6c98a7c6495bfd25b88e3a728023e536"
+      },
+      "duration_sec": 13.283717834,
+      "topics": [
+        {
+          "name": "/esp32_safety",
+          "type": "std_msgs/msg/Bool",
+          "count": 266
+        },
+        {
+          "name": "/motor_pwm_right",
+          "type": "std_msgs/msg/Int32",
+          "count": 266
+        },
+        {
+          "name": "/cmd_vel",
+          "type": "geometry_msgs/msg/Twist",
+          "count": 0
+        },
+        {
+          "name": "/imu/data_raw",
+          "type": "sensor_msgs/msg/Imu",
+          "count": 255
+        },
+        {
+          "name": "/motor_pwm_left",
+          "type": "std_msgs/msg/Int32",
+          "count": 266
+        },
+        {
+          "name": "/odom",
+          "type": "nav_msgs/msg/Odometry",
+          "count": 266
+        },
+        {
+          "name": "/rosout",
+          "type": "rcl_interfaces/msg/Log",
+          "count": 20
+        },
+        {
+          "name": "/ultrasonic_right",
+          "type": "std_msgs/msg/Float32",
+          "count": 266
+        },
+        {
+          "name": "/wheel_rpm_left",
+          "type": "std_msgs/msg/Float32",
+          "count": 266
+        },
+        {
+          "name": "/ultrasonic_center",
+          "type": "std_msgs/msg/Float32",
+          "count": 266
+        },
+        {
+          "name": "/ultrasonic_left",
+          "type": "std_msgs/msg/Float32",
+          "count": 266
+        },
+        {
+          "name": "/wheel_rpm_right",
+          "type": "std_msgs/msg/Float32",
+          "count": 266
+        }
+      ],
+      "laser_yaw_recorded_rad": null,
+      "scan_source": null,
+      "scan_quality_counts": {
+        "ultrasonic_invalid": 798
+      },
+      "bag_header_skew_sec_p95": null
+    },
+    {
+      "session": "totet_nav_spin_diag_0.mcap",
+      "source": "REAL_ROSBAG",
+      "status": "ERROR",
+      "labels": "WEAK_GEOMETRIC_LABEL_NOT_COLLISION_GROUND_TRUTH",
+      "sha256": {
+        "totet_nav_spin_diag_0.mcap": "81cb6842f6ade29ff3679b39cbfcd8e1de342388dc45cefd3439728f2e010b18"
+      },
+      "error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x89 in position 0: invalid start byte"
+    }
+  ],
+  "real_scan_samples": 1000,
+  "real_scan_sessions": 1,
+  "physical_ground_truth": false,
+  "provenance": "REAL_ROSBAG_WITH_WEAK_GEOMETRIC_LABEL",
+  "independent_session_split_possible": false,
+  "scan_limit_per_session": 1000,
+  "limitations": [
+    "No human collision/obstacle labels",
+    "Legacy ultrasonic measurement age unverified; excluded from labels",
+    "Old recordings have historical extrinsics; not evidence of current runtime",
+    "Scan sessions <3: no honest real train/validation/test split",
+    "TF/goal/feedback availability listed, not fused for risk labels"
+  ]
+}

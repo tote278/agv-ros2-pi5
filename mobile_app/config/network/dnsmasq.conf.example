@@ -1,0 +1,9 @@
+# PREPARED ONLY. wlan0 must first be safely configured as 192.168.50.1/24.
+# Do not replace the active client network or current resolver over SSH.
+interface=wlan0
+bind-interfaces
+listen-address=192.168.50.1
+dhcp-range=192.168.50.20,192.168.50.150,255.255.255.0,12h
+dhcp-option=3,192.168.50.1
+dhcp-option=6,192.168.50.1
+address=/tote-pi.local/192.168.50.1

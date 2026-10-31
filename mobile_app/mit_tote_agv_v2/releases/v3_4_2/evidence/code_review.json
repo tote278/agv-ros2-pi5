@@ -1,0 +1,10 @@
+{
+  "scope": "independent read-only review of V3.4.2 builder/JS/native",
+  "finding": "Native send+500 expiry incorrectly released with300ms valid RTT",
+  "resolution": "ACK receipt+500 native silence monitor; conservative send proof still gates JS motion; backend lease unchanged",
+  "evidence": "native_rtt_red.log then24 native/bridge PASS in mobile_app/.venv",
+  "recheck": "Reviewer source/BKY recheck confirmed ACK receipt fix and tested RTT; final response unavailable due tool usage limit",
+  "remaining_review_status": "NOT_CLAIMED_FULL_REVIEW_PASS",
+  "android": "NOT_VERIFIED",
+  "production_posts": 0
+}

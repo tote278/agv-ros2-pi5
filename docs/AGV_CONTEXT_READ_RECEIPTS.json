@@ -1,0 +1,1943 @@
+{
+  "reads": {
+    "AGENTS.md": {
+      "sha256": "43eebd8902b121fcc549e101604d67b412e108980ff5979d91b77043862a54d4",
+      "day_vn": "2026-10-31",
+      "read_at_vn": "2026-10-31T20:32:15.418014+07:00",
+      "mtime_ns": 1792252920049414998,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "AGV_MASTER_PROGRESS_LATEST.md": {
+      "sha256": "1102a4b2e0fc81dd0e43b21c2f8a8c0dd9689225d26730d8541c8c21a50804fc",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T21:09:01.540479+07:00",
+      "mtime_ns": 1792678140123026278,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "docs/EKF_MAPPING_RUNBOOK.md": {
+      "sha256": "61b993794cc6951568128ba45f90b29127a8c5d9499f8461853928086a4dffff",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:19.389188+07:00",
+      "mtime_ns": 1791335980427942049,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "docs/NAV2_STARTUP_RUNBOOK.md": {
+      "sha256": "c5d6ad22a5d53d22f6da81b38d9b2056e809143d5e25f6a94370780c688c3ca4",
+      "day_vn": "2026-10-23",
+      "read_at_vn": "2026-10-23T14:34:30.544506+07:00",
+      "mtime_ns": 1792740284811299214,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "src/pi_esp32_bridge/ROBOT_PARAMETERS.md": {
+      "sha256": "ae0f9dadc1af312610432d8ffb365fe096310f26f006ffda02b64ffe2cc9507c",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:25.116114+07:00",
+      "mtime_ns": 1790163120474771879,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "src/pi_esp32_bridge/USB_SERIAL_ROS2.md": {
+      "sha256": "cbbf057b0b02b69a1d8c537ecf8021e077aee2a9954174fa3a62b8e1a42ff379",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:25.659423+07:00",
+      "mtime_ns": 1790163120475771872,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "src/pi_esp32_bridge/network/README.md": {
+      "sha256": "d7e2ecb48601e5483d9c919e0935f0912dc9a34105c721139ba8d08a46a1c41e",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:26.205051+07:00",
+      "mtime_ns": 1789918165109951380,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "AGV_PROGRESS_2026-10-11_ULTRASONIC_WEB_YAW.md": {
+      "sha256": "b667c7ad9e6da2451e2fe01cd31b5132d31fffddf94c06610ff8c58fbc4fcac5",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:04.708700+07:00",
+      "mtime_ns": 1791788817685339358,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/master_v2_20261011_140409/TEST_RESULTS.md": {
+      "sha256": "17f95123bfc56281ebd6d1319c47bcac6b5c1cd3c8f78066ade07adf509eb875",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:15.170970+07:00",
+      "mtime_ns": 1791734563041749089,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "AGV_PROGRESS_2026-10-11_UART_AUTOSTART.md": {
+      "sha256": "ea89ac9d787efeb9abe3253c15f78917fe5bf5ff5f7ea195dcd663efa3628d40",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:04.121475+07:00",
+      "mtime_ns": 1791721080399883110,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "mobile_app/README.md": {
+      "sha256": "22e8f919ee2ddf7e16adbef3cfe36b8026683071dfe17a65e19d4d371f91303a",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:02.118121+07:00",
+      "mtime_ns": 1791456635680380051,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "mobile_app/docs/API.md": {
+      "sha256": "5b3301c025266f654e2b067874214c3ae3ae7274be3c3ad89b26c8e543a113a5",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:05.386412+07:00",
+      "mtime_ns": 1791456678077388402,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "mobile_app/docs/NAVIGATION_WEB_REPORT_20261010.md": {
+      "sha256": "f0d4668546ecd2ba20cfe6452c1156160b61e2dd87281d34ca1fc9ebb798fdd9",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:06.469992+07:00",
+      "mtime_ns": 1791695636515839159,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "mobile_app/docs/OBSTACLE_COSTMAP_REVIEW_20261011.md": {
+      "sha256": "3b12796946996a6bc0d021f7c312b6ece13f228cdf892b585b4495da383b0242",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:07.012167+07:00",
+      "mtime_ns": 1791706101593484919,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "mobile_app/docs/POSE_CHASSIS_WEB_REPORT_20261011.md": {
+      "sha256": "cc30fd69f847aaab77abfb5c675e750e7ae035e23c2f4559886932ff60ee79da",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:07.556573+07:00",
+      "mtime_ns": 1791695636526839373,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "mobile_app/docs/WEB_ARM_GOAL_FIX_20261011.md": {
+      "sha256": "67f191ca3cd0ddd1e54686e2c22d9bafdfbd3e2ec1e8f3e78b1d369b7c7caed7",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:08.148758+07:00",
+      "mtime_ns": 1791715907162887305,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "mobile_app/docs/WEB_HARDENING_2026_10_08.md": {
+      "sha256": "78f7a6594ad87270e33dff98991081ea4cd85555946807633a1965ca415b8885",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:08.693394+07:00",
+      "mtime_ns": 1791472358928667398,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "mobile_app/docs/WEB_INITIALPOSE_LIDAR_OPTIMIZATION_20261011.md": {
+      "sha256": "5f29b8ca03724dd9f14638a80cbdf021e47f3517572ac9ec8ffb0905297e75ed",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:09.234536+07:00",
+      "mtime_ns": 1791706197311628406,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "mobile_app/docs/CONTROL_CENTER.md": {
+      "sha256": "c921b8426f8c96935e78a14bdb76ee02d9a8ddf2a0a9c44c08a82ab311511ce0",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:05.928052+07:00",
+      "mtime_ns": 1791734265191300674,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "mobile_app/encoder_diag_backend/README.md": {
+      "sha256": "bd9b3aa0238f3802076828a994dc709dc058c1f359a1ad04a10cd268de20307d",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:09.776835+07:00",
+      "mtime_ns": 1791480925465700214,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "mobile_app/encoder_diag_backend/VALIDATION.md": {
+      "sha256": "da214105b4b561f66b3592fd4d639c3c260d9345be9ea7f8bfc2240a1c1383f5",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:10.318390+07:00",
+      "mtime_ns": 1791481358314642128,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "mobile_app/mit_tote_agv_v2/BUILD_REPORT.md": {
+      "sha256": "b37193c772726d7437bab8a57cefd0f5daea65625e7956453d2021bcdcd55006",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:11.402862+07:00",
+      "mtime_ns": 1791547024135055115,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "mobile_app/mit_tote_agv_v2/README.md": {
+      "sha256": "0bc8ebdb406e55b856169705f7871346d7b87512a3dd9e2a265853ca38f884ab",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:11.946172+07:00",
+      "mtime_ns": 1791547024135055115,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "mobile_app/mit_tote_agv_v2/API_CONTRACT.md": {
+      "sha256": "2d3a240c12f38a046d44d8e2fac03aa8c1eaa2b877700a0391056282c1364e3d",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:10.860601+07:00",
+      "mtime_ns": 1791546475995731344,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "AGV_PROGRESS_2026-10-09.md": {
+      "sha256": "00a4336f91636f07ce795f53c7c1800097ce127f541d0f997bebc0ce35de88e0",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:03.532016+07:00",
+      "mtime_ns": 1791567846684987467,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "AGV_PROGRESS_2026-09-23.md": {
+      "sha256": "084579262535838d3e3500ba5eb5541a69eb4a59f3129da3b337d0bd18fd9dd4",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:47:59.417863+07:00",
+      "mtime_ns": 1790236634140403310,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "AGV_PROGRESS_2026-09-26.md": {
+      "sha256": "4f6c25a1cbd7278bcea96addd9ab15f29983d9d8221e49cf1fb01d2381371bbd",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:01.192702+07:00",
+      "mtime_ns": 1790403624228674014,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "AGV_MAPPING_FIX_2026-09-29.md": {
+      "sha256": "fe2fe2060d3704f830890136e2c347924f48eb8aee9af7f624164b496c0d4f3e",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:47:58.229266+07:00",
+      "mtime_ns": 1790668938684619659,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "AGV_SLAM_TUNING_2026-09-29.md": {
+      "sha256": "7ffc022e0bce0c06dbf27f69a5cc4817c0cc0c09e2ac199819e2ae3515c95144",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:06.471062+07:00",
+      "mtime_ns": 1790673638263530046,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "AGV_PROGRESS_2026-09-24.md": {
+      "sha256": "b89f1ef5f2f4ab95feb615636298f703103333200230040250a3b7db0bf55f89",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:00.027376+07:00",
+      "mtime_ns": 1790247027165216745,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "AGV_PROGRESS_2026-09-25.md": {
+      "sha256": "b215d75afa15145a2747a8f659ed91ae6acdd8dcbb0abf22bd95e5bf06beac80",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:00.608214+07:00",
+      "mtime_ns": 1790336491755165145,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "AGV_PROGRESS_2026-10-06.md": {
+      "sha256": "5113076049f46ed4f90b0257333def920c86e98597df04c0ab63fd95c723670d",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:01.773168+07:00",
+      "mtime_ns": 1791336109772766609,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "AGV_PROGRESS_2026-10-07.md": {
+      "sha256": "518a8ef67942ff0422c14c4f5ac2a9800d1dc30e90b1b8702552bba9102348d8",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:02.361228+07:00",
+      "mtime_ns": 1791344330234835614,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "AGV_PROGRESS_2026-10-08.md": {
+      "sha256": "1dd885e68294b5450005746ddfe63ad977d62c20dd4ceffac5a47ef2acb460ff",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:02.937444+07:00",
+      "mtime_ns": 1791475304361904237,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/diagnostics/heading_lidar_teleop_20261009/REPORT.md": {
+      "sha256": "d6ded8332e094384cf470c1b5763530c6e337a04794d120503cd152c3b9992c8",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:33.984120+07:00",
+      "mtime_ns": 1791562700713692703,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/diagnostics/heading_lidar_teleop_20261009/HEADING_DISPLAY_180_FIX.md": {
+      "sha256": "c5153333b0a8016c9af6d7a094138752620071cb7d8bff789169b65228cf3adf",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:33.380683+07:00",
+      "mtime_ns": 1791567846682987479,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/diagnostics/heading_lidar_teleop_20261009/TF_ODOM_NAV2_READINESS.md": {
+      "sha256": "59f06912ff8e12861765d1271907009b2feda30168be4f96e278a48eea75847a",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:34.578662+07:00",
+      "mtime_ns": 1791566348194704755,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/diagnostics/heading_lidar_teleop_20261009/FORWARD_RVIZ_DIRECTION_FIX.md": {
+      "sha256": "79270863ffcf37ec86d9818e0fad4919d99fb9ef861ec5cfa11592b5d1d2b1a7",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:32.803284+07:00",
+      "mtime_ns": 1791567846682987479,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/diagnostics/rviz_forward_mapping_20261010/REPORT.md": {
+      "sha256": "0d0aa1e9208fd198914d4994c53a2061a03428918f1cf2ae8569c7a3fee87b99",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:35.167001+07:00",
+      "mtime_ns": 1791606594082458238,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/diagnostics/rviz_forward_mapping_20261010/ROBOT_DIRECTION_ROOT_CAUSE.md": {
+      "sha256": "e1bda0ddd13e14139deff404d8ba6a1023b65d422c02ea9f17a399a150d12038",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:35.753947+07:00",
+      "mtime_ns": 1791625810786796404,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/diagnostics/autonomous_mapping_probe_20261010/REPORT.md": {
+      "sha256": "12557da8e8f4193bc06defa4e0e5f7eb59159cceb0cd81bfc3d6e2d6cebbfc3a",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:32.216511+07:00",
+      "mtime_ns": 1791608445598985027,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/master_v2_20261011_140409/backup/mobile_app/docs/CONTROL_CENTER.md": {
+      "sha256": "d18acbfdb6c0273b47dbec3563de225a6cc2ab46c115b1fce3dcb49da7ee785d",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:15.713423+07:00",
+      "mtime_ns": 1791715907163887299,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "mobile_app/backups/arm_goal_20261011_083420/mobile_app/docs/CONTROL_CENTER.md": {
+      "sha256": "7ed91a894bd7c3f28419ecc92f4bfabb4eb2c7ea382061791151018a8dc0441a",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:02.662950+07:00",
+      "mtime_ns": 1791706101594484909,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "mobile_app/backups/initialpose_lidar_20261011_075211/mobile_app/docs/CONTROL_CENTER.md": {
+      "sha256": "e9abb688108161089ac9cd2ffc40feb112a968e3fa61ad77dad963ffc108a957",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:03.203642+07:00",
+      "mtime_ns": 1791695636504838944,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "mobile_app/backups/navigation_web_20261010_1452/mobile_app/docs/CONTROL_CENTER.md": {
+      "sha256": "babcab85eb54c071184be7ba0ea7172f460f0d82dd4142aeadc86febf15b47c1",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:03.758988+07:00",
+      "mtime_ns": 1791643857289720648,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "mobile_app/backups/pose_chassis_20261010_155516/mobile_app/docs/CONTROL_CENTER.md": {
+      "sha256": "5f278bdf2d722a1012416dff9aa979b1c7684171afb0de4ba311010da7bac6c1",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:04.298816+07:00",
+      "mtime_ns": 1791645370145916188,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "mobile_app/backups/pose_chassis_20261010_155516/mobile_app/docs/NAVIGATION_WEB_REPORT_20261010.md": {
+      "sha256": "10c454e7fb4f2a4e578be6546cea1cad9fcc6716499098a11004ebe4792b367d",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:04.843301+07:00",
+      "mtime_ns": 1791645370156916240,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "docs/AGV_DAILY_CONTEXT_AUDIT.md": {
+      "sha256": "66a1b9d1c6387a3d4701fc9e7506121334b0a6465ffea34f8ed14080189feacb",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T21:09:02.084592+07:00",
+      "mtime_ns": 1792677971530248884,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/ultrasonic_revalidation_20261012_0145/backup/AGV_DAILY_CONTEXT_AUDIT.md": {
+      "sha256": "f29c9f6874a5d6b30011531df1466eeee0319cfb0b656b1e5d5fa2befad96333",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:58.862707+07:00",
+      "mtime_ns": 1791736020439217858,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/ultrasonic_revalidation_20261012_0145/backup/AGV_MASTER_PROGRESS_LATEST.md": {
+      "sha256": "a03cb25cd12f50fb4e7cd714afcb6a3cd8b14ca599dfc123a8e3a51447feeba4",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:59.401892+07:00",
+      "mtime_ns": 1791736126519266540,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/ultrasonic_revalidation_20261012_0145/backup/AGV_PROGRESS_2026-10-11_ULTRASONIC_WEB_YAW.md": {
+      "sha256": "2227ed7fbdc72069e60b4c9e56b7eb1ef5bbd000c3003b0f8afba89e64dbfe95",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:59.951531+07:00",
+      "mtime_ns": 1791736093299953337,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/ultrasonic_revalidation_20261012_0150/REPORT.md": {
+      "sha256": "7c186beee6b3be36405ef647432f0d880c7beda312fcd12bff941606d0e03bea",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:00.492552+07:00",
+      "mtime_ns": 1791772635889023258,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/firmware_provenance_20261012_0253/REPORT.md": {
+      "sha256": "b8601d071dfee9eaa22f504e9d462defca24bee88e50dae294630360bea3f0d9",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:36.338912+07:00",
+      "mtime_ns": 1791788817666339745,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/firmware_readback_20261012_0646/REPORT.md": {
+      "sha256": "22be91c923369fad709ed5f21cdd698bdbcaa1946c7e6f3bf790517fd0610637",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:36.926364+07:00",
+      "mtime_ns": 1791788817661339846,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "AGV_PROGRESS_2026-10-12_ULTRASONIC_FIRMWARE_PREP.md": {
+      "sha256": "6a0d9c64274fdc51972f5c33b922eca6f1c4daa7ff86f70771fe45c14d121f19",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:05.872019+07:00",
+      "mtime_ns": 1791790690973839738,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "AGV_PROGRESS_2026-10-12_ULTRASONIC_FINAL.md": {
+      "sha256": "098662f410bb68c2affd7afd69993dfcd88bb5bdaa6fbebf4c22fc4921db55fe",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:05.295817+07:00",
+      "mtime_ns": 1791810458642520662,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "ai_research/README.md": {
+      "sha256": "ad41c37baf6ee82b38ce7a9dd2ca0399dab800f7de7ea49c49fb7a7c9efe6305",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:18.170406+07:00",
+      "mtime_ns": 1792068514417671628,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "ai_research/AI_TRAINING_PROGRESS.md": {
+      "sha256": "034bb811bf2f0787de16dac54eae737a4c7b114603fcbb4086aaa905b3a62195",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:17.591231+07:00",
+      "mtime_ns": 1792068514431673430,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "ai_research/AI_MODEL_EVALUATION.md": {
+      "sha256": "69f53ae5be2e4233c4914b9a56ed8a31a4bddf1602819f50c245f106675c383b",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:17.012203+07:00",
+      "mtime_ns": 1792068514434673816,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "HYBRID_AI_FULL_ARCHITECTURE.md": {
+      "sha256": "d364929efe70103e32afe596859f8734ed8f996b25f3433734579ff89cedc31b",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:08.196981+07:00",
+      "mtime_ns": 1792019680319505914,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "docs/superpowers/plans/2026-10-14-hybrid-ai.md": {
+      "sha256": "aa919b9d4d4d66bf4f548d01caebefc07544b4f8ed5731a2e158cb2828f0dc75",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:26.918083+07:00",
+      "mtime_ns": 1791993972319920830,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/hybrid_ai_20261014/progress.md": {
+      "sha256": "60838f333ca3ed2c93f4fc35c87d3c282012bbeb2a73b4c421409eef5f9b1897",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:37.508249+07:00",
+      "mtime_ns": 1791994156698898937,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "HYBRID_AI_BENCHMARK_REPORT.md": {
+      "sha256": "37e0fbdd65e83e864d580d53af1ee88833145ee84e03fe219d8f36655651e5ec",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:07.626423+07:00",
+      "mtime_ns": 1792019680322506113,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "HYBRID_AI_IMPLEMENTATION_REPORT.md": {
+      "sha256": "3666a2f162fe5db754303895cf9da102794edb61edafead667b27360c6685979",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:08.791888+07:00",
+      "mtime_ns": 1792019680320505980,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "HYBRID_AI_MODEL_COMPATIBILITY.md": {
+      "sha256": "751f447a2200ecdba37c32e961d304ecbbac4d00795bb24d4cbe19713dc00b7e",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:09.382814+07:00",
+      "mtime_ns": 1792019680321506046,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "HYBRID_AI_OPERATOR_GUIDE.md": {
+      "sha256": "e1157636a8e44e4f1d99a5d04bde845e166473001c2621e635dc8a3f19b8796b",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:09.973980+07:00",
+      "mtime_ns": 1792019680323506179,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "HYBRID_AI_SAFETY_VALIDATION.md": {
+      "sha256": "1bfbb4006ebaac41459f3eb93e3ded804134b1847d90c1b341ef54ca571be739",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:12.872455+07:00",
+      "mtime_ns": 1792019680323506179,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/hybrid_ai_phase2_20261014/progress.md": {
+      "sha256": "fc1aafd59169e6045f80968978dbb8553e0b2999892bed503aeda3665b0ee3c2",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:38.087541+07:00",
+      "mtime_ns": 1792020101393360776,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "HYBRID_AI_PRETRAINED_MODEL_RESEARCH.md": {
+      "sha256": "25d93a5a7bff6099d7d2ac6f5cb308dcb449b109b49febe27da59b198814872d",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:12.291855+07:00",
+      "mtime_ns": 1792019553065146666,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "HYBRID_AI_ARTIFACT_VERIFICATION.md": {
+      "sha256": "b665435b03a2832786fbf5d6d75f0b2b82cfdfcb7f8c582cddc54c013fc639de",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:07.050159+07:00",
+      "mtime_ns": 1792019553065146666,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "HYBRID_AI_PHASE2_BENCHMARK.md": {
+      "sha256": "76cfc0fd7c154f9fcb0d544b6b3dbf6d271919042c88eef0484b12d260f5b551",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:11.129209+07:00",
+      "mtime_ns": 1792019983535577313,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "HYBRID_AI_PHASE2_NEXT_STEPS.md": {
+      "sha256": "21f605bdf3b6ed3ff7207a70540b60cee9d3c1d81d2ba88c284e2e836a31c49a",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:11.712540+07:00",
+      "mtime_ns": 1792019983537577416,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "HYBRID_AI_PHASE2_AUDIT.md": {
+      "sha256": "bdb333362e4003ba873d88af2585e53b4e461c9219623d7b286a6be8d391834d",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:10.554285+07:00",
+      "mtime_ns": 1792019983534577261,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "docs/TOTET_ULTRASONIC_UART_MAPPING_INTEGRATION_2026-10-15.md": {
+      "sha256": "1556a3f4c670a7eec5055db21b6a0c70342a8979d6393fbd11e25de01c56880a",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:25.765773+07:00",
+      "mtime_ns": 1792046442797633934,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "docs/TOTET_MASTER_INTEGRATION_2026-10-15.md": {
+      "sha256": "a3644b7a80823bbfefb3086d6762f555846658737f6b552f15d40361009864bc",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:22.856810+07:00",
+      "mtime_ns": 1792068570938132740,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "docs/TOTET_HYBRID_AI_PHASE3_PROGRESS.md": {
+      "sha256": "9121db01bdb70957016c6652018a0ca3d0d1293cdfe91192d163de029266ee07",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:21.709114+07:00",
+      "mtime_ns": 1792068316774557786,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "docs/TOTET_TELEOP_COMMISSIONING_2026-10-15.md": {
+      "sha256": "528d633d4e53f8f13d70addb2bd1d86378a692a460fba56d8bc05dc697bfecc5",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:23.435140+07:00",
+      "mtime_ns": 1792087363674520255,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "docs/TOTET_ULTRASONIC_OPTIONAL_2026-10-16.md": {
+      "sha256": "6c2cb913dd825a1b1302b60a0da61210a8fc580c250d42ee2b5494c57354f7f1",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:25.187917+07:00",
+      "mtime_ns": 1792250035913924958,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "docs/TOTET_COMMAND_ARBITER_MIGRATION_2026-10-16.md": {
+      "sha256": "a2c87682428826b13ff7a65462972d5ef61aabc0da32a886475887b047e5ca3d",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:20.553003+07:00",
+      "mtime_ns": 1792091143533116957,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "docs/TOTET_COMMAND_ARBITER_RUNTIME_2026-10-16.md": {
+      "sha256": "9a94ab7dead5f65a767cfecd44a0d0ed240739472ad0c0b6df4d09d1d84b6990",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:21.129338+07:00",
+      "mtime_ns": 1792157869221256635,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "docs/TOTET_WEB_CONTROL_MODES_2026-10-16.md": {
+      "sha256": "30ba4c6bb51fa390d4c0fffdb851b97597858a33fc67e37ec663179cecfe51ae",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:26.342623+07:00",
+      "mtime_ns": 1792140597138018198,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261017/final_review_checkpoint.md": {
+      "sha256": "cfba532c3b508e099a752046a33fb00354218736b28fa255f61163de728c48dd",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:43.138292+07:00",
+      "mtime_ns": 1792210249839643290,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261017/runtime_mapping_checkpoint.md": {
+      "sha256": "2b3a82d15310a2f6e35b29ec369ec2cc9dfb2430ede0e8e53d9d44ab8f20bdf8",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:55.007263+07:00",
+      "mtime_ns": 1792260717171321870,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "MIT_PHYSICAL_ACCEPTANCE.md": {
+      "sha256": "c0ba71d4cbfc1af06f97bc3fc763ca8c71c8b0a01240f104c0ed8a30e43d2520",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:13.489526+07:00",
+      "mtime_ns": 1792456805291823746,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "MIT_RUNTIME_ROLLBACK.md": {
+      "sha256": "686667fb499449a83758f13efd8ab3988a28b22c117574de0a12499309663f7c",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:14.072738+07:00",
+      "mtime_ns": 1792456805292823723,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "MIT_WEB_AUTHORITY_DIFF_REPORT.md": {
+      "sha256": "bbedc2ff8a9a4dc4273d2efc73f2be9e95b58c47bc1126f6c260ca7315542d47",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:14.660605+07:00",
+      "mtime_ns": 1792456805291823746,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "MIT_WEB_AUTHORITY_SURGICAL_PLAN.md": {
+      "sha256": "6d2ccbcdd7e3d42dc3ad4ec34d92d9f3e62fdedabdc69d916b4c8cf5829bdb5f",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:15.243787+07:00",
+      "mtime_ns": 1792432793552785581,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "MIT_WEB_KEYBOARD_REGRESSION.md": {
+      "sha256": "da4a3d4d5e129f9904849062f1ed66648ac6ce8285558578f34b7e23bfe6d049",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:15.857738+07:00",
+      "mtime_ns": 1792456805291823746,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "MIT_WEB_RELEASE_LEASE_TEST.md": {
+      "sha256": "6f3657b636eaf602807836d1dd25eb15e1623d66bf1c90e940829127f05b6c60",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:16.436946+07:00",
+      "mtime_ns": 1792456805291823746,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "mobile_app/mit_tote_agv_v2/releases/reports/API_CONTRACT_VERIFIED.md": {
+      "sha256": "c521d27af7b78ac1dfa1f5763abfd1dda31608a936a3ad21c79be8c8069df788",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:12.490774+07:00",
+      "mtime_ns": 1792429368111862392,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "mobile_app/mit_tote_agv_v2/releases/reports/MANUAL_CONTROL_EVIDENCE.md": {
+      "sha256": "a7929f23b8df42ab2ea97b2f77095b569b8440a8e4a3b4f05fd6c35d16898a3b",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:13.036085+07:00",
+      "mtime_ns": 1792429368111862392,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "mobile_app/mit_tote_agv_v2/releases/reports/MIT_APP_STATUS.md": {
+      "sha256": "f99ef0b6360e2520f836f62f87624ece7f11e77b5a85b7e3b57abf814d2ee6ae",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:13.579639+07:00",
+      "mtime_ns": 1792429368110862425,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "mobile_app/mit_tote_agv_v2/releases/reports/NAV2_INTEGRATION.md": {
+      "sha256": "28082c67995866574319316750a5c7f198408845be6ad107322decc3dadb3b4c",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:14.120745+07:00",
+      "mtime_ns": 1792429368111862392,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "mobile_app/mit_tote_agv_v2/releases/reports/RELEASE_CHECKLIST.md": {
+      "sha256": "112b146eec300e3d0f98d0f37c986c39e592c2638d56841873be15c452c67f54",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:14.661825+07:00",
+      "mtime_ns": 1792429368111862392,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "mobile_app/mit_tote_agv_v2/releases/reports/ROLLBACK.md": {
+      "sha256": "d5ab7726d906c5734fa3de4126b87c0aeb56fde2c053f2f99b9f36f5e826a26d",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:15.205390+07:00",
+      "mtime_ns": 1792429368111862392,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "mobile_app/mit_tote_agv_v2/releases/v3_1/CHECKPOINT.md": {
+      "sha256": "90f3b4f0088bbbc3c1eeb9c66202fff0b920601e9fa5dd771f4b5be99fa42dc9",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:15.746459+07:00",
+      "mtime_ns": 1792430765827894673,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "mobile_app/mit_tote_agv_v2/releases/v3_1/reports/AIA_IMPORT_BUILD_REPORT.md": {
+      "sha256": "5a7c1828088b0fa649cbe5f3e3692cd33bb1f6e6664eb0185b84a30598f1da16",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:16.295541+07:00",
+      "mtime_ns": 1792430765802893436,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "mobile_app/mit_tote_agv_v2/releases/v3_1/reports/API_COMPATIBILITY_READONLY.md": {
+      "sha256": "e195b9264f92200d17410aa83dae26303e7f4d1eaa7a0500a367daa6a830c907",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:16.837017+07:00",
+      "mtime_ns": 1792430765802893436,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "mobile_app/mit_tote_agv_v2/releases/v3_1/reports/APP_ONLY_SCOPE.md": {
+      "sha256": "8746abf259a3ccc97be387a1774b4cadfe8fe22a523d2a86986dad8b6f1100d4",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:17.379681+07:00",
+      "mtime_ns": 1792430765801893387,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "mobile_app/mit_tote_agv_v2/releases/v3_1/reports/MANUAL_AUTHORIZATION_STATUS.md": {
+      "sha256": "b7cc1e3b0b1c7af51b01de8eb99302bad099dbdcdc9d4792930ac322f07b9c9b",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:17.922337+07:00",
+      "mtime_ns": 1792430765802893436,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "mobile_app/mit_tote_agv_v2/releases/v3_1/reports/MIT_NATIVE_BLOCKS_REPORT.md": {
+      "sha256": "6b7b19c8f2e1dfc941416d2a0fd1d13dea3d76c9776c6aaf0ec3b5952e16f389",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:18.468500+07:00",
+      "mtime_ns": 1792430765802893436,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "mobile_app/mit_tote_agv_v2/releases/v3_1/reports/MIT_UI_REVIEW.md": {
+      "sha256": "5a3393e6268353cae1929de52389a0dde9972818fe38d3f5e457234988f4affb",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:19.010833+07:00",
+      "mtime_ns": 1792430765801893387,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "mobile_app/mit_tote_agv_v2/releases/v3_4/CHECKPOINT.md": {
+      "sha256": "eccc1ccb065f0ea44a3e26fdbb4f9ef6be5ff66fc762530d80e6ca75f6d98157",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:19.567774+07:00",
+      "mtime_ns": 1792549363445135307,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "mobile_app/mit_tote_agv_v2/releases/v3_4/README.md": {
+      "sha256": "6486baf5178f15cb99f22b4395278692c9258e501c68a04f9825d08632378ca9",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:20.109473+07:00",
+      "mtime_ns": 1792549430616704267,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_app_20261019/165154Z/CHECKPOINT.md": {
+      "sha256": "367a115574feeda41e2f7cbc82d41a6dcff0ad4b4d5e33404113c9d8b9efa44a",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:16.256201+07:00",
+      "mtime_ns": 1792429368111862392,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/CHECKPOINT.md": {
+      "sha256": "876b4e19bf6c8ae6d2e5edb3e489370990c6a5a5d5d8c62a4cacd261c162c2fd",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:16.797467+07:00",
+      "mtime_ns": 1792456805298823583,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/deployment/CHECKPOINT.md": {
+      "sha256": "4489e2959b90d6e7af065508b05d21454e08cd581bbbdcfe8d5373384893974d",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:19.562698+07:00",
+      "mtime_ns": 1792474838719276323,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/web_release_nav2_fix/OPERATOR_FLOW.md": {
+      "sha256": "1ca58d0268338d59c9653f7fb2e077ecd391301c33c4aea5ab5e326fe3019444",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:48.449990+07:00",
+      "mtime_ns": 1792501634869615836,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "mobile_app/mit_tote_agv_v2/releases/v3_4_1/README.md": {
+      "sha256": "c5ebe48ea78df1aae219b2fbc8e98f220222097bba014f401b1d90dccddf29b4",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:21.192530+07:00",
+      "mtime_ns": 1792552573639522738,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "mobile_app/mit_tote_agv_v2/releases/v3_4_1/CHECKPOINT.md": {
+      "sha256": "8c33fbd15e65781f9c15612571d6dc2bfc979cff0015b74bae799e3e386f7230",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:20.651456+07:00",
+      "mtime_ns": 1792552629817195680,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "mobile_app/mit_tote_agv_v2/releases/v3_4_2/README.md": {
+      "sha256": "cbf284b53a9ef3ade3f8ac58d7c11cc58b492f3f9272b3b848edaedb97e4c4d8",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:22.280151+07:00",
+      "mtime_ns": 1792556212051688585,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "mobile_app/mit_tote_agv_v2/releases/v3_4_2/CHECKPOINT.md": {
+      "sha256": "54e3f87fe0c16202660ed0b05f29e55449f99011e5f9fe46c21038c5bd58946e",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:21.735624+07:00",
+      "mtime_ns": 1792566679952994175,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "mobile_app/mit_tote_agv_v2/releases/v3_4_3/README.md": {
+      "sha256": "14e57e1faeaf7ede3b72b3c243aec08af76083fad3a9ca73165ca67ecd3c5ba7",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:23.364764+07:00",
+      "mtime_ns": 1792568549013388728,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "mobile_app/mit_tote_agv_v2/releases/v3_4_3/CHECKPOINT.md": {
+      "sha256": "92f8f5661181c952f16bd95b8ce03ab6b96ec3e9d569eb74b40a7ac182ee4416",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:22.821266+07:00",
+      "mtime_ns": 1792568706173623858,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "mobile_app/mit_tote_agv_v2/releases/v3_4_4/README.md": {
+      "sha256": "1b668b09017be930ae1ff686fc7c1adc67d94d24f5fa9e0be20665714a823693",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:24.519875+07:00",
+      "mtime_ns": 1792570841846995309,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "mobile_app/mit_tote_agv_v2/releases/v3_4_4/CHECKPOINT.md": {
+      "sha256": "e24b460d6f8fd130bbd37d7c276490927eb9ef0734941e806470ab317aa6b7ab",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:23.915597+07:00",
+      "mtime_ns": 1792571006605275775,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "docs/TOTET_MAPPING020_SOURCE_PATCH_20261017T173737Z.md": {
+      "sha256": "5835f7180a1c1c8d6ec57c3049fa2039af74b081bdec4baeafb56d55b8f8e0c3",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:22.284774+07:00",
+      "mtime_ns": 1792259209289118886,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "docs/TOTET_ULTRASONIC_CONTROL_SEPARATION_2026-10-16.md": {
+      "sha256": "2fd930db161adde4981f7f39622ceb7a2acc9d4f52802e823ef23829e4c164be",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:24.022351+07:00",
+      "mtime_ns": 1792157869229255182,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "docs/TOTET_ULTRASONIC_LIVE_MAPPING_2026-10-16.md": {
+      "sha256": "97b8ba024a691b831cb856413906fee11466e00cbdbcad889b01dd574f743f04",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:24.607588+07:00",
+      "mtime_ns": 1792157869219256999,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "docs/superpowers/plans/2026-10-16-command-arbiter.md": {
+      "sha256": "d17ebf7b8e340642e5d10fc3b874c8d31660074718c17e7ee57f51b4a9ede8ec",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:27.490702+07:00",
+      "mtime_ns": 1792091143578116694,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "firmware_candidates/totet_mapping020/README.md": {
+      "sha256": "230a157c29fae1167b836151eeea6db11f0aa3425b1fc8ad22cdbcd8161189f6",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:28.069116+07:00",
+      "mtime_ns": 1792258985060008225,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/command_arbiter_runtime_20261016/backup/AGV_MASTER_PROGRESS_LATEST.md": {
+      "sha256": "1b564a8c2fc055a72204bf93c4cc15bbb39f7933809526c06f41894896d0877b",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:28.650529+07:00",
+      "mtime_ns": 1792091249555514396,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/command_arbiter_runtime_20261016/backup/docs__AGV_DAILY_CONTEXT_AUDIT.md": {
+      "sha256": "33d86c6bb532a11ef571bec30b3a09fb772d054558a42f60a5bc7465ba9f8a41",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:29.228332+07:00",
+      "mtime_ns": 1792091249556514390,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/command_arbiter_runtime_20261016/progress.md": {
+      "sha256": "de4fa3d98c8906feeebab41abc853b9c7055823ced98ceba66c85e7c9ea4d22f",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:29.864692+07:00",
+      "mtime_ns": 1792140597154018322,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/command_arbiter_runtime_20261016/reboot_resume/before__AGV_MASTER_PROGRESS_LATEST.md": {
+      "sha256": "1b564a8c2fc055a72204bf93c4cc15bbb39f7933809526c06f41894896d0877b",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:30.447228+07:00",
+      "mtime_ns": 1792091249555514396,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/command_arbiter_runtime_20261016/reboot_resume/before__docs__AGV_DAILY_CONTEXT_AUDIT.md": {
+      "sha256": "33d86c6bb532a11ef571bec30b3a09fb772d054558a42f60a5bc7465ba9f8a41",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:31.047864+07:00",
+      "mtime_ns": 1792091249556514390,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/command_arbiter_runtime_20261016/reboot_resume/before__docs__TOTET_COMMAND_ARBITER_RUNTIME_2026-10-16.md": {
+      "sha256": "bf7acad5cb54e43fbd4ba7a76dffa95b21a3e69e0ccbb429e360b46600015258",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:31.631774+07:00",
+      "mtime_ns": 1792117705712588647,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261017/approval_provision_20261017T112750Z/master_before.md": {
+      "sha256": "f3e781ac12a42b141a7b031c77ca5016ef61d214e8ef2828b13f18f43752cf5d",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:38.675831+07:00",
+      "mtime_ns": 1792236607386204815,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261017/approval_provision_20261017T112750Z/operator_steps_NOT_EXECUTED.md": {
+      "sha256": "3f776711f7fe5e30e7e4bdd93a6d6c87287651b37720098918894a753ac9031c",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:39.257748+07:00",
+      "mtime_ns": 1792236607383204875,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261017/approval_ready_20261017T160159Z/AGENTS.before.md": {
+      "sha256": "63d8138c44f6bcdba10ad6bc9b49c4442114414bc5541dd47d18288eecf6b9a3",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:39.851097+07:00",
+      "mtime_ns": 1791814300450224493,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261017/approval_ready_20261017T160159Z/OPERATOR_INITIAL_TRIAL_STEPS.md": {
+      "sha256": "a4535c2af908d4351560732e215770749845aa83983bc84d879ac987fdad9ca4",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:40.423876+07:00",
+      "mtime_ns": 1792252997819343176,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261017/approval_ready_20261017T160159Z/master_before.md": {
+      "sha256": "42cadf5ce8e64fa64ef070ace87506130ec3b54c7144acc73be077b12591986c",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:40.992502+07:00",
+      "mtime_ns": 1792251955900697152,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261017/backup/AGV_MASTER_PROGRESS_LATEST.md": {
+      "sha256": "278a34fc006f8b5a5b3e7f53927ab226ef2a2f07f596790231a4c94b2fae7e99",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:41.530190+07:00",
+      "mtime_ns": 1792205669122062989,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261017/backup/docs__TOTET_ULTRASONIC_OPTIONAL_2026-10-16.md": {
+      "sha256": "27f55bd4c3fd9fa93ed5c45ecc065de2332d8a054f83b6c1717e7017ec3d1e0e",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:42.065050+07:00",
+      "mtime_ns": 1792205669122062989,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261017/encoder_diagnosis_20261017T183855Z/CHECKPOINT.md": {
+      "sha256": "5072cfe3f37d3222890c8bb77833e90eda9ac516afc6e9f95ccf582089488821",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:42.599578+07:00",
+      "mtime_ns": 1792262643468421527,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261017/initial_trial_20261017T150501Z/deployment_AND_OPERATOR_STEPS_NOT_EXECUTED.md": {
+      "sha256": "aab8664bffbcb78a953c9a66df5a45253974900f953e795de9c77c8ac5dac169",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:43.680860+07:00",
+      "mtime_ns": 1792250035908924809,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261017/initial_trial_20261017T150501Z/master_before.md": {
+      "sha256": "c6b53824e12d18f1c3e8554e4f6af57118edb44747556d881fcba0c4095247af",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:44.215963+07:00",
+      "mtime_ns": 1792250035913924958,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261017/initial_trial_deploy_20261017T154209Z/INITIAL_TRIAL_PHYSICAL_CHECKLIST_NOT_APPROVED.md": {
+      "sha256": "2b1c78254c875ad0a0833af684e77f35e2594bd321b57ceb6b02f962c8e6ed4b",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:44.757720+07:00",
+      "mtime_ns": 1792251955898697306,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261017/initial_trial_deploy_20261017T154209Z/master_before.md": {
+      "sha256": "20a06a30c7356071906914461b943007c8c748812f74ea40e490552a8a5213e5",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:45.291723+07:00",
+      "mtime_ns": 1792250035915925018,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261017/initial_trial_deploy_20261017T154209Z/rollback.md": {
+      "sha256": "1da45388641dcc72a8f09cd11c684d1cd3a661e39b826ccee486ba80da6fdd6f",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:45.850317+07:00",
+      "mtime_ns": 1792251769399799782,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261017/initial_trial_speed005_20261017T161238Z/DEPLOYMENT_PENDING_AND_OPERATOR_COMMAND.md": {
+      "sha256": "4552676adbbcfb1d38b03fa58eaf254075ac97597768c9660ddba67a699bb3b3",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:46.388951+07:00",
+      "mtime_ns": 1792253652662512980,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261017/initial_trial_speed005_20261017T161238Z/master_before.md": {
+      "sha256": "4d86d1b37a0fecfe1f8d82a1fdfca31f807c430cf8c5dbe80f2b1d87d89d2c06",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:46.924290+07:00",
+      "mtime_ns": 1792252997822343243,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261017/keyboard_adjust_20261017T175829Z/CHECKPOINT.md": {
+      "sha256": "82d11824b458dadd6b19c5461aafa40678b2c590dcae56cc17acb3082c0dd50d",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:47.460234+07:00",
+      "mtime_ns": 1792260196767487280,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261017/keyboard_adjust_20261017T175829Z/master_before.md": {
+      "sha256": "4b8f5569ecd60f89af44dc51ebda11ad78c26071c9ef0fe25dd98fb20e8cef6c",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:47.994020+07:00",
+      "mtime_ns": 1792259265764768632,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261017/keyboard_deploy_20261017T111711Z/master_before.md": {
+      "sha256": "32122637ae37f83d3cd2fe75f88ac9f5cdd508ea6cb3b98f355bf48a09e6170d",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:48.534523+07:00",
+      "mtime_ns": 1792236068892216827,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261017/manual_open_loop_20261017T185350Z/CHECKPOINT.md": {
+      "sha256": "f39de7b2001f0566fdd515a7ce435f084dbdfc7cdfb09cb7630ad9cac4b2df7a",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:49.067607+07:00",
+      "mtime_ns": 1792316699828094718,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261017/manual_open_loop_20261017T185350Z/src/pi_esp32_bridge/ROBOT_PARAMETERS.md": {
+      "sha256": "ae0f9dadc1af312610432d8ffb365fe096310f26f006ffda02b64ffe2cc9507c",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:49.608711+07:00",
+      "mtime_ns": 1790163120474771879,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261017/manual_open_loop_20261017T185350Z/src/pi_esp32_bridge/USB_SERIAL_ROS2.md": {
+      "sha256": "cbbf057b0b02b69a1d8c537ecf8021e077aee2a9954174fa3a62b8e1a42ff379",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:50.145499+07:00",
+      "mtime_ns": 1790163120475771872,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261017/manual_open_loop_20261017T185350Z/src/pi_esp32_bridge/network/README.md": {
+      "sha256": "d7e2ecb48601e5483d9c919e0935f0912dc9a34105c721139ba8d08a46a1c41e",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:50.681283+07:00",
+      "mtime_ns": 1789918165109951380,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261017/mapping020_deploy_20261017T180602Z/CHECKPOINT.md": {
+      "sha256": "7958883c900246aef1a4ad063259526a52568f66de3b09fdc97d6fc07e0d51d6",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:51.214684+07:00",
+      "mtime_ns": 1792260717166321885,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261017/mapping020_deploy_20261017T180602Z/master_before.md": {
+      "sha256": "e520b6aafd1b6bd631cc577b4158ed2bf076c3ad81b2090808e9785bc13af5e7",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:51.751166+07:00",
+      "mtime_ns": 1792260196769487277,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261017/mapping_speed020_20261017T172824Z/REPORT.md": {
+      "sha256": "9821222da0836bdb778fab2df618399323397bba4454877062a87f99b2405d1a",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:52.284898+07:00",
+      "mtime_ns": 1792258104979004760,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261017/mapping_speed020_20261017T172824Z/master_before.md": {
+      "sha256": "725fed3584ad7041e7836129b8797d7985688f4c2715832156dbaa329605ad54",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:52.823008+07:00",
+      "mtime_ns": 1792253652664512977,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261017/reboot_final_20261017T150153Z/initial_trial_policy_PROPOSAL_NOT_APPROVED.md": {
+      "sha256": "8875d32939f9c3f104e50fc8244cf59782a5a789dcf0986454a2ed4332e65d8a",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:53.362013+07:00",
+      "mtime_ns": 1792249313058988742,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261017/resume_20261017T110630Z/master_before.md": {
+      "sha256": "278a34fc006f8b5a5b3e7f53927ab226ef2a2f07f596790231a4c94b2fae7e99",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:53.911051+07:00",
+      "mtime_ns": 1792235394141419551,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261017/resume_20261017T110630Z/teleop_acceptance_NOT_EXECUTED.md": {
+      "sha256": "01391077548c54881f96d92ca1985dfb0af6b8bb8ae97ab53f78efe03ff72cf5",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:54.457269+07:00",
+      "mtime_ns": 1792235266388564528,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261017/source020_20261017T173737Z/DEPLOYMENT_PLAN_NOT_EXECUTED.md": {
+      "sha256": "b773aef17b0b1df21d2d8b3ee81a7782998810e7241367ba6cde8c4905949a4e",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:55.547990+07:00",
+      "mtime_ns": 1792259209288118874,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261017/source020_20261017T173737Z/master_before.md": {
+      "sha256": "2cfe8ba0ed43a8687c2e80caf9f53ecfa7d745767a080c8bcbc8a92143410715",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:56.098969+07:00",
+      "mtime_ns": 1792258104982004743,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261017/teleop_stop_20261017T182052Z/CHECKPOINT.md": {
+      "sha256": "0d193e5de76e90d54804b02599eaf454fd0f588446efca2ab2954ca7157df8b7",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:56.643089+07:00",
+      "mtime_ns": 1792261596030141455,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261018/deadman_154157Z/CHECKPOINT.md": {
+      "sha256": "cf541e7fa9981ba80c31da9c5e29850c6f57b204c0f17c23d4f89d2f267430fd",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:57.190074+07:00",
+      "mtime_ns": 1792374403827098358,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261018/deadman_154157Z/MASTER_before.md": {
+      "sha256": "d9ec6247191db2f4e69b8cf0ee87f02b9534e0381204abbcfeafbba393d3fc13",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:57.730712+07:00",
+      "mtime_ns": 1792337553871524889,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261018/keyboard_approval_105053Z/CHECKPOINT.md": {
+      "sha256": "619aa44ef9f64a77d362447bfd6cabb9965e9fb00428ec4133c3829ae812ddff",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:58.283661+07:00",
+      "mtime_ns": 1792320802812751212,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261018/local_keyboard_113555Z/CHECKPOINT.md": {
+      "sha256": "11e470dac02e0e4231da773ddf2fd081b3fcbd248bf009bcd9e45fddafaed8fb",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:58.834456+07:00",
+      "mtime_ns": 1792324058593906496,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261018/local_policy_115916Z/CHECKPOINT.md": {
+      "sha256": "1c298a94c55c9a72fdceefc5b19e06e4e3c29a15ad35eaa7c42d19dbbcdff774",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:59.381058+07:00",
+      "mtime_ns": 1792334906388008683,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261018/local_policy_115916Z/MASTER_before_final.md": {
+      "sha256": "11c02017877b2c6d021a2bddd26e2e45b7755ce7a2f218f0adbab913b75623bb",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:48:59.925838+07:00",
+      "mtime_ns": 1792324058595906125,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261018/local_policy_115916Z/src/pi_esp32_bridge/ROBOT_PARAMETERS.md": {
+      "sha256": "ae0f9dadc1af312610432d8ffb365fe096310f26f006ffda02b64ffe2cc9507c",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:00.472742+07:00",
+      "mtime_ns": 1790163120474771879,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261018/local_policy_115916Z/src/pi_esp32_bridge/USB_SERIAL_ROS2.md": {
+      "sha256": "cbbf057b0b02b69a1d8c537ecf8021e077aee2a9954174fa3a62b8e1a42ff379",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:01.013247+07:00",
+      "mtime_ns": 1790163120475771872,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261018/local_policy_115916Z/src/pi_esp32_bridge/network/README.md": {
+      "sha256": "d7e2ecb48601e5483d9c919e0935f0912dc9a34105c721139ba8d08a46a1c41e",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:01.554961+07:00",
+      "mtime_ns": 1789918165109951380,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261018/manual_diagnostics_112749Z/CHECKPOINT.md": {
+      "sha256": "4c65fa73c8674ca22d4daa837416b217278c6f51bb14b62921a25a1adf75fc3d",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:02.094623+07:00",
+      "mtime_ns": 1792323086740072531,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261018/manual_diagnostics_112749Z/DEPLOY_NOT_EXECUTED.md": {
+      "sha256": "64a198ee73633a5d9933b098c9d7bf773df9c405ba51b90f8c696d73307d73f2",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:02.657729+07:00",
+      "mtime_ns": 1792322957856962812,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261018/manual_open_loop_deploy_095954Z/CHECKPOINT.md": {
+      "sha256": "3930aceb8dac996487cdb655cac779be72343808474ea8724ee585ffa21fe55d",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:03.199743+07:00",
+      "mtime_ns": 1792318314584970877,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261018/manual_open_loop_deploy_095954Z/OPERATOR_NEXT_STEPS_NOT_EXECUTED.md": {
+      "sha256": "2e685d78b455359e74dddf3432cd36c04b28fa4eabd857a93e6e58fdfed38469",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:03.749073+07:00",
+      "mtime_ns": 1792318314489002608,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261018/manual_open_loop_finish_093610Z/CHECKPOINT.md": {
+      "sha256": "1a21f4ed492d84c8d3720c595c6936e6944967ec6b8081b1c57969a35c0094ef",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:04.292973+07:00",
+      "mtime_ns": 1792316699828094718,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261018/manual_open_loop_finish_093610Z/DEPLOYMENT_HOST_NOT_EXECUTED.md": {
+      "sha256": "7bfcd6e92db3c64b1f3d911be5fa9f95bdfb7850c90356107976a3a6f28dd881",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:04.837735+07:00",
+      "mtime_ns": 1792316699828094718,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261018/mcu_stop_152537Z/CHECKPOINT.md": {
+      "sha256": "0945015895c5fa642d15491b02a6cf53234225d75c0406cd3e9d66fd24c307f2",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:05.379109+07:00",
+      "mtime_ns": 1792337553869524871,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261018/mcu_stop_152537Z/MASTER_before.md": {
+      "sha256": "b2c8e548360c2103838c4c83e53eec5607796bc8d206eb2e26481d3bdf45cacc",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:05.921840+07:00",
+      "mtime_ns": 1792336443268289074,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261018/mcu_stop_152537Z/src/pi_esp32_bridge/ROBOT_PARAMETERS.md": {
+      "sha256": "ae0f9dadc1af312610432d8ffb365fe096310f26f006ffda02b64ffe2cc9507c",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:06.469385+07:00",
+      "mtime_ns": 1790163120474771879,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261018/mcu_stop_152537Z/src/pi_esp32_bridge/USB_SERIAL_ROS2.md": {
+      "sha256": "cbbf057b0b02b69a1d8c537ecf8021e077aee2a9954174fa3a62b8e1a42ff379",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:07.012167+07:00",
+      "mtime_ns": 1790163120475771872,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261018/mcu_stop_152537Z/src/pi_esp32_bridge/network/README.md": {
+      "sha256": "d7e2ecb48601e5483d9c919e0935f0912dc9a34105c721139ba8d08a46a1c41e",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:07.553445+07:00",
+      "mtime_ns": 1789918165109951380,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261018/one_command_review_112101Z/CHECKPOINT.md": {
+      "sha256": "ea88a747e52cafe2fd314ba0a0d30d32684075a3bca14c8bcce95b9799fb54a8",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:08.099032+07:00",
+      "mtime_ns": 1792322498955140052,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261018/teleop_session_150604Z/CHECKPOINT.md": {
+      "sha256": "509f5081a5b43cfd25263bde81d0137f5d6f04e33058b4605a8657a3fb16beea",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:08.645327+07:00",
+      "mtime_ns": 1792336443266289089,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261018/teleop_session_150604Z/MASTER_before.md": {
+      "sha256": "8ddb874a4f270dfb343a24c0856e7c8e22fbc5b68d6f36657920b69ecb6a2230",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:09.185106+07:00",
+      "mtime_ns": 1792334906390008679,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261018/teleop_session_150604Z/src/pi_esp32_bridge/ROBOT_PARAMETERS.md": {
+      "sha256": "ae0f9dadc1af312610432d8ffb365fe096310f26f006ffda02b64ffe2cc9507c",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:09.737215+07:00",
+      "mtime_ns": 1790163120474771879,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261018/teleop_session_150604Z/src/pi_esp32_bridge/USB_SERIAL_ROS2.md": {
+      "sha256": "cbbf057b0b02b69a1d8c537ecf8021e077aee2a9954174fa3a62b8e1a42ff379",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:10.278823+07:00",
+      "mtime_ns": 1790163120475771872,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261018/teleop_session_150604Z/src/pi_esp32_bridge/network/README.md": {
+      "sha256": "d7e2ecb48601e5483d9c919e0935f0912dc9a34105c721139ba8d08a46a1c41e",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:10.825069+07:00",
+      "mtime_ns": 1789918165109951380,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/manual_policy_20261019/input_smooth_024631Z/CHECKPOINT.md": {
+      "sha256": "c9106006d7731a3488f632cf1dd64391c26a6ec71f799401a823d7cf997759a3",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:11.367081+07:00",
+      "mtime_ns": 1792378203544178384,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mapping_resume_20261017/master_checkpoint_before.md": {
+      "sha256": "2dc6d2ab9efb6c252821b121f612e6fe4335180a4395c0d1abbab3c65a79cf9d",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:11.918233+07:00",
+      "mtime_ns": 1792203789157898180,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mapping_static_20261020/CHECKPOINT.md": {
+      "sha256": "96eacad324982280b859bfbd21f8f45e87661db7f1927694fc80effc725fec65",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:12.461016+07:00",
+      "mtime_ns": 1792458512928551381,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mapping_static_20261020/PREDEPLOY_BLOCKER_RESOLUTION.md": {
+      "sha256": "a2635c285ba1087d7f5e6ee6e82ddbfa060654feeed60339f8483b5403ae5fc4",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:13.000375+07:00",
+      "mtime_ns": 1792459452112521995,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mapping_static_20261020/PREDEPLOY_REVIEW.md": {
+      "sha256": "399329fee652e53d48318a1e33f7825e7d4f4fb2bbb8ad7c8ed2427e26a3c501",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:13.543447+07:00",
+      "mtime_ns": 1792459104305087818,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mapping_static_20261020/STOP_HANDSHAKE_RESULT.md": {
+      "sha256": "41858b072bcd1b757e699d4f1f303051ab4823d8fd44633896c90067d13b1d4a",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:14.083151+07:00",
+      "mtime_ns": 1792460048583976901,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mapping_static_20261020/stop_previous_20261020T013351Z/STOP_HANDSHAKE_RESULT.md": {
+      "sha256": "f634e15e8f9abfa344c330a1a2cd06f00806a4181b5689faaafb5f3ac6961cbd",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:14.627713+07:00",
+      "mtime_ns": 1792459823554577956,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/backup/AGV_MASTER_PROGRESS_LATEST.md": {
+      "sha256": "26379616729b8aab75ee93262f55bf1026c006816ac03bafc03c4fe8d9f51aac",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:17.336959+07:00",
+      "mtime_ns": 1792429368112862358,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/build_src/pi_esp32_bridge/ROBOT_PARAMETERS.md": {
+      "sha256": "ae0f9dadc1af312610432d8ffb365fe096310f26f006ffda02b64ffe2cc9507c",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:17.879796+07:00",
+      "mtime_ns": 1790163120474771879,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/build_src/pi_esp32_bridge/USB_SERIAL_ROS2.md": {
+      "sha256": "cbbf057b0b02b69a1d8c537ecf8021e077aee2a9954174fa3a62b8e1a42ff379",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:18.426524+07:00",
+      "mtime_ns": 1790163120475771872,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/build_src/pi_esp32_bridge/network/README.md": {
+      "sha256": "d7e2ecb48601e5483d9c919e0935f0912dc9a34105c721139ba8d08a46a1c41e",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:19.019958+07:00",
+      "mtime_ns": 1789918165109951380,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/final_motion_acceptance/CHECKPOINT.md": {
+      "sha256": "3dd020c06bcc213a83362b1bfe09ac0fc484195161a6bd1828815ff079357ec5",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:20.108878+07:00",
+      "mtime_ns": 1792485710538518578,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/final_motion_acceptance/ROLLBACK.md": {
+      "sha256": "91467e6a987dc9f0457f13c75a09a1094097ef94d37f85f53b5bc135da15bc06",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:20.654918+07:00",
+      "mtime_ns": 1792485710538518578,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/final_motion_acceptance/master_before.md": {
+      "sha256": "acb4c41006549cf680e7cdeff78cdf5b52fa72ca7c0588c734aabebabd0043ae",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:21.197906+07:00",
+      "mtime_ns": 1792485710539518597,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/local_expiry_fix/CHECKPOINT.md": {
+      "sha256": "fd75941cecc8da98e77449883f0b909f67eba46179db05e303edb6f5618c46b8",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:21.740124+07:00",
+      "mtime_ns": 1792487060272465757,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/local_expiry_fix/ROLLBACK.md": {
+      "sha256": "5941425391ab1be32e5b83f1e0302bc98a3d839e8bc63099a12a3394a49d3dff",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:22.288504+07:00",
+      "mtime_ns": 1792487060272465757,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/local_expiry_fix/master_before.md": {
+      "sha256": "45e1c1f3552ea8d1f71c9bb16a3359336cf89f8a63c4807b3eaeeb57c46e9ea1",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:22.829777+07:00",
+      "mtime_ns": 1792487060273465723,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/local_expiry_fix/stage/pi_esp32_bridge/ROBOT_PARAMETERS.md": {
+      "sha256": "ae0f9dadc1af312610432d8ffb365fe096310f26f006ffda02b64ffe2cc9507c",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:23.398549+07:00",
+      "mtime_ns": 1790163120474771879,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/local_expiry_fix/stage/pi_esp32_bridge/USB_SERIAL_ROS2.md": {
+      "sha256": "cbbf057b0b02b69a1d8c537ecf8021e077aee2a9954174fa3a62b8e1a42ff379",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:23.949268+07:00",
+      "mtime_ns": 1790163120475771872,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/local_expiry_fix/stage/pi_esp32_bridge/network/README.md": {
+      "sha256": "d7e2ecb48601e5483d9c919e0935f0912dc9a34105c721139ba8d08a46a1c41e",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:24.494361+07:00",
+      "mtime_ns": 1789918165109951380,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/nav020_admission_fix/CHECKPOINT.md": {
+      "sha256": "79e3693b7b5edb12f3f87db7a2669a2dd69a11e7dc97738a513720f787549527",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:25.035284+07:00",
+      "mtime_ns": 1792526869650287251,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/nav020_admission_fix/ROLLBACK.md": {
+      "sha256": "dbacb35ff15ca5f34b987f9fe339dfdf7538e43f922c6ba63ccb6507b8a285cc",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:25.577584+07:00",
+      "mtime_ns": 1792526869650287251,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/nav2_acceptance/CHECKLIST.md": {
+      "sha256": "581ad95d294aea3c3be01310db171798757d88e892947f1276e1b810c510a594",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:26.122688+07:00",
+      "mtime_ns": 1792507155279466250,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/nav2_acceptance/CHECKPOINT.md": {
+      "sha256": "03fe9d5c78a512a90e7072bae96665c8446d1381b233c662318a6b7ef46929b4",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:26.665238+07:00",
+      "mtime_ns": 1792507270505515520,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/nav2_acceptance/EVIDENCE_REVIEW.md": {
+      "sha256": "80a1aaf3f50f2c3f8df0c4db4e92b8fcc025ad0aef2d44e04d0ef2c35da7e75d",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:27.204777+07:00",
+      "mtime_ns": 1792507155328466711,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/nav2_acceptance/ROLLBACK.md": {
+      "sha256": "188510bc9646b7f36922f992ebe93e317a6fc4b4caf1571db830854c209aa5a8",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:27.744763+07:00",
+      "mtime_ns": 1792507270441514955,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/nav2_backend_authorization/CHECKPOINT.md": {
+      "sha256": "fd87c10dba19d0b16f8648a143910d5c136fd8f40486d18e2922b35eb4ca09b8",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:28.284340+07:00",
+      "mtime_ns": 1792524030798554775,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/nav2_backend_authorization/ROLLBACK.md": {
+      "sha256": "179139cafc6b7eddc3a8f2fe9b4f076c6f0695abe0c898cc74e73c67f4fb886f",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:28.831153+07:00",
+      "mtime_ns": 1792512433581733707,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/nav2_completion/CHECKPOINT.md": {
+      "sha256": "db1bf4af075d6180df4eea78196f5f06b6a9a7e0e072eb7f8b3ba3cb1649bea7",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:29.372567+07:00",
+      "mtime_ns": 1792480210988708105,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/nav2_completion/NAVIGATION_OPERATOR_ACCEPTANCE.md": {
+      "sha256": "1f4c20e87c822f5e50a825fb41c2b07975916ba9a0b68e823843ead5e2e5e3ea",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:29.915977+07:00",
+      "mtime_ns": 1792480127571933386,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/nav2_completion/ROLLBACK.md": {
+      "sha256": "7cd7fc1c6bf8d5c9785789b4d5865129221079f7116d808ee03ab356caf090d9",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:30.454724+07:00",
+      "mtime_ns": 1792480127571933386,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/nav2_completion/build_src/pi_esp32_bridge/ROBOT_PARAMETERS.md": {
+      "sha256": "ae0f9dadc1af312610432d8ffb365fe096310f26f006ffda02b64ffe2cc9507c",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:30.996760+07:00",
+      "mtime_ns": 1790163120474771879,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/nav2_completion/build_src/pi_esp32_bridge/USB_SERIAL_ROS2.md": {
+      "sha256": "cbbf057b0b02b69a1d8c537ecf8021e077aee2a9954174fa3a62b8e1a42ff379",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:31.535817+07:00",
+      "mtime_ns": 1790163120475771872,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/nav2_completion/build_src/pi_esp32_bridge/network/README.md": {
+      "sha256": "d7e2ecb48601e5483d9c919e0935f0912dc9a34105c721139ba8d08a46a1c41e",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:32.076291+07:00",
+      "mtime_ns": 1789918165109951380,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/nav2_final_recovery/BLOCKERS.md": {
+      "sha256": "073dfb0ccf87fb5e5530972d35918a0ae0ae63bf98caff11857c564e9e9ce785",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:32.620572+07:00",
+      "mtime_ns": 1792510062890320707,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/nav2_final_recovery/CHECKPOINT.md": {
+      "sha256": "9578e76b8d312dbeb3acaed35f5957456ae4c6babae1eee9e1fa10d5651a4b13",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:33.160782+07:00",
+      "mtime_ns": 1792510062891320695,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/nav2_final_recovery/EVIDENCE_MATRIX.md": {
+      "sha256": "8b3153c01003c1754a81e9a63f4652d43f0e42a4fb4126137cc6a8ef7ca06638",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:33.705126+07:00",
+      "mtime_ns": 1792510062890320707,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/nav2_final_recovery/TEST_RESULTS.md": {
+      "sha256": "feb9d22165129ea2a99a29f52a720f4c8678080ec9330912adda6266c4245bfa",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:34.243267+07:00",
+      "mtime_ns": 1792510062890320707,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/nav2_goal_priority/CHECKPOINT.md": {
+      "sha256": "1f514c40844e1291b32c6745992fea8b01fef03a231200e549cbd91066040ad4",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:34.786509+07:00",
+      "mtime_ns": 1792526473895183870,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/nav2_goal_priority/ROLLBACK.md": {
+      "sha256": "d9be2ee82f5f82a0f42eec3c1399cfe74450fa2057bc447f29fc7255e6bb7ec7",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:35.376365+07:00",
+      "mtime_ns": 1792525036488048333,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/nav2_restore_working_baseline/CHECKPOINT.md": {
+      "sha256": "76af737329c6a289ed615bd04b6810e23de2c8e45d39c347b0ca035681bf6040",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:35.920412+07:00",
+      "mtime_ns": 1792511087880944684,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/nav2_restore_working_baseline/OLD_NEW.md": {
+      "sha256": "300586b0cd8de5957a6baa8768ff46e55174fca2cf3233c9bc16dbb4df5c30d3",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:36.465225+07:00",
+      "mtime_ns": 1792511055457188934,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/nav2_restore_working_baseline/ROLLBACK.md": {
+      "sha256": "5b8750d1dd506287f8274c1d4957a84a1c06196d191345027ab534723786e249",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:37.009485+07:00",
+      "mtime_ns": 1792511055457188934,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/nav2_speed030_restore/CHECKPOINT.md": {
+      "sha256": "95b60509ca0bc7ebd83090c053094e88dc543be4da006ad8dcd4531389f24daa",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:37.553389+07:00",
+      "mtime_ns": 1792524759927178821,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/nav2_speed030_restore/ROLLBACK.md": {
+      "sha256": "35d19f89a6827ee9d05ecd8af0de2f7a66c411e42f75da83b05e62a8e320add2",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:38.098085+07:00",
+      "mtime_ns": 1792524759927178821,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/nav2_speed030_restore/TEST_RESULTS.md": {
+      "sha256": "1c57dcf1645439cc87587040b367362601fcf3f384ee6d8eb7ecb699919ea9c0",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:38.644883+07:00",
+      "mtime_ns": 1792524759927178821,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/recovery_fix/CHECKPOINT.md": {
+      "sha256": "34f11ef9b54d01a309daa12ced3244fa7cbf21063612d7b0141889de14041541",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:39.187205+07:00",
+      "mtime_ns": 1792475940868450090,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/speed020_completion_073550Z/CHECKPOINT.md": {
+      "sha256": "38443900dec5499175b1cc856a7864ab4e4392044d296da230ba951e2d8afcc0",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:39.733173+07:00",
+      "mtime_ns": 1792483443609237910,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/speed020_completion_073550Z/OPERATOR_STEPS.md": {
+      "sha256": "15f5c0e0cb2c109475077a78c7c255b8a7bbfc1992d4139b6f6abd673052176e",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:40.276217+07:00",
+      "mtime_ns": 1792483443624237565,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/speed020_completion_073550Z/ROLLBACK.md": {
+      "sha256": "604cb0983ef62db1538da09c25f9b66af6811274bbd8662adb166d3e5cfa54c9",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:40.819031+07:00",
+      "mtime_ns": 1792483443644237104,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/speed020_completion_073550Z/stage/src/pi_esp32_bridge/ROBOT_PARAMETERS.md": {
+      "sha256": "ae0f9dadc1af312610432d8ffb365fe096310f26f006ffda02b64ffe2cc9507c",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:41.375679+07:00",
+      "mtime_ns": 1790163120474771879,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/speed020_completion_073550Z/stage/src/pi_esp32_bridge/USB_SERIAL_ROS2.md": {
+      "sha256": "cbbf057b0b02b69a1d8c537ecf8021e077aee2a9954174fa3a62b8e1a42ff379",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:41.919079+07:00",
+      "mtime_ns": 1790163120475771872,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/speed020_completion_073550Z/stage/src/pi_esp32_bridge/network/README.md": {
+      "sha256": "d7e2ecb48601e5483d9c919e0935f0912dc9a34105c721139ba8d08a46a1c41e",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:42.462703+07:00",
+      "mtime_ns": 1789918165109951380,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/start_proof_lifecycle_fix/CHECKPOINT.md": {
+      "sha256": "2c60074821bbb1c328037d7f662bebd624eee718e8332072eec2d22ffd6030bb",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:43.005701+07:00",
+      "mtime_ns": 1792497520821523961,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/start_proof_lifecycle_fix/CHECKPOINT_before_readiness_order_fix.md": {
+      "sha256": "778db21ba3569c1074ccbbb3261d825edacdfac87001c090691c26ff5ab3cd88",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:43.551417+07:00",
+      "mtime_ns": 1792497520819523972,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/start_proof_lifecycle_fix/ROLLBACK.md": {
+      "sha256": "fa6455c465128bcfcf685f07ce397f1b16c67ce19d7e06296874f9b08ed95922",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:44.092052+07:00",
+      "mtime_ns": 1792497302721065384,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/start_proof_lifecycle_fix/master_before.md": {
+      "sha256": "0428cc7141040517786d5bfc6da6d55da25fda58b3018db8e40cdb4191f87e54",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:44.640181+07:00",
+      "mtime_ns": 1792497302721065384,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/web010_stop_refresh_fix/CHECKPOINT.md": {
+      "sha256": "a2905042a4a58d7d5192347731f59e899f62eadbecc4bb5b8583e59fb9450c5d",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:45.183211+07:00",
+      "mtime_ns": 1792499416218623946,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/web010_stop_refresh_fix/ROLLBACK.md": {
+      "sha256": "765fa5f5dd8ba33a44b8ec070b52f2afa9cd6804782ff6d27cc3557a0c4f3f0d",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:45.723520+07:00",
+      "mtime_ns": 1792499416242623699,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/web_nav2_only/CHECKPOINT.md": {
+      "sha256": "f7605fa9085481977646e12d8aff3fcbdd5e45c1ae45f2e5f11a17c58ab5ddc4",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:46.264430+07:00",
+      "mtime_ns": 1792505958917995000,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/web_nav2_only/OPERATOR_FLOW.md": {
+      "sha256": "f6fc657ffab04bf7cc567452e64431463ae7e3ed5d09168c69d6a7692f1c25d3",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:46.817701+07:00",
+      "mtime_ns": 1792505958863993053,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/web_nav2_only/ROLLBACK.md": {
+      "sha256": "b16ea88873e56c368884fbdca021f461bd8c90766849d364a9d35dad1c12d2b1",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:47.358776+07:00",
+      "mtime_ns": 1792505958866993161,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/web_release_nav2_fix/CHECKPOINT.md": {
+      "sha256": "30aa02802422e78ab2d612c10071c15e5c48482b1ed6a77ba06b47dc02765168",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:47.902190+07:00",
+      "mtime_ns": 1792501634848617101,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/web_release_nav2_fix/ROLLBACK.md": {
+      "sha256": "132a0624b42a75ca8ecdbe47b7ae7c8e7d3c9dca1d66fba7ad4952ca657a3e5d",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:48.990928+07:00",
+      "mtime_ns": 1792501634872615655,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/web_session_timeout_fix/CHECKPOINT.md": {
+      "sha256": "a0150c2deb7a4453e8b14f2d2375207f24fb2f97f450daf73c6b9b82ba4d8bf1",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:49.533956+07:00",
+      "mtime_ns": 1792490379647698785,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/web_session_timeout_fix/ROLLBACK.md": {
+      "sha256": "a36683b2dc8646fa55548f26ecf481c362464bacf392f5c48d5685a914e22180",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:50.075042+07:00",
+      "mtime_ns": 1792490379648698786,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_web_authority_20261020/web_session_timeout_fix/master_before.md": {
+      "sha256": "8dbc157c2d4a95eb20005bb4f60f03bcb588e0b15b294163222e58e48630a156",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:50.613279+07:00",
+      "mtime_ns": 1792490379648698786,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/motion_binding_20261016/backup/AGV_MASTER_PROGRESS_LATEST.md": {
+      "sha256": "e43dd93612bb5a83100f52d3fc7c4a5675628d5583dfd851f840f72bbe5e5551",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:51.154367+07:00",
+      "mtime_ns": 1792159707341861127,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/motion_binding_20261016/backup/docs__TOTET_ULTRASONIC_OPTIONAL_2026-10-16.md": {
+      "sha256": "58f3a0a25a89c72636a98c220cc8e3a99ba9c6c1015711cecfb7047aa330399a",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:51.746022+07:00",
+      "mtime_ns": 1792159707340860940,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/motion_binding_20261016/before_keep_existing_20261017_AGV_MASTER_PROGRESS_LATEST.md": {
+      "sha256": "3426d05c1cb847df349145dfab047cd25a9f7120e5bcd1cd505b1b49da77716d",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:52.291993+07:00",
+      "mtime_ns": 1792174609190120959,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/motion_binding_20261016/before_keep_existing_20261017_docs__TOTET_ULTRASONIC_OPTIONAL_2026-10-16.md": {
+      "sha256": "158973df4edcaad4d095c96b9f12de9ff5c6f24e063884ff26e49fc37d007ad1",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:52.851682+07:00",
+      "mtime_ns": 1792174609189120961,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/runtime_restore_20261019/020110Z/CHECKPOINT.md": {
+      "sha256": "7ce8787df6fe5ad692c6e2de5c73dad9433e7bc2013877aebf644242f93c8668",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:53.394041+07:00",
+      "mtime_ns": 1792375526343228128,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/runtime_restore_20261019/preflight_ownership_082431Z/CHECKPOINT.md": {
+      "sha256": "a41027d41218e47ca3b41579f7d41256f11b48e3ae6c1d5cc098d1badee74623",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:53.945244+07:00",
+      "mtime_ns": 1792398348287548779,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/runtime_restore_20261019/uart_recovery_040904Z/CHECKPOINT.md": {
+      "sha256": "cc7385834df9030a69b0265681c3a7f9dfa2423653fec704b44de7fdc29b69ba",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:54.494225+07:00",
+      "mtime_ns": 1792383471440087170,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/session_checkpoints/AGV_PROGRESS_2026-10-19.md": {
+      "sha256": "cdbf2ed3c059d2ea6b9a8c41a9ecec4f468df938fdc2b0e816e5350d9246342f",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:55.037533+07:00",
+      "mtime_ns": 1792403522713582939,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/ultrasonic_blocker_20261016/backup/AGV_MASTER_PROGRESS_LATEST.md": {
+      "sha256": "9b577fb7d300b2f40fd30a28fa24e151bf2211c0eabd7059635c00be3825fe51",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:55.580919+07:00",
+      "mtime_ns": 1792140597140018214,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/ultrasonic_blocker_20261016/backup/docs__AGV_DAILY_CONTEXT_AUDIT.md": {
+      "sha256": "795ca9b97f74b14f90fb85375fa23e75c04a0896bf1e5967264fa401b063c760",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:56.127421+07:00",
+      "mtime_ns": 1792156173099046121,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/ultrasonic_live_20261016/before_AGV_MASTER_PROGRESS_LATEST.md": {
+      "sha256": "8420732ce0ba928f701bb5ac23d446f7b08cbc43f8f5665eb178dffc0647bafc",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:56.671230+07:00",
+      "mtime_ns": 1792157776610818963,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/ultrasonic_live_20261016/before_docs__TOTET_COMMAND_ARBITER_RUNTIME_2026-10-16.md": {
+      "sha256": "8604959fed6287a1d8f5dde033eb7591d16c0f3087a25974b9d4f578e1bdf07d",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:57.220022+07:00",
+      "mtime_ns": 1792157776610818963,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/ultrasonic_live_20261016/before_docs__TOTET_ULTRASONIC_CONTROL_SEPARATION_2026-10-16.md": {
+      "sha256": "55d9e0a1124d8b1887f69556a30832a14718ee8ec9d5f6d15d8707b6e3330400",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:57.766815+07:00",
+      "mtime_ns": 1792157776611818761,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/ultrasonic_optional_20261016/backup/AGV_MASTER_PROGRESS_LATEST.md": {
+      "sha256": "0ab49269a3acdedc62948506fcd5ddf2a9f1d5af86f9aab9bda37641f9805082",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:49:58.314497+07:00",
+      "mtime_ns": 1792157869220256817,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/web_control_modes_20261016/backup/AGV_MASTER_PROGRESS_LATEST.md": {
+      "sha256": "28a1473c79928cdb39b751110afb69f5fe7e57d5c16fd25016329561c1753a1d",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:01.034234+07:00",
+      "mtime_ns": 1792136299764503223,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/web_control_modes_20261016/progress.md": {
+      "sha256": "01689f0f31d1b914cb8e97fe066e0b28e97bd92cdb5a8a2bfef874ef59ac6e8e",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T20:50:01.574908+07:00",
+      "mtime_ns": 1792140647619407103,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "mobile_app/mit_tote_agv_v2/releases/v3_4_5/CHECKPOINT.md": {
+      "sha256": "fb5f363c1a7c59542368ce5f177338af198fb3f19b324656dc186fca6d2279c3",
+      "day_vn": "2026-10-22",
+      "read_at_vn": "2026-10-22T21:09:00.997200+07:00",
+      "mtime_ns": 1792678140121026396,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/mit_p0_first_failure_20261022/CHECKPOINT.md": {
+      "sha256": "0b0c427ce6a1359a9d33b1022c7c2cf71cbe38264f69ee3daa904d579b979e28",
+      "day_vn": "2026-10-23",
+      "read_at_vn": "2026-10-23T00:15:46.676073+07:00",
+      "mtime_ns": 1792689262784927439,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/web_nav2_readiness_20261023/CHECKPOINT.md": {
+      "sha256": "6360b9548379475963d4d5326bb6622ff4b5e85db1ef050748b9c54cf335ba00",
+      "day_vn": "2026-10-23",
+      "read_at_vn": "2026-10-23T14:34:29.289796+07:00",
+      "mtime_ns": 1792740743755939285,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/session_checkpoints/AGV_PROGRESS_2026-10-23.md": {
+      "sha256": "2b76987104a908b6d8544d5613c15196909bed54dd35f96c23d0c33814b903df",
+      "day_vn": "2026-10-23",
+      "read_at_vn": "2026-10-23T14:34:29.916270+07:00",
+      "mtime_ns": 1792740743756939332,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/room_mapping_20261023/CHECKPOINT.md": {
+      "sha256": "aba3518e51a5dc5e3b9d491c5dc77984e25cd4f4d9940b41976ccbb7f4c98e3e",
+      "day_vn": "2026-10-23",
+      "read_at_vn": "2026-10-23T14:58:23.559685+07:00",
+      "mtime_ns": 1792742216426260017,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/nav2_review_evidence_20261023/CHECKPOINT.md": {
+      "sha256": "624b7fc1c23624b345e1dbff8489360741f541e2670adc80f4471bca1b77367b",
+      "day_vn": "2026-10-23",
+      "read_at_vn": "2026-10-23T16:21:06.653302+07:00",
+      "mtime_ns": 1792746914461111005,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/totet_nav2_obstacle_audit_20261027/inflation_trial/CHECKPOINT.md": {
+      "sha256": "31c217de6ce968cc81b557d980156069987026f57df0bd7209135922fead2947",
+      "day_vn": "2026-10-31",
+      "read_at_vn": "2026-10-31T20:32:16.067918+07:00",
+      "mtime_ns": 1793113665904800894,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "logs/totet_map_review_fix_20261027/provisioning/CHECKPOINT.md": {
+      "sha256": "a79d1bf580f2df270723980c3ce6059506185cf76904c25f05d119dd1ccd176c",
+      "day_vn": "2026-10-31",
+      "read_at_vn": "2026-10-31T20:32:16.714742+07:00",
+      "mtime_ns": 1793079373432682230,
+      "evidence": "Explicit agent EOF acknowledgement"
+    },
+    "docs/GITHUB_BACKUP_AUDIT_2026-10-31.md": {
+      "sha256": "d301becf213c2968a6a13692f29bcbbca08e03f7c12af6a32c488cc91151f1c0",
+      "day_vn": "2026-10-31",
+      "read_at_vn": "2026-10-31T20:32:17.363662+07:00",
+      "mtime_ns": 1793453480367861563,
+      "evidence": "Explicit agent EOF acknowledgement"
+    }
+  }
+}

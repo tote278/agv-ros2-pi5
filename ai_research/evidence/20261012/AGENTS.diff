@@ -1,0 +1,20 @@
+--- ai_research/evidence/20261012/AGENTS.before_ai_scope	2026-10-11 16:20:09.550564024 +0000
++++ AGENTS.md	2026-10-12 14:11:40.450224493 +0000
+@@ -52,3 +52,17 @@
+ - Truy telemetry TEL -> parser -> ROS -> Web/guard; invalid/stale không CLEAR.
+ - Không flash, reboot, tự chạy motion/Goal/initialpose/ARM hoặc khởi động stack
+   chỉ để vượt blocker. Không mở serial song song Bridge; không tạo bridge trùng.
++
++## Phạm vi mới được operator giao — TOTET AI V1 (2026-10-12)
++
++- Tiếp theo checkpoint AI trong ai_research/; không mở lại ultrasonic/encoder/
++  Web/Nav2/chassis/TF đã PASS. Các giới hạn an toàn production phía trên vẫn giữ.
++- OPERATOR tự TRAIN model chính thức. Codex chỉ pipeline, Gym simulation,
++  Training Dashboard và smoke kỹ thuật ngắn có nhãnTECHNICAL_SMOKE; không tự
++  trainingdài, không ghi modelsmoke làmodel dooperatortrain.
++- AIserver độc lập localhost8785, không thayrobotWeb8765/service. Không tự
++  tạo ROSnode/shadowlive, publishercmd_vel/Goal/InitialPose/ARM hoặc bypassguard.
++- Realbag vàSIM phải phânbiệt; split theo≥3phiên, weaklabels khônggroundtruth;
++  không từsmokePASS kết luận tránhvật cản thật. Modeldeployment cần duyệt riêng.
++- Cập nhật AI_TRAINING_PROGRESS.md/AI_MODEL_EVALUATION.md/README vàcheckpoint
++  chung saugiaiđoạn. Chỉ chạytests liênquan khi sourceđổi, không lặp oldPASS.

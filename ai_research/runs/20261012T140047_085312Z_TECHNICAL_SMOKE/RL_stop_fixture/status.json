@@ -1,0 +1,16 @@
+{
+  "status": "STOPPED",
+  "pid": 108194,
+  "heartbeat_unix_sec": 1791813657.8972373,
+  "metrics": {
+    "wall_elapsed_sec": 5.773469217998354,
+    "kind": "RL",
+    "timesteps": 1,
+    "progress": 0.015625,
+    "stop_reason": "USER_STOP"
+  },
+  "checkpoint": "/home/nhomtote/robot_ws/ai_research/runs/20261012T140056_765121Z_TOTET-RL-V1/resume_checkpoint.zip",
+  "model_run": "/home/nhomtote/robot_ws/ai_research/runs/20261012T140056_765121Z_TOTET-RL-V1",
+  "purpose": "TECHNICAL_SMOKE",
+  "author": "CODEX_TECHNICAL_SMOKE"
+}

@@ -1,0 +1,10 @@
+{
+  "build_native_v31.py": "3b6b72345c1af9ab3ed2d840b5e03adfa089c695098964701796e901dc1657ab",
+  "tests/test_native_v31.py": "34b8113ef7ab70dbacf269644151df0345c514f54e3de8d74e8da525b21a14da",
+  "releases/v3_1/coursework/TOTET_AGV_MIT_V3_1_COURSEWORK.aia": "e73bfb14338cd92855e18050a64196fb36718258cefe9d9092c9a47dcf522055",
+  "releases/v3_1/public/TOTET_AGV_MIT_V3_1_PUBLIC.aia": "2f65ac6f66ceaaff597b5970267ec1973ac3aff12e003b00c671e7122fa8569f",
+  "releases/v3_1/coursework/source/src/appinventor/ai_nhomtote/TOTET_AGV_MIT_V3_1_COURSEWORK/Screen1.scm": "0191f07405de8cbda62cddc63cdd515496cd154ac5fa9ae013a02c597f965bfb",
+  "releases/v3_1/public/source/src/appinventor/ai_nhomtote/TOTET_AGV_MIT_V3_1_PUBLIC/Screen1.scm": "7f03cc09ddafd3cecf6b3e33084b28ffe735f8ebabaf335097681637be250ece",
+  "releases/v3_1/coursework/source/src/appinventor/ai_nhomtote/TOTET_AGV_MIT_V3_1_COURSEWORK/Screen1.bky": "f689ec0c7fc06402cb199af2163c3191023a3e14cd9ed2a89d59308e39f8c942",
+  "releases/v3_1/public/source/src/appinventor/ai_nhomtote/TOTET_AGV_MIT_V3_1_PUBLIC/Screen1.bky": "72c6e15142639c05419979df9fa0a3a3fd95d51f7e55d902c4b086ddbb408736"
+}

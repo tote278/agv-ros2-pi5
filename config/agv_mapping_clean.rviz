@@ -1,0 +1,135 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Light Grid (optional)
+      Enabled: false
+      Value: false
+      Alpha: 0.12
+      Color: 150; 150; 150
+      Cell Size: 1
+      Plane Cell Count: 20
+      Plane: XY
+      Reference Frame: map
+      Line Style:
+        Value: Lines
+        Line Width: 0.01
+    - Class: rviz_default_plugins/Map
+      Name: Occupancy Map
+      Enabled: true
+      Value: true
+      Alpha: 1
+      Color Scheme: map
+      Draw Behind: true
+      Topic:
+        Value: /map
+        Depth: 1
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/LaserScan
+      Name: Filtered Scan - single color
+      Enabled: true
+      Value: true
+      Alpha: 0.8
+      Style: Points
+      Size (Pixels): 2
+      Size (m): 0.01
+      Color Transformer: FlatColor
+      Color: 20; 140; 210
+      Position Transformer: XYZ
+      Decay Time: 0
+      Topic:
+        Value: /scan_filtered
+        Depth: 5
+        History Policy: Keep Last
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+    - Class: rviz_default_plugins/Polygon
+      Name: Chassis 140mm X / 260mm Y
+      Enabled: true
+      Value: true
+      Alpha: 1
+      Color: 240; 120; 20
+      Topic:
+        Value: /chassis_outline
+        Depth: 5
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Durability Policy: Volatile
+    - Class: rviz_default_plugins/Odometry
+      Name: EKF Forward +X (one arrow)
+      Enabled: false
+      Value: false
+      Keep: 1
+      Shape:
+        Value: Arrow
+        Color: 220; 60; 30
+        Alpha: 1
+        Shaft Length: 0.16
+        Shaft Radius: 0.012
+        Head Length: 0.05
+        Head Radius: 0.03
+      Covariance:
+        Value: false
+      Topic:
+        Value: /odometry/filtered
+        Depth: 5
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Durability Policy: Volatile
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Robot FRONT +X / LEFT +Y (offset 0deg)
+      Enabled: true
+      Value: true
+      Topic:
+        Value: /agv_heading_markers
+        Depth: 5
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Durability Policy: Volatile
+    - Class: rviz_default_plugins/TF
+      Name: TF base_link ONLY (diagnostic OFF)
+      Enabled: false
+      Value: false
+      Show Arrows: false
+      Show Axes: true
+      Show Names: true
+      Marker Scale: 0.15
+      Frames:
+        All Enabled: false
+        base_link:
+          Value: true
+        laser:
+          Value: false
+        odom:
+          Value: false
+        map:
+          Value: false
+  Global Options:
+    Background Color: 245; 245; 245
+    Fixed Frame: map
+    Frame Rate: 20
+  Enabled: true
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Name: Mapping Top Down
+      Target Frame: map
+      Angle: 0
+      Scale: 70
+      X: 0
+      Y: 0
+Window Geometry:
+  Width: 1280
+  Height: 850

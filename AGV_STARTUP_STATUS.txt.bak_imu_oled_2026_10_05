@@ -1,0 +1,116 @@
+========================================
+
+MAPPING STATUS — 2026-09-29
+  Mode           : MAPPING ONLY
+  Nav2           : OFF
+  AMCL/map_server: OFF
+  SLAM Toolbox   : ACTIVE
+  Scan           : /scan ~10.01 Hz, frame laser
+  Odom           : /odom ~20.0 Hz, odom -> base_link
+  Laser TF       : base_link -> laser, z=0.150 m
+  Map            : /map valid, slam_toolbox sole publisher, ~0.500 Hz
+  TF chain       : map -> odom -> base_link -> laser
+  SLAM errors    : 0 Failed to compute odom pose; no continuing queue spam
+  Robot state    : STOPPED, PWM 0/0, RPM 0.0/0.0, safety true
+  cmd_vel source : 0 publishers during stationary acceptance
+
+  Root cause     : first bridge start received corrupt/unterminated serial
+                   bytes, so /odom and odom -> base_link were absent.
+                   Startup now gates SLAM on real odom/scan/TF health and
+                   retries the bridge once before failing safely.
+
+  Start mapping  : agv-map
+  Save demo map  : ~/robot_ws/save_demo_map.sh
+  Save target    : maps/demo_home/home_demo_baseline.yaml/.pgm
+  Manual demo    : READY; only the user may start teleop and move the robot
+  Final map save : PENDING manual coverage and RViz quality check
+
+  Report         : ~/robot_ws/AGV_MAPPING_FIX_2026-09-29.md
+
+        TOTE AGV CURRENT STATUS
+========================================
+
+ROBOT
+  Chassis        : 260 x 140 mm
+  RViz geometry  : X=140 mm, Y=260 mm
+  base_link      : center robot
+  wheel radius   : 0.034 m
+  wheel track    : 0.218 m
+
+LIDAR C1
+  Position       : center robot
+  Height         : 0.150 m
+  TF             : base_link -> laser
+  Translation    : [0, 0, 0.150]
+
+TF
+  map -> odom -> base_link -> laser
+
+RVIZ
+  Fixed Frame    : map
+  Map            : /map
+  LaserScan      : /scan
+  Odometry       : /odom
+  Chassis        : /chassis_outline
+  Config Ubuntu  : ~/.rviz2/agv_nav.rviz
+
+NAV2
+  map_server
+  AMCL
+  planner_server
+  controller_server
+  bt_navigator
+
+NETWORK
+  ROS_DOMAIN_ID  : 7
+  DDS            : CycloneDDS
+  Transport      : Tailscale
+  Pi config      : ~/cyclonedds_wsl.xml
+
+TMUX
+  0 shell
+  1 odom
+  2 lidar
+  3 nav2
+  4 monitor
+  5 tf
+  6 safety
+  7 chassis
+
+TODO NEXT
+  - Scan filtering
+  - EKF/Kalman
+  - MPU6050 integration later
+  - Create cleaner map later
+  - Measure total width including wheels before final Nav2 footprint
+
+DO NOT REDO
+  - LiDAR height already corrected to 0.150 m
+  - Chassis orientation already confirmed
+  - ROS2 over Tailscale already working
+  - map_server + AMCL lifecycle already fixed
+
+========================================
+
+SLAM QUALITY / A-B STATUS — 2026-09-29
+  Current mode   : RAW baseline mapping, SLAM active
+  Current filter : OFF (FILTERED/TUNED modes start it automatically)
+  Runtime rates  : /odom 20.0 Hz, /scan 10.0 Hz, /map 0.500 Hz
+  TF chain       : map -> odom -> base_link -> laser (z=0.150 m)
+  Nav2 / AMCL    : OFF / OFF
+  Teleop         : OFF; /cmd_vel publisher count 0
+  Mapping PWM    : runtime parameter restored to 130; config/firmware unchanged
+  Odom stamp     : valid; mean message age ~1.12 ms; no stale/future stamp
+  Odom covariance: parameterized; no zero diagonal for unobserved axes
+  Laser filter   : light range + speckle; optional /scan_filtered
+  Profiles       : slam_baseline.yaml, slam_filtered.yaml, slam_tuned.yaml
+  Profile smoke  : all active, /map valid, 0 Failed to compute odom pose
+  Wheel EKF      : TEST ONLY, publish_tf=false, NOT PROMOTED
+  EKF result     : 20 Hz but ~44.6 ms mean age; no independent yaw source
+  Mapping aliases: agv-map-raw | agv-map-filtered | agv-map-tuned
+  Save map       : ~/robot_ws/save_demo_map.sh home_demo_{raw|filtered|tuned}
+  Metrics        : ~/robot_ws/tools/map_quality_report.py
+  Rotation test  : ~/robot_ws/tools/odom_rotation_test.py (observer only)
+  Manual A/B run : PENDING; only the user may teleop/move the robot
+  IMU needed     : YES for further yaw-observability improvement
+  Report         : ~/robot_ws/AGV_SLAM_TUNING_2026-09-29.md

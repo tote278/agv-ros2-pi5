@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0d1720">
+  <title>TOTET AGV — Navigation Control Center</title>
+  <link rel="stylesheet" href="/control-assets/style.css">
+</head>
+<body data-density="operator" data-theme="light">
+<header class="topbar">
+  <div class="brand-block"><strong>TOTET AGV</strong><span>NAVIGATION CONTROL CENTER</span><time id="systemClock">—</time></div>
+  <div class="status-rail" aria-live="polite">
+    <div class="rail-cell"><span>KẾT NỐI</span><b id="connection" class="badge" data-state="DISCONNECTED">DISCONNECTED</b></div>
+    <div id="statusStrip" class="status-strip"></div>
+  </div>
+  <button id="emergency" class="danger emergency">DỪNG ROBOT (STOP)</button>
+</header>
+
+<div id="demoBanner" class="demo-banner" hidden>
+  <div><b>DỮ LIỆU MÔ PHỎNG</b><span>KHÔNG ĐIỀU KHIỂN ROBOT THẬT</span></div>
+  <b id="demoState">MÔ PHỎNG ĐANG TẠM DỪNG</b>
+  <div class="compact-actions"><button id="demoPlay">CHẠY MÔ PHỎNG</button><button id="demoPause">TẠM DỪNG</button><button id="demoReset">ĐẶT LẠI DEMO</button></div>
+</div>
+
+<nav class="tabs" aria-label="Khu vực vận hành">
+  <button data-tab="controls" aria-selected="true">ĐIỀU KHIỂN</button><button data-tab="map">BẢN ĐỒ</button><button data-tab="status">TRẠNG THÁI</button><button data-tab="diagnostics">CHẨN ĐOÁN</button><button data-tab="settings">CÀI ĐẶT</button>
+</nav>
+<div id="safetyBanner" class="notice">KHÔNG CÓ DỮ LIỆU ROBOT. Lệnh robot thật đang khóa.</div>
+
+<main class="workspace">
+  <section class="map-panel panel" aria-label="Bản đồ vận hành">
+    <div class="panel-title map-title"><div><span class="eyebrow">KHÔNG GIAN VẬN HÀNH</span><h1>BẢN ĐỒ THỜI GIAN THỰC</h1></div><span id="mapSource">CHƯA CÓ BẢN ĐỒ</span></div>
+    <div class="map-toolbar" aria-label="Công cụ bản đồ">
+      <button id="zoomIn">PHÓNG TO</button><button id="zoomOut">THU NHỎ</button><button id="fitMap">VỪA MAP</button><button id="centerRobot">THEO ROBOT: TẮT</button><button id="toggleGrid" aria-pressed="true">LƯỚI: BẬT</button><button data-layer-button="scan" aria-pressed="true">LASER: BẬT</button><details class="laser-display"><summary>ĐỘ RÕ LiDAR</summary><label>ĐỘ SÁNG<input id="laserBrightness" type="range" min="30" max="100" value="95"></label><label>KÍCH THƯỚC ĐIỂM<select id="laserSize"><option value="small">Nhỏ</option><option value="medium" selected>Vừa</option><option value="large">Lớn</option></select></label><label><input id="laserContrast" type="checkbox" checked>TƯƠNG PHẢN CAO</label></details><button data-layer-button="paths" aria-pressed="true">PATH: BẬT</button><button data-layer-button="costmaps" aria-pressed="false">COSTMAP: TẮT</button><button id="fullscreen">TOÀN MÀN HÌNH</button>
+    </div>
+    <div class="mode-bar"><span>CHẾ ĐỘ TƯƠNG TÁC</span><select id="mapMode" aria-label="Chế độ tương tác bản đồ"><option value="pan">XEM</option><option value="goal">CHỌN ĐÍCH</option><option value="initial">ĐẶT VỊ TRÍ ROBOT</option><option value="measure">ĐO KHOẢNG CÁCH</option></select><span id="interactionState">XEM BẢN ĐỒ, KÉO ĐỂ PAN</span></div>
+    <div class="canvas-wrap"><canvas id="mapCanvas" aria-label="Bản đồ, robot và dữ liệu ROS"></canvas><div id="robotLive" class="robot-live" aria-live="polite"><b>ROBOT LIVE · TOTET AGV</b><span id="robotLivePose">X — m · Y — m · Yaw —°</span><span id="robotLiveTF">TF: CHƯA CÓ ĐỊNH VỊ</span></div><div class="map-axes">TRỤC MAP: +X / +Y<br>Yaw +90° hướng +Y</div><p id="mapMessage">KHÔNG CÓ DỮ LIỆU ROBOT</p><div class="map-readout"><span id="cursor">X — · Y —</span><span id="measureResult">ĐO —</span></div></div>
+    <div class="map-footer"><span id="telemetryAge">TELEMETRY AGE —</span><span id="latency">WS — ms · API — ms</span><span>+X TIẾN · +Y TRÁI</span></div>
+    <div class="map-legend" aria-label="Chú giải bản đồ"><span data-legend="robot">ROBOT</span><span data-legend="scan">LASER</span><span data-legend="global">GLOBAL PATH</span><span data-legend="local">LOCAL PATH</span><span data-legend="global-cost">GLOBAL COSTMAP</span><span data-legend="local-cost">LOCAL COSTMAP</span><span data-legend="goal">GOAL</span></div>
+    <p class="costmap-note">LiDAR: điểm đo thật · Đỏ: cell lethal · Cam: vùng inscribed · Tím: chi phí Inflation, không phải kích thước vật cản cứng.</p>
+    <details class="engineering-only layer-details"><summary>LỚP HIỂN THỊ VÀ QUY ƯỚC</summary><div id="layers" class="layers"></div><p>Footprint X ±0.07 m, Y ±0.13 m. Dữ liệu quá cũ hoặc thiếu TF sẽ không được vẽ.</p></details>
+  </section>
+
+  <aside class="side-panel">
+    <section class="panel map-management"><span class="eyebrow">BẢN ĐỒ THỰC TẾ</span><h2>QUẢN LÝ BẢN ĐỒ</h2><button id="refreshLibrary">LÀM MỚI DANH SÁCH</button><select id="mapLibrary" aria-label="Bản đồ đã lưu"></select><img id="libraryPreview" alt="Ảnh xem trước bản đồ đã lưu" hidden><p id="libraryMetadata">Đang đọc danh sách trên Pi…</p><button id="loadManagedMap" class="primary">NẠP BẢN ĐỒ ĐÃ CHỌN</button><details><summary>TẢI LÊN CẶP BẢN ĐỒ</summary><label>YAML<input id="uploadYaml" type="file" accept=".yaml,.yml"></label><label>PGM / PNG<input id="uploadImage" type="file" accept=".pgm,.png"></label><button id="uploadManagedMap">TẢI LÊN, KHÔNG TỰ NẠP</button></details><p id="mapOperation" role="status">Nạp map sẽ yêu cầu đặt lại vị trí AMCL.</p></section>
+    <section id="controls" class="tab-panel panel controls-panel">
+      <header class="section-header"><div><span class="eyebrow">VẬN HÀNH</span><h2>ĐIỀU KHIỂN ROBOT</h2></div><b id="commandLock" class="state-badge bad">LỆNH ROBOT THẬT: KHÓA</b></header>
+      <div class="fields two compact-fields"><label>NGUỒN ĐIỀU KHIỂN<select id="commandSource"><option value="">CHỈ GIÁM SÁT</option><option value="WEB">WEB</option><option value="KEYBOARD">KEYBOARD</option><option value="NAV2">NAV2</option></select></label><button id="selectCommandSource" disabled>CHỌN NGUỒN — STOP TRƯỚC</button></div><p id="commandSourceState" role="status">Chọn nguồn chỉ cần phiên PIN và MUX; không cần ARM. Giám sát không giữ lease hoặc cấp quyền lái.</p>
+      <div class="arm-panel"><label><input id="armPhysicalCheck" type="checkbox">Đã kiểm tra công tắc STOP vật lý và khu vực vận hành; ngắt nguồn sẵn sàng.</label><button id="armControl" class="primary">MỞ KHÓA ĐIỀU KHIỂN</button><p id="armMessage" role="status">Chưa ARM. Mở phiên PIN rồi xác nhận; ARM không làm xe chạy.</p></div>
+      <div class="control-grid">
+        <section class="subpanel manual-card">
+          <div class="subpanel-title"><h3>ĐIỀU KHIỂN TAY</h3><span>DEADMAN <b id="deadmanState">RELEASED</b></span></div>
+          <div class="fields two compact-fields"><label>TỐC ĐỘ THẲNG<input id="linearSpeed" type="number" value="0.10" min="0" max="0.10" step="0.01"><small>m/s</small></label><label>TỐC ĐỘ QUAY<input id="angularSpeed" type="number" value="0.30" min="0" max="0.30" step="0.01"><small>rad/s</small></label></div>
+          <div class="preset-row"><button data-preset="slow">CHẬM</button><button data-preset="normal">BÌNH THƯỜNG</button></div>
+          <div class="drive"><button data-drive="forward">TIẾN</button><button data-drive="left">TRÁI</button><button id="manualStop" class="stop-local">DỪNG</button><button data-drive="right">PHẢI</button><button data-drive="back">LÙI</button></div>
+          <p>Giữ nút để gửi heartbeat. Thả, rời nút, ẩn trang hoặc mất kết nối sẽ dừng.</p>
+        </section>
+        <section class="subpanel target-card">
+          <div class="subpanel-title"><h3>MỤC TIÊU TỌA ĐỘ</h3><span id="currentPoseCompact">HIỆN TẠI X — · Y — · YAW —</span></div>
+          <div class="fields three"><label>X<input id="goalX" type="number" value="0" step="0.01"><small>m</small></label><label>Y<input id="goalY" type="number" value="0" step="0.01"><small>m</small></label><label>YAW<input id="goalYaw" type="number" value="0" step="1"><small>độ</small></label></div>
+          <div class="command-row"><button id="previewGoal">XEM TRƯỚC ĐÍCH</button><button id="previewInitial">ĐẶT VỊ TRÍ ROBOT</button><button id="cancelGoal">HỦY HÀNH TRÌNH</button></div><p id="selectionHint">Click bản đồ chỉ chọn đích. Không gửi lệnh khi chưa xác nhận.</p>
+        </section>
+        <section id="initialPanel" class="subpanel initial-panel" hidden>
+          <h3>ĐẶT VỊ TRÍ ROBOT — AMCL</h3><p>Click vị trí thật rồi kéo theo đầu xe; hoặc click vị trí, click lần hai để chọn hướng. Nét đứt cam chỉ là preview.</p>
+          <div class="fields three"><label>X<input id="initialX" type="number" step="0.01" placeholder="Chọn trên map"><small>m</small></label><label>Y<input id="initialY" type="number" step="0.01" placeholder="Chọn trên map"><small>m</small></label><label>YAW<input id="initialYaw" type="number" value="0" step="1"><small>độ</small></label></div>
+          <button id="reviewInitial" class="primary" disabled>XÁC NHẬN VỊ TRÍ ROBOT</button><p id="initialReadiness">Chưa chọn vị trí. Không yêu cầu Planner/Controller active.</p><p id="localizationProgress" role="status">Chưa gửi /initialpose.</p><pre id="localizationLatency">CHƯA CÓ PHÉP ĐO INITIAL POSE</pre>
+        </section>
+      </div>
+      <details class="subpanel motion-panel">
+        <summary>DI CHUYỂN TƯƠNG ĐỐI</summary>
+        <div class="motion-grid"><div><label>ĐI TỚI<input id="meters" type="number" value="0.50" min="0" step="0.05"><small>m</small></label><button id="previewMeters">XEM TRƯỚC</button></div><div><label>LÙI<input id="backMeters" type="number" value="0.20" min="0" step="0.05"><small>m</small></label><button id="previewBackMeters">XEM TRƯỚC</button></div><div><label>1 BƯỚC<input id="stepSize" type="number" value="0.10" min="0.001" max="10" step="0.01"><small>m</small></label><span id="stepDistance">DỰ KIẾN 0.10 m</span></div></div>
+        <div class="command-row equal"><button data-steps="-5">-5 BƯỚC</button><button data-steps="-1">-1 BƯỚC</button><button data-steps="1">+1 BƯỚC</button><button data-steps="5">+5 BƯỚC</button></div>
+        <div class="fields three relative-fields"><label>ΔX<input id="deltaX" type="number" value="0.50" step="0.05"><small>m robot</small></label><label>ΔY<input id="deltaY" type="number" value="0" step="0.05"><small>m robot</small></label><label>ΔYAW<input id="deltaYaw" type="number" value="0" step="1"><small>độ</small></label></div>
+        <button id="previewRelative">XEM TRƯỚC RELATIVE XY</button>
+        <div class="rotation-readout"><span>HIỆN TẠI <b id="rotationCurrent">—</b></span><span>MỤC TIÊU <b id="rotationTarget">—</b></span><span>DELTA <b id="rotationDelta">—</b></span></div>
+        <div class="command-row equal"><button data-rotate="-90">-90°</button><button data-rotate="90">+90°</button><button data-rotate="180">180°</button><button id="absoluteYaw">YAW TUYỆT ĐỐI</button></div>
+        <div class="command-row equal engineering-only"><button data-absolute-yaw="0">MAP 0°</button><button data-absolute-yaw="90">MAP 90°</button><button data-absolute-yaw="180">MAP 180°</button><button data-absolute-yaw="-90">MAP -90°</button></div>
+      </details>
+      <details id="savedLocationsPanel" class="subpanel"><summary>VỊ TRÍ ĐÃ LƯU</summary><div class="fields two"><label>TÊN<input id="locationName" value="HOME" maxlength="40" list="locationNames"></label><button id="saveLocation">LƯU TỌA ĐỘ</button></div><datalist id="locationNames"><option value="HOME"><option value="TRẠM SẠC"><option value="ĐIỂM 1"><option value="ĐIỂM 2"></datalist><div class="fields two"><select id="savedLocations" aria-label="Vị trí đã lưu"></select><button id="loadLocation">XEM</button></div><button id="deleteLocation">XÓA</button></details>
+      <details id="waypointPanel" class="subpanel engineering-only"><summary>WAYPOINTS</summary><div class="fields two"><label>CHỜ<input id="waypointWait" type="number" value="0" min="0" max="3600" step="1"><small>giây</small></label><button id="addWaypoint">THÊM ĐIỂM</button></div><ol id="waypointList" class="waypoint-list"></ol><div class="command-row"><button id="previewWaypoints">XEM TRƯỚC</button><button id="clearWaypoints">XÓA DANH SÁCH</button></div><div class="command-row"><button id="saveWaypoints">LƯU DANH SÁCH</button><button id="loadWaypoints">NẠP DANH SÁCH</button></div><div class="command-row"><button id="pauseSequence">TẠM DỪNG</button><button id="resumeSequence">TIẾP TỤC</button></div></details>
+    </section>
+
+    <section id="map" class="tab-panel panel" hidden><header class="section-header"><div><span class="eyebrow">NAVIGATION</span><h2>VỊ TRÍ VÀ MỤC TIÊU</h2></div><b id="navStateCompact" class="state-badge">IDLE</b></header><div class="metric-block"><h3>VỊ TRÍ ROBOT</h3><div id="mapRobotPose" class="metric-row"><b>X —</b><b>Y —</b><b>YAW —</b></div></div><div class="metric-block"><h3>MỤC TIÊU</h3><div id="mapGoalPose" class="metric-row"><b>X —</b><b>Y —</b><b>YAW —</b></div><p id="goalDistance">KHOẢNG CÁCH —</p></div><div class="metric-block"><h3>NAVIGATION</h3><div id="navMetrics" class="key-values"></div></div><button id="mapTabToGoal">CHUYỂN SANG CHỌN ĐÍCH</button></section>
+
+    <section id="status" class="tab-panel panel" hidden><header class="section-header"><div><span class="eyebrow">TỔNG QUAN</span><h2>TRẠNG THÁI HỆ THỐNG</h2></div></header><div id="healthDashboard" class="health-dashboard"></div><div class="battery-panel"><div><span>PIN UPS 3S</span><b id="batteryHeadline">N/A</b></div><div class="battery-track"><span id="batteryFill"></span></div><small>ESTIMATED FROM VOLTAGE</small></div><div id="batteryStatus" class="key-values"></div><h3>ROBOT VÀ NAVIGATION</h3><div id="robotStatus" class="key-values"></div><button id="checkReadiness">KIỂM TRA NAV READINESS</button><pre id="readiness">CHƯA KIỂM TRA</pre></section>
+
+    <section id="diagnostics" class="tab-panel panel" hidden><header class="section-header"><div><span class="eyebrow">KỸ THUẬT</span><h2>CHẨN ĐOÁN</h2></div></header><h3>ROS HEALTH</h3><div id="health" class="key-values"></div><h3>TOPIC RATE</h3><div id="rates" class="key-values"></div><h3>TF</h3><div class="key-values static-kv"><div><span>map đến odom</span><b id="tfMapOdom">—</b></div><div><span>odom đến base_link</span><b id="tfOdomBase">—</b></div><div><span>base_link đến laser</span><b id="tfBaseLaser">—</b></div></div><h3>PI VÀ MẠNG</h3><div id="system" class="key-values"></div><h3>NAV2 LIFECYCLE</h3><div id="lifecycle" class="key-values"></div><h3>SELECTED MAP</h3><pre id="mapDiagnostics">CHƯA CHỌN MAP</pre><p id="lastError">LAST ERROR —</p></section>
+
+    <section id="settings" class="tab-panel panel" hidden><header class="section-header"><div><span class="eyebrow">GIAO DIỆN</span><h2>CÀI ĐẶT CONTROL CENTER</h2></div></header><div class="settings-grid"><div><h3>MẬT ĐỘ HIỂN THỊ</h3><div class="segmented"><button id="operatorView" aria-pressed="true">VẬN HÀNH</button><button id="engineeringView" aria-pressed="false">KỸ THUẬT</button></div></div><div><h3>GIAO DIỆN</h3><div class="segmented"><button id="darkTheme" aria-pressed="false">TỐI</button><button id="lightTheme" aria-pressed="true">SÁNG</button></div></div></div><h3>PHIÊN ĐIỀU KHIỂN</h3><label>PIN PHIÊN CỤC BỘ<input id="pin" type="password" autocomplete="current-password" maxlength="128"></label><div class="command-row"><button id="login">MỞ PHIÊN</button><button id="logout">ĐÓNG PHIÊN</button></div><p id="authStatus">CHƯA ĐĂNG NHẬP</p><p>Web sử dụng dữ liệu ROS thật. PIN được cấu hình trên server; không lưu mật khẩu vào trình duyệt.</p><h3>MẠNG</h3><p>Port 8765 · kết nối cùng mạng với Pi. Không thay đổi mạng từ Web.</p></section>
+
+    <section class="panel preview-panel"><div class="subpanel-title"><h3>XEM TRƯỚC LỆNH</h3><span>CHƯA GỬI</span></div><pre id="previewText">CHƯA CHỌN LỆNH. CLICK BẢN ĐỒ KHÔNG LÀM ROBOT CHẠY.</pre><button id="confirmPreview" class="primary" disabled>XÁC NHẬN HÀNH TRÌNH</button><p id="commandMessage" role="status">CHỈ QUAN SÁT</p></section>
+
+    <section class="panel event-dock"><div class="event-head"><h3>NHẬT KÝ SỰ KIỆN</h3><button id="clearEvents">XÓA LOG HIỂN THỊ</button></div><div class="event-filters" role="group" aria-label="Lọc sự kiện"><button data-event-filter="ALL" aria-pressed="true">TẤT CẢ</button><button data-event-filter="INFO">INFO</button><button data-event-filter="WARN">WARN</button><button data-event-filter="ERROR">ERROR</button><button data-event-filter="NAV">NAV</button><button data-event-filter="SAFETY">SAFETY</button></div><div id="eventLog" class="event-log"></div></section>
+  </aside>
+  <aside class="live-panel panel"><span class="eyebrow">TELEMETRY THỰC TẾ</span><h2>ROBOT & HÀNH TRÌNH</h2><b id="journeyLabel" class="state-badge">CHƯA CÓ HÀNH TRÌNH</b><div id="liveTelemetry" class="key-values"></div><h3>PHẢN HỒI NAV2</h3><p id="journeyMessage">Chờ dữ liệu ROS</p><div id="actionDetails" class="key-values"></div><p id="stopAcknowledgement">STOP phần mềm; công tắc vật lý là lớp độc lập.</p><details><summary>THÔNG SỐ ĐIỀU HƯỚNG THỰC TẾ</summary><pre id="runtimeNavConfig">Chưa nhận parameters</pre></details><h3>LỚP BẢN ĐỒ</h3><div id="operatorLayers" class="layers"></div><label>ĐỘ ĐẬM COSTMAP<input id="costmapOpacity" type="range" min="0" max="80" value="28"><small>% — vùng inflation không phải kích thước vật cản</small></label></aside>
+</main>
+
+<dialog id="confirmation"><span class="eyebrow">XÁC NHẬN AN TOÀN</span><h2 id="confirmationTitle">XÁC NHẬN LỆNH</h2><pre id="confirmationText"></pre><p id="confirmationBlockers" role="status" aria-live="polite">Chờ kiểm tra điều kiện điều khiển.</p><div id="dialogArmPanel"><label><input id="dialogPhysicalCheck" type="checkbox">Đã kiểm tra STOP vật lý và khu vực vận hành.</label><button id="dialogArm">MỞ KHÓA ĐIỀU KHIỂN</button></div><p>Kiểm tra vùng trống, tọa độ, hướng và trạng thái hệ thống trước khi tiếp tục.</p><div class="command-row"><button id="executeConfirmed" class="primary" disabled>XÁC NHẬN THỰC HIỆN</button><button id="dismissConfirmation">QUAY LẠI</button><button id="dialogStop" class="danger">DỪNG ROBOT (STOP)</button></div></dialog>
+
+<script src="/web/coordinates.js"></script><script src="/control-assets/app.js"></script>
+</body>
+</html>

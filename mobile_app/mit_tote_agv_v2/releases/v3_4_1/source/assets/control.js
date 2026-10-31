@@ -1,0 +1,407 @@
+/* HTTP_APP lifecycle and sequenced manual intents. No browser fetch/ROS/WS.
+ * Contract reused from V3.3; native MIT Web components carry every JSON request.
+ * One native Clock runs HTTP_APP heartbeat independently of JS/render and calls tick().
+ */
+"use strict";
+(function (root) {
+  const DEFAULT_API = "http://100.109.41.107:8765";
+  const PROFILE = "WEB_MAPPING_010_V1";
+  const ROUTES = Object.freeze({
+    status: "/api/v1/status", state: "/api/v1/control/state",
+    caps: "/api/v1/control/capabilities", auth: "/api/v1/control/session",
+    logout: "/api/v1/control/session/logout", link: "/api/v1/control/connection",
+    close: "/api/v1/control/connection", authority: "/api/v1/control/web_authority",
+    release: "/api/v1/control/web_authority", arm: "/api/v1/control/arm",
+    motion: "/api/v1/teleop", zero: "/api/v1/teleop", stop: "/api/v1/stop",
+    meta: "/api/v1/map/meta"
+  });
+  function apiURL(value) {
+    const u = new URL(String(value).trim());
+    if (!/^https?:$/.test(u.protocol) || u.username || u.password || u.search || u.hash || u.pathname !== "/")
+      throw new Error("Địa chỉ cần dạng http://HOST:PORT, không thêm đường dẫn hoặc thông tin đăng nhập.");
+    return u.origin;
+  }
+  const finite = x => typeof x === "number" && Number.isFinite(x);
+  const cap = (x, ceiling) => finite(x) && x >= 0 ? Math.min(x, ceiling) : 0;
+  class Controller {
+    constructor(bridge, clock, changed) {
+      this.bridge = bridge; this.now = clock || (() => performance.now()); this.changed = changed || (() => {});
+      this.base = DEFAULT_API; this.theme = "dark"; this.tab = "robot";
+      this.connected = false; this.online = false; this.foreground = true; this.token = "";
+      this.connection = ""; this.commandEpoch = null; this.motionSeq = 0; this.pingSeq = 0;
+      this.status = null; this.state = null; this.caps = null; this.meta = null;
+      this.statusAt = -Infinity; this.stateAt = -Infinity; this.lastTick = -Infinity;
+      this.lastPing = -Infinity; this.lastStatus = -Infinity; this.lastState = -Infinity;
+      this.nativeTrip = 0; this.inputGeneration = 0; this.lastZeroSequence = -1;
+      this.leaseUntil = -Infinity; this.transportAt = -Infinity; this.startProofRequired = false;
+      this.diagnostics = []; this.netEpoch = 1; this.actionEpoch = 0; this.nextId = 0;
+      this.pending = new Map(); this.channels = new Map(); this.speed = .10;
+      this.held = null; this.pointer = null; this.acquiring = false; this.releasing = false;
+      this.blocked = true; this.physicalChecked = false; this.acquiredAt = -Infinity; this.message = "Kết nối để xem dữ liệu thật.";
+      this.permissionError = ""; this.apiError = ""; this.contract = "Chưa kiểm tra API contract.";
+      this.pinMessage = "Chưa đăng nhập PIN."; this.mapError = "";
+    }
+    trace(event, detail = {}) {
+      // Deliberate allowlist: never token/PIN/request body/receipt/connection ID.
+      const d = {at_ms: Math.round(this.now()), wall_ms: Date.now(), event, ...detail,
+        native_trip: this.nativeTrip, input_generation: this.inputGeneration,
+        command_epoch: this.commandEpoch, held: this.held, phase: this.state?.web_authority?.phase,
+        owner_self: this.isOwned(), armed: this.state?.armed === true};
+      this.diagnostics.push(d); if (this.diagnostics.length > 160) this.diagnostics.shift();
+      if (typeof window !== "undefined") console.info("TOTET_MIT", JSON.stringify(d));
+    }
+    pauseInput(reason) {
+      this.trace("INPUT_PAUSE", {reason}); this.releaseTouch();
+      this.notify(reason || "Input đã dừng; chờ dữ liệu mới và nhấn lại. Quyền theo trạng thái server.");
+    }
+    manageHeartbeat(enabled, connection = this.connection) {
+      if (connection) this.bridge({type: "heartbeat", enabled: !!enabled, connection,
+        token: enabled ? this.token : "", base: this.base});
+    }
+    heartbeat(connection, code, raw, sentWall) {
+      if (!this.connection || connection !== this.connection) return;
+      let data; try { data = typeof raw === "string" ? JSON.parse(raw) : raw; } catch (_) { data = null; }
+      const age = Date.now() - sentWall;
+      this.trace("HTTP_APP_HEARTBEAT", {code, age_ms: age});
+      if (code >= 200 && code < 300 && data?.connection_id === connection && finite(age) && age >= 0 && age < 500) {
+        this.leaseUntil = Math.max(this.leaseUntil, this.now() + 500 - age);
+        this.transportAt = this.now(); this.online = true; return;
+      }
+      if (code >= 400 && code < 500) {
+        this.permissionError = data?.detail?.code || "HTTP_APP_REJECTED";
+        this.releaseAuthority("Backend từ chối heartbeat: " + this.permissionError); return;
+      }
+      this.pauseInput("Heartbeat chưa được xác nhận; ngừng input, chờ lease/server. Không phát lại lệnh.");
+    }
+    notify(message) { if (message) this.message = message; this.changed(this); }
+    nativeRisk(value) { this.bridge({type: "ownership", value: !!value}); }
+    request(channel, body, extra = {}) {
+      if (this.channels.has(channel) || !ROUTES[channel]) return false;
+      const id = ++this.nextId, url = this.base + ROUTES[channel] + "?v34=" + this.netEpoch + "-" + id;
+      const request = {type: "request", channel, url, base: this.base,
+        method: body === undefined ? "GET" : "POST", token: channel === "stop" ? "" : this.token,
+        body: JSON.stringify(body === undefined ? {} : body), nativeTrip: this.nativeTrip,
+        inputGeneration: this.inputGeneration, issuedAt: Date.now(), nonce: this.netEpoch + "-" + id};
+      const timeout = ["motion", "link"].includes(channel) ? 280 : ["status", "state"].includes(channel) ? 1100 : 4200;
+      const p = {channel, url, inputGeneration: this.inputGeneration, at: this.now(), timeout, net: this.netEpoch, action: this.actionEpoch,
+        token: this.token, body, ...extra};
+      this.pending.set(url, p); this.channels.set(channel, url);
+      this.bridge(request); return true;
+    }
+    restore(raw) {
+      let p = {}; try { p = typeof raw === "string" ? JSON.parse(raw) : raw; } catch (_) { /* safe defaults */ }
+      try { this.base = apiURL(p?.api || DEFAULT_API); } catch (_) { this.base = DEFAULT_API; }
+      this.theme = p?.theme === "light" ? "light" : "dark";
+      this.bridge({type: "configure", base: this.base}); this.notify();
+    }
+    save() { this.bridge({type: "storage", api: this.base, theme: this.theme}); }
+    setTheme(theme) { this.theme = theme === "light" ? "light" : "dark"; this.save(); this.notify(); }
+    setAPI(value) {
+      const base = apiURL(value);
+      if (this.connected || this.token || this.connection) this.disconnect();
+      this.base = base; this.bridge({type: "configure", base}); this.save();
+      this.meta = null; this.notify("Đã lưu API. Bấm Kết nối để kiểm tra.");
+    }
+    connect() {
+      if (this.connected) return;
+      this.netEpoch++; this.actionEpoch++; this.pending.clear(); this.channels.clear();
+      this.commandEpoch = null; this.leaseUntil = this.transportAt = -Infinity;
+      this.token = ""; this.state = this.status = this.caps = this.meta = null;
+      this.stateAt = this.statusAt = -Infinity; this.online = false; this.connected = true;
+      this.connection = ""; this.blocked = true; this.releasing = false; this.acquiring = false;
+      this.apiError = this.permissionError = ""; this.contract = "Đang đọc capabilities và control/state…";
+      this.lastStatus = this.lastState = this.now(); this.request("status"); this.request("state"); this.request("caps");
+      this.notify("Đang kiểm tra API…");
+    }
+    disconnect() {
+      this.releaseAuthority("Đã ngắt kết nối; chờ backend STOP/thu hồi quyền nếu có.");
+      if (this.token) this.request("logout", {});
+      this.connected = this.online = false; this.token = ""; this.connection = "";
+      this.commandEpoch = null;
+      this.actionEpoch++; this.netEpoch++; this.pending.clear(); this.channels.clear();
+      this.state = this.status = this.caps = this.meta = null; this.statusAt = this.stateAt = -Infinity;
+      this.physicalChecked = false; this.nativeRisk(false); this.notify("Đã ngắt kết nối.");
+    }
+    login(pin) {
+      if (!this.connected || !this.online || this.token || !String(pin).trim() || this.channels.has("auth")) return false;
+      this.pinMessage = "Đang xác thực PIN…";
+      // PIN is sent once; never copied to preferences or retained as controller state.
+      this.request("auth", {pin: String(pin)}, {actionBound: true}); this.notify(); return true;
+    }
+    logout() {
+      this.releaseAuthority("Đã yêu cầu dừng và đăng xuất.");
+      if (this.token) this.request("logout", {});
+      this.token = ""; this.state = null; this.actionEpoch++; this.physicalChecked = false;
+      this.pinMessage = "Đã đăng xuất. PIN không được lưu."; this.notify();
+    }
+    isOwned() { return !!(this.connection && this.state?.web_authority?.owned && this.state.web_authority.connection_id === this.connection); }
+    risk() { return !!(this.held || this.acquiring || this.isOwned()); }
+    fresh() { return this.connected && this.online && this.foreground && this.now() - this.statusAt <= 1400 && this.now() - this.stateAt <= 900; }
+    limits() {
+      const l = this.state?.web_authority?.limits;
+      return {forward: cap(l?.linear_m_s, .10), reverse: cap(l?.reverse_m_s, .03), angular: cap(l?.angular_rad_s, .15)};
+    }
+    canDrive() {
+      const s = this.status, c = this.state, w = c?.web_authority, m = s?.control?.command_mux, l = this.limits();
+      return !!(this.tab === "drive" && this.fresh() && this.now() - this.lastTick <= 230 && this.token && this.connection
+        && !this.blocked && !this.startProofRequired && this.now() <= this.leaseUntil && !this.releasing && !this.acquiring && this.physicalChecked
+        && c?.session_valid === true && c.arm_owned === true && c.armed === true
+        && c.connection_id === this.connection && Number.isInteger(this.commandEpoch)
+        && w?.source === "WEB" && w.phase === "READY" && w.owned === true && w.ready === true && w.armed === true
+        && w.connection_id === this.connection && w.command_profile === PROFILE
+        && finite(w.expires_in_sec) && w.expires_in_sec > 0 && finite(w.idle_remaining_sec) && w.idle_remaining_sec > 0
+        && s?.ros_ready === true && s.safety_available === true && s.robot_safety?.fresh === true
+        && s.control?.commands_enabled === true && s.control.live_locked === false
+        && s.control.command_epoch === this.commandEpoch && s.hardware_stop !== true && s.safety_fault !== true
+        && m?.available === true && !m.graph_errors?.length && m.phase === "SELECTED" && m.active_source === "WEB" && m.armed === true
+        && !["STOPPING", "UNCONFIRMED"].includes(s.stop_status?.state) && !s.active_goal && !s.cancel_pending
+        && l.forward > 0 && l.reverse > 0 && l.angular > 0);
+    }
+    acquire() {
+      if (this.tab !== "drive" || !this.fresh() || !this.token || !this.state?.session_valid
+        || this.acquiring || this.releasing || this.connection || !this.caps?.manual_drive || this.caps?.live_commands_locked
+        || !Number.isInteger(this.commandEpoch)) return false;
+      const mux = this.status?.control?.command_mux, wa = this.state.web_authority;
+      if (!mux?.available || mux.active_source || mux.requested_source || (wa?.phase && wa.phase !== "NONE")) {
+        this.permissionError = "Nguồn đang bận hoặc MUX chưa sẵn sàng; không chiếm quyền Web/Pi."; this.notify(); return false;
+      }
+      this.actionEpoch++; this.blocked = true; this.acquiring = true; this.acquiredAt = this.now(); this.permissionError = "";
+      this.nativeRisk(true);
+      this.request("link", {action: "open", client_id: "TOTET_MIT_V3_4_1"}, {kind: "open", actionBound: true});
+      this.notify("Đang mở phiên HTTP_APP; chưa ARM."); return true;
+    }
+    prepare() {
+      if (!this.fresh() || !this.isOwned() || this.releasing || this.channels.has("authority")) return false;
+      this.releaseTouch(); this.blocked = true; this.permissionError = "";
+      this.request("authority", {action: "prepare", connection_id: this.connection, command_epoch: this.commandEpoch},
+        {kind: "prepare", actionBound: true});
+      this.notify("Đang yêu cầu STOP ACK mới; cần thao tác ARM riêng nếu backend yêu cầu."); return true;
+    }
+    arm() {
+      const w = this.state?.web_authority;
+      if (!this.fresh() || !this.physicalChecked || !this.isOwned() || this.releasing || this.channels.has("authority")
+        || w?.phase !== "READY" || !w.ready || this.channels.has("arm")) return false;
+      this.releaseTouch(); this.blocked = true; this.permissionError = "";
+      this.request("arm", {confirmed: true, physical_stop_released: true,
+        connection_id: this.connection, command_epoch: this.commandEpoch}, {actionBound: true});
+      this.notify("Đã yêu cầu ARM; chờ trạng thái owner/MUX từ server."); return true;
+    }
+    motion(channel, linear, angular) {
+      if (!this.connection || !Number.isInteger(this.commandEpoch)) return false;
+      if (this.channels.has(channel)) return false;
+      if (channel === "zero") this.lastZeroSequence = this.motionSeq + 1;
+      return this.request(channel, {linear, angular, ttl_ms: 250, takeover: false,
+        connection_id: this.connection, command_epoch: this.commandEpoch, sequence: ++this.motionSeq}, {actionBound: true});
+    }
+    press(direction, pointer) {
+      if (!this.canDrive() || this.held || this.channels.has("zero") || this.channels.has("motion")) return false;
+      if (!["forward", "reverse", "left", "right"].includes(direction)) return false;
+      this.held = direction; this.pointer = pointer; this.notify(); return true;
+    }
+    releaseTouch() {
+      const held = this.held; this.held = null; this.pointer = null;
+      if (held) {
+        this.inputGeneration++;
+        this.bridge({type: "inputFence", generation: this.inputGeneration});
+        if (this.connection) this.motion("zero", 0, 0);
+        this.trace("TOUCH_ZERO", {sequence: this.lastZeroSequence});
+      }
+      this.notify();
+    }
+    releaseAuthority(reason) {
+      this.trace("AUTHORITY_RELEASE", {reason: reason || "EXPLICIT_RELEASE"});
+      const shouldRelease = this.risk(), connection = this.connection;
+      this.manageHeartbeat(false); this.leaseUntil = -Infinity;
+      this.releaseTouch(); this.blocked = true; this.acquiring = false; this.actionEpoch++;
+      this.physicalChecked = false; this.startProofRequired = false;
+      if (connection) {
+        // Distinct priority channels: a pending ping/acquire cannot postpone ZERO/release/close.
+        this.motion("zero", 0, 0);
+        if (shouldRelease) this.request("release", {action: "release", connection_id: connection, command_epoch: this.commandEpoch || 0});
+        this.request("close", {action: "close", connection_id: connection, sequence: ++this.pingSeq});
+      }
+      this.releasing = shouldRelease; this.connection = ""; this.nativeRisk(false);
+      this.notify(reason || "Đã yêu cầu trả quyền; chờ server xác nhận.");
+    }
+    emergency(nativeOnly = false) {
+      this.releaseAuthority("STOP đã yêu cầu; chờ ACK/thu hồi quyền từ server.");
+      // An explicit emergency is allowed before PIN. Native button has its own Web component.
+      if (!nativeOnly) this.request("stop", {});
+      this.notify();
+    }
+    interrupt(reason) { this.releaseAuthority(reason || "Gián đoạn: đã xóa thao tác giữ, không tự chạy lại."); }
+    setForeground(value) {
+      if (!value) this.interrupt("App mất focus/vào nền: dừng và trả quyền; cần thao tác mới.");
+      this.foreground = !!value; this.lastTick = -Infinity; this.notify();
+    }
+    setTab(tab) {
+      if (!["robot", "drive", "map", "nav", "settings"].includes(tab) || tab === this.tab) return;
+      if (this.tab === "drive" || this.risk()) this.interrupt("Đổi tab: dừng và trả quyền.");
+      this.tab = tab; if (tab === "map" && this.connected) this.loadMap(); this.notify();
+    }
+    changeSpeed(step) { this.releaseTouch(); this.speed = Math.round(Math.max(.02, Math.min(.10, this.speed + step)) * 100) / 100; this.notify(); }
+    loadMap() { if (this.connected && this.online) { this.mapError = ""; this.request("meta"); } }
+    fail(p, code, data) {
+      const detail = data?.detail ?? data, errorCode = typeof detail === "object" ? detail?.code || "HTTP_" + code : "HTTP_" + code;
+      const message = typeof detail === "object" ? detail?.message || detail?.hint || errorCode : String(detail || errorCode);
+      if (p.channel === "meta") { this.meta = null; this.mapError = message; this.notify(); return; }
+      if (["stop", "release", "close", "logout"].includes(p.channel)) {
+        this.notify("Yêu cầu dừng/trả quyền chưa được xác nhận: " + message + ". Lease/watchdog backend vẫn bắt buộc."); return;
+      }
+      this.trace("HTTP_FAILURE", {channel: p.channel, code, reason: errorCode});
+      if (["motion", "zero"].includes(p.channel) && p.body?.sequence < this.lastZeroSequence) return;
+      if (p.channel === "motion" && errorCode === "START_PROOF_REQUIRED") {
+        this.startProofRequired = true; this.permissionError = errorCode + " · " + message;
+        this.pauseInput("Cần STOP ACK mới; quyền/ARM theo server. Bấm Làm mới STOP ACK rồi nhấn lại."); return;
+      }
+      if (p.channel === "motion" && code === 0) {
+        this.pauseInput("Phản hồi vận tốc chậm/lỗi: đã ZERO, không phát lại input. Chờ lease/server."); return;
+      }
+      if (["status", "state", "caps"].includes(p.channel) && (code === 0 || code >= 500)) {
+        this.apiError = "Telemetry chưa mới: " + message;
+        if (this.held) this.pauseInput(this.apiError);
+        if (this.now() - this.transportAt > 1400) this.online = false;
+        this.notify(); return;
+      }
+      if (["status", "caps"].includes(p.channel) || code === 0) {
+        if (p.channel !== "auth") { this.online = false; this.apiError = "API: " + message; }
+      } else {
+        this.permissionError = errorCode + " · " + message;
+      }
+      if (p.channel === "auth") this.pinMessage = "PIN bị từ chối: " + message;
+      if (this.risk() || this.connection) this.releaseAuthority("Quyền bị khóa: " + message + ". Không gửi lại vận tốc.");
+      this.blocked = true;
+      if (code === 401) { this.token = ""; this.pinMessage = "PIN hết hạn hoặc không hợp lệ; cần đăng nhập lại."; }
+      if ([404,405].includes(code) && ["link", "authority"].includes(p.channel))
+        this.contract = "Backend này chưa hỗ trợ contract HTTP_APP/WEB authority. App giữ khóa; không giả phiên WEB.";
+      this.notify();
+    }
+    response(url, code, raw) {
+      const p = this.pending.get(url); if (!p) return;
+      this.pending.delete(url); if (this.channels.get(p.channel) === url) this.channels.delete(p.channel);
+      if (p.net !== this.netEpoch || ((p.actionBound || p.channel === "state") && p.action !== this.actionEpoch)
+        || (["state"].includes(p.channel) && p.token !== this.token)) return;
+      // A delayed response for an older nonzero overtaken by ZERO is irrelevant
+      // to owner/ARM, including backend's correct STALE_MOTION_SEQUENCE rejection.
+      if (p.channel === "motion" && (p.body?.sequence < this.lastZeroSequence || p.inputGeneration !== this.inputGeneration)) {
+        this.trace("OLD_MOTION_REPLY_IGNORED", {code, sequence: p.body?.sequence}); return;
+      }
+      if (code > 0) { this.transportAt = this.now(); this.online = true; }
+      let data; try { data = typeof raw === "string" ? JSON.parse(raw) : raw; }
+      catch (_) { this.fail(p, 0, {detail: "JSON không hợp lệ"}); return; }
+      // Late success cannot revive motion, authorization or a PIN after its request budget.
+      if (this.now() - p.at > p.timeout) {
+        if (p.channel === "motion") { this.pauseInput("Phản hồi vận tốc quá hạn; đã ZERO, nhấn lại sau khi dữ liệu mới."); return; }
+        if (!["zero", "release", "close", "stop", "logout"].includes(p.channel)) {
+          this.fail(p, 0, {detail: "Phản hồi quá hạn"}); return;
+        }
+      }
+      if (!(code >= 200 && code < 300)) { this.fail(p, code, data); return; }
+      if (p.channel === "status") {
+        if (!data || typeof data.ros_ready !== "boolean" || !data.control) { this.fail(p, 0, {detail: "Status sai schema"}); return; }
+        if (this.status?.backend_id && this.status.backend_id !== data.backend_id) {
+          this.releaseAuthority("Backend đã đổi phiên; đăng nhập PIN và nhận quyền lại."); this.token = ""; this.state = null;
+          this.commandEpoch = null; this.stateAt = -Infinity;
+        }
+        this.status = data; this.statusAt = this.now(); this.online = true; this.apiError = "";
+      } else if (p.channel === "state") {
+        if (!data || typeof data.session_valid !== "boolean" || !Number.isInteger(data.command_epoch)) { this.fail(p, 0, {detail: "Control state sai schema"}); return; }
+        if (Number.isInteger(this.commandEpoch) && data.command_epoch < this.commandEpoch) return;
+        const wasOwned = this.isOwned();
+        if (this.connection && data.command_epoch !== this.commandEpoch) this.releaseTouch();
+        this.state = data; this.stateAt = this.now(); this.commandEpoch = data.command_epoch;
+        const w = data.web_authority;
+        if (w?.reason && (w.owned === true || w.phase === "NONE")) {
+          this.permissionError = w.reason;
+          this.trace("BACKEND_AUTHORITY_REASON", {reason: w.reason});
+        }
+        if (this.connection && w?.connection_id === this.connection && w.heartbeat_authenticated === true && finite(w.heartbeat_age_sec))
+          this.leaseUntil = Math.max(this.leaseUntil, p.at + 500 - w.heartbeat_age_sec * 1000);
+        if (this.connection && w?.owned === true && ["RELEASING", "WAIT_REVOKE"].includes(w.phase)) {
+          this.permissionError = w.reason || "BACKEND_REVOKED";
+          this.releaseAuthority("Backend đã revoke: " + this.permissionError);
+        }
+        if (this.token && !data.session_valid) { this.releaseAuthority("Phiên PIN đã hết hạn."); this.token = ""; this.pinMessage = "PIN đã hết hạn."; }
+        if (data.web_authority?.phase === "NONE" || data.web_authority?.owned === false) this.releasing = false;
+        if (this.isOwned() && data.web_authority?.phase === "READY") this.acquiring = false;
+        if (wasOwned && !this.isOwned() && this.connection) this.releaseAuthority("Server đã thu hồi quyền: " + (data.web_authority?.reason || data.reason || "OWNER_LOST") + "; không tự nhận lại.");
+      } else if (p.channel === "caps") {
+        this.caps = data; this.contract = "HTTP_APP: mở/ping/đóng /control/connection; nhận/trả quyền /control/web_authority. Nguồn WEB, không có nguồn MIT riêng.";
+      } else if (p.channel === "auth") {
+        if (typeof data.token !== "string" || !data.token) { this.fail(p, 401, {detail: "API không trả token PIN"}); return; }
+        this.token = data.token; this.pinMessage = "PIN hợp lệ; chưa nhận quyền và chưa ARM.";
+        this.request("state"); this.lastState = this.now();
+      } else if (p.channel === "link" && p.kind === "open") {
+        if (typeof data.connection_id !== "string" || !data.connection_id || !Number.isInteger(data.command_epoch)) {
+          this.fail(p, 0, {detail: "API không trả connection_id/epoch"}); return;
+        }
+        this.connection = data.connection_id; this.commandEpoch = data.command_epoch;
+        this.motionSeq = this.pingSeq = 0; this.lastZeroSequence = -1;
+        this.leaseUntil = p.at + 500; this.manageHeartbeat(true);
+        this.request("authority", {action: "acquire", connection_id: this.connection, command_epoch: this.commandEpoch,
+          command_profile: PROFILE}, {kind: "acquire", actionBound: true});
+      } else if (p.channel === "authority") {
+        this.permissionError = "";
+        if (p.kind === "prepare") {
+          this.startProofRequired = false;
+          this.blocked = data.requires_arm !== false;
+          this.stateAt = -Infinity; this.request("state"); this.lastState = this.now();
+          this.notify(data.requires_arm === false ? "STOP ACK mới; quyền/ARM giữ theo server. Nhấn lái lại." : "STOP ACK đã trả lời; bấm ARM riêng và nhấn lái lại.");
+        }
+        else this.notify("Đang chờ server cấp quyền. Khi READY, kiểm tra vật lý rồi bấm ARM riêng.");
+      } else if (p.channel === "arm") {
+        // HTTP alone cannot set armed. Require fresh, token/connection-bound state afterwards.
+        this.blocked = false; this.stateAt = -Infinity; this.request("state"); this.lastState = this.now();
+        this.notify("Chờ server xác nhận ARM/owner; chưa phát vận tốc.");
+      } else if (p.channel === "meta") {
+        if (!data || ![data.width, data.height, data.resolution, data.origin_x, data.origin_y, data.origin_yaw].every(finite)
+          || data.width <= 0 || data.height <= 0 || data.resolution <= 0 || typeof data.backend_id !== "string" || !Number.isInteger(data.revision)) {
+          this.meta = null; this.mapError = "Metadata map không hợp lệ.";
+        } else this.meta = data;
+      } else if (p.channel === "stop") this.notify("API đã nhận STOP; xem STOP ACK trong ROBOT. Không tự ARM lại.");
+      if (this.held && !this.canDrive()) this.releaseTouch();
+      this.notify();
+    }
+    failure(url, reason) { this.response(url, 0, {detail: reason || "HTTP timeout"}); }
+    tick(trip, issuedAt) {
+      const now = this.now(), gap = now - this.lastTick;
+      if (trip !== undefined && trip !== this.nativeTrip) {
+        this.nativeTrip = trip; this.pauseInput("Native watchdog đã dừng input cũ; quyền/ARM theo server. Chờ dữ liệu mới và nhấn lại.");
+      }
+      // RunJavaScript callbacks can queue behind a busy renderer. Never emit a
+      // motion from an old Clock callback just because it arrived now.
+      if (issuedAt !== undefined && (!finite(issuedAt) || Date.now() - issuedAt > 230 || Date.now() < issuedAt)) {
+        if (this.held) this.pauseInput("Clock đến trễ; ZERO, không phát lại input."); return;
+      }
+      if (finite(this.lastTick) && (gap > 260 || gap < 0)) this.pauseInput("Clock gián đoạn: đã ZERO, quyền/ARM theo server; nhấn lại khi dữ liệu mới.");
+      this.lastTick = now;
+      for (const p of [...this.pending.values()]) if (!p.timedOut && now - p.at > p.timeout) {
+        // Keep the native Web channel occupied until its real GotText/TimedOut.
+        // A JS budget expiring is not cancellation of the in-flight HTTP call.
+        p.timedOut = true; this.fail(p, 0, {detail: "Quá hạn " + p.channel});
+      }
+      if (!this.foreground || !this.connected) { this.notify(); return; }
+      if (this.acquiring && now - this.acquiredAt > 6000) this.releaseAuthority("Nhận quyền quá hạn; không tự thử lại.");
+      if (this.connection && now > this.leaseUntil) {
+        this.permissionError = "HTTP_APP_HEARTBEAT_UNCONFIRMED";
+        this.releaseAuthority("Không xác nhận được lease HTTP_APP trong 500ms; đã khóa input, cần nhận quyền lại.");
+      }
+      if (this.held && !this.canDrive()) this.pauseInput("Dữ liệu/input không còn mới: ZERO; quyền/ARM theo server.");
+      // HTTP_APP heartbeat is sent by native Blocks, independent of this renderer.
+      if (this.held && this.canDrive() && !this.channels.has("motion") && !this.channels.has("zero")) {
+        const l = this.limits(); let linear = 0, angular = 0;
+        if (this.held === "forward") linear = Math.min(this.speed, l.forward);
+        if (this.held === "reverse") linear = -Math.min(this.speed, l.reverse);
+        if (this.held === "left") angular = l.angular;
+        if (this.held === "right") angular = -l.angular;
+        this.motion("motion", linear, angular);
+      }
+      if (now - this.lastState >= 250 && !this.channels.has("state")) { this.lastState = now; this.request("state"); }
+      if (now - this.lastStatus >= 600 && !this.channels.has("status")) { this.lastStatus = now; this.request("status"); }
+      this.notify();
+    }
+  }
+  const api = {Controller, DEFAULT_API, PROFILE, ROUTES, apiURL, finite};
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.TotetControl = api;
+})(globalThis);

@@ -1,0 +1,7 @@
+/ai/hybrid_observer:
+  ros__parameters:
+    dashboard_port: 8787
+    run_duration_sec: 0.0
+    inference_deadline_sec: 0.08
+    dl_manifest: ''
+    rl_manifest: ''

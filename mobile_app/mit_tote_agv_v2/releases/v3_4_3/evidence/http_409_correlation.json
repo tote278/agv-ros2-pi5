@@ -1,0 +1,451 @@
+[
+  {
+    "utc": "2026-10-21T07:29:40.686729+00:00",
+    "access_log": "INFO:     100.127.160.69:64933 - \"POST /api/v1/control/arm?v34=2-54 HTTP/1.1\" 200 OK",
+    "latest_recorded_authority_event": {
+      "utc": "2026-10-21T07:29:39.997273+00:00",
+      "data": {
+        "at_mono": 6801.512150775,
+        "event": "PHASE",
+        "phase": "READY",
+        "connection_id": "b8df1803ca220a4c854e0d8a7a143de7",
+        "command_epoch": 0,
+        "deadline_mono": 6804.092474195,
+        "expires_mono": 7099.092474195,
+        "context_matches": true,
+        "stop_baseline": 6382.30325305,
+        "stop_sent_mono": 6800.845119892,
+        "stop_ack_mono": 6800.86502175,
+        "ack_age_sec": 0.6471290250001402,
+        "stop_pending": false,
+        "mux_phase": "SELECTED",
+        "active_source": "WEB",
+        "requested_source": "WEB",
+        "mux_generation": "bed4ce168ae64f1280620e602ffb6437",
+        "lease_id": "66a5b37a3a604f3683378760aa0c9923",
+        "mux_reason": "Selected; requires ARM, safety and fresh input",
+        "heartbeat_age_sec": 0.15929010000036214,
+        "armed": false,
+        "output": [
+          0.0,
+          0.0
+        ],
+        "service_reason": null
+      }
+    },
+    "historical_response_body": "NOT_RECORDED_IN_ACCESS_LOG",
+    "request_sequence_and_epoch_body": "NOT_RECORDED; URL request id is NOT motion/UART sequence",
+    "uart_connection_epoch_at_request": "NOT_RECORDED_IN_EVENTS; current context is post-revoke and not substituted"
+  },
+  {
+    "utc": "2026-10-21T07:29:45.650262+00:00",
+    "access_log": "INFO:     100.127.160.69:13446 - \"POST /api/v1/teleop?v34=2-90 HTTP/1.1\" 409 Conflict",
+    "latest_recorded_authority_event": {
+      "utc": "2026-10-21T07:29:44.743670+00:00",
+      "data": {
+        "at_mono": 6806.258576744,
+        "event": "NORMAL_ZERO",
+        "phase": "READY",
+        "connection_id": "b8df1803ca220a4c854e0d8a7a143de7",
+        "command_epoch": 0,
+        "deadline_mono": 6804.092474195,
+        "expires_mono": 7099.092474195,
+        "context_matches": true,
+        "stop_baseline": 6382.30325305,
+        "stop_sent_mono": 6805.82291526,
+        "stop_ack_mono": 6805.843713783,
+        "ack_age_sec": 0.41486296099992614,
+        "stop_pending": false,
+        "mux_phase": "SELECTED",
+        "active_source": "WEB",
+        "requested_source": "WEB",
+        "mux_generation": "bed4ce168ae64f1280620e602ffb6437",
+        "lease_id": "66a5b37a3a604f3683378760aa0c9923",
+        "mux_reason": "Selected; requires ARM, safety and fresh input",
+        "heartbeat_age_sec": 0.06612326399954327,
+        "armed": true,
+        "output": [
+          0.1,
+          0.0
+        ],
+        "service_reason": null
+      }
+    },
+    "historical_response_body": "NOT_RECORDED_IN_ACCESS_LOG",
+    "request_sequence_and_epoch_body": "NOT_RECORDED; URL request id is NOT motion/UART sequence",
+    "uart_connection_epoch_at_request": "NOT_RECORDED_IN_EVENTS; current context is post-revoke and not substituted"
+  },
+  {
+    "utc": "2026-10-21T07:29:49.701332+00:00",
+    "access_log": "INFO:     100.127.160.69:64937 - \"POST /api/v1/control/arm?v34=2-113 HTTP/1.1\" 409 Conflict",
+    "latest_recorded_authority_event": {
+      "utc": "2026-10-21T07:29:45.678194+00:00",
+      "data": {
+        "at_mono": 6807.193092525,
+        "event": "NORMAL_ZERO",
+        "phase": "READY",
+        "connection_id": "b8df1803ca220a4c854e0d8a7a143de7",
+        "command_epoch": 0,
+        "deadline_mono": 6804.092474195,
+        "expires_mono": 7099.092474195,
+        "context_matches": true,
+        "stop_baseline": 6382.30325305,
+        "stop_sent_mono": 6806.793309635,
+        "stop_ack_mono": 6806.80320461,
+        "ack_age_sec": 0.38988791500014486,
+        "stop_pending": false,
+        "mux_phase": "SELECTED",
+        "active_source": "WEB",
+        "requested_source": "WEB",
+        "mux_generation": "bed4ce168ae64f1280620e602ffb6437",
+        "lease_id": "66a5b37a3a604f3683378760aa0c9923",
+        "mux_reason": "Selected; requires ARM, safety and fresh input",
+        "heartbeat_age_sec": 0.17455386799974804,
+        "armed": true,
+        "output": [
+          0.0,
+          0.0
+        ],
+        "service_reason": null
+      }
+    },
+    "historical_response_body": "NOT_RECORDED_IN_ACCESS_LOG",
+    "request_sequence_and_epoch_body": "NOT_RECORDED; URL request id is NOT motion/UART sequence",
+    "uart_connection_epoch_at_request": "NOT_RECORDED_IN_EVENTS; current context is post-revoke and not substituted"
+  },
+  {
+    "utc": "2026-10-21T07:30:15.328837+00:00",
+    "access_log": "INFO:     100.127.160.69:64937 - \"POST /api/v1/teleop?v34=2-240 HTTP/1.1\" 409 Conflict",
+    "latest_recorded_authority_event": {
+      "utc": "2026-10-21T07:30:15.325945+00:00",
+      "data": {
+        "reason": "OPERATOR_RELEASE",
+        "at_mono": 6836.840838292,
+        "idle_age_sec": 1.7802418759993088,
+        "ttl_remaining_sec": 298.2197581240007,
+        "heartbeat_age_sec": 0.22659309999926336,
+        "connection_id": "2505a68a2cae4e88d20ce1bab9f95e9c",
+        "source": "WEB",
+        "from_phase": "WAIT_SELECT",
+        "pin_valid": true,
+        "armed": false,
+        "lease_id": null,
+        "mux_phase": "STOPPED",
+        "mux_reason": "Priority STOP",
+        "mux_generation": "d2eb9b9f0f294d3d9cfde523a48d9928",
+        "command_epoch": 2,
+        "stop_sent_mono": 6836.163721247,
+        "stop_ack_mono": 6836.183174909
+      }
+    },
+    "historical_response_body": "NOT_RECORDED_IN_ACCESS_LOG",
+    "request_sequence_and_epoch_body": "NOT_RECORDED; URL request id is NOT motion/UART sequence",
+    "uart_connection_epoch_at_request": "NOT_RECORDED_IN_EVENTS; current context is post-revoke and not substituted"
+  },
+  {
+    "utc": "2026-10-21T07:30:28.099384+00:00",
+    "access_log": "INFO:     100.127.160.69:30056 - \"POST /api/v1/teleop?v34=2-307 HTTP/1.1\" 409 Conflict",
+    "latest_recorded_authority_event": {
+      "utc": "2026-10-21T07:30:28.097516+00:00",
+      "data": {
+        "reason": "OPERATOR_RELEASE",
+        "at_mono": 6849.61241673,
+        "idle_age_sec": 0.9033595620003325,
+        "ttl_remaining_sec": 299.09664043799967,
+        "heartbeat_age_sec": 0.3010223800001768,
+        "connection_id": "044a73b74d95a25012e94c1be68ae6fe",
+        "source": "WEB",
+        "from_phase": "WAIT_SELECT",
+        "pin_valid": true,
+        "armed": false,
+        "lease_id": "7f6b2467ca6b4a13bdb872437f0df91d",
+        "mux_phase": "SELECTED",
+        "mux_reason": "Selected; requires ARM, safety and fresh input",
+        "mux_generation": "ffed319e82d84df8a26713ff4bb70827",
+        "command_epoch": 3,
+        "stop_sent_mono": 6849.435759112,
+        "stop_ack_mono": 6849.443674429
+      }
+    },
+    "historical_response_body": "NOT_RECORDED_IN_ACCESS_LOG",
+    "request_sequence_and_epoch_body": "NOT_RECORDED; URL request id is NOT motion/UART sequence",
+    "uart_connection_epoch_at_request": "NOT_RECORDED_IN_EVENTS; current context is post-revoke and not substituted"
+  },
+  {
+    "utc": "2026-10-21T07:30:34.769258+00:00",
+    "access_log": "INFO:     100.127.160.69:29986 - \"POST /api/v1/control/arm?v34=2-340 HTTP/1.1\" 200 OK",
+    "latest_recorded_authority_event": {
+      "utc": "2026-10-21T07:30:33.261993+00:00",
+      "data": {
+        "at_mono": 6854.776883693,
+        "event": "PHASE",
+        "phase": "READY",
+        "connection_id": "2d627a110e480c5869d2cab85999eabd",
+        "command_epoch": 4,
+        "deadline_mono": 6858.40864029,
+        "expires_mono": 7153.40864029,
+        "context_matches": true,
+        "stop_baseline": 6850.203601311,
+        "stop_sent_mono": 6854.635156553,
+        "stop_ack_mono": 6854.643804943,
+        "ack_age_sec": 0.13307875000009517,
+        "stop_pending": false,
+        "mux_phase": "SELECTED",
+        "active_source": "WEB",
+        "requested_source": "WEB",
+        "mux_generation": "e23a1a1a390b4e04ad23274ae69e69ab",
+        "lease_id": "10dc052f2fa24faaaff3c929c3a69b6d",
+        "mux_reason": "Selected; requires ARM, safety and fresh input",
+        "heartbeat_age_sec": 0.02539617099955649,
+        "armed": false,
+        "output": [
+          0.0,
+          0.0
+        ],
+        "service_reason": null
+      }
+    },
+    "historical_response_body": "NOT_RECORDED_IN_ACCESS_LOG",
+    "request_sequence_and_epoch_body": "NOT_RECORDED; URL request id is NOT motion/UART sequence",
+    "uart_connection_epoch_at_request": "NOT_RECORDED_IN_EVENTS; current context is post-revoke and not substituted"
+  },
+  {
+    "utc": "2026-10-21T07:30:39.181720+00:00",
+    "access_log": "INFO:     100.127.160.69:29986 - \"POST /api/v1/control/arm?v34=2-368 HTTP/1.1\" 409 Conflict",
+    "latest_recorded_authority_event": {
+      "utc": "2026-10-21T07:30:37.016751+00:00",
+      "data": {
+        "at_mono": 6858.531657562,
+        "event": "NORMAL_ZERO",
+        "phase": "READY",
+        "connection_id": "2d627a110e480c5869d2cab85999eabd",
+        "command_epoch": 4,
+        "deadline_mono": 6858.40864029,
+        "expires_mono": 7153.40864029,
+        "context_matches": true,
+        "stop_baseline": 6850.203601311,
+        "stop_sent_mono": 6858.122585004,
+        "stop_ack_mono": 6858.143176407,
+        "ack_age_sec": 0.38848115499968117,
+        "stop_pending": false,
+        "mux_phase": "SELECTED",
+        "active_source": "WEB",
+        "requested_source": "WEB",
+        "mux_generation": "e23a1a1a390b4e04ad23274ae69e69ab",
+        "lease_id": "10dc052f2fa24faaaff3c929c3a69b6d",
+        "mux_reason": "Selected; requires ARM, safety and fresh input",
+        "heartbeat_age_sec": 0.0023832549995859154,
+        "armed": true,
+        "output": [
+          0.0,
+          0.15
+        ],
+        "service_reason": null
+      }
+    },
+    "historical_response_body": "NOT_RECORDED_IN_ACCESS_LOG",
+    "request_sequence_and_epoch_body": "NOT_RECORDED; URL request id is NOT motion/UART sequence",
+    "uart_connection_epoch_at_request": "NOT_RECORDED_IN_EVENTS; current context is post-revoke and not substituted"
+  },
+  {
+    "utc": "2026-10-21T07:30:40.274449+00:00",
+    "access_log": "INFO:     100.127.160.69:6800 - \"POST /api/v1/control/web_authority?v34=2-373 HTTP/1.1\" 403 Forbidden",
+    "latest_recorded_authority_event": {
+      "utc": "2026-10-21T07:30:40.272061+00:00",
+      "data": {
+        "reason": "WEB_CONNECTION_LOST",
+        "at_mono": 6861.786743418,
+        "idle_age_sec": 3.445986050999636,
+        "ttl_remaining_sec": 291.62189687200043,
+        "heartbeat_age_sec": 0.2759757579997313,
+        "connection_id": "2d627a110e480c5869d2cab85999eabd",
+        "source": "WEB",
+        "from_phase": "READY",
+        "pin_valid": true,
+        "armed": true,
+        "lease_id": "10dc052f2fa24faaaff3c929c3a69b6d",
+        "mux_phase": "SELECTED",
+        "mux_reason": "Selected; requires ARM, safety and fresh input",
+        "mux_generation": "e23a1a1a390b4e04ad23274ae69e69ab",
+        "command_epoch": 4,
+        "stop_sent_mono": 6861.607388897,
+        "stop_ack_mono": 6861.625200788
+      }
+    },
+    "historical_response_body": "NOT_RECORDED_IN_ACCESS_LOG",
+    "request_sequence_and_epoch_body": "NOT_RECORDED; URL request id is NOT motion/UART sequence",
+    "uart_connection_epoch_at_request": "NOT_RECORDED_IN_EVENTS; current context is post-revoke and not substituted"
+  },
+  {
+    "utc": "2026-10-21T07:30:47.569238+00:00",
+    "access_log": "INFO:     100.127.160.69:30056 - \"POST /api/v1/control/arm?v34=2-412 HTTP/1.1\" 200 OK",
+    "latest_recorded_authority_event": {
+      "utc": "2026-10-21T07:30:46.617396+00:00",
+      "data": {
+        "at_mono": 6868.13229338,
+        "event": "PHASE",
+        "phase": "READY",
+        "connection_id": "400d724d576f66b622d42140c4fbad11",
+        "command_epoch": 6,
+        "deadline_mono": 6870.16417348,
+        "expires_mono": 7165.16417348,
+        "context_matches": true,
+        "stop_baseline": 6862.865136761,
+        "stop_sent_mono": 6867.444083077,
+        "stop_ack_mono": 6867.46322117,
+        "ack_age_sec": 0.6690722100001949,
+        "stop_pending": false,
+        "mux_phase": "SELECTED",
+        "active_source": "WEB",
+        "requested_source": "WEB",
+        "mux_generation": "7b0634c17abd4313ad5c557f1efc73e0",
+        "lease_id": "99faf5063afa467e81b184c05511164f",
+        "mux_reason": "Selected; requires ARM, safety and fresh input",
+        "heartbeat_age_sec": 0.027832409999973606,
+        "armed": false,
+        "output": [
+          0.0,
+          0.0
+        ],
+        "service_reason": null
+      }
+    },
+    "historical_response_body": "NOT_RECORDED_IN_ACCESS_LOG",
+    "request_sequence_and_epoch_body": "NOT_RECORDED; URL request id is NOT motion/UART sequence",
+    "uart_connection_epoch_at_request": "NOT_RECORDED_IN_EVENTS; current context is post-revoke and not substituted"
+  },
+  {
+    "utc": "2026-10-21T07:30:48.269420+00:00",
+    "access_log": "INFO:     100.127.160.69:30057 - \"POST /api/v1/control/arm?v34=2-416 HTTP/1.1\" 200 OK",
+    "latest_recorded_authority_event": {
+      "utc": "2026-10-21T07:30:46.617396+00:00",
+      "data": {
+        "at_mono": 6868.13229338,
+        "event": "PHASE",
+        "phase": "READY",
+        "connection_id": "400d724d576f66b622d42140c4fbad11",
+        "command_epoch": 6,
+        "deadline_mono": 6870.16417348,
+        "expires_mono": 7165.16417348,
+        "context_matches": true,
+        "stop_baseline": 6862.865136761,
+        "stop_sent_mono": 6867.444083077,
+        "stop_ack_mono": 6867.46322117,
+        "ack_age_sec": 0.6690722100001949,
+        "stop_pending": false,
+        "mux_phase": "SELECTED",
+        "active_source": "WEB",
+        "requested_source": "WEB",
+        "mux_generation": "7b0634c17abd4313ad5c557f1efc73e0",
+        "lease_id": "99faf5063afa467e81b184c05511164f",
+        "mux_reason": "Selected; requires ARM, safety and fresh input",
+        "heartbeat_age_sec": 0.027832409999973606,
+        "armed": false,
+        "output": [
+          0.0,
+          0.0
+        ],
+        "service_reason": null
+      }
+    },
+    "historical_response_body": "NOT_RECORDED_IN_ACCESS_LOG",
+    "request_sequence_and_epoch_body": "NOT_RECORDED; URL request id is NOT motion/UART sequence",
+    "uart_connection_epoch_at_request": "NOT_RECORDED_IN_EVENTS; current context is post-revoke and not substituted"
+  },
+  {
+    "utc": "2026-10-21T07:30:50.337986+00:00",
+    "access_log": "INFO:     100.127.160.69:30056 - \"POST /api/v1/teleop?v34=2-433 HTTP/1.1\" 409 Conflict",
+    "latest_recorded_authority_event": {
+      "utc": "2026-10-21T07:30:49.488996+00:00",
+      "data": {
+        "at_mono": 6871.00389459,
+        "event": "NORMAL_ZERO",
+        "phase": "READY",
+        "connection_id": "400d724d576f66b622d42140c4fbad11",
+        "command_epoch": 6,
+        "deadline_mono": 6870.16417348,
+        "expires_mono": 7165.16417348,
+        "context_matches": true,
+        "stop_baseline": 6862.865136761,
+        "stop_sent_mono": 6870.572163789,
+        "stop_ack_mono": 6870.583270009,
+        "ack_age_sec": 0.4206245809991742,
+        "stop_pending": false,
+        "mux_phase": "SELECTED",
+        "active_source": "WEB",
+        "requested_source": "WEB",
+        "mux_generation": "7b0634c17abd4313ad5c557f1efc73e0",
+        "lease_id": "99faf5063afa467e81b184c05511164f",
+        "mux_reason": "Selected; requires ARM, safety and fresh input",
+        "heartbeat_age_sec": 0.08046816399928503,
+        "armed": true,
+        "output": [
+          0.0,
+          -0.15
+        ],
+        "service_reason": null
+      }
+    },
+    "historical_response_body": "NOT_RECORDED_IN_ACCESS_LOG",
+    "request_sequence_and_epoch_body": "NOT_RECORDED; URL request id is NOT motion/UART sequence",
+    "uart_connection_epoch_at_request": "NOT_RECORDED_IN_EVENTS; current context is post-revoke and not substituted"
+  },
+  {
+    "utc": "2026-10-21T07:30:52.500156+00:00",
+    "access_log": "INFO:     100.127.160.69:6824 - \"POST /api/v1/control/web_authority?v34=2-446 HTTP/1.1\" 403 Forbidden",
+    "latest_recorded_authority_event": {
+      "utc": "2026-10-21T07:30:52.498617+00:00",
+      "data": {
+        "reason": "WEB_CONNECTION_LOST",
+        "at_mono": 6874.013291023,
+        "idle_age_sec": 3.0685078400001657,
+        "ttl_remaining_sec": 291.15088245699917,
+        "heartbeat_age_sec": 0.03449343600004795,
+        "connection_id": "400d724d576f66b622d42140c4fbad11",
+        "source": "WEB",
+        "from_phase": "READY",
+        "pin_valid": true,
+        "armed": true,
+        "lease_id": "99faf5063afa467e81b184c05511164f",
+        "mux_phase": "SELECTED",
+        "mux_reason": "Selected; requires ARM, safety and fresh input",
+        "mux_generation": "7b0634c17abd4313ad5c557f1efc73e0",
+        "command_epoch": 6,
+        "stop_sent_mono": 6872.493221806,
+        "stop_ack_mono": 6872.503766657
+      }
+    },
+    "historical_response_body": "NOT_RECORDED_IN_ACCESS_LOG",
+    "request_sequence_and_epoch_body": "NOT_RECORDED; URL request id is NOT motion/UART sequence",
+    "uart_connection_epoch_at_request": "NOT_RECORDED_IN_EVENTS; current context is post-revoke and not substituted"
+  },
+  {
+    "utc": "2026-10-21T07:30:52.500519+00:00",
+    "access_log": "INFO:     100.127.160.69:6806 - \"POST /api/v1/teleop?v34=2-445 HTTP/1.1\" 409 Conflict",
+    "latest_recorded_authority_event": {
+      "utc": "2026-10-21T07:30:52.498617+00:00",
+      "data": {
+        "reason": "WEB_CONNECTION_LOST",
+        "at_mono": 6874.013291023,
+        "idle_age_sec": 3.0685078400001657,
+        "ttl_remaining_sec": 291.15088245699917,
+        "heartbeat_age_sec": 0.03449343600004795,
+        "connection_id": "400d724d576f66b622d42140c4fbad11",
+        "source": "WEB",
+        "from_phase": "READY",
+        "pin_valid": true,
+        "armed": true,
+        "lease_id": "99faf5063afa467e81b184c05511164f",
+        "mux_phase": "SELECTED",
+        "mux_reason": "Selected; requires ARM, safety and fresh input",
+        "mux_generation": "7b0634c17abd4313ad5c557f1efc73e0",
+        "command_epoch": 6,
+        "stop_sent_mono": 6872.493221806,
+        "stop_ack_mono": 6872.503766657
+      }
+    },
+    "historical_response_body": "NOT_RECORDED_IN_ACCESS_LOG",
+    "request_sequence_and_epoch_body": "NOT_RECORDED; URL request id is NOT motion/UART sequence",
+    "uart_connection_epoch_at_request": "NOT_RECORDED_IN_EVENTS; current context is post-revoke and not substituted"
+  }
+]

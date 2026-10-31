@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../mobile_app/web_control/style.css"></head><body><h1>MOCK OFFLINE — Capability OFF / ON</h1><p>API in-memory, không Pi/ROS/motor.</p><select id="mapMode" aria-label="Chế độ tương tác bản đồ"><option value="pan">XEM</option><option value="goal">CHỌN ĐÍCH</option><option value="initial">ĐẶT VỊ TRÍ ROBOT</option><option value="measure">ĐO KHOẢNG CÁCH</option><option value="mission">THÊM ĐIỂM NHIỆM VỤ</option></select><template id="missionModeTemplate"><option value="mission">THÊM ĐIỂM NHIỆM VỤ</option></template><input id="goalX" value="1"><input id="goalY" value="1"><input id="goalYaw" value="0"><section id="host"></section><section class="panel" id="missionPanel"><h3>NHIỆM VỤ AGV</h3><p>Chọn nhiều điểm trên bản đồ. Preview không làm xe chạy.</p>
+  <div class="command-row"><button id="missionNew">TẠO NHIỆM VỤ</button><button id="missionAdd">THÊM TỪ X/Y/YAW</button></div>
+  <p>Thứ tự · X (m) · Y (m) · Yaw (độ) · Trạng thái</p><div id="missionRows" class="mission-rows"></div>
+  <label>QUAY VỀ ĐIỂM XUẤT PHÁT <select id="missionReturn"><option value="NONE">TẮT</option><option value="POSITION">RETURN POSITION — X/Y</option><option value="POSE">RETURN POSE — X/Y/HƯỚNG</option></select></label>
+  <p>Giữ thứ tự đã chọn; chưa có tối ưu thứ tự bằng planner. Home lấy lúc bắt đầu. Sai số đề xuất 0,20 m / 15°, chưa phải độ chính xác đã đo.</p>
+  <div class="command-row"><button id="missionPreview" disabled="">XEM TRƯỚC TOÀN BỘ</button><button id="missionStart" class="primary" disabled="">XÁC NHẬN VÀ BẮT ĐẦU</button></div>
+  <div class="command-row"><button id="missionCancel">HỦY NHIỆM VỤ / STOP</button><button id="missionStop" class="danger">DỪNG ROBOT</button><button id="missionHistory">LỊCH SỬ</button></div>
+  <p>Quyền tối đa 300 s; không tự gia hạn. Hết quyền: STOP và chờ operator khôi phục quyền, ARM, xem trước và xác nhận một nhiệm vụ mới từ phần còn lại. Không tự chạy tiếp.</p>
+  <p>RETURN POSITION dùng hướng tiếp cận, không ép hướng HOME. RETURN POSE kiểm tra 15° sau kết quả Nav2; có thể báo không đạt dù Nav2 cho phép 0,70 rad.</p>
+  <div id="missionProgress" role="status">PAUSED_NEEDS_OPERATOR · Hoàn thành 0/3 · Đang xét điểm 1 · MOCK_CONNECTION_LOST · HOME (0.000, 0.000, 0.0°)</div><ol id="missionResults"><li>Điểm 1: RUNNING</li><li>Điểm 2: PENDING</li><li>Điểm 3: PENDING</li></ol>
+  <pre id="missionStatus" role="status">STAGED — chờ backend hỗ trợ; không tự nhận quyền/ARM.</pre></section><pre id="result">{"pass":true,"checks":["OFF before login no module/panel/polling","OFF after login baseline modes only","OFF no mission API404 polling","ON capability/auth mounts actual module","ON full mission controls exist","30 waypoint limit retained","operator order preserved","whole preview does not start","one confirmation one mission start","progress HOME results visible","mission API failure removes panel/mode","failed context does not poll/remount","reconnect never auto start","baseline goal and initial modes remain available"],"mock":true,"production_requests":0,"module_scripts_loaded":1}</pre><script>
+  function createMissionCapabilityGate({context,api,load,mount,show,hide}) {
+    let last=null,version=0,ui=null;
+    const same=(a,b)=>a&&b&&a.token===b.token&&a.socket===b.socket&&a.backend===b.backend&&a.authenticated===b.authenticated&&a.available===b.available;
+    function clear(){version++;const old=ui;ui=null;old?.destroy();hide();}
+    function unavailable(){clear();/* Cache rejected context: no remount/404 loop. */}
+    async function refresh(){
+      const current=context();
+      if(!current.token||!current.authenticated||!current.available||!current.backend){if(last||ui){last=null;clear();}return;}
+      if(same(last,current))return;
+      last=current;clear();const generation=version;
+      const fresh=()=>generation===version&&same(current,context());
+      try{
+        const health=await api('/api/v1/health');
+        if(!fresh()||health.backend_id!==current.backend||health.features?.multi_waypoint?.supported!==true||health.features.multi_waypoint.api_version!==1)return;
+        const initial=await api('/api/v1/nav/mission');
+        if(!fresh()||initial.grants_motion!==false||typeof initial.mission?.state!=='string')return;
+        const module=await load();if(!fresh())return;
+        ui=mount(module,initial,()=>{if(fresh())unavailable();});show();
+      }catch(_){if(fresh())unavailable();}
+    }
+    return {refresh,disable(){last=null;clear();}};
+  }
+  
+const checks=[],check=(name,ok)=>{if(!ok)throw Error(name);checks.push(name);};
+let ctx={token:null,authenticated:false,available:true,backend:'MOCK_BOOT',socket:{}},supported=false,calls=[],ui=null,polls=[],scripts=0,confirms=0,failure=null;
+window.setInterval=f=>(polls.push(f),polls.length);window.clearInterval=()=>{};window.confirm=()=>{confirms++;return true;};
+const $=id=>document.getElementById(id),run=f=>async e=>f(e);let backend={state:'IDLE',waypoints:[]};
+const api=async(path,body)=>{calls.push({path,body});if(failure)throw Error(failure);
+if(path==='/api/v1/health')return {backend_id:'MOCK_BOOT',features:{multi_waypoint:{supported,api_version:1}}};
+if(path.endsWith('/preview'))return {preview_id:'MOCK_PREVIEW',segments:[{path:body.points,length_m:3}],length_m:3};
+if(path.endsWith('/start')){backend={state:'RUNNING_WAYPOINT',completed:0,index:0,home:{x:0,y:0,yaw_deg:0},waypoints:ui.draft.points.map((p,i)=>({...p,status:i?'PENDING':'RUNNING'}))};return backend;}
+return {mission:backend,grants_motion:false};};
+const gate=createMissionCapabilityGate({context:()=>({...ctx}),api,
+load:()=>{if(window.TotetMissionUI)return Promise.resolve(window.TotetMissionUI);return new Promise((resolve,reject)=>{scripts++;const s=document.createElement('script');s.src='../mobile_app/web_control/mission.js';s.onload=()=>resolve(window.TotetMissionUI);s.onerror=reject;document.body.append(s);});},
+mount:(module,initial,onUnavailable)=>{ui=module.mount({api,run,message:()=>{},selectMode:mode=>{$('mapMode').value=mode;},host:$('host'),initial:initial.mission,onUnavailable,stop:async()=>{}});return ui;},
+show:()=>{$('mapMode').append($('missionModeTemplate').content.firstElementChild.cloneNode(true));},
+hide:()=>{$('mapMode').querySelector('[value="mission"]')?.remove();if(!$('mapMode').value)$('mapMode').value='pan';}});
+(async()=>{try{
+await gate.refresh();check('OFF before login no module/panel/polling',scripts===0&&!$('missionPanel')&&polls.length===0);
+ctx.token='SYNTHETIC_ONLY';ctx.authenticated=true;await gate.refresh();for(let i=0;i<10;i++)await gate.refresh();
+check('OFF after login baseline modes only',[...$('mapMode').options].map(x=>x.value).join(',')==='pan,goal,initial,measure');
+check('OFF no mission API404 polling',calls.every(c=>c.path==='/api/v1/health')&&calls.length===1&&scripts===0);
+supported=true;ctx.socket={};await gate.refresh();check('ON capability/auth mounts actual module',scripts===1&&!!$('missionPanel')&&!!$('mapMode').querySelector('[value="mission"]'));
+check('ON full mission controls exist',['missionNew','missionAdd','missionReturn','missionPreview','missionStart','missionCancel','missionStop','missionHistory'].every(id=>!!$(id)));
+for(let i=0;i<30;i++)ui.add({x:i%5,y:Math.floor(i/5),yaw_deg:i});let denied=false;try{ui.add({x:1,y:1,yaw_deg:0});}catch(_){denied=true;}
+check('30 waypoint limit retained',ui.draft.points.length===30&&denied);
+await $('missionNew').onclick();[3,1,2].forEach(x=>ui.add({x,y:0,yaw_deg:0}));
+check('operator order preserved',ui.draft.points.map(p=>p.x).join(',')==='3,1,2');
+$('missionReturn').value='POSE';$('missionReturn').onchange();await $('missionPreview').onclick();check('whole preview does not start',!!ui.draft.preview&&!calls.some(c=>c.path.endsWith('/start')));
+await $('missionStart').onclick();await $('missionStart').onclick();check('one confirmation one mission start',confirms===1&&calls.filter(c=>c.path.endsWith('/start')).length===1);
+check('progress HOME results visible',$('missionProgress').textContent.includes('HOME')&&$('missionResults').textContent.includes('RUNNING'));
+failure='HTTP 503';await polls.at(-1)();check('mission API failure removes panel/mode',!$('missionPanel')&&!$('mapMode').querySelector('[value="mission"]'));
+failure=null;const count=calls.length;await gate.refresh();check('failed context does not poll/remount',calls.length===count&&!$('missionPanel'));
+ctx.socket={};backend={...backend,state:'PAUSED_NEEDS_OPERATOR',reason:'MOCK_CONNECTION_LOST'};await gate.refresh();check('reconnect never auto start',calls.filter(c=>c.path.endsWith('/start')).length===1&&confirms===1);
+ui.stopPolling();check('baseline goal and initial modes remain available',!!$('mapMode').querySelector('[value="goal"]')&&!!$('mapMode').querySelector('[value="initial"]'));
+$('result').textContent=JSON.stringify({pass:true,checks,mock:true,production_requests:0,module_scripts_loaded:scripts});
+}catch(error){$('result').textContent=JSON.stringify({pass:false,error:error.message,checks});}})();
+</script><script src="../mobile_app/web_control/mission.js"></script></body></html>

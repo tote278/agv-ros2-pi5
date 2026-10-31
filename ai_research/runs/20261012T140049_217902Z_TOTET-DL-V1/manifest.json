@@ -1,0 +1,121 @@
+{
+  "name": "TOTET-DL-V1",
+  "version": "20261012T140049_217902Z_TOTET-DL-V1",
+  "created_utc": "2026-10-12T14:00:51.004061+00:00",
+  "research_only": true,
+  "deployment_approved": false,
+  "artifacts": {
+    "model.pt": "4bfc830210f359ba8653f3cf7678a7ab77a8b48b4c2cf05795ff2c48058d996e",
+    "metrics.json": "f285c2010fa943d136ad633f0a488b695f16d3e8c7cd2c0815b8b50689bc0fc3",
+    "model.onnx": "e5b8f798537571543677e881e32d93e88297304946aa4f89ac615e0a52344ca0",
+    "checkpoint_epoch_1.pt": "0b8a452998675c6a6e48a79344b4c0e6afdfa27fe122f7c63e62370473946cec"
+  },
+  "seed": 42,
+  "dataset_sha256": "647dbf507b92d7537a9a5a9923767b3051e69a7b46205a37a3458e71140ec4ec",
+  "source": "SIMULATION",
+  "threshold": 0.45000000000000007,
+  "resume_from": null,
+  "metrics": {
+    "train": {
+      "known_sector_labels": 141,
+      "unknown_sector_labels": 3,
+      "confusion_matrix_tn_fp_fn_tp": [
+        [
+          0,
+          117
+        ],
+        [
+          0,
+          24
+        ]
+      ],
+      "precision": 0.1702127659574468,
+      "recall": 1.0,
+      "false_negative_count": 0,
+      "false_negative_rate": 0.0,
+      "brier_score": 0.24390332400798798,
+      "threshold": 0.45000000000000007
+    },
+    "validation": {
+      "known_sector_labels": 140,
+      "unknown_sector_labels": 4,
+      "confusion_matrix_tn_fp_fn_tp": [
+        [
+          0,
+          107
+        ],
+        [
+          0,
+          33
+        ]
+      ],
+      "precision": 0.2357142857142857,
+      "recall": 1.0,
+      "false_negative_count": 0,
+      "false_negative_rate": 0.0,
+      "brier_score": 0.2452012151479721,
+      "threshold": 0.45000000000000007
+    },
+    "test": {
+      "known_sector_labels": 138,
+      "unknown_sector_labels": 6,
+      "confusion_matrix_tn_fp_fn_tp": [
+        [
+          0,
+          112
+        ],
+        [
+          0,
+          26
+        ]
+      ],
+      "precision": 0.18840579710144928,
+      "recall": 1.0,
+      "false_negative_count": 0,
+      "false_negative_rate": 0.0,
+      "brier_score": 0.24436630308628082,
+      "threshold": 0.45000000000000007
+    },
+    "source": "SIMULATION",
+    "labels": "GEOMETRIC_PROXIMITY_WEAK_LABEL_NOT_REAL_COLLISION_GROUND_TRUTH",
+    "physical_ground_truth": false,
+    "training_sec": 0.24858236099680653,
+    "parameters": 977,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 1.1539254188537598,
+        "validation_brier": 0.2452012151479721
+      }
+    ],
+    "session_split": {
+      "SIM_seed_44": "test",
+      "SIM_seed_43": "validation",
+      "SIM_seed_42": "train"
+    },
+    "split_samples": {
+      "train": 12,
+      "validation": 12,
+      "test": 12
+    },
+    "confidence": "Entropy-derived certainty; NOT safety probability/calibrated confidence",
+    "purpose": "TECHNICAL_SMOKE",
+    "author": "CODEX_TECHNICAL_SMOKE",
+    "onnx": {
+      "host": "aarch64",
+      "provider": "CPUExecutionProvider",
+      "threads": 1,
+      "batch": 1,
+      "onnx_parity_max_abs": 1.862645149230957e-08,
+      "latency_ms_p50": 0.039823,
+      "latency_ms_p95": 0.055592,
+      "latency_ms_max": 0.08024,
+      "scope": "MODEL_ONLY_not_full_ROS_pipeline",
+      "iterations": 300
+    },
+    "onnx_status": "PASS"
+  },
+  "purpose": "TECHNICAL_SMOKE",
+  "author": "CODEX_TECHNICAL_SMOKE",
+  "angles": "body frame sectors ascending [-pi,pi),144 bins,12 sectors"
+}

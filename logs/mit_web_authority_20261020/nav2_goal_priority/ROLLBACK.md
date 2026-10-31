@@ -1,0 +1,1 @@
+Production unchanged; no runtime rollback necessary. Existing backend rollback preserved at ../nav2_backend_authorization/ROLLBACK.md. Inactive .25/.30 candidates remain outside runtime and are out of scope.

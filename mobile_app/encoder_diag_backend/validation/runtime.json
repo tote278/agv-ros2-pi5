@@ -1,0 +1,124 @@
+{
+  "URL": "http://tote-pi.local:8770/",
+  "HTTP": 200,
+  "WEBSOCKET": "PASS",
+  "ROS_BRIDGE_DETECTION": "PASS",
+  "LEFT_ENCODER_LIVE": "PASS",
+  "RIGHT_ENCODER_LIVE": "PASS",
+  "RPM_LIVE": "PASS",
+  "PWM_LIVE": "PASS",
+  "WS_HZ": 14.629286378349494,
+  "PUBLISH_COUNT": 0,
+  "NONZERO_COUNT": 0,
+  "CMD_VEL_PUBLISHER_CREATED": false,
+  "REAL_MOTOR_COMMAND_SENT": "NONE",
+  "SOFTWARE_TESTS": 41,
+  "SERVICE_AUTOSTART": "DISABLED",
+  "snapshot": {
+    "type": "telemetry",
+    "timestamp": "2026-10-08T17:41:03.167+00:00",
+    "wheels": {
+      "left": {
+        "raw": 1891,
+        "delta": 0,
+        "ticks_s": 0.0,
+        "rpm": 0.0,
+        "pwm": 0,
+        "min": 1891,
+        "max": 1891,
+        "span": 0,
+        "changes": 0,
+        "max_positive": 0,
+        "max_negative": 0,
+        "discontinuities": 0,
+        "reversals": 0,
+        "direction": "STILL",
+        "health": "NORMAL",
+        "available": true
+      },
+      "right": {
+        "raw": -4701,
+        "delta": 0,
+        "ticks_s": 0.0,
+        "rpm": 0.0,
+        "pwm": 0,
+        "min": -4701,
+        "max": -4701,
+        "span": 0,
+        "changes": 0,
+        "max_positive": 0,
+        "max_negative": 0,
+        "discontinuities": 0,
+        "reversals": 0,
+        "direction": "STILL",
+        "health": "NORMAL",
+        "available": true
+      }
+    },
+    "ros": {
+      "connected": true,
+      "bridge": true,
+      "conflicts": [],
+      "publisher": false,
+      "graph_at": 3579.994900849,
+      "duplicate_node": false
+    },
+    "safety": {
+      "bench": false,
+      "confirmed": false,
+      "deadman": false,
+      "waiting_zero_ack": false,
+      "esp32_stop": true,
+      "gate": null,
+      "reason": "MOTOR LOCKED",
+      "owner": null
+    },
+    "command": {
+      "linear_x": 0.0,
+      "angular_z": 0.0
+    },
+    "observed_command": {
+      "linear_x": 0.0,
+      "angular_z": 0.0
+    },
+    "run_time": 0.0,
+    "post_stop": null,
+    "stationary": null,
+    "summary": {
+      "left": {
+        "total_delta": 0,
+        "min": 1891,
+        "max": 1891,
+        "span": 0,
+        "max_step": 0,
+        "discontinuities": 0,
+        "post_stop_ticks": 0,
+        "avg_rpm": 0.0
+      },
+      "right": {
+        "total_delta": 0,
+        "min": -4701,
+        "max": -4701,
+        "span": 0,
+        "max_step": 0,
+        "discontinuities": 0,
+        "post_stop_ticks": 0,
+        "avg_rpm": 0.0
+      },
+      "speed_ratio": null,
+      "since": "2026-10-08T17:39:44.448+00:00"
+    },
+    "mapping_pwm": 120,
+    "odom": {
+      "linear_x": 0.0,
+      "angular_z": 0.0
+    },
+    "events": [],
+    "recording": false,
+    "session": null,
+    "sample_count": 0,
+    "publish_count": 0,
+    "nonzero_count": 0,
+    "lease_id": "7d5e38b638123491aaeee839"
+  }
+}

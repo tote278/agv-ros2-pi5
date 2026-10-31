@@ -1,0 +1,44 @@
+/cmd_vel_usb:
+  ros__parameters:
+    base_frame: base_link
+    baudrate: 115200
+    cmd_vel_topic: /cmd_vel
+    command_timeout: 0.5
+    cpr_left: 747.8
+    cpr_right: 749.2
+    imu_accel_covariance_diagonal:
+    - 0.25
+    - 0.25
+    - 0.25
+    imu_frame: imu_link
+    imu_gyro_covariance_diagonal:
+    - 0.0025
+    - 0.0025
+    - 0.0025
+    left_sign: 1
+    mapping_pwm: 120
+    max_tick_jump: 100
+    odom_frame: odom
+    port: /dev/ttyUSB0
+    pose_covariance_diagonal:
+    - 0.01
+    - 0.04
+    - 1000000.0
+    - 1000000.0
+    - 1000000.0
+    - 0.08
+    publish_odom_tf: false
+    right_sign: -1
+    serial_timeout: 1.0
+    start_type_description_service: true
+    twist_covariance_diagonal:
+    - 0.02
+    - 1000000.0
+    - 1000000.0
+    - 1000000.0
+    - 1000000.0
+    - 0.04
+    use_sim_time: false
+    wheel_radius: 0.034
+    wheel_separation: 0.218
+

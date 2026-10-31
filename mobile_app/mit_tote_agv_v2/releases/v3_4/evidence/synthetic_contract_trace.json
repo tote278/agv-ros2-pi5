@@ -1,0 +1,318 @@
+{
+  "kind": "SYNTHETIC_CONTROLLER_REQUEST_TRACE_NO_NETWORK",
+  "requests": [
+    {
+      "channel": "status",
+      "method": "GET",
+      "url": "http://fixture.invalid:8765/api/v1/status?v34=2-1",
+      "headers": {
+        "X-AGV-Token": ""
+      },
+      "payload": {}
+    },
+    {
+      "channel": "state",
+      "method": "GET",
+      "url": "http://fixture.invalid:8765/api/v1/control/state?v34=2-2",
+      "headers": {
+        "X-AGV-Token": ""
+      },
+      "payload": {}
+    },
+    {
+      "channel": "caps",
+      "method": "GET",
+      "url": "http://fixture.invalid:8765/api/v1/control/capabilities?v34=2-3",
+      "headers": {
+        "X-AGV-Token": ""
+      },
+      "payload": {}
+    },
+    {
+      "channel": "auth",
+      "method": "POST",
+      "url": "http://fixture.invalid:8765/api/v1/control/session?v34=2-4",
+      "headers": {
+        "X-AGV-Token": ""
+      },
+      "payload": {
+        "pin": "SYNTHETIC_TEST_PIN"
+      }
+    },
+    {
+      "channel": "state",
+      "method": "GET",
+      "url": "http://fixture.invalid:8765/api/v1/control/state?v34=2-5",
+      "headers": {
+        "X-AGV-Token": "SYNTHETIC_SESSION"
+      },
+      "payload": {}
+    },
+    {
+      "channel": "link",
+      "method": "POST",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v34=2-6",
+      "headers": {
+        "X-AGV-Token": "SYNTHETIC_SESSION"
+      },
+      "payload": {
+        "action": "open",
+        "client_id": "TOTET_MIT_V3_4"
+      }
+    },
+    {
+      "channel": "authority",
+      "method": "POST",
+      "url": "http://fixture.invalid:8765/api/v1/control/web_authority?v34=2-7",
+      "headers": {
+        "X-AGV-Token": "SYNTHETIC_SESSION"
+      },
+      "payload": {
+        "action": "acquire",
+        "connection_id": "PHONE_CONNECTION",
+        "command_epoch": 7,
+        "command_profile": "WEB_MAPPING_010_V1"
+      }
+    },
+    {
+      "channel": "link",
+      "method": "POST",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v34=2-8",
+      "headers": {
+        "X-AGV-Token": "SYNTHETIC_SESSION"
+      },
+      "payload": {
+        "action": "ping",
+        "connection_id": "PHONE_CONNECTION",
+        "sequence": 1
+      }
+    },
+    {
+      "channel": "state",
+      "method": "GET",
+      "url": "http://fixture.invalid:8765/api/v1/control/state?v34=2-9",
+      "headers": {
+        "X-AGV-Token": "SYNTHETIC_SESSION"
+      },
+      "payload": {}
+    },
+    {
+      "channel": "link",
+      "method": "POST",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v34=2-10",
+      "headers": {
+        "X-AGV-Token": "SYNTHETIC_SESSION"
+      },
+      "payload": {
+        "action": "ping",
+        "connection_id": "PHONE_CONNECTION",
+        "sequence": 2
+      }
+    },
+    {
+      "channel": "arm",
+      "method": "POST",
+      "url": "http://fixture.invalid:8765/api/v1/control/arm?v34=2-11",
+      "headers": {
+        "X-AGV-Token": "SYNTHETIC_SESSION"
+      },
+      "payload": {
+        "confirmed": true,
+        "physical_stop_released": true,
+        "connection_id": "PHONE_CONNECTION",
+        "command_epoch": 7
+      }
+    },
+    {
+      "channel": "state",
+      "method": "GET",
+      "url": "http://fixture.invalid:8765/api/v1/control/state?v34=2-12",
+      "headers": {
+        "X-AGV-Token": "SYNTHETIC_SESSION"
+      },
+      "payload": {}
+    },
+    {
+      "channel": "link",
+      "method": "POST",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v34=2-13",
+      "headers": {
+        "X-AGV-Token": "SYNTHETIC_SESSION"
+      },
+      "payload": {
+        "action": "ping",
+        "connection_id": "PHONE_CONNECTION",
+        "sequence": 3
+      }
+    },
+    {
+      "channel": "status",
+      "method": "GET",
+      "url": "http://fixture.invalid:8765/api/v1/status?v34=2-14",
+      "headers": {
+        "X-AGV-Token": "SYNTHETIC_SESSION"
+      },
+      "payload": {}
+    },
+    {
+      "channel": "state",
+      "method": "GET",
+      "url": "http://fixture.invalid:8765/api/v1/control/state?v34=2-15",
+      "headers": {
+        "X-AGV-Token": "SYNTHETIC_SESSION"
+      },
+      "payload": {}
+    },
+    {
+      "channel": "link",
+      "method": "POST",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v34=2-16",
+      "headers": {
+        "X-AGV-Token": "SYNTHETIC_SESSION"
+      },
+      "payload": {
+        "action": "ping",
+        "connection_id": "PHONE_CONNECTION",
+        "sequence": 4
+      }
+    },
+    {
+      "channel": "link",
+      "method": "POST",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v34=2-17",
+      "headers": {
+        "X-AGV-Token": "SYNTHETIC_SESSION"
+      },
+      "payload": {
+        "action": "ping",
+        "connection_id": "PHONE_CONNECTION",
+        "sequence": 5
+      }
+    },
+    {
+      "channel": "state",
+      "method": "GET",
+      "url": "http://fixture.invalid:8765/api/v1/control/state?v34=2-18",
+      "headers": {
+        "X-AGV-Token": "SYNTHETIC_SESSION"
+      },
+      "payload": {}
+    },
+    {
+      "channel": "motion",
+      "method": "POST",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-19",
+      "headers": {
+        "X-AGV-Token": "SYNTHETIC_SESSION"
+      },
+      "payload": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "PHONE_CONNECTION",
+        "command_epoch": 7,
+        "sequence": 1
+      }
+    },
+    {
+      "channel": "link",
+      "method": "POST",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v34=2-20",
+      "headers": {
+        "X-AGV-Token": "SYNTHETIC_SESSION"
+      },
+      "payload": {
+        "action": "ping",
+        "connection_id": "PHONE_CONNECTION",
+        "sequence": 6
+      }
+    },
+    {
+      "channel": "motion",
+      "method": "POST",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-21",
+      "headers": {
+        "X-AGV-Token": "SYNTHETIC_SESSION"
+      },
+      "payload": {
+        "linear": 0.1,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "PHONE_CONNECTION",
+        "command_epoch": 7,
+        "sequence": 2
+      }
+    },
+    {
+      "channel": "status",
+      "method": "GET",
+      "url": "http://fixture.invalid:8765/api/v1/status?v34=2-22",
+      "headers": {
+        "X-AGV-Token": "SYNTHETIC_SESSION"
+      },
+      "payload": {}
+    },
+    {
+      "channel": "zero",
+      "method": "POST",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-23",
+      "headers": {
+        "X-AGV-Token": "SYNTHETIC_SESSION"
+      },
+      "payload": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "PHONE_CONNECTION",
+        "command_epoch": 7,
+        "sequence": 3
+      }
+    },
+    {
+      "channel": "zero",
+      "method": "POST",
+      "url": "http://fixture.invalid:8765/api/v1/teleop?v34=2-24",
+      "headers": {
+        "X-AGV-Token": "SYNTHETIC_SESSION"
+      },
+      "payload": {
+        "linear": 0,
+        "angular": 0,
+        "ttl_ms": 250,
+        "takeover": false,
+        "connection_id": "PHONE_CONNECTION",
+        "command_epoch": 7,
+        "sequence": 4
+      }
+    },
+    {
+      "channel": "release",
+      "method": "POST",
+      "url": "http://fixture.invalid:8765/api/v1/control/web_authority?v34=2-25",
+      "headers": {
+        "X-AGV-Token": "SYNTHETIC_SESSION"
+      },
+      "payload": {
+        "action": "release",
+        "connection_id": "PHONE_CONNECTION",
+        "command_epoch": 7
+      }
+    },
+    {
+      "channel": "close",
+      "method": "POST",
+      "url": "http://fixture.invalid:8765/api/v1/control/connection?v34=2-26",
+      "headers": {
+        "X-AGV-Token": "SYNTHETIC_SESSION"
+      },
+      "payload": {
+        "action": "close",
+        "connection_id": "PHONE_CONNECTION",
+        "sequence": 7
+      }
+    }
+  ]
+}

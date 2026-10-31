@@ -1,0 +1,205 @@
+[
+  {
+    "path": "AGENTS.md",
+    "sha256": "43eebd8902b121fcc549e101604d67b412e108980ff5979d91b77043862a54d4",
+    "mtime_ns": 1792252920049414998,
+    "bytes": 5062,
+    "read_scope": "EOF actually reviewed in this turn; not inventory-only"
+  },
+  {
+    "path": "MIT_PHYSICAL_ACCEPTANCE.md",
+    "sha256": "c0ba71d4cbfc1af06f97bc3fc763ca8c71c8b0a01240f104c0ed8a30e43d2520",
+    "mtime_ns": 1792456805291823746,
+    "bytes": 1665,
+    "read_scope": "EOF actually reviewed in this turn; not inventory-only"
+  },
+  {
+    "path": "MIT_RUNTIME_ROLLBACK.md",
+    "sha256": "686667fb499449a83758f13efd8ab3988a28b22c117574de0a12499309663f7c",
+    "mtime_ns": 1792456805292823723,
+    "bytes": 3386,
+    "read_scope": "EOF actually reviewed in this turn; not inventory-only"
+  },
+  {
+    "path": "MIT_WEB_AUTHORITY_DIFF_REPORT.md",
+    "sha256": "bbedc2ff8a9a4dc4273d2efc73f2be9e95b58c47bc1126f6c260ca7315542d47",
+    "mtime_ns": 1792456805291823746,
+    "bytes": 2204,
+    "read_scope": "EOF actually reviewed in this turn; not inventory-only"
+  },
+  {
+    "path": "MIT_WEB_AUTHORITY_SURGICAL_PLAN.md",
+    "sha256": "6d2ccbcdd7e3d42dc3ad4ec34d92d9f3e62fdedabdc69d916b4c8cf5829bdb5f",
+    "mtime_ns": 1792432793552785581,
+    "bytes": 3085,
+    "read_scope": "EOF actually reviewed in this turn; not inventory-only"
+  },
+  {
+    "path": "MIT_WEB_KEYBOARD_REGRESSION.md",
+    "sha256": "da4a3d4d5e129f9904849062f1ed66648ac6ce8285558578f34b7e23bfe6d049",
+    "mtime_ns": 1792456805291823746,
+    "bytes": 671,
+    "read_scope": "EOF actually reviewed in this turn; not inventory-only"
+  },
+  {
+    "path": "MIT_WEB_RELEASE_LEASE_TEST.md",
+    "sha256": "6f3657b636eaf602807836d1dd25eb15e1623d66bf1c90e940829127f05b6c60",
+    "mtime_ns": 1792456805291823746,
+    "bytes": 2208,
+    "read_scope": "EOF actually reviewed in this turn; not inventory-only"
+  },
+  {
+    "path": "mobile_app/mit_tote_agv_v2/API_CONTRACT.md",
+    "sha256": "2d3a240c12f38a046d44d8e2fac03aa8c1eaa2b877700a0391056282c1364e3d",
+    "mtime_ns": 1791546475995731344,
+    "bytes": 6080,
+    "read_scope": "EOF actually reviewed in this turn; not inventory-only"
+  },
+  {
+    "path": "mobile_app/mit_tote_agv_v2/BUILD_REPORT.md",
+    "sha256": "b37193c772726d7437bab8a57cefd0f5daea65625e7956453d2021bcdcd55006",
+    "mtime_ns": 1791547024135055115,
+    "bytes": 4418,
+    "read_scope": "EOF actually reviewed in this turn; not inventory-only"
+  },
+  {
+    "path": "mobile_app/mit_tote_agv_v2/README.md",
+    "sha256": "0bc8ebdb406e55b856169705f7871346d7b87512a3dd9e2a265853ca38f884ab",
+    "mtime_ns": 1791547024135055115,
+    "bytes": 6948,
+    "read_scope": "EOF actually reviewed in this turn; not inventory-only"
+  },
+  {
+    "path": "mobile_app/mit_tote_agv_v2/releases/reports/API_CONTRACT_VERIFIED.md",
+    "sha256": "c521d27af7b78ac1dfa1f5763abfd1dda31608a936a3ad21c79be8c8069df788",
+    "mtime_ns": 1792429368111862392,
+    "bytes": 2167,
+    "read_scope": "EOF actually reviewed in this turn; not inventory-only"
+  },
+  {
+    "path": "mobile_app/mit_tote_agv_v2/releases/reports/MANUAL_CONTROL_EVIDENCE.md",
+    "sha256": "a7929f23b8df42ab2ea97b2f77095b569b8440a8e4a3b4f05fd6c35d16898a3b",
+    "mtime_ns": 1792429368111862392,
+    "bytes": 1485,
+    "read_scope": "EOF actually reviewed in this turn; not inventory-only"
+  },
+  {
+    "path": "mobile_app/mit_tote_agv_v2/releases/reports/MIT_APP_STATUS.md",
+    "sha256": "f99ef0b6360e2520f836f62f87624ece7f11e77b5a85b7e3b57abf814d2ee6ae",
+    "mtime_ns": 1792429368110862425,
+    "bytes": 3060,
+    "read_scope": "EOF actually reviewed in this turn; not inventory-only"
+  },
+  {
+    "path": "mobile_app/mit_tote_agv_v2/releases/reports/NAV2_INTEGRATION.md",
+    "sha256": "28082c67995866574319316750a5c7f198408845be6ad107322decc3dadb3b4c",
+    "mtime_ns": 1792429368111862392,
+    "bytes": 586,
+    "read_scope": "EOF actually reviewed in this turn; not inventory-only"
+  },
+  {
+    "path": "mobile_app/mit_tote_agv_v2/releases/reports/RELEASE_CHECKLIST.md",
+    "sha256": "112b146eec300e3d0f98d0f37c986c39e592c2638d56841873be15c452c67f54",
+    "mtime_ns": 1792429368111862392,
+    "bytes": 1383,
+    "read_scope": "EOF actually reviewed in this turn; not inventory-only"
+  },
+  {
+    "path": "mobile_app/mit_tote_agv_v2/releases/reports/ROLLBACK.md",
+    "sha256": "d5ab7726d906c5734fa3de4126b87c0aeb56fde2c053f2f99b9f36f5e826a26d",
+    "mtime_ns": 1792429368111862392,
+    "bytes": 1122,
+    "read_scope": "EOF actually reviewed in this turn; not inventory-only"
+  },
+  {
+    "path": "mobile_app/mit_tote_agv_v2/releases/v3_1/CHECKPOINT.md",
+    "sha256": "90f3b4f0088bbbc3c1eeb9c66202fff0b920601e9fa5dd771f4b5be99fa42dc9",
+    "mtime_ns": 1792430765827894673,
+    "bytes": 643,
+    "read_scope": "EOF actually reviewed in this turn; not inventory-only"
+  },
+  {
+    "path": "mobile_app/mit_tote_agv_v2/releases/v3_1/reports/AIA_IMPORT_BUILD_REPORT.md",
+    "sha256": "5a7c1828088b0fa649cbe5f3e3692cd33bb1f6e6664eb0185b84a30598f1da16",
+    "mtime_ns": 1792430765802893436,
+    "bytes": 1276,
+    "read_scope": "EOF actually reviewed in this turn; not inventory-only"
+  },
+  {
+    "path": "mobile_app/mit_tote_agv_v2/releases/v3_1/reports/API_COMPATIBILITY_READONLY.md",
+    "sha256": "e195b9264f92200d17410aa83dae26303e7f4d1eaa7a0500a367daa6a830c907",
+    "mtime_ns": 1792430765802893436,
+    "bytes": 1804,
+    "read_scope": "EOF actually reviewed in this turn; not inventory-only"
+  },
+  {
+    "path": "mobile_app/mit_tote_agv_v2/releases/v3_1/reports/APP_ONLY_SCOPE.md",
+    "sha256": "8746abf259a3ccc97be387a1774b4cadfe8fe22a523d2a86986dad8b6f1100d4",
+    "mtime_ns": 1792430765801893387,
+    "bytes": 1062,
+    "read_scope": "EOF actually reviewed in this turn; not inventory-only"
+  },
+  {
+    "path": "mobile_app/mit_tote_agv_v2/releases/v3_1/reports/MANUAL_AUTHORIZATION_STATUS.md",
+    "sha256": "b7cc1e3b0b1c7af51b01de8eb99302bad099dbdcdc9d4792930ac322f07b9c9b",
+    "mtime_ns": 1792430765802893436,
+    "bytes": 1924,
+    "read_scope": "EOF actually reviewed in this turn; not inventory-only"
+  },
+  {
+    "path": "mobile_app/mit_tote_agv_v2/releases/v3_1/reports/MIT_NATIVE_BLOCKS_REPORT.md",
+    "sha256": "6b7b19c8f2e1dfc941416d2a0fd1d13dea3d76c9776c6aaf0ec3b5952e16f389",
+    "mtime_ns": 1792430765802893436,
+    "bytes": 1445,
+    "read_scope": "EOF actually reviewed in this turn; not inventory-only"
+  },
+  {
+    "path": "mobile_app/mit_tote_agv_v2/releases/v3_1/reports/MIT_UI_REVIEW.md",
+    "sha256": "5a3393e6268353cae1929de52389a0dde9972818fe38d3f5e457234988f4affb",
+    "mtime_ns": 1792430765801893387,
+    "bytes": 1003,
+    "read_scope": "EOF actually reviewed in this turn; not inventory-only"
+  },
+  {
+    "path": "mobile_app/mit_tote_agv_v2/releases/v3_4/CHECKPOINT.md",
+    "sha256": "eccc1ccb065f0ea44a3e26fdbb4f9ef6be5ff66fc762530d80e6ca75f6d98157",
+    "mtime_ns": 1792549363445135307,
+    "bytes": 7601,
+    "read_scope": "EOF actually reviewed in this turn; not inventory-only"
+  },
+  {
+    "path": "mobile_app/mit_tote_agv_v2/releases/v3_4/README.md",
+    "sha256": "6486baf5178f15cb99f22b4395278692c9258e501c68a04f9825d08632378ca9",
+    "mtime_ns": 1792549430616704267,
+    "bytes": 8092,
+    "read_scope": "EOF actually reviewed in this turn; not inventory-only"
+  },
+  {
+    "path": "logs/mit_app_20261019/165154Z/CHECKPOINT.md",
+    "sha256": "367a115574feeda41e2f7cbc82d41a6dcff0ad4b4d5e33404113c9d8b9efa44a",
+    "mtime_ns": 1792429368111862392,
+    "bytes": 3342,
+    "read_scope": "EOF actually reviewed in this turn; not inventory-only"
+  },
+  {
+    "path": "logs/mit_web_authority_20261020/CHECKPOINT.md",
+    "sha256": "876b4e19bf6c8ae6d2e5edb3e489370990c6a5a5d5d8c62a4cacd261c162c2fd",
+    "mtime_ns": 1792456805298823583,
+    "bytes": 1346,
+    "read_scope": "EOF actually reviewed in this turn; not inventory-only"
+  },
+  {
+    "path": "logs/mit_web_authority_20261020/deployment/CHECKPOINT.md",
+    "sha256": "4489e2959b90d6e7af065508b05d21454e08cd581bbbdcfe8d5373384893974d",
+    "mtime_ns": 1792474838719276323,
+    "bytes": 1861,
+    "read_scope": "EOF actually reviewed in this turn; not inventory-only"
+  },
+  {
+    "path": "logs/mit_web_authority_20261020/web_release_nav2_fix/OPERATOR_FLOW.md",
+    "sha256": "1ca58d0268338d59c9653f7fb2e077ecd391301c33c4aea5ab5e326fe3019444",
+    "mtime_ns": 1792501634869615836,
+    "bytes": 2916,
+    "read_scope": "EOF actually reviewed in this turn; not inventory-only"
+  }
+]

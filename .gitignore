@@ -1,0 +1,112 @@
+# logs/ contains frozen project source and handover documents as well as telemetry.
+# Keep source/documents reviewable; raw runtime captures remain local.
+/logs/**
+!/logs/**/
+!/logs/**/*.md
+!/logs/**/*.py
+!/logs/**/*.sh
+!/logs/**/*.yaml
+!/logs/**/*.yml
+!/logs/**/*.xml
+!/logs/**/*.rviz
+!/logs/**/*.urdf
+!/logs/**/*.xacro
+!/logs/**/*.c
+!/logs/**/*.cpp
+!/logs/**/*.cc
+!/logs/**/*.h
+!/logs/**/*.hpp
+!/logs/**/*.ino
+!/logs/**/*.js
+!/logs/**/*.cjs
+!/logs/**/*.html
+!/logs/**/*.css
+!/logs/**/*.aia
+!/logs/**/*.toml
+!/logs/**/*.ini
+!/logs/**/CMakeLists.txt
+!/logs/**/package.json
+!/logs/**/setup.cfg
+!/logs/**/requirements*.txt
+!/logs/**/COLCON_IGNORE
+!/logs/**/resource/**
+
+# Generated ROS 2 / colcon output, including frozen overlay build output.
+build/
+install/
+log/
+colcon_log*/
+
+# Python, JS, local tooling and editor caches.
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.tox/
+.nox/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.tools/
+node_modules/
+.coverage
+.coverage.*
+htmlcov/
+.DS_Store
+*.swp
+*.swo
+*~
+*.tmp
+*.log
+
+# Local authentication material. Never add these with git add -f.
+.env
+.env.*
+!.env.example
+!.env.sample
+.ssh/
+id_rsa
+id_ed25519
+*.pem
+*.key
+*.p12
+*.pfx
+control_pin.json
+.git-credentials
+.netrc
+
+# Recordings, model weights, compiled firmware and downloaded installers.
+rosbag2_*/
+*.mcap
+*.db3
+*.db3-shm
+*.db3-wal
+*.bag
+*.pt
+*.pth
+*.onnx
+*.hef
+*.tflite
+*.h5
+*.elf
+*.o
+*.a
+*.bin
+*.apk
+*.deb
+*.whl
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.zip.sha256
+
+# This absolute symlink is not a portable source backup. Its canonical project
+# is inventoried separately in docs/GITHUB_BACKUP_AUDIT_2026-10-31.md.
+/totet_nav_ai_v1
+
+# Keep .aia, maps (.pgm/.yaml), robot descriptions and technical Markdown.
+# Ignore rules do not scrub existing Git history or embedded firmware passwords.

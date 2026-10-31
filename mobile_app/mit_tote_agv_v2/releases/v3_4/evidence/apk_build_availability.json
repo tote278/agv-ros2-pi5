@@ -1,0 +1,12 @@
+{
+  "tools": {
+    "java": null,
+    "ant": null,
+    "adb": null,
+    "sdkmanager": null,
+    "aapt": null,
+    "d8": null
+  },
+  "official_MIT_build_session": "UNAVAILABLE",
+  "apk_status": "NOT_BUILT"
+}

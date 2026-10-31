@@ -1,0 +1,15 @@
+{
+  "kind": "RL",
+  "dataset": "SIM_GENERATE",
+  "epochs": 1,
+  "seed": 42,
+  "batch_size": 8,
+  "steps": 64,
+  "episodes": 2,
+  "n_steps": 16,
+  "max_episode_steps": 20,
+  "max_seconds": 20,
+  "purpose": "TECHNICAL_SMOKE",
+  "author": "CODEX_TECHNICAL_SMOKE",
+  "resume": "/home/nhomtote/robot_ws/ai_research/runs/20261012T140056_765121Z_TOTET-RL-V1/resume_checkpoint.zip"
+}

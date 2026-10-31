@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a25"><title>TOTE AGV Control Center</title>
+<link rel="stylesheet" href="/control-assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">TOTE AGV <small>CONTROL CENTER</small></div>
+  <div id="connection" class="badge">DISCONNECTED</div>
+  <button id="emergency" class="danger">DỪNG KHẨN</button>
+  <div class="status-strip" id="statusStrip" aria-live="polite"></div>
+</header>
+<nav class="tabs" aria-label="Khu vực vận hành">
+<button data-tab="controls" aria-selected="true">ĐIỀU KHIỂN</button>
+<button data-tab="map">BẢN ĐỒ</button><button data-tab="status">TRẠNG THÁI</button>
+<button data-tab="diagnostics">CHẨN ĐOÁN</button><button data-tab="settings">CÀI ĐẶT</button>
+</nav>
+<div id="safetyBanner" class="notice">Chỉ quan sát. Lệnh thật bị khóa mặc định.</div>
+<main>
+<section class="map-panel panel" aria-label="Bản đồ">
+  <div class="panel-title"><h1>Bản đồ vận hành</h1><span id="mapSource">Chưa có bản đồ</span></div>
+  <div class="toolbar">
+    <button id="zoomIn">PHÓNG TO</button><button id="zoomOut">THU NHỎ</button>
+    <button id="fitMap">VỪA BẢN ĐỒ</button><button id="centerRobot">VỀ ROBOT</button>
+    <select id="mapMode" aria-label="Chế độ chọn bản đồ"><option value="goal">CHỌN ĐÍCH / KÉO ĐỂ PAN</option><option value="pan">CHỈ PAN</option><option value="initial">ĐẶT VỊ TRÍ ROBOT</option></select>
+  </div>
+  <div class="canvas-wrap"><canvas id="mapCanvas" aria-label="Occupancy map và lớp dữ liệu ROS"></canvas><p id="mapMessage">Chưa có bản đồ. Không bật LiDAR hoặc mapping từ web.</p></div>
+  <div class="map-footer"><span id="cursor">X — · Y —</span><span id="telemetryAge">Telemetry age —</span><span id="latency">WS — ms · API — ms</span></div>
+  <details><summary>Lớp hiển thị và quy ước</summary><div id="layers" class="layers"></div><p>Robot +X: tiến; +Y: trái. Footprint X ±0.07 m, Y ±0.13 m. Scan cam; path toàn cục xanh; path cục bộ vàng; trajectory trắng. Lớp thiếu TF hoặc quá cũ không được vẽ.</p></details>
+</section>
+<aside class="side">
+<section id="controls" class="tab-panel panel">
+<h2>Điều khiển tay</h2><p>Giữ để chạy. Thả, rời nút, ẩn trang hoặc mất kết nối sẽ dừng. Đang Nav: phải hủy và chờ xác nhận trước.</p>
+<div class="fields two"><label>Tốc độ (m/s)<input id="linearSpeed" type="number" value="0.10" min="0" max="0.30" step="0.01"></label><label>Quay (rad/s)<input id="angularSpeed" type="number" value="0.30" min="0" max="0.80" step="0.01"></label></div>
+<div class="drive"><button data-drive="forward">TIẾN</button><button data-drive="left">TRÁI</button><button id="manualStop" class="danger">DỪNG</button><button data-drive="right">PHẢI</button><button data-drive="back">LÙI</button></div>
+<h2>Đích tọa độ / vị trí robot</h2>
+<div class="fields three"><label>X (m)<input id="goalX" type="number" value="0" step="0.01"></label><label>Y (m)<input id="goalY" type="number" value="0" step="0.01"></label><label>Yaw (độ)<input id="goalYaw" type="number" value="0" step="1"></label></div>
+<div class="toolbar"><button id="previewGoal">XEM TRƯỚC ĐÍCH</button><button id="previewInitial">XEM TRƯỚC VỊ TRÍ ROBOT</button></div>
+<p id="selectionHint">Click chỉ chọn đích. Chế độ vị trí robot: click vị trí, rồi click hướng; không tự gửi.</p>
+<h2>Dịch chuyển theo pose</h2>
+<div class="fields two"><label>Khoảng cách (m)<input id="meters" type="number" value="0.50" step="0.05"></label><button id="previewMeters">ĐI THEO MÉT</button></div>
+<div class="fields two"><label>1 bước (m)<input id="stepSize" type="number" value="0.10" min="0.001" max="10" step="0.01"></label><span>AGV step, không phải encoder count.</span></div>
+<div class="toolbar"><button data-steps="1">+1 BƯỚC</button><button data-steps="-1">-1 BƯỚC</button><button data-steps="5">+5 BƯỚC</button><button data-steps="-5">-5 BƯỚC</button></div>
+<div class="fields three"><label>ΔX (m)<input id="deltaX" type="number" value="0.50" step="0.05"></label><label>ΔY (m)<input id="deltaY" type="number" value="0" step="0.05"></label><label>ΔYaw (độ)<input id="deltaYaw" type="number" value="0" step="1"></label></div>
+<button id="previewRelative">XEM TRƯỚC RELATIVE XY</button><p>Robot frame. Nav2 lập đường đến pose; không đảm bảo chạy lùi hoặc tịnh tiến ngang trực tiếp.</p>
+<div class="toolbar"><button data-rotate="90">QUAY +90</button><button data-rotate="-90">QUAY -90</button><button data-rotate="180">QUAY 180</button><button id="absoluteYaw">YAW TUYỆT ĐỐI</button></div>
+<h2>Vị trí lưu</h2><div class="fields two"><label>Tên<input id="locationName" value="HOME" maxlength="40" list="locationNames"></label><button id="saveLocation">LƯU TỌA ĐỘ ĐANG CHỌN</button></div>
+<datalist id="locationNames"><option value="HOME"><option value="TRẠM SẠC"><option value="VỊ TRÍ 1"></datalist>
+<div class="fields two"><select id="savedLocations" aria-label="Vị trí đã lưu"></select><button id="loadLocation">XEM TRƯỚC VỊ TRÍ LƯU</button></div><button id="deleteLocation">XÓA VỊ TRÍ ĐÃ CHỌN</button>
+<h2>Waypoints</h2><div class="fields two"><label>Chờ tại điểm (s)<input id="waypointWait" type="number" value="0" min="0" max="3600" step="1"></label><button id="addWaypoint">THÊM ĐIỂM ĐANG CHỌN</button></div>
+<ol id="waypointList"></ol><div class="toolbar"><button id="previewWaypoints">XEM TRƯỚC P1 → P2 → P3</button><button id="clearWaypoints">XÓA DANH SÁCH</button></div>
+<div class="toolbar"><button id="pauseSequence">TẠM DỪNG</button><button id="resumeSequence">TIẾP TỤC</button><button id="cancelGoal">HỦY ĐÍCH / CHUỖI</button></div>
+</section>
+<section id="status" class="tab-panel panel" hidden><h2>Trạng thái robot</h2><div id="robotStatus" class="key-values"></div><h2>Pin INA219</h2><div id="batteryStatus" class="key-values"></div><p>Phần trăm là ước lượng từ provider hiện có, không phải SOC đo trực tiếp.</p><h2>Navigation readiness</h2><button id="checkReadiness">KIỂM TRA agv-goal-ready</button><pre id="readiness">Chưa kiểm tra</pre></section>
+<section id="diagnostics" class="tab-panel panel" hidden><h2>Chẩn đoán</h2><div id="health" class="key-values"></div><h3>Rates ROS</h3><div id="rates" class="key-values"></div><h3>Pi và mạng</h3><div id="system" class="key-values"></div><h3>Nav lifecycle</h3><div id="lifecycle" class="key-values"></div><p id="lastError">Last error —</p><h3>Nhật ký sự kiện (tối đa 200)</h3><div id="eventLog" class="event-log"></div></section>
+<section id="settings" class="tab-panel panel" hidden><h2>Cài đặt</h2><p>Không đổi ROS, tuning hoặc mạng từ giao diện này.</p><label>PIN phiên cục bộ<input id="pin" type="password" autocomplete="current-password" maxlength="128"></label><button id="login">MỞ PHIÊN</button><button id="logout">ĐÓNG PHIÊN</button><p id="authStatus">Chưa đăng nhập</p><h3>Safe demo</h3><p>DEMO DATA chạy hoàn toàn trong browser, không kết nối lệnh ROS.</p><a href="/control?demo=1">MỞ DEMO DATA</a><a href="/control">VỀ DỮ LIỆU THẬT (READ-ONLY)</a><h3>Wi-Fi AP</h3><p>SSID mục tiêu TOTE_AGV · 192.168.50.1 · port 8765. Chỉ chuẩn bị; không tự bật AP làm mất SSH/Tailscale.</p><h3>Cấu hình vận hành</h3><p>Lệnh thật đang khóa trong mobile_app/config/control_center.yaml. PIN chỉ lấy từ môi trường server; không lưu mật khẩu trong JavaScript.</p></section>
+<section class="panel preview-panel"><h2>Xem trước và xác nhận</h2><pre id="previewText">Chưa chọn lệnh. Robot không chạy khi click bản đồ.</pre><button id="confirmPreview" disabled>XÁC NHẬN LỆNH ĐÃ XEM TRƯỚC</button><p id="commandMessage" role="status">Chỉ quan sát</p></section>
+</aside>
+</main>
+<dialog id="confirmation"><h2 id="confirmationTitle">Xác nhận lệnh</h2><pre id="confirmationText"></pre><p>Kiểm tra vùng trống, tọa độ, hướng và chế độ. Chỉ tiếp tục khi sẵn sàng.</p><div class="toolbar"><button id="executeConfirmed" class="primary">XÁC NHẬN THỰC HIỆN</button><button id="dismissConfirmation">QUAY LẠI</button></div></dialog>
+<script src="/web/coordinates.js"></script><script src="/control-assets/app.js"></script>
+</body></html>

@@ -1,0 +1,487 @@
+"use strict";
+(() => {
+  const $ = id => document.getElementById(id), C = ToteCoordinates;
+  const demo = new URLSearchParams(location.search).get("demo") === "1";
+  const canvas = $("mapCanvas"), ctx = canvas.getContext("2d", {alpha:false});
+  // Only the existing explicit loopback dev server may display backend --mock.
+  const devMock = location.hostname==="127.0.0.1" && location.port!=="8765";
+  const state = {meta:null, image:null, status:null, visual:{}, scale:1, ox:0, oy:0,
+    fitted:false, preview:null, previewGeneration:0, lastTelemetry:null, lastWS:null, serverTime:0, lastHUD:0, ws:null, retry:0, retryTimer:null,
+    backendId:null, expectedMapRevision:null, mapGeneration:0, mapRetryAt:0, mapNeedsReload:false, badPacketAt:-Infinity,
+    wsLatency:null, apiLatency:null, trajectory:[], pointer:null, initStage:0,
+    mapLoading:false, mapRevision:null, events:[], waypoints:[], driveTimer:null,
+    driveGeneration:0, driveRequest:null, driveButton:null, token:null,
+    followRobot:false, measureStart:null, measureEnd:null, eventFilter:"ALL"};
+  const layers = {grid:true, scan:true, global_path:true, local_path:true, global_costmap:false,
+    local_costmap:false, trajectory:true};
+  const layerNames = {scan:"LaserScan",global_path:"Global path",local_path:"Local path",
+    global_costmap:"Global costmap",local_costmap:"Local costmap",trajectory:"Trajectory"};
+  const demoState = {running:false, elapsed:0, lastTick:performance.now(), nav:"IDLE",
+    goal:null, deadline:0, sequence:[], index:0, waitUntil:0, paused:false,
+    command:"IDLE", plans:new Map()};
+  let saved = [];
+  try { const value=JSON.parse(localStorage.getItem("tote.locations.v1") || "[]");
+    if(Array.isArray(value)) saved=value.filter(p=>p && typeof p.name==="string" &&
+      [p.x,p.y,p.yaw_deg].every(Number.isFinite)).slice(0,50); } catch (_) { /* storage unavailable */ }
+  function number(id) {const raw=$(id).value.trim(), n=Number(raw); if(!raw || !Number.isFinite(n)) throw new Error("Giá trị không hợp lệ: " + id); return n;}
+  function fmt(n,d=2) {return Number.isFinite(n) ? n.toFixed(d) : "—";}
+  function message(text) {$("commandMessage").textContent=text;}
+  function event(level,source,text) {state.events.push({timestamp:Date.now()/1000,level,source,message:text}); state.events=state.events.slice(-200); renderEvents();}
+  function kv(id, values) {
+    const parent=$(id); parent.replaceChildren();
+    for(const [key,value] of Object.entries(values)) {const row=document.createElement("div"), label=document.createElement("span"), text=document.createElement("b");label.textContent=key;text.textContent=String(value ?? "—");row.append(label,text);parent.append(row);}
+  }
+  function invalidate() {state.previewGeneration++;state.preview=null; $("confirmPreview").disabled=true; $("confirmation").close();}
+  function pointFromFields() {return {x:number("goalX"),y:number("goalY"),yaw_deg:C.normalizeYaw(number("goalYaw")),wait_sec:0};}
+  function setFields(p) {$("goalX").value=p.x.toFixed(4);$("goalY").value=p.y.toFixed(4);$("goalYaw").value=fmt(p.yaw_deg ?? number("goalYaw"),1);invalidate();}
+  function serverNowSec() {return state.serverTime/1000 + (state.lastTelemetry===null?0:(performance.now()-state.lastTelemetry)/1000);}
+  function dataAge() {return state.lastTelemetry===null?Infinity:(performance.now()-state.lastTelemetry)/1000;}
+  function connectionState() {
+    if(demo) return "CONNECTED";
+    if(state.ws?.readyState!==WebSocket.OPEN || state.lastWS===null) return "DISCONNECTED";
+    const age=(performance.now()-state.lastWS)/1000;
+    return age>3?"DISCONNECTED":age>.7?"DEGRADED":"CONNECTED";
+  }
+  function displayStatus() {
+    const raw=state.status;if(!raw) return null;
+    const s={...raw,pose:{...raw.pose},health:{...raw.health},rates:{...raw.rates},sensors:{...raw.sensors},tf_health:{...raw.tf_health}};
+    const live=demo || (connectionState()!=="DISCONNECTED" && dataAge()<=1);
+    const p=s.pose;
+    if(!live || !p.available || ![p.x,p.y,p.yaw_deg].every(Number.isFinite) ||
+       (!demo && (!Number.isFinite(p.timestamp) || Math.abs(serverNowSec()-p.timestamp)>1))) {
+      s.pose={available:false,frame:p.frame || "map",x:null,y:null,yaw_deg:null,timestamp:p.timestamp};
+      s.navigation_ready=false;s.navigation_display="NOT READY";s.localization_display=live?"WAITING":"UNAVAILABLE";
+      if(s.localization_state==="LOCALIZED") s.localization_state="UNAVAILABLE";
+    }
+    if(!live) {
+      s.ros_ready=false;s.navigation_ready=false;s.localization_display="UNAVAILABLE";s.navigation_display="NOT READY";
+      s.nav_state="NOT_READY";s.lifecycle_states={};s.active_goal=null;
+      s.battery={available:false};s.safety_available=false;s.map_loaded=false;
+      for(const key of Object.keys(s.health)) s.health[key]="OFF";
+      for(const key of Object.keys(s.rates)) s.rates[key]=0;
+      for(const key of Object.keys(s.sensors)) s.sensors[key]=false;
+    } else if(!demo && !raw.mock) {
+      for(const [field,health,rate] of [["odom","odometry","odom_hz"],["imu","imu","imu_hz"],["filtered_odom","ekf","filtered_odom_hz"]]) {
+        const value=raw[field],extra=dataAge();
+        if(value && (!value.available || (Number.isFinite(value.age_sec) && value.age_sec+extra>1))) {s.health[health]="OFF";s.rates[rate]=0;}
+      }
+      const scanAge=raw.topic_age_sec?.scan;
+      if(!raw.sensors?.lidar || (Number.isFinite(scanAge) && scanAge+dataAge()>1)) {s.health.lidar="OFF";s.rates.scan_hz=0;s.sensors.lidar=false;}
+    }
+    for(const [key,value] of Object.entries(s.tf_health)) {
+      if(!live || (key!=="base_link_to_laser" && Number.isFinite(value.timestamp) &&
+         (serverNowSec()-value.timestamp>1 || serverNowSec()-value.timestamp < -1.25))) s.tf_health[key]={available:false,status:live?"STALE":"UNAVAILABLE"};
+    }
+    return s;
+  }
+  function clearMap() {
+    state.mapGeneration++;state.image=null;state.meta=null;state.mapRevision=null;state.fitted=false;
+    state.visual={};state.trajectory=[];invalidate();
+    $("mapSource").textContent="CHƯA CÓ BẢN ĐỒ";$("mapMessage").hidden=false;$("mapMessage").textContent="BẢN ĐỒ KHÔNG CÓ DỮ LIỆU";
+  }
+  function freshPose() {
+    const p=displayStatus()?.pose;
+    if(!p?.available || p.frame!=="map" || (!demo && state.mapNeedsReload)) throw new Error("Pose map không có hoặc quá cũ");
+    return p;
+  }
+  function mapKey() {return state.status?.selected_map?.yaml || state.meta?.source || "unknown";}
+  function demoTick() {
+    const d=demoState, now=performance.now();
+    if(d.running) d.elapsed+=Math.min(.25,Math.max(0,(now-d.lastTick)/1000));
+    d.lastTick=now;
+    const simMs=d.elapsed*1000;
+    if(d.running && d.nav==="NAVIGATING" && simMs>=d.deadline) {d.nav="SUCCEEDED";d.waitUntil=simMs+(d.sequence[d.index]?.wait_sec || 0)*1000;}
+    if(d.running && d.sequence.length && !d.paused && d.nav==="SUCCEEDED" && simMs>=d.waitUntil) {
+      d.index++;
+      if(d.index<d.sequence.length) {d.goal=d.sequence[d.index];d.nav="NAVIGATING";d.deadline=simMs+1000;}
+      else {d.sequence=[];d.command="IDLE";event("INFO","DEMO","Waypoints hoàn tất");}
+    }
+    const t=d.elapsed, yaw=C.normalizeYaw(25+t*2), pose={available:true,frame:"map",x:.6*Math.cos(t/8),y:.4*Math.sin(t/8),yaw_deg:yaw,timestamp:Date.now()/1000};
+    const lifecycle=Object.fromEntries(["map_server","amcl","planner_server","controller_server","behavior_server","bt_navigator","smoother_server","velocity_smoother"].map(k=>[k,"active"]));
+    const status={mock:true,ros_ready:false,mode:"NAVIGATION",pose,nav_state:d.nav,command_state:d.command,
+      active_goal:d.goal,safety_stop:false,map_loaded:true,localization_state:"LOCALIZED",nav2_active:true,navigation_ready:true,
+      selected_map:{valid:true,yaml:"DEMO DATA"},auth:{enabled:false,configured:false},
+      control:{commands_enabled:true,live_locked:false,sequence_count:d.sequence.length,sequence_index:d.index,sequence_paused:d.paused,demo_running:d.running},
+      battery:{available:true,voltage:11.7,percent:75,current:.13,power:1.52,detail:"DEMO DATA"},
+      rates:{odom_hz:20,scan_hz:10,imu_hz:19.5,filtered_odom_hz:20,map_hz:.5},
+      health:Object.fromEntries(["pi","api","esp32","lidar","imu","odometry","ekf","map","amcl","nav2","safety","battery","wifi"].map(k=>[k,"OK"])),
+      lifecycle_states:lifecycle,system:{cpu_percent:12,ram_percent:25,disk_percent:30,pi_temp_c:48,uptime_sec:t,network_ips:{demo:["DEMO DATA"]},wifi_ap_state:"DEMO DATA"},ros_error:"DEMO DATA; không có kết nối ROS"};
+    const nowSec=Date.now()/1000, scan=Array.from({length:120},(_,i)=>{const a=i*Math.PI*2/120,r=2.1+.18*Math.sin(i*.37+t); return [r*Math.cos(a),r*Math.sin(a)];});
+    const global=Array.from({length:76},(_,i)=>[-1+i*.04,-.4+i*.018]),local=global.slice(20,45),cost=Array.from({length:38},(_,i)=>[-1.5+i*.08,1.2,80]);
+    consume({status,visual:{scan:{frame:"base_link",points:scan,timestamp:nowSec},global_path:{frame:"map",points:global,timestamp:nowSec},local_path:{frame:"map",points:local,timestamp:nowSec},global_costmap:{frame:"map",points:cost,cell_size:.08,timestamp:nowSec},local_costmap:{frame:"map",points:cost.slice(8,24),cell_size:.06,timestamp:nowSec}},map_revision:1});
+    $("demoState").textContent=d.running?"MÔ PHỎNG ĐANG CHẠY":"MÔ PHỎNG ĐANG TẠM DỪNG";
+    $("demoPlay").disabled=d.running;$("demoPause").disabled=!d.running;
+  }
+  function resetDemo() {
+    const d=demoState;
+    d.running=false;d.elapsed=0;d.lastTick=performance.now();d.nav="IDLE";
+    d.goal=null;d.deadline=0;d.sequence=[];d.index=0;d.waitUntil=0;
+    d.paused=false;d.command="IDLE";d.plans.clear();
+    state.trajectory=[];state.preview=null;state.measureStart=null;state.measureEnd=null;state.lastHUD=0;
+    $("measureResult").textContent="ĐO —";
+    demoTick();
+  }
+  async function demoAPI(path,body) {
+    const d=demoState;
+    if(path.endsWith("/preview")) {
+      const errors=[];
+      for(const [i,p] of body.points.entries()) {
+        if(![p.x,p.y,p.yaw_deg,p.wait_sec].every(Number.isFinite) || p.wait_sec<0 || p.wait_sec>3600) errors.push(`P${i+1}: dữ liệu không hợp lệ`);
+        const pixel=C.mapToPixel(state.meta,p.x,p.y);
+        if(pixel.x<13 || pixel.x>226 || pixel.y<13 || pixel.y>166) errors.push(`P${i+1}: ngoài vùng demo`);
+      }
+      const preview_id=String(performance.now());d.plans.set(preview_id,{body,expires:performance.now()+60000});
+      if(d.plans.size>32) d.plans.delete(d.plans.keys().next().value);
+      return {valid:!errors.length,errors,points:body.points,preview_id:errors.length?null:preview_id,expires_sec:60,warning:"DEMO DATA. Không gửi ROS"};
+    }
+    if(path.endsWith("/readiness")) return {ready:true,reasons:[],gate:"DEMO DATA"};
+    if(path.endsWith("/stop") || path.endsWith("/cancel")) {d.running=false;d.command="STOPPED";d.nav="CANCELED";d.sequence=[];d.paused=false;return {ok:true};}
+    if(path.endsWith("/teleop")) {if(d.nav==="NAVIGATING" || d.sequence.length) throw new Error("COMMAND_CONFLICT: hủy Nav trước");d.command="MANUAL";return {ok:true};}
+    if(path.endsWith("/goal") || path.endsWith("/initial_pose")) {
+      const plan=d.plans.get(body.preview_id);d.plans.delete(body.preview_id);
+      if(!plan || plan.expires<performance.now()) throw new Error("Preview hết hạn");
+      if(d.command==="MANUAL" || d.nav==="NAVIGATING" || d.sequence.length) throw new Error("COMMAND_CONFLICT");
+      if(path.endsWith("/goal")) {d.goal=body;d.nav="NAVIGATING";d.command="NAVIGATING";d.deadline=d.elapsed*1000+1000;d.sequence=body.waypoints || [];d.index=0;d.paused=false;}
+      return {ok:true,message:"DEMO DATA; không gửi ROS"};
+    }
+    if(path.endsWith("/pause")) {d.paused=true;d.nav="CANCELED";d.command="PAUSED";return {ok:true};}
+    if(path.endsWith("/resume")) {if(!d.paused || !d.sequence.length) throw new Error("Không có chuỗi đang tạm dừng");d.paused=false;d.nav="NAVIGATING";d.command="NAVIGATING";d.deadline=d.elapsed*1000+1000;return {ok:true};}
+    return {ok:true};
+  }
+  async function api(path,body) {
+    // This branch is before fetch: demo commands can NEVER reach the real API.
+    if(demo) return demoAPI(path,body);
+    const started=performance.now(), controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(), path.endsWith("/readiness")?25000:5000);
+    try {
+      const response=await fetch(path,{method:body===undefined?"GET":"POST",cache:"no-store",signal:controller.signal,
+        headers:{"Content-Type":"application/json",...(state.token?{"X-AGV-Token":state.token}:{})},
+        body:body===undefined?undefined:JSON.stringify(body)});
+      state.apiLatency=performance.now()-started;
+      const data=await response.json();
+      if(!response.ok) {const error=new Error(data.detail?.message || (typeof data.detail==="string"?data.detail:JSON.stringify(data.detail)) || `HTTP ${response.status}`);error.status=response.status;throw error;}
+      return data;
+    } finally {clearTimeout(timeout);}
+  }
+  function canCommand() {return state.status?.control?.commands_enabled && (demo || connectionState()==="CONNECTED") && dataAge()<1 && !document.hidden;}
+  function consume(packet,transport="ws") {
+    if(!packet || !packet.status || typeof packet.status!=="object" || Array.isArray(packet.status) ||
+       ![packet.status.pose,packet.status.health,packet.status.control].every(v=>v && typeof v==="object" && !Array.isArray(v))) return false;
+    if(!demo && packet.status.mock && !devMock) {
+      state.lastTelemetry=null;state.lastWS=null;clearMap();
+      if(performance.now()-state.badPacketAt>5000) {state.badPacketAt=performance.now();event("WARN","UI","Dữ liệu mock bị từ chối trong live mode");}
+      updateStatus();return false;
+    }
+    const epoch=packet.backend_id || packet.status.backend_id;
+    if(epoch && state.lastTelemetry!==null && epoch!==state.backendId) {clearMap();state.token=null;state.expectedMapRevision=null;state.wsLatency=null;}
+    if(epoch) state.backendId=epoch;
+    state.status=packet.status;state.lastTelemetry=performance.now();state.serverTime=Number.isFinite(packet.server_time_ms)?packet.server_time_ms:Date.now();
+    if(transport==="ws") state.lastWS=performance.now();
+    for(const [key,value] of Object.entries(packet.visual || {})) {
+      if(value && typeof value==="object" && Array.isArray(value.points)) state.visual[key]={...value,receivedAt:performance.now()};
+    }
+    const p=displayStatus()?.pose;
+    if(p?.available && p.frame==="map") {
+      const last=state.trajectory.at(-1);
+      if(!last || Math.hypot(last[0]-p.x,last[1]-p.y)>.01) {state.trajectory.push([p.x,p.y]); if(state.trajectory.length>1000) state.trajectory.shift();}
+      if(state.followRobot && state.meta) centerOnRobot(p);
+    }
+    if(!demo) {
+      const revision=Object.prototype.hasOwnProperty.call(packet,"map_revision")?packet.map_revision:packet.status.map_revision;
+      if(revision!==undefined) {
+        state.expectedMapRevision=revision;
+        if(revision===null) {if(state.image || state.meta) clearMap();}
+        else if(revision!==state.mapRevision || state.mapNeedsReload) refreshMap();
+      } else if(packet.status.map_loaded && !state.image) refreshMap();
+    }
+    if(performance.now()-state.lastHUD>=500) {state.lastHUD=performance.now();updateStatus();}
+    return true;
+  }
+  function updateStatus() {
+    const connection=connectionState();
+    $("connection").textContent=connection;$("connection").dataset.state=connection;
+    const s=displayStatus();if(!s) return;
+    const age=dataAge();
+    $("connection").textContent=connection;$("connection").dataset.state=connection;
+    const battery=s.battery?.available?`${fmt(s.battery.voltage)} V / ${fmt(s.battery.percent,1)}% est.`:"BATTERY DATA UNAVAILABLE";
+    const items={"CHẾ ĐỘ":s.mode,"AN TOÀN":!s.mock&&!s.safety_available?"OFF":s.safety_stop?"STOP":"OK","PIN":battery,"MAP":s.selected_map?.valid?"SELECTED":"NOT SELECTED","ĐỊNH VỊ":s.mock?s.localization_state:s.localization_display || "WAITING","NAV2":s.mock?s.nav_state:s.navigation_display || "NOT READY","ĐỘ TRỄ":`${fmt(state.wsLatency,0)} ms`};
+    const strip=$("statusStrip");strip.replaceChildren();
+    for(const [key,value] of Object.entries(items)) {const span=document.createElement("span"),b=document.createElement("b");span.textContent=key+": ";b.textContent=value;span.append(b);strip.append(span);}
+    const hasLiveRobot=Boolean(s.pose?.available && age<=1);
+    $("safetyBanner").textContent=demo || s.mock?"DỮ LIỆU MÔ PHỎNG — KHÔNG ĐIỀU KHIỂN ROBOT THẬT":!hasLiveRobot?"KHÔNG CÓ DỮ LIỆU ROBOT — LIVE MODE KHÔNG DÙNG POSE GIẢ":s.control?.live_locked?"LỆNH ROBOT THẬT: KHÓA — CHỈ QUAN SÁT":"LỆNH ROBOT THẬT: SẴN SÀNG — VẪN CẦN PREVIEW VÀ XÁC NHẬN";
+    $("commandLock").textContent=demo?"LỆNH DEMO: NỘI BỘ":s.control?.commands_enabled?"LỆNH ROBOT THẬT: SẴN SÀNG":"LỆNH ROBOT THẬT: KHÓA";
+    $("commandLock").className=`state-badge ${demo||s.control?.commands_enabled?"good":"bad"}`;
+    const p=s.pose || {};
+    kv("robotStatus",{"Command":s.command_state,"Mode":s.mode,"Pose frame":p.frame,"X (m)":fmt(p.x,3),"Y (m)":fmt(p.y,3),"Yaw (độ)":fmt(p.yaw_deg,1),"Localization":s.localization_state,"Map":s.selected_map?.yaml,"Nav2":s.nav_state,"Waypoints":`${s.control?.sequence_index ?? 0}/${s.control?.sequence_count ?? 0}`});
+    kv("batteryStatus",s.battery?.available?{"Voltage":`${fmt(s.battery.voltage)} V`,"Percent estimate":`${fmt(s.battery.percent,1)}%`,"Current":`${fmt(s.battery.current,3)} A`,"Power":`${fmt(s.battery.power)} W`,"Source":s.battery.detail}:{"Battery":"BATTERY DATA UNAVAILABLE"});
+    kv("health",s.health || {});kv("rates",Object.fromEntries(Object.entries(s.rates || {}).map(([key,v])=>[key,`${fmt(v,1)} Hz`])));
+    const sys=s.system || {};
+    kv("system",{"CPU":`${fmt(sys.cpu_percent,1)}%`,"RAM":`${fmt(sys.ram_percent,1)}%`,"Disk":`${fmt(sys.disk_percent,1)}%`,"Pi temperature":`${fmt(sys.pi_temp_c,1)} °C`,"Uptime":`${fmt(sys.uptime_sec,0)} s`,"IP":JSON.stringify(sys.network_ips),"Wi-Fi/AP":sys.wifi_ap_state,"API latency":`${fmt(state.apiLatency,0)} ms`,"WS latency":`${fmt(state.wsLatency,0)} ms`});
+    kv("lifecycle",s.lifecycle_states || {});$("lastError").textContent="Last error: "+(s.ros_error || "NONE");
+    $("telemetryAge").textContent=`Telemetry age ${fmt(age,2)} s · Pose age ${fmt(p.timestamp?serverNowSec()-p.timestamp:null,2)} s · ${s.last_update_ms?new Date(s.last_update_ms).toLocaleTimeString("vi-VN"):"—"}`;
+    $("latency").textContent=`WS ${fmt(state.wsLatency,0)} ms · API ${fmt(state.apiLatency,0)} ms`;
+    $("authStatus").textContent=s.mock?"DEMO DATA: không cần PIN":state.token?"Phiên đang mở (server có thời hạn)":s.auth?.configured?"Nhập PIN để mở phiên":"PIN server chưa được cấu hình; lệnh thật vẫn khóa";
+    $("currentPoseCompact").textContent=p.available?`HIỆN TẠI X ${fmt(p.x,2)} · Y ${fmt(p.y,2)} · YAW ${fmt(p.yaw_deg,1)}°`:"KHÔNG CÓ POSE ROBOT";
+    $("rotationCurrent").textContent=p.available?`${fmt(p.yaw_deg,1)}°`:"—";
+    $("rotationTarget").textContent=`${fmt(Number($("goalYaw").value),1)}°`;
+    $("rotationDelta").textContent=p.available?`${fmt(C.normalizeYaw(Number($("goalYaw").value)-p.yaw_deg),1)}°`:"—";
+    $("mapRobotPose").innerHTML=p.available&&p.frame==="map"?`<b>X ${fmt(p.x,3)} m</b><b>Y ${fmt(p.y,3)} m</b><b>YAW ${fmt(p.yaw_deg,1)}°</b>`:"<b>KHÔNG CÓ DỮ LIỆU ROBOT</b>";
+    const goal=state.preview?.points?.[0] || s.active_goal;
+    $("mapGoalPose").innerHTML=goal?`<b>X ${fmt(goal.x,3)} m</b><b>Y ${fmt(goal.y,3)} m</b><b>YAW ${fmt(goal.yaw_deg,1)}°</b>`:"<b>CHƯA CHỌN MỤC TIÊU</b>";
+    $("goalDistance").textContent=goal&&p.available&&p.frame==="map"?`KHOẢNG CÁCH THẲNG ${fmt(Math.hypot(goal.x-p.x,goal.y-p.y),2)} m`:"KHOẢNG CÁCH —";
+    $("navStateCompact").textContent=s.nav_state || "NOT_READY";
+    const feedback=s.nav_feedback || {};
+    kv("navMetrics",{"STATE":s.nav_state,"DISTANCE REMAINING":Number.isFinite(feedback.distance_remaining)?`${fmt(feedback.distance_remaining,2)} m`:"—","ELAPSED":Number.isFinite(feedback.navigation_time_sec)?`${fmt(feedback.navigation_time_sec,1)} s`:"—","PLANNER":s.lifecycle_states?.planner_server || "OFF","CONTROLLER":s.lifecycle_states?.controller_server || "OFF"});
+    const dashboard=$("healthDashboard");dashboard.replaceChildren();
+    const rates=s.rates || {};
+    for(const [key,label,rateKey] of [["pi","PI/API",null],["esp32","ESP32","odom_hz"],["lidar","LIDAR","scan_hz"],["imu","IMU","imu_hz"],["odometry","ODOM","odom_hz"],["ekf","EKF","filtered_odom_hz"],["map","MAP","map_hz"],["amcl","AMCL",null],["nav2","NAV2",null],["safety","SAFETY",null],["battery","BATTERY",null],["wifi","NETWORK",null]]) {const card=document.createElement("div"),status=s.health?.[key]||"OFF";card.className="health-card";card.dataset.state=status;const a=document.createElement("span"),b=document.createElement("b"),c=document.createElement("small");a.textContent=label;b.textContent=status;c.textContent=rateKey?`${fmt(rates[rateKey],1)} Hz`:status==="OFF"?"Không hoạt động":"Dữ liệu hiện tại";card.append(a,b,c);dashboard.append(card);}
+    const percent=s.battery?.available?Math.max(0,Math.min(100,s.battery.percent || 0)):0;
+    $("batteryHeadline").textContent=s.battery?.available?`${fmt(s.battery.voltage,2)} V · ${fmt(s.battery.percent,1)}%`:"N/A";
+    $("batteryFill").style.width=`${percent}%`;
+    $("mapDiagnostics").textContent=s.selected_map?.valid?`${s.selected_map.yaml}\n${s.selected_map.resolution ?? "—"} m/px\n${s.selected_map.width ?? "—"} × ${s.selected_map.height ?? "—"}\norigin ${JSON.stringify(s.selected_map.origin ?? [])}`:"FINAL MAP: NOT SELECTED";
+    for(const [id,key] of [["tfMapOdom","map_to_odom"],["tfOdomBase","odom_to_base_link"],["tfBaseLaser","base_link_to_laser"]]) {
+      const tf=s.tf_health?.[key];
+      $(id).textContent=demo||s.mock?"DEMO DATA":tf?.available?"OK":tf?.status || "UNAVAILABLE";
+    }
+    if(!demo && state.image) {
+      const mapPose=p.available&&p.frame==="map"&&age<=1;
+      $("mapMessage").hidden=mapPose;
+      $("mapSource").textContent=connection==="DISCONNECTED"?"BẢN ĐỒ CACHE — KHÔNG CÓ TELEMETRY LIVE":state.mapNeedsReload?"BẢN ĐỒ CACHE — CHỜ XÁC NHẬN SAU RECONNECT":`${state.meta.source} · ${state.meta.width}×${state.meta.height} · ${state.meta.resolution} m/px`;
+      if(!mapPose) $("mapMessage").textContent=state.meta?.source==="saved"?"KHÔNG CÓ DỮ LIỆU ROBOT — MAP LƯU CHỈ ĐƯỢC HIỂN THỊ READ-ONLY":"KHÔNG CÓ POSE MAP — CHỈ HIỂN THỊ BẢN ĐỒ THỰC";
+    }
+    for(const button of document.querySelectorAll("[data-drive]")) button.disabled=!canCommand();
+    if(age>1 && state.driveTimer) stopManual();
+  }
+  function connect() {
+    if(demo) return;
+    clearTimeout(state.retryTimer);
+    const ws=new WebSocket(`${location.protocol==="https:"?"wss":"ws"}://${location.host}/ws/realtime`);state.ws=ws;
+    ws.onopen=()=>{if(state.ws!==ws)return;event("INFO","WEBSOCKET","Đã kết nối realtime");};
+    ws.onmessage=e=>{if(state.ws!==ws)return;try {const p=JSON.parse(e.data);if(p.type==="telemetry") {if(consume(p))state.retry=0;}else if(p.type==="pong" && Number.isFinite(p.client_time_ms)) state.wsLatency=performance.now()-p.client_time_ms;} catch (_) {if(performance.now()-state.badPacketAt>5000){state.badPacketAt=performance.now();event("WARN","WEBSOCKET","Dữ liệu không hợp lệ");}}};
+    ws.onerror=()=>ws.close();
+    ws.onclose=()=>{if(state.ws!==ws)return;state.lastWS=null;state.visual={};state.mapNeedsReload=true;stopManual();invalidate();updateStatus();const wait=Math.min(10000,500*2**state.retry++)+Math.random()*200;state.retryTimer=setTimeout(connect,wait);event("WARN","WEBSOCKET","Mất kết nối; tự kết nối lại, không tự chạy lại");};
+  }
+  async function refreshMap() {
+    if(state.mapLoading || demo || performance.now()<state.mapRetryAt) return;state.mapLoading=true;
+    const generation=state.mapGeneration;
+    try {const meta=await api("/api/v1/map/meta");
+      if(generation!==state.mapGeneration) return;
+      if(![meta.width,meta.height,meta.resolution,meta.origin_x,meta.origin_y,meta.origin_yaw].every(Number.isFinite) ||
+          meta.width<=0 || meta.height<=0 || meta.resolution<=0 ||
+          !["live","saved",...(devMock?["mock"]:[])].includes(meta.source)) throw new Error("Map metadata không hợp lệ trong live mode");
+      if(meta.backend_id && state.backendId && meta.backend_id!==state.backendId) {state.mapRetryAt=performance.now()+1000;return;}
+      if(meta.revision===state.mapRevision && !state.mapNeedsReload) return;
+      const response=await fetch(`/api/v1/map/image.png?r=${encodeURIComponent(meta.revision)}${meta.backend_id?`&e=${encodeURIComponent(meta.backend_id)}`:""}`,{cache:"no-store"});if(!response.ok) throw new Error("Không tải được ảnh map");
+      const blob=await response.blob(), url=URL.createObjectURL(blob), image=new Image();
+      try {await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=reject;image.src=url;});} finally {URL.revokeObjectURL(url);}
+      if(generation!==state.mapGeneration) return;
+      const geometryChanged=state.meta && ["width","height","resolution","origin_x","origin_y","origin_yaw"].some(key=>state.meta[key]!==meta[key]);
+      state.meta=meta;state.image=image;state.mapRevision=meta.revision;state.mapNeedsReload=false;
+      if(geometryChanged) {invalidate();state.trajectory=[];state.waypoints=[];renderWaypoints();state.fitted=false;}
+      const noLivePose=!state.status?.pose?.available && !demo;
+      $("mapMessage").hidden=!noLivePose;
+      if(noLivePose) $("mapMessage").textContent="KHÔNG CÓ DỮ LIỆU ROBOT — MAP LƯU CHỈ ĐƯỢC HIỂN THỊ READ-ONLY";
+      $("mapSource").textContent=`${meta.source} · ${meta.width}×${meta.height} · ${meta.resolution} m/px`;
+      if(!state.fitted) fit();
+    } catch(error) {
+      if(generation!==state.mapGeneration) return;
+      state.mapRetryAt=performance.now()+1000;
+      if(error.status===404) clearMap();
+      $("mapMessage").hidden=false;$("mapMessage").textContent=error.message;
+    } finally {state.mapLoading=false;}
+  }
+  function makeDemoMap() {
+    const image=document.createElement("canvas");image.width=240;image.height=180;
+    const c=image.getContext("2d");c.fillStyle="#f2f2f2";c.fillRect(0,0,240,180);c.strokeStyle="#121212";c.lineWidth=1;c.strokeRect(12.5,12.5,215,155);c.beginPath();c.moveTo(55,78);c.lineTo(180,78);c.lineTo(180,145);c.stroke();
+    state.image=image;state.meta={width:240,height:180,resolution:.05,origin_x:-6,origin_y:-4.5,origin_yaw:0,revision:1,source:"DEMO DATA"};state.mapRevision=1;
+    $("mapMessage").hidden=true;$("mapSource").textContent="DEMO DATA · 240×180 · 0.05 m/px";fit();
+  }
+  function resize() {const r=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio || 1,2);canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);if(state.fitted) fit();}
+  function fit() {if(!state.image) return;const r=canvas.getBoundingClientRect();state.scale=Math.min(r.width/state.meta.width,r.height/state.meta.height)*.92;state.ox=(r.width-state.meta.width*state.scale)/2;state.oy=(r.height-state.meta.height*state.scale)/2;state.fitted=true;}
+  function screenPoint(x,y) {const p=C.mapToPixel(state.meta,x,y);return {x:state.ox+p.x*state.scale,y:state.oy+p.y*state.scale};}
+  function screenToMap(clientX,clientY) {if(!state.meta) return null;const r=canvas.getBoundingClientRect();return C.pixelToMap(state.meta,(clientX-r.left-state.ox)/state.scale,(clientY-r.top-state.oy)/state.scale);}
+  function zoom(factor,cx,cy) {if(!state.meta) return;const r=canvas.getBoundingClientRect(),x=cx ?? r.width/2,y=cy ?? r.height/2,ix=(x-state.ox)/state.scale,iy=(y-state.oy)/state.scale;state.scale=Math.max(.08,Math.min(30,state.scale*factor));state.ox=x-ix*state.scale;state.oy=y-iy*state.scale;}
+  function line(points,color,width=2) {if(!points?.length) return;ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();points.forEach((p,i)=>{const q=screenPoint(p[0],p[1]);if(i)ctx.lineTo(q.x,q.y);else ctx.moveTo(q.x,q.y);});ctx.stroke();}
+  function centerOnRobot(p=state.status?.pose) {if(!state.meta || !p?.available || p.frame!=="map") return;const q=C.mapToPixel(state.meta,p.x,p.y),r=canvas.getBoundingClientRect();state.ox=r.width/2-q.x*state.scale;state.oy=r.height/2-q.y*state.scale;}
+  function drawGrid() {
+    if(!layers.grid || !state.meta) return;
+    const corners=[[0,0],[state.meta.width,0],[0,state.meta.height],[state.meta.width,state.meta.height]].map(([x,y])=>C.pixelToMap(state.meta,x,y));
+    const minX=Math.floor(Math.min(...corners.map(p=>p.x))),maxX=Math.ceil(Math.max(...corners.map(p=>p.x)));
+    const minY=Math.floor(Math.min(...corners.map(p=>p.y))),maxY=Math.ceil(Math.max(...corners.map(p=>p.y)));
+    ctx.lineWidth=1;ctx.strokeStyle="rgba(85,122,142,.22)";ctx.beginPath();
+    for(let x=minX;x<=maxX;x++){const a=screenPoint(x,minY),b=screenPoint(x,maxY);ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);}
+    for(let y=minY;y<=maxY;y++){const a=screenPoint(minX,y),b=screenPoint(maxX,y);ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);}
+    ctx.stroke();
+  }
+  function marker(p,color,label) {const q=screenPoint(p.x,p.y),yaw=(p.yaw_deg || 0)*Math.PI/180;ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=2;ctx.beginPath();ctx.arc(q.x,q.y,7,0,Math.PI*2);ctx.stroke();const end=screenPoint(p.x+.3*Math.cos(yaw),p.y+.3*Math.sin(yaw));ctx.beginPath();ctx.moveTo(q.x,q.y);ctx.lineTo(end.x,end.y);ctx.stroke();ctx.font="12px system-ui";ctx.fillText(label,q.x+10,q.y-8);}
+  function draw() {
+    const r=canvas.getBoundingClientRect();ctx.fillStyle="#0b1520";ctx.fillRect(0,0,r.width,r.height);
+    if(state.image && state.meta) {
+      ctx.imageSmoothingEnabled=false;ctx.drawImage(state.image,state.ox,state.oy,state.meta.width*state.scale,state.meta.height*state.scale);
+      drawGrid();
+      const shown=displayStatus(),pose=shown?.pose,fresh=demo || (dataAge()<1 && connectionState()!=="DISCONNECTED" && !state.mapNeedsReload);
+      for(const kind of ["global_costmap","local_costmap","global_path","local_path","scan"]) {
+        const value=state.visual[kind];if(!layers[kind] || !value?.points || !fresh) continue;
+        const maximumAge=kind==="scan"?.7:kind.includes("costmap")?3:15;
+        if((value.timestamp && Math.abs(serverNowSec()-value.timestamp)>maximumAge) ||
+           (Number.isFinite(value.age_sec) && value.age_sec+(performance.now()-value.receivedAt)/1000>maximumAge)) continue;
+        let points=value.points.filter(p=>Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1]));
+        if(value.frame==="base_link" && (demo || state.status?.mock) && pose?.available && pose.frame==="map") points=points.map(p=>{const q=C.relativeTarget(pose,p[0],p[1],0);return [q.x,q.y,...p.slice(2)];});
+        else if(value.frame!=="map") continue;
+        if(kind.includes("path")) line(points,kind==="global_path"?"#1c9fce":"#d39c00",2);
+        else {ctx.fillStyle=kind==="scan"?"#ec6c26":kind==="global_costmap"?"#c341bb50":"#e73e3650";const size=kind==="scan"?2:Math.max(2,(value.cell_size || .05)/state.meta.resolution*state.scale);for(const p of points) {const q=screenPoint(p[0],p[1]);ctx.fillRect(q.x-size/2,q.y-size/2,size,size);}}
+      }
+      if(layers.trajectory) line(state.trajectory,"#869aa2",1);
+      if(state.status?.active_goal) marker(state.status.active_goal,"#a27400","GOAL");
+      state.preview?.points.forEach((p,i)=>marker(p,"#285fe4",`${state.preview.kind==="initial_pose"?"POSE":"P"}${i+1}`));
+      if(state.measureStart && state.measureEnd) {line([[state.measureStart.x,state.measureStart.y],[state.measureEnd.x,state.measureEnd.y]],"#d8ae58",2);marker({...state.measureStart,yaw_deg:0},"#d8ae58","A");marker({...state.measureEnd,yaw_deg:0},"#d8ae58","B");}
+      if(pose?.available && pose.frame==="map" && fresh && (!pose.timestamp || Math.abs(serverNowSec()-pose.timestamp)<1)) {
+        const a=pose.yaw_deg*Math.PI/180,c=Math.cos(a),s=Math.sin(a),points=[[.07,.13],[.07,-.13],[-.07,-.13],[-.07,.13],[.07,.13]].map(([x,y])=>[pose.x+c*x-s*y,pose.y+s*x+c*y]);
+        ctx.fillStyle="#126e8c70";ctx.beginPath();points.forEach((p,i)=>{const q=screenPoint(...p);if(i)ctx.lineTo(q.x,q.y);else ctx.moveTo(q.x,q.y);});ctx.fill();line(points,"#58c0df",2);line([[pose.x,pose.y],[pose.x+.3*c,pose.y+.3*s]],"#efc955",3);
+        const tip=[pose.x+.3*c,pose.y+.3*s],left=[tip[0]-.06*c-.045*s,tip[1]-.06*s+.045*c],right=[tip[0]-.06*c+.045*s,tip[1]-.06*s-.045*c];line([left,tip,right],"#efc955",3);
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  async function preview(points,kind="goal",label="Đích tọa độ",relative=false) {
+    await stopManual();invalidate();const generation=state.previewGeneration;
+    const body={kind,points:points.map(p=>({...p,yaw_deg:C.normalizeYaw(p.yaw_deg),wait_sec:p.wait_sec || 0}))};
+    const data=await api("/api/v1/control/preview",body);
+    if(generation!==state.previewGeneration) return;
+    state.preview={...data,kind,label,created:performance.now(),mapKey:mapKey(),reference:relative?{...freshPose()}:null};
+    $("previewText").textContent=`${label}\n${data.points.map((p,i)=>`P${i+1}: X ${fmt(p.x,3)} · Y ${fmt(p.y,3)} · Yaw ${fmt(p.yaw_deg,1)}° · Chờ ${p.wait_sec}s`).join("\n")}\nValidation: ${data.valid?"PASS":"FAIL"}\n${data.errors.join("\n")}\n${data.warning || ""}\n${state.status?.control?.live_locked?"LỆNH THẬT BỊ KHÓA":"Chưa gửi; cần xác nhận riêng"}`;
+    $("confirmPreview").disabled=!data.valid;message(data.valid?"Đã xem trước. Chưa gửi lệnh.":"Đích không hợp lệ");
+  }
+  function validatePreview(p) {
+    if(!p?.valid || p!==state.preview) throw new Error("Chưa có preview hợp lệ");
+    if(performance.now()-p.created>60000 || p.mapKey!==mapKey()) {invalidate();throw new Error("Preview hết hạn/bản đồ thay đổi");}
+    if(!canCommand()) throw new Error("Lệnh thật bị khóa hoặc telemetry quá cũ. Chỉ có thể chạy DEMO DATA.");
+    if(p.reference) {const current=freshPose();if(Math.hypot(current.x-p.reference.x,current.y-p.reference.y)>.1 || Math.abs(C.normalizeYaw(current.yaw_deg-p.reference.yaw_deg))>5) throw new Error("Pose đã thay đổi; tính relative preview lại");}
+  }
+  async function openConfirmation() {
+    const p=state.preview;validatePreview(p);
+    const readiness=await api("/api/v1/nav/readiness");
+    validatePreview(p);
+    if(p.kind==="goal" && !readiness.ready) throw new Error(readiness.reasons.join("\n"));
+    if(p.kind==="initial_pose" && !demo && !state.status.mock && (state.status.mode!=="NAVIGATION" || !state.status.selected_map?.valid || !state.status.map_loaded)) throw new Error("Cần navigation mode và map_server trước initial pose");
+    $("confirmationTitle").textContent=p.kind==="initial_pose"?"XÁC NHẬN ĐẶT VỊ TRÍ ROBOT":"XÁC NHẬN ĐÍCH / WAYPOINTS";
+    $("confirmationText").textContent=$("previewText").textContent+"\n"+(demo || state.status.mock?"DEMO DATA — KHÔNG GỬI ROS":"READINESS PASS");$("confirmation").showModal();
+  }
+  async function execute() {
+    const p=state.preview;$("confirmation").close();
+    validatePreview(p);
+    const point=p.points[0], body={...point,preview_id:p.preview_id};if(p.kind==="goal" && (p.points.length>1 || point.wait_sec)) body.waypoints=p.points;
+    $("executeConfirmed").disabled=true;
+    try {if(p.kind==="goal") {const gate=await api("/api/v1/nav/readiness");if(!gate.ready) throw new Error(gate.reasons.join("\n"));}
+      validatePreview(p);
+      const result=await api(p.kind==="initial_pose"?"/api/v1/localization/initial_pose":"/api/v1/nav/goal",body);message(result.message || "Đã nhận lệnh");event("INFO",demo?"DEMO":"CONTROL",p.label);invalidate();}
+    finally {$("executeConfirmed").disabled=false;}
+  }
+  async function startManual(button,direction,isPressed) {
+    await stopManual();if(!isPressed() || !canCommand()) return;
+    if(state.status.nav_state==="NAVIGATING" || state.status.control?.sequence_count) throw new Error("Hủy Nav/waypoints và chờ hoàn tất trước khi điều khiển tay");
+    const generation=++state.driveGeneration, linear=Math.max(0,Math.min(.3,number("linearSpeed"))),angular=Math.max(0,Math.min(.8,number("angularSpeed")));
+    const command={linear:direction==="forward"?linear:direction==="back"?-linear:0,angular:direction==="left"?angular:direction==="right"?-angular:0,ttl_ms:350};
+    state.driveButton=button;button.classList.add("holding");$("deadmanState").textContent="ACTIVE";
+    async function heartbeat() {
+      if(generation!==state.driveGeneration || !canCommand()) {stopManual();return;}
+      state.driveRequest=api("/api/v1/teleop",command);
+      try {await state.driveRequest;} catch(error) {message(error.message);stopManual();return;}
+      finally {state.driveRequest=null;}
+      if(generation===state.driveGeneration) state.driveTimer=setTimeout(heartbeat,100);
+    }
+    heartbeat();
+  }
+  async function stopManual(force=false) {
+    const active=state.driveButton || state.driveTimer || state.driveRequest;
+    ++state.driveGeneration;clearTimeout(state.driveTimer);state.driveTimer=null;state.driveButton?.classList.remove("holding");state.driveButton=null;$("deadmanState").textContent="RELEASED";
+    if(!active && !force) return;
+    const inFlight=state.driveRequest;
+    // Send STOP immediately, then again after the last heartbeat settles: no late refresh can restart.
+    api("/api/v1/stop",{}).catch(error=>message(error.message));
+    if(inFlight) {try {await inFlight;} catch (_) {} }
+    try {await api("/api/v1/stop",{});message("Đã yêu cầu DỪNG");} catch(error) {message("Mất kết nối: server deadman tự dừng. "+error.message);}
+  }
+  function run(fn) {return async (...args)=>{try {await fn(...args);} catch(error) {message(error.message);event("WARN","UI",error.message);}};}
+  function renderLocations() {const select=$("savedLocations");select.replaceChildren();saved.forEach((p,i)=>{const option=document.createElement("option");option.value=i;option.textContent=p.name;select.append(option);});}
+  function persistLocations() {try {localStorage.setItem("tote.locations.v1",JSON.stringify(saved));} catch (_) {message("Không lưu được vào browser storage");}renderLocations();}
+  function renderWaypoints() {const list=$("waypointList");list.replaceChildren();state.waypoints.forEach((p,i)=>{const li=document.createElement("li");li.textContent=`P${i+1}: ${fmt(p.x)}, ${fmt(p.y)}, ${fmt(p.yaw_deg,1)}° · ${p.wait_sec}s`;for(const [text,action] of [["LÊN",()=>{if(i>0)[state.waypoints[i-1],state.waypoints[i]]=[state.waypoints[i],state.waypoints[i-1]];}],["XUỐNG",()=>{if(i<state.waypoints.length-1)[state.waypoints[i+1],state.waypoints[i]]=[state.waypoints[i],state.waypoints[i+1]];}],["XÓA",()=>state.waypoints.splice(i,1)]]){const b=document.createElement("button");b.textContent=text;b.onclick=()=>{action();invalidate();renderWaypoints();};li.append(b);}list.append(li);});}
+  function renderEvents() {const parent=$("eventLog");parent.replaceChildren();const filter=state.eventFilter;for(const item of state.events.slice(-200).reverse()) {if(filter!=="ALL"&&item.level!==filter&&item.source!==filter)continue;const p=document.createElement("p");p.textContent=`${new Date(item.timestamp*1000).toLocaleTimeString("vi-VN")} ${item.level} ${item.source} ${item.message}`;parent.append(p);}}
+  function relative(dx,dy,dyaw,label) {const target=C.relativeTarget(freshPose(),dx,dy,dyaw);setFields(target);return preview([target],"goal",label,true);}
+  $("previewGoal").onclick=run(()=>preview([pointFromFields()]));
+  $("previewInitial").onclick=run(()=>{
+    if(!demo && !state.status?.mock && $("mapMode").value!=="initial") throw new Error("Chọn chế độ ĐẶT VỊ TRÍ ROBOT trước khi xem trước");
+    return preview([pointFromFields()],"initial_pose","ĐẶT VỊ TRÍ ROBOT");
+  });
+  $("previewMeters").onclick=run(()=>{const distance=number("meters");if(distance<0)throw new Error("Khoảng đi tới không được âm");return relative(distance,0,0,"Đi tới theo mét");});
+  $("previewBackMeters").onclick=run(()=>{const distance=number("backMeters");if(distance<0)throw new Error("Khoảng lùi không được âm");return relative(-distance,0,0,"Lùi theo mét; Nav2 quyết định quỹ đạo phù hợp");});
+  $("previewRelative").onclick=run(()=>relative(number("deltaX"),number("deltaY"),number("deltaYaw"),"Relative robot frame"));
+  document.querySelectorAll("[data-steps]").forEach(b=>b.onclick=run(()=>{const step=number("stepSize");if(step<=0 || step>10) throw new Error("1 bước phải trong (0,10] m");return relative(Number(b.dataset.steps)*step,0,0,`${b.dataset.steps} bước AGV`);}));
+  document.querySelectorAll("[data-rotate]").forEach(b=>b.onclick=run(()=>relative(0,0,Number(b.dataset.rotate),`Quay ${b.dataset.rotate}°`)));
+  $("absoluteYaw").onclick=run(()=>{const p=freshPose();return preview([{x:p.x,y:p.y,yaw_deg:number("goalYaw"),wait_sec:0}],"goal","Yaw tuyệt đối",true);});
+  document.querySelectorAll("[data-absolute-yaw]").forEach(b=>b.onclick=run(()=>{const p=freshPose(),yaw=Number(b.dataset.absoluteYaw);$("goalYaw").value=String(yaw);return preview([{x:p.x,y:p.y,yaw_deg:yaw,wait_sec:0}],"goal",`Yaw map ${yaw}°`,true);}));
+  $("saveLocation").onclick=run(()=>{const name=$("locationName").value.trim();if(!name) throw new Error("Cần tên vị trí");const point={...pointFromFields(),name,mapKey:mapKey()},i=saved.findIndex(p=>p.name===name);if(i>=0)saved[i]=point;else {if(saved.length>=50)throw new Error("Tối đa 50 vị trí");saved.push(point);}persistLocations();message("Đã lưu trên browser này");});
+  $("loadLocation").onclick=run(()=>{const p=saved[Number($("savedLocations").value)];if(!p)throw new Error("Chưa lưu vị trí");if(p.mapKey!==mapKey()) throw new Error("Vị trí thuộc bản đồ khác; không dùng đích cũ");setFields(p);return preview([{x:p.x,y:p.y,yaw_deg:p.yaw_deg,wait_sec:0}],"goal",p.name);});
+  $("deleteLocation").onclick=()=>{saved.splice(Number($("savedLocations").value),1);persistLocations();};
+  $("addWaypoint").onclick=run(()=>{if(state.waypoints.length>=50)throw new Error("Tối đa 50 waypoints");const wait=number("waypointWait");if(wait<0 || wait>3600)throw new Error("Thời gian chờ 0–3600 s");state.waypoints.push({...pointFromFields(),wait_sec:wait});invalidate();renderWaypoints();});
+  $("previewWaypoints").onclick=run(()=>{if(!state.waypoints.length) throw new Error("Chưa có waypoints");return preview(state.waypoints,"goal","Chuỗi waypoints");});
+  $("clearWaypoints").onclick=()=>{state.waypoints=[];invalidate();renderWaypoints();};
+  $("saveWaypoints").onclick=()=>{try{localStorage.setItem("tote.waypoints.v1",JSON.stringify({mapKey:mapKey(),points:state.waypoints}));message("Đã lưu danh sách waypoints trên browser này");}catch(_){message("Không lưu được waypoints");}};
+  $("loadWaypoints").onclick=()=>{try{const value=JSON.parse(localStorage.getItem("tote.waypoints.v1")||"null");if(!value||value.mapKey!==mapKey()||!Array.isArray(value.points))throw new Error("Không có danh sách phù hợp map hiện tại");state.waypoints=value.points.slice(0,50);invalidate();renderWaypoints();message("Đã nạp danh sách waypoints");}catch(error){message(error.message);}};
+  $("pauseSequence").onclick=run(()=>api("/api/v1/control/sequence/pause",{}));$("resumeSequence").onclick=run(()=>{if(!canCommand())throw new Error("Lệnh thật bị khóa");return api("/api/v1/control/sequence/resume",{});});
+  $("cancelGoal").onclick=run(async()=>{await stopManual(true);invalidate();message("Đã hủy đích và chuỗi bằng STOP");});
+  $("confirmPreview").onclick=run(openConfirmation);$("executeConfirmed").onclick=run(execute);$("dismissConfirmation").onclick=()=>$("confirmation").close();
+  $("emergency").onclick=()=>{invalidate();stopManual(true);event("WARN","SAFETY","DỪNG KHẨN");};$("manualStop").onclick=()=>stopManual(true);
+  for(const b of document.querySelectorAll("[data-drive]")) {
+    let pressed=false;
+    b.addEventListener("pointerdown",e=>{if(e.button!==0 || document.hidden)return;e.preventDefault();pressed=true;run(()=>startManual(b,b.dataset.drive,()=>pressed))();});
+    for(const type of ["pointerup","pointerleave","pointercancel","lostpointercapture"]) b.addEventListener(type,()=>{pressed=false;stopManual();});
+    b.addEventListener("contextmenu",e=>e.preventDefault());
+  }
+  document.addEventListener("visibilitychange",()=>{if(document.hidden){stopManual();$("confirmation").close();}});window.addEventListener("blur",()=>stopManual());window.addEventListener("pagehide",()=>{const active=state.driveButton||state.driveTimer||state.driveRequest;stopManual();if(!demo&&active)fetch("/api/v1/stop",{method:"POST",keepalive:true}).catch(()=>{});});
+  document.querySelectorAll("input[type=number]").forEach(i=>i.addEventListener("input",invalidate));
+  $("mapMode").onchange=()=>{state.initStage=0;state.measureStart=null;state.measureEnd=null;$("measureResult").textContent="ĐO —";invalidate();const mode=$("mapMode").value,text=mode==="initial"?"ĐẶT VỊ TRÍ ROBOT: CLICK VỊ TRÍ, SAU ĐÓ CLICK HƯỚNG":mode==="goal"?"CHỌN ĐÍCH: CLICK CHỈ PREVIEW, KHÔNG TỰ GỬI":mode==="measure"?"ĐO: CLICK HAI ĐIỂM":"XEM BẢN ĐỒ, KÉO ĐỂ PAN";$("interactionState").textContent=text;$("selectionHint").textContent=text;};
+  canvas.addEventListener("pointerdown",e=>{canvas.setPointerCapture(e.pointerId);state.pointer={id:e.pointerId,x:e.clientX,y:e.clientY,ox:state.ox,oy:state.oy,moved:false};});
+  canvas.addEventListener("pointermove",e=>{const p=screenToMap(e.clientX,e.clientY);if(p)$("cursor").textContent=`X ${fmt(p.x,3)} · Y ${fmt(p.y,3)}`;const pointer=state.pointer;if(!pointer || pointer.id!==e.pointerId)return;const dx=e.clientX-pointer.x,dy=e.clientY-pointer.y;if(Math.hypot(dx,dy)>7)pointer.moved=true;if(pointer.moved){state.ox=pointer.ox+dx;state.oy=pointer.oy+dy;}});
+  canvas.addEventListener("pointerup",run(e=>{const pointer=state.pointer;state.pointer=null;if(!pointer || pointer.id!==e.pointerId || pointer.moved || $("mapMode").value==="pan")return;if(!demo && state.mapNeedsReload){message("Map cache: đang chờ xác nhận dữ liệu sau reconnect");return;}const p=screenToMap(e.clientX,e.clientY);if(!p)return;const mode=$("mapMode").value;if(mode==="measure"){if(!state.measureStart||state.measureEnd){state.measureStart=p;state.measureEnd=null;$("measureResult").textContent="ĐIỂM A ĐÃ CHỌN";}else{state.measureEnd=p;$("measureResult").textContent=`ĐO ${fmt(Math.hypot(p.x-state.measureStart.x,p.y-state.measureStart.y),3)} m`;}return;}if(mode==="initial" && state.initStage===1){const current=pointFromFields();$("goalYaw").value=fmt(Math.atan2(p.y-current.y,p.x-current.x)*180/Math.PI,1);invalidate();state.initStage=0;message("Đã chọn vị trí và hướng. Nhấn XEM TRƯỚC VỊ TRÍ ROBOT.");}else{setFields({...p,yaw_deg:number("goalYaw")});if(mode==="initial"){state.initStage=1;message("Đã chọn vị trí robot; click tiếp để chọn hướng.");}else message("Đã chọn đích; đặt yaw, xem trước rồi xác nhận.");}}));
+  canvas.addEventListener("pointercancel",()=>{state.pointer=null;});canvas.addEventListener("lostpointercapture",()=>{state.pointer=null;});
+  canvas.addEventListener("wheel",e=>{e.preventDefault();const r=canvas.getBoundingClientRect();zoom(e.deltaY<0?1.15:.87,e.clientX-r.left,e.clientY-r.top);},{passive:false});
+  $("zoomIn").onclick=()=>zoom(1.25);$("zoomOut").onclick=()=>zoom(.8);$("fitMap").onclick=()=>{state.followRobot=false;$("centerRobot").textContent="THEO ROBOT: TẮT";fit();};$("centerRobot").onclick=run(()=>{const p=freshPose();state.followRobot=!state.followRobot;$("centerRobot").textContent=`THEO ROBOT: ${state.followRobot?"BẬT":"TẮT"}`;$("centerRobot").setAttribute("aria-pressed",String(state.followRobot));centerOnRobot(p);});
+  $("toggleGrid").onclick=()=>{layers.grid=!layers.grid;$("toggleGrid").textContent=`LƯỚI: ${layers.grid?"BẬT":"TẮT"}`;$("toggleGrid").setAttribute("aria-pressed",String(layers.grid));};
+  document.querySelectorAll("[data-layer-button]").forEach(button=>button.onclick=()=>{const key=button.dataset.layerButton,keys=key==="paths"?["global_path","local_path"]:key==="costmaps"?["global_costmap","local_costmap"]:[key],enabled=!keys.every(name=>layers[name]);keys.forEach(name=>layers[name]=enabled);button.textContent=`${key==="scan"?"LASER":key==="paths"?"PATH":"COSTMAP"}: ${enabled?"BẬT":"TẮT"}`;button.setAttribute("aria-pressed",String(enabled));});
+  for(const [key,label] of Object.entries(layerNames)) {const wrapper=document.createElement("label"),checkbox=document.createElement("input");checkbox.type="checkbox";checkbox.checked=layers[key];checkbox.onchange=()=>layers[key]=checkbox.checked;wrapper.append(checkbox,document.createTextNode(label));$("layers").append(wrapper);}
+  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(t=>t.setAttribute("aria-selected",String(t===b)));document.querySelectorAll(".tab-panel").forEach(p=>p.hidden=p.id!==b.dataset.tab);if(b.dataset.tab==="map")$("mapCanvas").scrollIntoView({block:"center"});});
+  $("mapTabToGoal").onclick=()=>{$("mapMode").value="goal";$("mapMode").onchange();document.querySelector("[data-tab=controls]").click();};
+  document.querySelectorAll("[data-preset]").forEach(button=>button.onclick=()=>{const slow=button.dataset.preset==="slow";$("linearSpeed").value=slow?"0.05":"0.10";$("angularSpeed").value=slow?"0.20":"0.30";message(`Preset ${slow?"CHẬM":"BÌNH THƯỜNG"}; chưa gửi lệnh`);});
+  $("stepSize").addEventListener("input",()=>{$("stepDistance").textContent=`DỰ KIẾN ${fmt(Number($("stepSize").value),2)} m`;});
+  $("operatorView").onclick=()=>setDensity("operator");$("engineeringView").onclick=()=>setDensity("engineering");
+  function setDensity(value){document.body.dataset.density=value;$("operatorView").setAttribute("aria-pressed",String(value==="operator"));$("engineeringView").setAttribute("aria-pressed",String(value==="engineering"));try{localStorage.setItem("tote.density",value);}catch(_){} }
+  $("darkTheme").onclick=()=>setTheme("dark");$("lightTheme").onclick=()=>setTheme("light");
+  function setTheme(value){document.body.dataset.theme=value;$("darkTheme").setAttribute("aria-pressed",String(value==="dark"));$("lightTheme").setAttribute("aria-pressed",String(value==="light"));try{localStorage.setItem("tote.theme",value);}catch(_){} }
+  $("fullscreen").onclick=async()=>{try{if(!document.fullscreenElement){await document.documentElement.requestFullscreen?.();document.body.classList.add("map-fullscreen");$("fullscreen").textContent="THOÁT TOÀN MÀN HÌNH";}else await document.exitFullscreen?.();}catch(error){message(error.message);}};
+  document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement){document.body.classList.remove("map-fullscreen");$("fullscreen").textContent="TOÀN MÀN HÌNH";}resize();});
+  document.querySelectorAll("[data-event-filter]").forEach(button=>button.onclick=()=>{state.eventFilter=button.dataset.eventFilter;document.querySelectorAll("[data-event-filter]").forEach(value=>value.setAttribute("aria-pressed",String(value===button)));renderEvents();});
+  $("clearEvents").onclick=()=>{state.events=[];renderEvents();};
+  $("checkReadiness").onclick=run(async()=>{$("readiness").textContent="Đang kiểm tra read-only...";const data=await api("/api/v1/nav/readiness");$("readiness").textContent=`${data.ready?"READY":"NOT READY"}\n${data.gate}\n${data.reasons.join("\n")}`;});
+  $("login").onclick=run(async()=>{if(demo){message("DEMO DATA: không cần PIN");return;}const data=await api("/api/v1/control/session",{pin:$("pin").value});$("pin").value="";state.token=data.token;message("Đã mở phiên");updateStatus();});
+  $("logout").onclick=run(async()=>{await stopManual();if(!demo)await api("/api/v1/control/session/logout",{});state.token=null;$("pin").value="";invalidate();updateStatus();});
+  $("demoPlay").onclick=()=>{demoState.running=true;demoState.lastTick=performance.now();demoTick();event("INFO","DEMO","Mô phỏng bắt đầu theo yêu cầu người dùng");};
+  $("demoPause").onclick=()=>{demoState.running=false;demoTick();event("INFO","DEMO","Mô phỏng tạm dừng; pose giữ nguyên");};
+  $("demoReset").onclick=()=>{resetDemo();event("INFO","DEMO","Đã đặt lại trạng thái demo xác định");};
+  const pressedKeys=new Map(), keyDirections={w:"forward",arrowup:"forward",s:"back",arrowdown:"back",a:"left",d:"right"};
+  function typingTarget(target){return target instanceof HTMLInputElement||target instanceof HTMLSelectElement||target instanceof HTMLTextAreaElement||target?.isContentEditable;}
+  document.addEventListener("keydown",eventValue=>{if(typingTarget(eventValue.target))return;const key=eventValue.key.toLowerCase();if(key===" "){eventValue.preventDefault();invalidate();stopManual(true);return;}const direction=keyDirections[key];if(!direction||pressedKeys.has(key))return;eventValue.preventDefault();const button=document.querySelector(`[data-drive=${direction}]`);pressedKeys.set(key,true);run(()=>startManual(button,direction,()=>pressedKeys.has(key)))();});
+  document.addEventListener("keyup",eventValue=>{const key=eventValue.key.toLowerCase();if(pressedKeys.delete(key))stopManual();});
+  window.addEventListener("blur",()=>pressedKeys.clear());
+  try{setDensity(localStorage.getItem("tote.density")==="engineering"?"engineering":"operator");setTheme(localStorage.getItem("tote.theme")==="light"?"light":"dark");}catch(_){setDensity("operator");setTheme("dark");}
+  new ResizeObserver(resize).observe(canvas);resize();renderLocations();requestAnimationFrame(draw);
+  if(demo) {$("demoBanner").hidden=false;makeDemoMap();resetDemo();state.wsLatency=0;setInterval(demoTick,100);event("INFO","DEMO","DEMO DATA mặc định tạm dừng — không kết nối ROS hoặc command API thật");}
+  else {
+    // Simulation entry points cannot be invoked accidentally from the live page.
+    for(const id of ["demoPlay","demoPause","demoReset"]) $(id).onclick=null;
+    api("/api/v1/status").then(status=>{if(state.lastTelemetry===null)consume({status,visual:{}},"http");}).catch(error=>message(error.message));connect();
+  }
+  setInterval(()=>{updateStatus();if(state.ws?.readyState===WebSocket.OPEN)state.ws.send(JSON.stringify({type:"ping",client_time_ms:performance.now()}));},1000);
+  setInterval(async()=>{if(demo)return;try {const data=await api("/api/v1/events?limit=150");state.events=[...data.events,...state.events.filter(e=>e.source==="UI")].slice(-200);renderEvents();}catch(_){}},2000);
+  setInterval(()=>{if(!demo && connectionState()!=="DISCONNECTED" && (state.expectedMapRevision!==null || state.image))refreshMap();},5000);
+})();

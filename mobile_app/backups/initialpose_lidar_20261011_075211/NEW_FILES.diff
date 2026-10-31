@@ -1,0 +1,415 @@
+--- /dev/null
++++ b/mobile_app/tests/test_lidar_costmap_display.cjs
+@@ -0,0 +1,25 @@
++'use strict';
++const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
++const C=require('../web_map/coordinates.js');
++assert.equal(C.costmapClass(100),'lethal');assert.equal(C.costmapClass(99),'inscribed');
++for(const v of [1,20,60,98])assert.equal(C.costmapClass(v),'inflation');
++for(const v of [-1,0])assert.equal(C.costmapClass(v),'none');
++const nominal=C.lidarStyle('medium',95,true,3,3);
++assert.equal(nominal.size,3.5);assert.equal(nominal.opacity,.95);assert.equal(nominal.color,'#00e5ff');
++assert.ok(C.lidarStyle('large',70,false,3,3).size>nominal.size);
++let cases=0;
++for(const yaw of [0,90,-90,180])for(const scale of [.1,1,3,30])for(const origin of [0,.45,Math.PI]) {
++ const m={width:104,height:105,resolution:.05,origin_x:-1.457,origin_y:-3.192,origin_yaw:origin};
++ const view={scale,ox:81,oy:-21},robot={x:.5,y:-.2,yaw_deg:yaw};
++ // Scan has already been transformed to map by backend. Never rotate it twice.
++ const laser=C.robotPoint(robot,.7,-.3),s=C.mapToScreen(m,view,laser.x,laser.y);
++ const back=C.screenToMap(m,view,s.x,s.y);
++ assert.ok(Math.hypot(back.x-laser.x,back.y-laser.y)<1e-10);
++ const corners=C.cellCorners(laser.x,laser.y,.05,yaw);
++ assert.ok(Math.abs(Math.hypot(corners[1].x-corners[0].x,corners[1].y-corners[0].y)-.05)<1e-12);
++ const style=C.lidarStyle('medium',95,true,scale,1);assert.ok(style.size>=2&&style.size<=6);
++ cases++;
++}
++const app=fs.readFileSync(path.join(__dirname,'../web_control/app.js'),'utf8');
++assert.ok(app.indexOf('drawCostmap("global_costmap"')<app.indexOf('const style=C.lidarStyle'));
++console.log(`LASER/COSTMAP: PASS ${cases} yaw/zoom/pan cases, native cell width, separate cost classes, laser after costmaps`);
+--- /dev/null
++++ b/mobile_app/tests/audit_navigation_readonly.py
+@@ -0,0 +1,107 @@
++"""Bounded read-only ROS audit: subscriptions and GetParameters ONLY.
++
++Never creates a publisher/action client or executes any robot command. Outputs
++timestamped evidence for the Web report; native ROS topics remain untouched.
++"""
++import argparse
++import json
++import math
++import hashlib
++import subprocess
++import time
++import urllib.request
++from collections import Counter
++from pathlib import Path
++
++import rclpy
++from rcl_interfaces.srv import GetParameters
++from nav_msgs.msg import OccupancyGrid
++from sensor_msgs.msg import LaserScan
++from rclpy.qos import qos_profile_sensor_data, QoSProfile, ReliabilityPolicy, DurabilityPolicy
++
++
++def main():
++    parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,required=True)
++    parser.add_argument('--http-only',action='store_true')
++    args=parser.parse_args()
++    before=time.monotonic()
++    status=json.load(urllib.request.urlopen('http://127.0.0.1:8765/api/v1/status',timeout=3))
++    http={'GET_status_ms':round((time.monotonic()-before)*1000,3),
++        'observed_at_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),
++        'status':{key:status.get(key) for key in ('mode','nav_state','active_goal','pose','raw_tf_pose','amcl_diagnostics',
++        'localization_required','localization_confirmation','localization_timing','navigation_ready','nav2_active',
++        'rates','tf_health','lifecycle_states','esp32','safety_stop','velocity','control','selected_map')}}
++    processes=subprocess.check_output(['ps','-eo','pid,ppid,args'],text=True).splitlines()
++    http['core_processes']=[line for line in processes if any(x in line for x in
++        ('/lib/pi_esp32_bridge/','/lib/nav2_','/lib/slam_toolbox/','/lib/robot_localization/','/lib/sllidar_ros2/','static_transform_publisher'))]
++    root=Path(__file__).resolve().parents[2]
++    files=['src/pi_esp32_bridge/config/nav2_conservative.yaml','start_mapping_tmux.sh','start_nav2_tmux.sh',
++        'maps/totet_20261010_102243.yaml','maps/totet_20261010_102243.pgm','mobile_app/config/control_pin.json']
++    http['protected_sha256']={name:hashlib.sha256((root/name).read_bytes()).hexdigest() for name in files if (root/name).is_file()}
++    if args.http_only:
++        args.output.parent.mkdir(parents=True,exist_ok=True);args.output.write_text(json.dumps(http,indent=2))
++        print(json.dumps({key:http['status'][key] for key in ('nav_state','active_goal','velocity','safety_stop','localization_confirmation','navigation_ready')},indent=2));return
++    rclpy.init()
++    node=rclpy.create_node('totet_web_readonly_audit_'+str(int(time.time())))
++    data={'observed_at_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'method':'GET parameters + subscribe only','parameters':{},'topics':{},'http':http}
++    qos=QoSProfile(depth=1,reliability=ReliabilityPolicy.RELIABLE,durability=DurabilityPolicy.TRANSIENT_LOCAL)
++    def grid(msg,topic):
++        counts=Counter(msg.data)
++        data['topics'][topic]={'type':'OccupancyGrid','frame':msg.header.frame_id,
++            'width':msg.info.width,'height':msg.info.height,'resolution':msg.info.resolution,
++            'stamp':msg.header.stamp.sec+msg.header.stamp.nanosec/1e9,
++            'occupied_100':counts[100],'inscribed_99':counts[99],
++            'inflation_1_98':sum(n for v,n in counts.items() if 0<v<99),'free_0':counts[0],'unknown':counts[-1]}
++    topics=['/map','/local_costmap/costmap','/global_costmap/costmap','/local_costmap/obstacle_layer','/global_costmap/obstacle_layer']
++    subscriptions=[node.create_subscription(OccupancyGrid,t,lambda m,t=t:grid(m,t),qos) for t in topics]
++    def scan(msg):
++        data['topics']['/scan']={'frame':msg.header.frame_id,'samples':len(msg.ranges),
++            'valid':sum(math.isfinite(x) and msg.range_min<=x<=msg.range_max for x in msg.ranges),
++            'zero':sum(x==0 for x in msg.ranges),'inf':sum(math.isinf(x) for x in msg.ranges),
++            'nan':sum(math.isnan(x) for x in msg.ranges),'range_min':msg.range_min,'range_max':msg.range_max}
++    subscriptions.append(node.create_subscription(LaserScan,'/scan',scan,qos_profile_sensor_data))
++    common=['plugins','footprint','footprint_padding','resolution','inflation_layer.inflation_radius','inflation_layer.cost_scaling_factor',
++        'obstacle_layer.enabled','obstacle_layer.observation_sources','obstacle_layer.scan.marking','obstacle_layer.scan.clearing',
++        'obstacle_layer.scan.topic','obstacle_layer.scan.observation_persistence','obstacle_layer.scan.expected_update_rate',
++        'obstacle_layer.scan.inf_is_valid','obstacle_layer.scan.obstacle_min_range','obstacle_layer.scan.obstacle_max_range',
++        'obstacle_layer.scan.raytrace_min_range','obstacle_layer.scan.raytrace_max_range']
++    queries={'/local_costmap/local_costmap':common,'/global_costmap/global_costmap':common,
++        '/controller_server':['controller_plugins','FollowPath.plugin','FollowPath.critics','FollowPath.PathAlign.scale',
++        'FollowPath.GoalAlign.scale','FollowPath.PathDist.scale','FollowPath.GoalDist.scale',
++        'FollowPath.Oscillation.scale','FollowPath.Oscillation.oscillation_reset_dist','FollowPath.Oscillation.oscillation_reset_angle',
++        'FollowPath.min_vel_x','FollowPath.max_vel_x','FollowPath.min_speed_xy','FollowPath.max_speed_xy',
++        'FollowPath.min_speed_theta','FollowPath.max_vel_theta','FollowPath.sim_time','FollowPath.vx_samples','FollowPath.vtheta_samples'],
++        '/bt_navigator':['default_nav_to_pose_bt_xml'], '/velocity_smoother':['feedback','max_velocity']}
++    try:
++        for owner,names in queries.items():
++            client=node.create_client(GetParameters,owner+'/get_parameters')
++            if not client.wait_for_service(timeout_sec=1.):
++                data['parameters'][owner]={'unavailable':True};continue
++            req=GetParameters.Request();req.names=names;future=client.call_async(req)
++            rclpy.spin_until_future_complete(node,future,timeout_sec=2.)
++            if not future.done():data['parameters'][owner]={'timeout':True};continue
++            values={}
++            for key,v in zip(names,future.result().values):
++                attrs={1:'bool_value',2:'integer_value',3:'double_value',4:'string_value',
++                    6:'bool_array_value',7:'integer_array_value',8:'double_array_value',9:'string_array_value'}
++                value=getattr(v,attrs[v.type]) if v.type in attrs else None
++                values[key]=list(value) if v.type>=6 else value
++            data['parameters'][owner]=values
++        deadline=time.monotonic()+3
++        while time.monotonic()<deadline:rclpy.spin_once(node,timeout_sec=.1)
++        data['topic_publishers']={t:node.count_publishers(t) for t in topics+['/cmd_vel','/odom','/scan']}
++        data['nodes']=sorted(node.get_node_names())
++        # Analytical comparison only: no live SetParameters request.
++        inscribed=.07+.02
++        data['inflation_offline_comparison']={'radius_m':.18,'padded_inscribed_radius_m':inscribed,
++            'raw_costs':[{'distance_m':d,'factor_4':int(252*math.exp(-4*(d-inscribed))),
++                'factor_7':int(252*math.exp(-7*(d-inscribed)))} for d in [.10,.12,.15,.18]],
++            'status':'NOT APPLIED; dynamics/clearance must be operator-validated'}
++        args.output.parent.mkdir(parents=True,exist_ok=True)
++        args.output.write_text(json.dumps(data,indent=2))
++        print(json.dumps({'output':str(args.output),'parameters_nodes':len(data['parameters']),'topics':data['topics'],'inflation':data['inflation_offline_comparison']},indent=2))
++    finally:
++        node.destroy_node();rclpy.shutdown()
++
++
++if __name__=='__main__':main()
+--- /dev/null
++++ b/mobile_app/docs/WEB_INITIALPOSE_LIDAR_OPTIMIZATION_20261011.md
+@@ -0,0 +1,180 @@
++# TOTET AGV — Initial Pose, TF live và LiDAR — 2026-10-11
++
++## Kết quả và phạm vi
++
++Hoàn thiện trực tiếp FastAPI/Canvas hiện có, URL `/control`, port8765. Không
++khởi động lại ROS core, gửi Initial Pose/Goal thật hoặc phát nonzero cmd_vel.
++Không sửa cấu hình động cơ, encoder, IMU, TF yaw laserπ, AMCL, EKF, Nav2,
++Velocity Smoother OPEN_LOOP, map hoặc PIN. Chỉ reload `agv-mobile-api.service`.
++Robot đang có TF thật được hiển thị; điều này **không** chứng nhận scan/map
++alignment vật lý, AMCL đã hội tụ hoặc Nav2 sẵn sàng chạy.
++
++## 1. Nguyên nhân và số liệu trước sửa
++
++Backend cũ yêu cầu `amcl_pose.header.stamp >= initial_pose_requested_at` và
++AMCL pose luôn mới dưới1s. Nhưng AMCL Jazzy đóng dấu pose bằng timestamp
++LaserScan, không phải thời điểm xử lý HTTP/initialpose. Khi đứng yên, AMCL có
++thể tiếp tục broadcast TF mà không publish pose mới mỗi scan. Xác minh từ
++[source AMCL Jazzy](https://raw.githubusercontent.com/ros-navigation/navigation2/jazzy/nav2_amcl/src/amcl_node.cpp).
++
++Request operator trước đó: ROSstamp1791704929.4246404. AMCLstamp
++1791704929.345167, sớm hơn **79.4734ms**. TF map/base_link thực tế vẫn mới.
++Trong `production_before.json`, API còn UNCONFIRMED sau **813.419s**;
++`pre_reload_safety.json` ghi890.960s. Đây không phải sleep10s hay bằng chứng
++AMCL cần813s để hội tụ: predicate timestamp đã bỏ qua cập nhật, rồi không có
++AMCL mới để vượt gate. Vì `localization_required` che `pose`, UI không thấy
++robot dù TF hợp lệ. Không suy ra thời điểm nhận T4 từ header cũ.
++
++Một lớp chậm độc lập ở startup: `nav2_activate.sh` dùng command substitution
++`timeout 8 ... tf2_echo map base_link`, chỉ xét output khi lệnh8s kết thúc,
++cộng retry1s nếu chưa có TF và các bước configure/activate. Đây là code ngoài
++phạm vi Web; **không sửa** hoặc chạy lại. Lifecycle chưa active không được
++giả thành READY trên Web.
++
++## 2. Sửa backend và luồng UI
++
++- `/initialpose` giữ ROS clock, frame map, quaternion từ yaw nguyên bản,
++  covariance X/Y .25m², yaw(15°)². Không dùng clock trình duyệt làm ROSstamp.
++- Lưu sequence/timestamp AMCL trước publish; chỉ xét callback sau request,
++  sequence mới, measurement timestamp tiến lên và mới tại lúc nhận. Cho phép
++  timestamp scan nằm trước request trong cửa sổ freshness1s hiện có. Reject
++  replay/latched cùng stamp, stale/future, pose/covariance lỗi. Một cập nhật
++  hợp lệ đã nhận được giữ làm bằng chứng khi chờ TF; stationary AMCL không
++  phải republish liên tục. Vẫn cần TF map/base_link và map/odom sau request.
++- AMCL callback kiểm tra TF ngay; timer100ms cũ làm fallback khi TF đến sau.
++  Bỏ việc che TF thật chỉ vì còn chờ AMCL. TF quá cũ/invalid hoặc map đang
++  thay đổi vẫn unavailable, không vẽ preview thành robot live.
++- Robot HUD cập nhật mỗi WS packet thay vì chờ vòng HUD tổng500ms.
++  PREVIEW cam nét đứt, LOCALIZING có tiến trình, READY chỉ theo AMCL/TF và
++  lifecycle thật. Có TF thật thì vẽ ngay, vẫn khóa Goal khi chưa xác nhận.
++- Không gọi thêm GET localization/readiness khi đã nhấn final-confirm: POST
++  kiểm tra lại mọi gate authoritative. Preview/review vẫn kiểm tra readiness.
++  Không bỏ PIN, motion/STOP check, preview token hay serialized command lock.
++- Disable final-confirm lúc xử lý; server consume token chống replay. Một
++  click chỉ publish một message; refresh/timeout không tự gửi lại.
++- 10s là mốc cảnh báo chưa xác nhận, không phải minimum wait hay auto-success.
++  AMCL/TF đến sau vẫn có thể được xác nhận; UI không bị khóa toàn bộ.
++
++QoS runtime đã kiểm tra: `/initialpose` API reliable/volatile/depth10;
++AMCL subscriber reliable/volatile/depth1. `/amcl_pose` publisher và subscriber
++đều reliable/transient-local/depth1. Tương thích, không cần đổi QoS.
++
++## 3. Trace monotonic T1–T8
++
++Status/WS bổ sung `localization_timing`, không phá API v1.
++
++| Mốc | Đo ở đâu |
++| --- | --- |
++| T1 | performance.now tại nút final-confirm |
++| T2_RECEIVED / AUTHORIZED | Middleware nhận HTTP / kiểm tra session PIN hợp lệ |
++| T3_PUBLISHED | Sau lời gọi publish ROS trả về, không đồng nghĩa AMCL nhận |
++| T4_AMCL | Callback AMCL mới đạt điều kiện nhân quả/freshness |
++| T5_TF | Lần đầu thấy map/base_link mới sau request |
++| T6_LOCALIZED | AMCL và TF xác nhận đạt gate backend |
++| WS_SNAPSHOT | Server tạo snapshot cho WS |
++| T7 | Canvas vẽ TF thật sau packet có cùng request_id |
++| T8_LIFECYCLE / NAV_READY | Lifecycle active thật / toàn bộ readiness đạt |
++
++Server dùng time.monotonic, browser dùng performance.now, liên kết bằng
++client_request_id tùy chọn. Không trừ hai miền clock; không dùng wall-clock
++counter để tích lũy elapsed. Mỗi backend chỉ giữ trace request gần nhất.
++T8 được quan sát qua lifecycle polling hiện có1Hz; không thể chứng nhận thời
++điểm activation chính xác hơn chu kỳ đó. Không có T8 thì hiển thị chưa READY.
++
++### Đo sau sửa — chỉ fixture NO_ROS, không AMCL vật lý
++
++Run cuối `browser_report.json`, Chromium mobile412×915:
++
++- T2 authorize4.783ms, T3publish5.703ms tính từ T2.
++- HTTP về browser15.2ms từ T1.
++- TF fixture chủ động bật muộn: T5=408.944ms; Canvas T7=520.9ms từ T1.
++- **WS packet tới vẽ TF:14.1ms**, không đợi AMCL.
++- AMCL fixture chủ động bật sau: T4=770.378ms, T6=770.474ms;
++  **T4→T6=0.096ms**. Các độ trễ chèn fixture không phải thời gian hội tụ AMCL.
++- Navigation lifecycle OFF trong phép đo: không có T8_READY. Test riêng
++  bật lifecycle fixture xác nhận T8 chỉ xuất hiện khi lifecycle active thật.
++
++Predicate cũ loại stamp−79ms; test mới xác nhận same causal/fresh scenario
++ngay callback, không chờ timeout. Không công bố tốc độ hội tụ robot trước/sau
++vì Codex **không gửi Initial Pose thật**; operator có thể đo trace ngay trên Web.
++
++## 4. LiDAR và Costmap visualization
++
++Laser mặc định cyan#00e5ff, size3.5px ở fit-map, opacity.95; size theo zoom
++được giới hạn2–6px. Toolbar ĐỘ RÕ LiDAR có brightness30–100%, Nhỏ/Vừa/Lớn và
++tương phản cao; bỏ tương phản cao dùng cam#ff872c. Viền tối mảnh .5px, không
++glow tốn CPU, không DOM mỗi tia. Laser render **sau Costmap**; timestamp/TF
++projection và downsample gốc giữ nguyên. Stale scan bị xóa, không giữ thành
++vật cản thật. Toolbar và checkbox layer đã đồng bộ.
++
++Sửa lỗi Costmap Web: decimation stride2 từng vẽ cell.05m thành.10m. Bây giờ
++cell giữ resolution thật, orientation gồm origin yaw và frame transform;
++stride chỉ giảm mẫu hiển thị, không dilation. Thay đổi này **không** đổi Nav2
++Costmap, không nới collision gate. Sparse overlay không dùng để kết luận
++hành lang an toàn. OccupancyGrid cost100=lethal,99=inscribed,1..98=inflation,
++phân màu đỏ/cam/tím; tắt inflation chỉ giữ100, không gộp99 vào vật cản cứng.
++[Nav2 Jazzy cost translation](https://raw.githubusercontent.com/ros-navigation/navigation2/jazzy/nav2_costmap_2d/src/costmap_2d_publisher.cpp).
++
++Marker LiDAR trên chassis đọc `tf_health.translation` thực, sửa lỗi UI đọc
++nhầm keyx/y. Không đổi offset/TF hay yaw chassis.
++
++## 5. Files, kiểm thử và production
++
++Files sửa: backend/agv_mobile_api.py; web_control/app.js,index.html,style.css;
++web_map/coordinates.js; tests/test_pose_chassis_web.py,live_web_fixture.py,
++browser_navigation.py; docs/CONTROL_CENTER.md.
++Files mới: tests/test_lidar_costmap_display.cjs, tests/audit_navigation_readonly.py;
++báo cáo này và OBSTACLE_COSTMAP_REVIEW_20261011.md.
++
++- **141 Python PASS** (134 cũ +7 mới); syntax Python/JS PASS.
++- JS coordinate/relative tests PASS,75 screen/map roundtrips,720 chassis
++  points,48 laser/costmap yaw/zoom/pan cases PASS.
++- Chromium fixture/production1920×1080,1440×900,1366×768,390×844,412×915 PASS:
++  no horizontal overflow, STOP visible, touch toolbar44px, không JS errors.
++- Preview nhanh, double-confirm chỉ1 message, TF-before-AMCL paint, không
++  fake convergence/READY, refresh không resend, scan bật/tắt/size/contrast,
++  stale points removal, costmap overlay, TF loss khóa Goal PASS fixtures.
++- Production browser chỉ GET/WS, block command URLs, **realRobot=true**,
++  actual TF X=.334889m,Y=−1.482729m,yaw90.74145°;316–318 laser points cyan3.5px,
++  opacity.95 trong các snapshot read-only. Không có ROS Initial Pose/Goal test thật.
++- AMCL physical convergence, runtime T1→T8 mới, tránh vật cản khi chạy và
++  dynamic clearing sau nhấc vật: **NOT TESTED**. Scaling7.0 chỉ offline.
++- Legacy browser .cjs cần Node package playwright hiện không cài; không đánh
++  PASS cho chúng. Chromium CDP suite hiện có đã chạy và chụp ảnh thay thế.
++
++Chỉ API reload lúc IDLE/no active goal, RPM/PWM L/R0, velocity0. API PID
++7342→27087, service active. Core PID trước/sau và SHA256 map/YAML/PIN/startup
++scripts không đổi. Map thật104×105,res.05,origin[-1.457,-3.192,0]. Odom≈20Hz,
++scan≈10Hz, IMU≈19Hz; filtered odom không publisher, không tự bật EKF.
++**bt_navigator inactive** đã có trong pre-reload evidence và sau reload;
++Nav2 NOT READY được giữ đúng, không tự activate/ARM. TF robot mới vẫn vẽ được.
++Backend không expose endpoint ARM độc lập; không thêm hoặc giả trạng thái ARM
++trong task này. PIN/session, live-command lock, arbiter và STOP gốc giữ nguyên.
++
++Evidence: `../test_reports/initialpose_lidar_20261011/`, gồm navigation_readonly,
++production_before/pre_reload_safety/production_after/production_final JSON,
++browser_report/live_browser_report và screenshots5 kích thước.
++
++## 6. Backup, diff và rollback
++
++Backup: `mobile_app/backups/initialpose_lidar_20261011_075211/`.
++`CHANGES.diff` lưu diff file hiện hữu, `NEW_FILES.diff` lưu file mới.
++YAML Nav2 được backup để đối chiếu; **không sửa** và không cần rollback YAML.
++
++Chỉ rollback khi robot đã dừng, không manual/goal active:
++
++```bash
++cd /home/nhomtote/robot_ws
++cp -a mobile_app/backups/initialpose_lidar_20261011_075211/mobile_app/backend/agv_mobile_api.py mobile_app/backend/agv_mobile_api.py
++cp -a mobile_app/backups/initialpose_lidar_20261011_075211/mobile_app/web_control/index.html mobile_app/web_control/index.html
++cp -a mobile_app/backups/initialpose_lidar_20261011_075211/mobile_app/web_control/style.css mobile_app/web_control/style.css
++cp -a mobile_app/backups/initialpose_lidar_20261011_075211/mobile_app/web_control/app.js mobile_app/web_control/app.js
++cp -a mobile_app/backups/initialpose_lidar_20261011_075211/mobile_app/web_map/coordinates.js mobile_app/web_map/coordinates.js
++sudo systemctl restart agv-mobile-api.service
++```
++
++Mở `http://tote-pi.local:8765/control`, Ctrl+F5, login PIN hiện có. ĐẶT VỊ TRÍ
++ROBOT→click/kéo hoặc nhập yaw→preview→final-confirm. Theo dõi trace và scan/map
++thực; robot xanh chỉ TF thật, cam là preview. Không tự gửi lại nếu AMCL chậm.
++LiDAR rõ hơn qua ĐỘ RÕ LiDAR. Lifecycle inactive cần quy trình ARM/activation
++do operator chủ động, không dùng Web để bypass safety hoặc auto-resume STOP.
+--- /dev/null
++++ b/mobile_app/docs/OBSTACLE_COSTMAP_REVIEW_20261011.md
+@@ -0,0 +1,91 @@
++# TOTET AGV — Costmap và tránh vật cản: audit read-only 2026-10-11
++
++## Kết luận
++
++Đã sửa phần Web gây hiểu nhầm kích thước vật cản và làm scan rõ hơn. Không
++thay đổi thuật toán Nav2, params live hay YAML. Radius.18m/scaling4.0 giữ
++nguyên; **7.0 chưa được kiểm chứng trên robot, không lưu vĩnh viễn**.
++Không có Goal/nonzero cmdvel hay chuyển động Codex trong audit.
++
++## Runtime thật 08:01:26 UTC
++
++GetParameters qua ROS domain7, subscribe read-only, không publisher/action.
++Chi tiết tại `../test_reports/initialpose_lidar_20261011/navigation_readonly.json`.
++
++- Local plugins obstacle+inflation, frame odom,40×40,.05m. Global
++  static+obstacle+inflation, frame map,104×105,.05m.
++- Cả hai radius.18,scaling4.0; footprint X±.07/Y±.13,padding.02.
++  Không có keepout plugin trong danh sách runtime. Inscribed≠occupied:
++  đó là vùng ràng buộc collision tâm robot theo padded footprint.
++- Scan source `/scan`, marking/clearing true, obstacle.05..2.5m,
++  raytrace.05..3m, observation_persistence0, expected_update_rate0,
++  inf_is_valid=false. Có cơ chế clearing, nhưng `persistence=0` không chứng
++  minh mọi ô cũ sẽ tự hết hạn: cần tia clearing đi qua ô đó.
++- Scan720 tia:634valid,86inf,0zero/NaN. No-return không được coi là free;
++  inf_is_valid=false nghĩa không dùng các tia +inf làm raytrace clearing.
++  Đây là giả thuyết cần đối chứng với vùng ghost, **không kết luận driver lỗi**,
++  không đổi param/convert no-return thành vùng trống.
++
++| Layer | Lethal100 | Inscribed99 | Inflation1..98 | Free | Unknown |
++| --- | ---: | ---: | ---: | ---: | ---: |
++| Map tĩnh | 935 | 0 | 0 | 3648 | 6337 |
++| Global obstacle riêng | 451 | 0 | 0 | 8334 | 2135 |
++| Global tổng | 1320 | 2205 | 2592 | 3019 | 1784 |
++| Local obstacle riêng | 165 | 0 | 0 | 1435 | 0 |
++| Local tổng | 165 | 270 | 466 | 699 | 0 |
++
++Lớp tổng có hơn nhiều ô màu so với lethal thực, là chi phí collision/inflation,
++không phải tất cả đều là tường hay điểm scan. Counts không cùng sensor epoch
++chính xác, không dùng phép trừ counts để kết luận vật cản di chuyển. Chưa làm
++đối chứng operator nhấc vật, nên **dynamic clearing/ghost persistence NOT TESTED**.
++
++## So sánh độc lập factor4→7, radius không đổi
++
++Padded inscribed radius.09m; padded circumscribed≈.1749m. Theo
++[source InflationLayer Jazzy](https://raw.githubusercontent.com/ros-navigation/navigation2/jazzy/nav2_costmap_2d/include/nav2_costmap_2d/inflation_layer.hpp),
++ngoài inscribed: raw cost≈floor(252exp(−factor×(distance−.09))).
++
++| Cách điểm lethal | Factor4 raw cost | Factor7 raw cost |
++| --- | ---: | ---: |
++| .10m | 242 | 234 |
++| .12m | 223 | 204 |
++| .15m | 198 | 165 |
++| .18m | 175 | 134 |
++
++Đây là raw Nav2 cost0..255, **khác** OccupancyGrid translation−1..100 trên
++Web. Kernel quantize theo resolution.05m; không diễn giải radius liên tục
++thành clearance vật lý tuyệt đối. Factor7 làm gradient giảm nhanh hơn, không
++thu nhỏ footprint, vùng lethal hay inscribed. Không đảm bảo giảm quay hoặc
++có đường đi trong hành lang hẹp. Không hạ safety distance/collision check.
++
++## DWB và quay tại chỗ
++
++Runtime FollowPath DWB,critics RotateToGoal/Oscillation/BaseObstacle/
++GoalAlign/PathAlign/PathDist/GoalDist. PathAlign/PathDist24;GoalAlign/GoalDist18;
++Oscillation1, reset_dist.05m/reset_angle.2rad. min_vel_x/min_speed_xy0,
++max_vel_x.10,max_vel_theta.30,sim_time1.2,vx_samples12,vtheta_samples16.
++Window tiến tối đa khoảng.12m trong rollout nên score alignment/path/obstacle
++có thể ảnh hưởng mạnh trong không gian hẹp. Có mẫu v=0 cho quay tại chỗ;
++đây là khả năng cấu hình, **không phải nguyên nhân đã chứng minh**. Không so
++sánh weights đơn lẻ nếu chưa có raw critic scores và trajectory lựa chọn.
++
++BT default runtime là `totet_nav_direct.xml`; XML không có Spin/BackUp recovery.
++Web không override behavior_tree của Goal. DWB vẫn có thể tạo angular command
++mà không gọi Spin action. Chưa có Goal thật trong audit nên chưa xác nhận
++BT tree loaded của một hành trình hoặc nguyên nhân Failed to make progress.
++Velocity Smoother runtime OPEN_LOOP/max[.10,0,.30] giữ nguyên.
++
++## Web đã sửa, phần tiếp theo
++
++Native cell.05m không bị phóng lên.10m khi decimation stride2. Cost100 đỏ,
++99 cam,1..98 tím/amber; tắt Inflation không còn gộp99 thành vật cản cứng.
++LiDAR cyan3.5px/.95 render sau costmaps và xóa stale, giữ TF/yawπ chính xác.
++Robot footprint không thay đổi. Những thay đổi này chỉ visualization, không
++chứng nhận chính sách tránh vật cản robot đã cải thiện.
++
++Để kiểm chứng factor7 cần một phiên operator riêng: cùng map/pose/vật cản,
++ghi plan, local/global costmap, selected trajectory/critic scores, cmdvel,
++actual motion; thử riêng factor4 rồi7, không đổi DWB đồng thời. Chỉ persist7
++khi PASS clearance, tiến triển, clearing và giảm rotation; nếu không rollback4.
++**Không tự kích hoạt phiên thử này trong task Web.** DWB weights/Obstacle
++Layer/BT sẽ giữ nguyên cho tới khi có bằng chứng motion/score đủ rõ.

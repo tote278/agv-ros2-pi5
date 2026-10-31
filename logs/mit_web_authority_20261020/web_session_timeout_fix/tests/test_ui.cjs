@@ -1,0 +1,23 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const src=fs.readFileSync('mobile_app/web_control/app.js','utf8');
+let sent=[],timers=[];
+const context={state:{ws:{readyState:1,send:x=>sent.push(JSON.parse(x))}},WebSocket:{OPEN:1},performance:{now:()=>123},updateStatus:()=>{throw Error('render failure')},setInterval:f=>timers.push(f)};
+vm.createContext(context);
+const marker=src.indexOf('  function controlHeartbeat(');
+const tick=marker>=0?src.slice(marker,src.indexOf('  setInterval(async',marker)):src.slice(src.indexOf('  setInterval(()=>{updateStatus();if(state.ws'),src.indexOf('  setInterval(async',src.indexOf('  setInterval(()=>{updateStatus();if(state.ws')));
+vm.runInContext(tick,context);for(const f of timers)try{f()}catch(_){}
+assert.equal(sent.length,1,'render failure must not prevent independent session heartbeat');
+context.state.ws.readyState=3;for(const f of timers)try{f()}catch(_){};assert.equal(sent.length,1,'closed socket must not ping/reacquire');
+const events={},stops=[],releases=[];
+const life={document:{hidden:false,addEventListener:(n,f)=>events[n]=f},window:{addEventListener:(n,f)=>events[n]=f},releaseWeb:()=>{releases.push(true);return Promise.resolve()},stopManual:()=>stops.push(true),$:()=>({close:()=>{}}),message:()=>{},webClaimed:false,state:{token:null},demo:false};vm.createContext(life);
+const line=src.split('\n').find(x=>x.includes('document.addEventListener("visibilitychange"'));
+vm.runInContext(line,life);events.visibilitychange();assert.equal(releases.length,0);
+life.document.hidden=true;events.visibilitychange();assert.equal(releases.length,1);assert(stops.length>0);
+events.blur();assert.equal(releases.length,2);assert.equal(events.focus,undefined,'focus never automatically reacquires or ARMs');
+console.log('Heartbeat independent of render; closed socket; visibility/blur release; no focus regrant: PASS');
+const start=src.indexOf("      if(item.code==='STOP_DEADMAN'");const end=src.indexOf('      detail.textContent=',start);
+const proof={item:{code:'STOP_DEADMAN',state:'FAIL',details:[{code:'UART_STOP_PROOF',state:'FAIL'}]},s:{control:{armed:true}},badge:{},reasons:['old generic failure']};vm.createContext(proof);vm.runInContext(src.slice(start,end),proof);assert.equal(proof.badge.textContent,'START_PROOF_STALE');assert.equal(proof.item.details[0].state,'FAIL','underlying gate must remain fail closed');
+let label={textContent:'WEB'};const countdown={s:{control:{web_authority:{phase:'READY',idle_remaining_sec:20}}},$:()=>label,dataAge:()=>.2,webClaimed:true,state:{armAcknowledged:true}};vm.createContext(countdown);
+const cstart=src.indexOf('    const web=s.control?.web_authority;'),cend=src.indexOf('    const sourceGate=',cstart);vm.runInContext('(()=>{'+src.slice(cstart,cend)+'})()',countdown);assert(label.textContent.includes('20s'));assert(countdown.webClaimed);
+countdown.s.control.web_authority={phase:'NONE',reason:'WEB_IDLE_TIMEOUT'};vm.runInContext('(()=>{'+src.slice(cstart,cend)+'})()',countdown);assert(!countdown.webClaimed && !countdown.state.armAcknowledged);assert(label.textContent.includes('WEB_IDLE_TIMEOUT'));
+console.log('Stale proof classification/countdown/server NONE clears UI grant: PASS');

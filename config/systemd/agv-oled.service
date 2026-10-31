@@ -1,0 +1,19 @@
+[Unit]
+Description=TOTE AGV independent OLED status display
+After=network.target
+
+[Service]
+Type=simple
+User=nhomtote
+Group=nhomtote
+SupplementaryGroups=i2c
+Environment=ROS_DOMAIN_ID=7
+Environment=RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+Environment=ROS2CLI_NO_DAEMON=1
+Environment=CYCLONEDDS_URI=file:///home/nhomtote/cyclonedds_wsl.xml
+ExecStart=/bin/bash -lc 'source /opt/ros/jazzy/setup.bash; source /home/nhomtote/robot_ws/install/setup.bash; exec /usr/bin/python3 /home/nhomtote/robot_ws/src/pi_esp32_bridge/tools/oled_status.py --bus 1 --address 0x3C'
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

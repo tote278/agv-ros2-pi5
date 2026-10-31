@@ -1,0 +1,20 @@
+[
+  {
+    "viewport": "desktop",
+    "HTTP": 200,
+    "WS": "PASS",
+    "console_errors": [],
+    "packets": 27,
+    "hz": 15.6062424969988,
+    "real_motor_commands": "NONE"
+  },
+  {
+    "viewport": "mobile",
+    "HTTP": 200,
+    "WS": "PASS",
+    "console_errors": [],
+    "packets": 22,
+    "hz": 15.272727272727273,
+    "real_motor_commands": "NONE"
+  }
+]

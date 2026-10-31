@@ -1,0 +1,11 @@
+{
+  "url": "http://127.0.0.1:8785",
+  "jobs": [],
+  "model_count": 2,
+  "all_models_technical_smoke": true,
+  "export_bundle_sha256": "534c05b5a27588a596724b6063f2c82d0ddfd908e5bc4d1000ee55fe6d001f35",
+  "artifact_checksums": "PASS",
+  "robot_connected": false,
+  "api_writes": 0,
+  "operator_training_started": false
+}

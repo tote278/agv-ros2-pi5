@@ -1,0 +1,65 @@
+========================================
+        TOTE AGV CURRENT STATUS
+========================================
+
+ROBOT
+  Chassis        : 260 x 140 mm
+  RViz geometry  : X=140 mm, Y=260 mm
+  base_link      : center robot
+  wheel radius   : 0.034 m
+  wheel track    : 0.218 m
+
+LIDAR C1
+  Position       : center robot
+  Height         : 0.150 m
+  TF             : base_link -> laser
+  Translation    : [0, 0, 0.150]
+
+TF
+  map -> odom -> base_link -> laser
+
+RVIZ
+  Fixed Frame    : map
+  Map            : /map
+  LaserScan      : /scan
+  Odometry       : /odom
+  Chassis        : /chassis_outline
+  Config Ubuntu  : ~/.rviz2/agv_nav.rviz
+
+NAV2
+  map_server
+  AMCL
+  planner_server
+  controller_server
+  bt_navigator
+
+NETWORK
+  ROS_DOMAIN_ID  : 7
+  DDS            : CycloneDDS
+  Transport      : Tailscale
+  Pi config      : ~/cyclonedds_wsl.xml
+
+TMUX
+  0 shell
+  1 odom
+  2 lidar
+  3 nav2
+  4 monitor
+  5 tf
+  6 safety
+  7 chassis
+
+TODO NEXT
+  - Scan filtering
+  - EKF/Kalman
+  - MPU6050 integration later
+  - Create cleaner map later
+  - Measure total width including wheels before final Nav2 footprint
+
+DO NOT REDO
+  - LiDAR height already corrected to 0.150 m
+  - Chassis orientation already confirmed
+  - ROS2 over Tailscale already working
+  - map_server + AMCL lifecycle already fixed
+
+========================================

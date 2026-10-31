@@ -1,0 +1,172 @@
+TAP version 13
+# Subtest: startup, observer connect and PIN never acquire/ARM/nonzero
+ok 1 - startup, observer connect and PIN never acquire/ARM/nonzero
+  ---
+  duration_ms: 2.54076
+  type: 'test'
+  ...
+# Subtest: theme and URL preferences contain only allowlisted non-secret values
+ok 2 - theme and URL preferences contain only allowlisted non-secret values
+  ---
+  duration_ms: 1.420993
+  type: 'test'
+  ...
+# Subtest: bad/credentialed/route URLs rejected and corrupt TinyDB falls back safely
+ok 3 - bad/credentialed/route URLs rejected and corrupt TinyDB falls back safely
+  ---
+  duration_ms: 1.040231
+  type: 'test'
+  ...
+# Subtest: HTTP_APP connection, token, WEB010 contract; acquisition does not ARM
+ok 4 - HTTP_APP connection, token, WEB010 contract; acquisition does not ARM
+  ---
+  duration_ms: 0.869729
+  type: 'test'
+  ...
+# Subtest: another Web/Pi owner cannot be displaced even by repeated acquire
+ok 5 - another Web/Pi owner cannot be displaced even by repeated acquire
+  ---
+  duration_ms: 0.447133
+  type: 'test'
+  ...
+# Subtest: separate unchecked/explicit ARM and actual server state required
+ok 6 - separate unchecked/explicit ARM and actual server state required
+  ---
+  duration_ms: 0.476578
+  type: 'test'
+  ...
+# Subtest: hold forward then release sends a newer ZERO, no replay
+ok 7 - hold forward then release sends a newer ZERO, no replay
+  ---
+  duration_ms: 2.946098
+  type: 'test'
+  ...
+# Subtest: hold reverse then release sends a newer ZERO, no replay
+ok 8 - hold reverse then release sends a newer ZERO, no replay
+  ---
+  duration_ms: 0.926415
+  type: 'test'
+  ...
+# Subtest: hold left then release sends a newer ZERO, no replay
+ok 9 - hold left then release sends a newer ZERO, no replay
+  ---
+  duration_ms: 1.389252
+  type: 'test'
+  ...
+# Subtest: hold right then release sends a newer ZERO, no replay
+ok 10 - hold right then release sends a newer ZERO, no replay
+  ---
+  duration_ms: 1.3914
+  type: 'test'
+  ...
+# Subtest: normal release keeps current authority for another NEW touch
+ok 11 - normal release keeps current authority for another NEW touch
+  ---
+  duration_ms: 0.796228
+  type: 'test'
+  ...
+# Subtest: STOP while motion pending, then late success cannot restart
+ok 12 - STOP while motion pending, then late success cannot restart
+  ---
+  duration_ms: 0.717302
+  type: 'test'
+  ...
+# Subtest: late ARM success after STOP cannot unlock or send nonzero
+ok 13 - late ARM success after STOP cannot unlock or send nonzero
+  ---
+  duration_ms: 0.479318
+  type: 'test'
+  ...
+# Subtest: late open after tab change cannot continue acquisition
+ok 14 - late open after tab change cannot continue acquisition
+  ---
+  duration_ms: 0.726321
+  type: 'test'
+  ...
+# Subtest: all other tabs discard hold and request ZERO/release/close
+ok 15 - all other tabs discard hold and request ZERO/release/close
+  ---
+  duration_ms: 1.993627
+  type: 'test'
+  ...
+# Subtest: foreground loss/resume and clock gap drop the previous touch/authority
+ok 16 - foreground loss/resume and clock gap drop the previous touch/authority
+  ---
+  duration_ms: 2.79317
+  type: 'test'
+  ...
+# Subtest: motion timeout sends ZERO/release; no automatic retry
+ok 17 - motion timeout sends ZERO/release; no automatic retry
+  ---
+  duration_ms: 0.754598
+  type: 'test'
+  ...
+# Subtest: owner/epoch/sensor/status staleness always blocks nonzero
+ok 18 - owner/epoch/sensor/status staleness always blocks nonzero
+  ---
+  duration_ms: 2.809893
+  type: 'test'
+  ...
+# Subtest: backend authority denial is separate from API connectivity; no automatic grant/ARM
+ok 19 - backend authority denial is separate from API connectivity; no automatic grant/ARM
+  ---
+  duration_ms: 0.537559
+  type: 'test'
+  ...
+# Subtest: old backend 404 shows contract error and stays locked
+ok 20 - old backend 404 shows contract error and stays locked
+  ---
+  duration_ms: 0.355207
+  type: 'test'
+  ...
+# Subtest: START_PROOF_REQUIRED stops touch; prepare never replays motion or auto ARMs
+ok 21 - START_PROOF_REQUIRED stops touch; prepare never replays motion or auto ARMs
+  ---
+  duration_ms: 0.634542
+  type: 'test'
+  ...
+# Subtest: signed limits clamped; speed buttons cannot raise profile or change reverse/angular
+ok 22 - signed limits clamped; speed buttons cannot raise profile or change reverse/angular
+  ---
+  duration_ms: 0.63169
+  type: 'test'
+  ...
+# Subtest: one pending motion and one native tick scheduler; ping cadence stays within 500ms
+ok 23 - one pending motion and one native tick scheduler; ping cadence stays within 500ms
+  ---
+  duration_ms: 0.614505
+  type: 'test'
+  ...
+# Subtest: STOP before PIN is explicit and unauthenticated; observer timeout sends no STOP
+ok 24 - STOP before PIN is explicit and unauthenticated; observer timeout sends no STOP
+  ---
+  duration_ms: 0.265965
+  type: 'test'
+  ...
+# Subtest: API change clears token and stale callbacks cannot authenticate new host
+ok 25 - API change clears token and stale callbacks cannot authenticate new host
+  ---
+  duration_ms: 0.440522
+  type: 'test'
+  ...
+# Subtest: map missing is a truthful placeholder; no nav/initialpose/keyboard routes
+ok 26 - map missing is a truthful placeholder; no nav/initialpose/keyboard routes
+  ---
+  duration_ms: 0.601098
+  type: 'test'
+  ...
+# Subtest: acquisition timeout releases the link without automatic retry
+ok 27 - acquisition timeout releases the link without automatic retry
+  ---
+  duration_ms: 0.528856
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 155.54965

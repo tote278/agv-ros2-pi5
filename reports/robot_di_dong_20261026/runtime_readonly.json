@@ -1,0 +1,16 @@
+{
+  "health": {
+    "ok": true,
+    "ros_ready": false,
+    "mock": false
+  },
+  "status": {
+    "ros_ready": false,
+    "mock": false,
+    "navigation_ready": false,
+    "nav2_active": false,
+    "nav_state": "NOT_READY",
+    "command_state": "IDLE",
+    "active_goal": null
+  }
+}

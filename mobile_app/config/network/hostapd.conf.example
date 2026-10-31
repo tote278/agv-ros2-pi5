@@ -1,0 +1,14 @@
+# PREPARED ONLY. Never copy/activate automatically over the current SSH WLAN.
+# Install/driver/regulatory review and a separate admin link are prerequisites.
+interface=wlan0
+driver=nl80211
+ssid=TOTE_AGV
+hw_mode=g
+channel=6
+wmm_enabled=1
+auth_algs=1
+wpa=2
+wpa_key_mgmt=WPA-PSK
+rsn_pairwise=CCMP
+# Replace locally before activation; this is NOT a real password.
+wpa_passphrase=REPLACE_WITH_A_PRIVATE_PASSPHRASE

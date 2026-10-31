@@ -1,0 +1,20 @@
+{
+  "checks": [
+    "one explicit acquire/ARM through actual generated Blocks and HTTP_APP",
+    "P0 ARM remains disabled once this server owner is armed",
+    "P0 visible WebViewer blur stops input without releasing owner/ARM",
+    "A forward hold 2s keeps same owner/ARM and emits repeated native motion",
+    "TouchUp ZERO preserves owner and ARM",
+    "B 30 real Chromium touch press/release cycles in one session",
+    "PointerCancel is ZERO without RELEASE/ARM loss",
+    "C 800ms render stall retains native HTTP_APP heartbeat, no old input replay",
+    "C delayed HTTP motion pauses input but keeps API online/owner",
+    "late HTTP motion response after newer ZERO does not revoke",
+    "stale telemetry badge is not false DISCONNECTED",
+    "G explicit STOP locks and never replays"
+  ],
+  "count": 12,
+  "scope": "Chromium real DOM + generated Blocks interpreter + ASGI HTTP_APP; synthetic approval/ROS; NOT_ANDROID",
+  "robot_post": "NONE",
+  "clock": "single real 100ms Python scheduler executing shipped BKY, NOT MIT Android Clock runtime"
+}

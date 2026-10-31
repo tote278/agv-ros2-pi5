@@ -1,0 +1,14 @@
+# TEMPLATE ONLY: uninstalled/disabled. No enable/autostart was performed.
+[Unit]
+Description=TOTET shadow-only AI diagnostics
+[Service]
+Type=simple
+WorkingDirectory=/home/nhomtote/robot_ws
+ExecStart=/bin/bash -c 'source src/totet_hybrid_ai/scripts/env.sh && exec /usr/bin/python3 -m totet_hybrid_ai.node'
+Environment=ROS_DOMAIN_ID=7
+Environment=OMP_NUM_THREADS=1
+Environment=OPENBLAS_NUM_THREADS=1
+KillMode=control-group
+Restart=no
+[Install]
+WantedBy=default.target

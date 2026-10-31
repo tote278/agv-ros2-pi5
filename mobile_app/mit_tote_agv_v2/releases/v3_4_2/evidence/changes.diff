@@ -1,0 +1,485 @@
+--- mobile_app/mit_tote_agv_v2/build_v341.py
++++ mobile_app/mit_tote_agv_v2/build_v342.py
+@@ -1,8 +1,8 @@
+ #!/usr/bin/env python3
+-"""App-only V3.4.1 P0 lifecycle fix, using preserved V2/V3 MIT schema helpers.
++"""App-only V3.4.2 P0 lifecycle fix, using preserved V2/V3 MIT schema helpers.
+ 
+ No backend import, ROS, build server upload, secret, or previous artifact mutation.
+-Assets live in releases/v3_4_1/source/assets; SCM/BKY are reproducible output.
++Assets live in releases/v3_4_2/source/assets; SCM/BKY are reproducible output.
+ """
+ import hashlib
+ import json
+@@ -17,9 +17,9 @@
+ T, N, B, G, S, C, I, M = b.T, b.N, b.B, b.G, b.S, b.C, b.I, b.M
+ cg, cs, eq, both = b.cg, b.cs, b.eq, b.both
+ HERE = Path(__file__).resolve().parent
+-OUT = HERE / 'releases/v3_4_1'
++OUT = HERE / 'releases/v3_4_2'
+ SOURCE = OUT / 'source'
+-NAME = 'TOTET_AGV_MIT_V3_4_1'
++NAME = 'TOTET_AGV_MIT_V3_4_2'
+ DEFAULT_API = 'http://100.109.41.107:8765'
+ NS = 'https://developers.google.com/blockly/xml'
+ ROUTES = {
+@@ -76,6 +76,15 @@
+                      both(G('ownershipRisk'), both(b.gt(N(230), b.sub(M('ForegroundClock', 'Clock', 'SystemTime'), G('lastTick'))),
+                                                    b.gt(G('lastTick'), N(0))))))
+         return I(guard, C(steps), emit('failure', request('url'), T('Native foreground/trip gate đã chặn vận tốc')))
++    if channel in ('release', 'close'):
++        kinds = h.logic(eq(request('releaseKind'), T('operator')), 'OR',
++                        h.logic(eq(request('releaseKind'), T('exit')), 'OR', eq(request('releaseKind'), T('fault'))))
++        intent = both(kinds, both(b.ne(request('releaseTrigger'), T('')), b.ne(request('releaseCaller'), T(''))))
++        trace = emit('releaseTrace', b.v.D(caller=request('releaseCaller'), trigger=request('releaseTrigger'),
++            kind=request('releaseKind'), channel=T(channel), nativeTrip=G('nativeTrip'),
++            connection_id=request('connectionId'), generation=G('inputGeneration'),
++            phase=request('phase'), at_ms=M('ForegroundClock', 'Clock', 'SystemTime')))
++        return I(intent, C([trace] + steps), emit('failure', request('url'), T('RELEASE thiếu caller/trigger/intent; native đã chặn')))
+     return C(steps)
+ 
+ 
+@@ -101,7 +110,7 @@
+     ])
+     scm = {'authURL': ['ai2.appinventor.mit.edu'], 'YaVersion': '233', 'Source': 'Form', 'Properties': {
+         '$Name': 'Screen1', '$Type': 'Form', '$Version': '31', 'Uuid': '0',
+-        'AppName': 'TOTET AGV', 'Title': 'TOTET AGV · V3.4.1', 'TitleVisible': 'False',
++        'AppName': 'TOTET AGV', 'Title': 'TOTET AGV · V3.4.2', 'TitleVisible': 'False',
+         'ShowStatusBar': 'False', 'ActionBar': 'False', 'Sizing': 'Responsive', 'ScreenOrientation': 'portrait',
+         'Scrollable': 'False', 'BackgroundColor': '&HFF0B1220', 'Theme': 'AppTheme',
+         'PrimaryColor': '&HFF2563DB', 'PrimaryColorDark': '&HFF0B1220', 'AccentColor': '&HFF2563DB',
+@@ -110,9 +119,9 @@
+     for index, (name, value) in enumerate([
+         ('request', b.v.D()), ('apiBase', T(DEFAULT_API)), ('nativeTrip', N(0)),
+         ('ownershipRisk', B(False)), ('lastTick', N(0)), ('inputGeneration', N(0)),
+-        ('hbEnabled', B(False)), ('hbConnection', T('')), ('hbToken', T('')),
++        ('hbEnabled', B(False)), ('hbConnection', T('')), ('hbToken', T('')), ('hbProofUntil', N(0)),
+         ('hbSequence', N(0)), ('hbLastSent', N(0)), ('hbBusy', B(False)),
+-        ('hbUrl', T('')), ('hbRequestConnection', T('')), ('closeBody', b.v.D()),
++        ('hbUrl', T('')), ('hbRequestConnection', T('')), ('closeBody', b.v.D()), ('tripTrigger', T('UNCLASSIFIED_NATIVE_INTERRUPT')),
+     ]):
+         blocks.append(h.block('global_declaration', h.field('NAME', name) + h.val('VALUE', value), x=20, y=index * 100))
+ 
+@@ -136,11 +145,16 @@
+     # Fence queued motion, then let JS ZERO/release its token-bound connection;
+     # if JS/OS is unavailable, the unchanged server deadman/lease must expire.
+     proc('Trip', C([S('nativeTrip', b.add(G('nativeTrip'), N(1))),
+-                   S('ownershipRisk', B(False)), S('hbEnabled', B(False)), S('hbToken', T('')), emit('interrupt')]))
++                   S('ownershipRisk', B(False)), S('hbEnabled', B(False)), S('hbToken', T('')), emit('interrupt', G('tripTrigger'), G('nativeTrip'))]))
+     now = M('ForegroundClock', 'Clock', 'SystemTime')
+     proc('PauseInput', C([S('nativeTrip', b.add(G('nativeTrip'), N(1))),
+                           emit('pause', G('nativeTrip'), now)]))
+-    proc('Heartbeat', I(both(G('hbEnabled'), both(eq(G('hbBusy'), B(False)),
++    native_expiry = I(both(G('hbEnabled'), b.gt(now, G('hbProofUntil'))), C([
++        S('nativeTrip', b.add(G('nativeTrip'), N(1))), S('ownershipRisk', B(False)),
++        S('hbEnabled', B(False)), S('hbToken', T('')),
++        emit('heartbeatExpired', G('hbConnection'), G('nativeTrip'), now),
++    ]))
++    heartbeat_send = I(both(G('hbEnabled'), both(eq(G('hbBusy'), B(False)),
+         b.gt(b.sub(now, G('hbLastSent')), N(149)))), C([
+         S('hbSequence', b.add(G('hbSequence'), N(1))), S('hbLastSent', now),
+         S('hbRequestConnection', G('hbConnection')), S('hbBusy', B(True)),
+@@ -148,8 +162,15 @@
+         cs('WebHeartbeat', 'Web', 'Url', G('hbUrl')),
+         cs('WebHeartbeat', 'Web', 'RequestHeaders', b.v.L(b.v.L(T('Content-Type'), T('application/json')), b.v.L(T('X-AGV-Token'), G('hbToken')))),
+         M('WebHeartbeat', 'Web', 'PostText', (encode(b.v.D(action=T('ping'), connection_id=G('hbConnection'), sequence=G('hbSequence'))),)),
+-    ])))
++    ]))
++    proc('Heartbeat', C([native_expiry, heartbeat_send]))
+     heartbeat_reply = C([S('hbBusy', B(False)),
++        I(both(G('hbEnabled'), both(eq(G('hbRequestConnection'), G('hbConnection')),
++          both(eq(h.local_get('responseCode', event=True), N(200)), b.gt(b.add(G('hbLastSent'), N(501)), now)))),
++          I(eq(b.get(M('WebStatus', 'Web', 'JsonTextDecodeWithDictionaries', (h.local_get('responseContent', event=True),)), 'connection_id'), G('hbConnection')),
++            # Native transport silence is measured from actual ACK receipt.
++            # JS motion permission keeps the stricter send-time proof separately.
++            S('hbProofUntil', b.add(now, N(500))))),
+         emit('heartbeat', G('hbRequestConnection'), h.local_get('responseCode', event=True),
+              h.local_get('responseContent', event=True), G('hbLastSent'))])
+     event('WebHeartbeat', 'Web', 'GotText', I(eq(h.local_get('url', event=True), G('hbUrl')), heartbeat_reply))
+@@ -157,7 +178,7 @@
+         emit('heartbeat', G('hbRequestConnection'), N(0), T('{}'), G('hbLastSent'))])
+     event('WebHeartbeat', 'Web', 'TimedOut', I(eq(h.local_get('url', event=True), G('hbUrl')), heartbeat_failure))
+     heartbeat_configure = I(eq(request('base'), G('apiBase')), I(request('enabled', B(False)), C([
+-        I(b.ne(request('connection'), G('hbConnection')), S('hbSequence', N(0))),
++        I(b.ne(request('connection'), G('hbConnection')), C([S('hbSequence', N(0)), S('hbProofUntil', b.add(now, N(500)))])),
+         S('hbConnection', request('connection')), S('hbToken', request('token')),
+         S('hbEnabled', B(True)), S('hbLastSent', N(0)),
+     ]), I(eq(request('connection'), G('hbConnection')), C([S('hbEnabled', B(False)), S('hbToken', T(''))]))))
+@@ -198,10 +219,10 @@
+     event('WebEmergency', 'Web', 'GotText', emit('nativeStopReply', h.local_get('responseCode', event=True)))
+     event('WebEmergency', 'Web', 'TimedOut', emit('nativeStopReply', N(0)))
+     event('Screen1', 'Form', 'Initialize', M('OperatorUI', 'WebViewer', 'GoHome'))
+-    event('Screen1', 'Form', 'BackPressed', C([call('Trip'), emit('back')]))
++    event('Screen1', 'Form', 'BackPressed', C([S('tripTrigger', T('BACK_PRESSED')), call('Trip'), emit('back')]))
+     def component_ref(inst):
+         return h.block('component_component_block', h.mutation(f'component_type="Web" instance_name="{inst}"') + h.field('COMPONENT_SELECTOR', inst))
+-    error_handler = C([call('Trip'), emit('nativeError')])
++    error_handler = C([S('tripTrigger', T('NATIVE_RUNTIME_ERROR')), call('Trip'), emit('nativeError')])
+     for web in reversed(list(WEBS.values())):
+         error_handler = I(eq(h.local_get('component', event=True), component_ref(web)),
+             emit('failure', cg(web, 'Web', 'Url'), h.local_get('message', event=True)), error_handler)
+@@ -219,7 +240,7 @@
+     (package / 'Screen1.bky').write_text(ET.tostring(tree, encoding='unicode') + '\n')
+     project = SOURCE / 'youngandroidproject'
+     project.mkdir(exist_ok=True)
+-    (project / 'project.properties').write_text(f'main=appinventor.ai_nhomtote.{NAME}.Screen1\nname={NAME}\nassets=../assets\nsource=../src\nbuild=../build\nversioncode=341\nversionname=3.4.1\nuseslocation=False\nandroidminsdk=21\nactionbar=false\nsizing=Responsive\nshowlistsasjson=True\ntheme=AppTheme\n')
++    (project / 'project.properties').write_text(f'main=appinventor.ai_nhomtote.{NAME}.Screen1\nname={NAME}\nassets=../assets\nsource=../src\nbuild=../build\nversioncode=342\nversionname=3.4.2\nuseslocation=False\nandroidminsdk=21\nactionbar=false\nsizing=Responsive\nshowlistsasjson=True\ntheme=AppTheme\n')
+     shutil.copyfile(HERE / 'assets/coordinates.js', SOURCE / 'assets/coordinates.js')
+     archive = OUT / (NAME + '.aia')
+     with zipfile.ZipFile(archive, 'w', zipfile.ZIP_DEFLATED) as z:
+--- mobile_app/mit_tote_agv_v2/releases/v3_4_1/source/assets/control.js
++++ mobile_app/mit_tote_agv_v2/releases/v3_4_2/source/assets/control.js
+@@ -23,6 +23,10 @@
+   }
+   const finite = x => typeof x === "number" && Number.isFinite(x);
+   const cap = (x, ceiling) => finite(x) && x >= 0 ? Math.min(x, ceiling) : 0;
++  const REVOKE_ERRORS = new Set(["AUTH_REQUIRED", "PIN_EXPIRED", "SESSION_EXPIRED", "APP_CONNECTION_INVALID",
++    "CONNECTION_EXPIRED", "CONNECTION_NOT_OWNED", "WEB_CONNECTION_EXPIRED", "WEB_SOURCE_LEASE_LOST",
++    "SOURCE_LEASE_LOST", "STALE_COMMAND_EPOCH", "WEB_NOT_OWNER_OR_RELEASING", "CONTROL_LOCKED",
++    "MANUAL_START_BLOCKED", "OPERATOR_SESSION_INVALID", "SOURCE_OWNED_BY_ANOTHER_SESSION"]);
+   class Controller {
+     constructor(bridge, clock, changed) {
+       this.bridge = bridge; this.now = clock || (() => performance.now()); this.changed = changed || (() => {});
+@@ -34,7 +38,8 @@
+       this.lastPing = -Infinity; this.lastStatus = -Infinity; this.lastState = -Infinity;
+       this.nativeTrip = 0; this.inputGeneration = 0; this.lastZeroSequence = -1;
+       this.leaseUntil = -Infinity; this.transportAt = -Infinity; this.startProofRequired = false;
+-      this.diagnostics = []; this.netEpoch = 1; this.actionEpoch = 0; this.nextId = 0;
++      this.diagnostics = []; this.releaseDiagnostics = []; this.inputFocused = true;
++      this.netEpoch = 1; this.actionEpoch = 0; this.nextId = 0;
+       this.pending = new Map(); this.channels = new Map(); this.speed = .10;
+       this.held = null; this.pointer = null; this.acquiring = false; this.releasing = false;
+       this.blocked = true; this.physicalChecked = false; this.acquiredAt = -Infinity; this.message = "Kết nối để xem dữ liệu thật.";
+@@ -42,12 +47,14 @@
+       this.pinMessage = "Chưa đăng nhập PIN."; this.mapError = "";
+     }
+     trace(event, detail = {}) {
+-      // Deliberate allowlist: never token/PIN/request body/receipt/connection ID.
++      // Never token/PIN/key/request body/receipt. Connection ID is diagnostic, not authorization.
+       const d = {at_ms: Math.round(this.now()), wall_ms: Date.now(), event, ...detail,
+         native_trip: this.nativeTrip, input_generation: this.inputGeneration,
++        connection_id: this.connection, generation: this.inputGeneration,
+         command_epoch: this.commandEpoch, held: this.held, phase: this.state?.web_authority?.phase,
+         owner_self: this.isOwned(), armed: this.state?.armed === true};
+       this.diagnostics.push(d); if (this.diagnostics.length > 160) this.diagnostics.shift();
++      if (event.startsWith("RELEASE_")) { this.releaseDiagnostics.push(d); if (this.releaseDiagnostics.length > 128) this.releaseDiagnostics.shift(); }
+       if (typeof window !== "undefined") console.info("TOTET_MIT", JSON.stringify(d));
+     }
+     pauseInput(reason) {
+@@ -69,23 +76,38 @@
+       }
+       if (code >= 400 && code < 500) {
+         this.permissionError = data?.detail?.code || "HTTP_APP_REJECTED";
+-        this.releaseAuthority("Backend từ chối heartbeat: " + this.permissionError); return;
++        if (code === 401 || ["AUTH_REQUIRED", "CONNECTION_NOT_OWNED", "CONNECTION_EXPIRED"].includes(data?.detail?.code)) {
++          this.releaseAuthority("Backend từ chối heartbeat: " + this.permissionError,
++            {caller: "heartbeat", trigger: this.permissionError, kind: "fault"}); return;
++        }
+       }
+       this.pauseInput("Heartbeat chưa được xác nhận; ngừng input, chờ lease/server. Không phát lại lệnh.");
++    }
++    heartbeatExpired(connection, trip, at) {
++      if (!this.connection || connection !== this.connection) return;
++      this.nativeTrip = trip;
++      this.releaseAuthority("Native không xác nhận được heartbeat HTTP_APP trong 500ms: khóa và dừng phiên riêng.",
++        {caller: "native.Heartbeat", trigger: "NATIVE_HEARTBEAT_UNCONFIRMED", kind: "fault"});
+     }
+     notify(message) { if (message) this.message = message; this.changed(this); }
+     nativeRisk(value) { this.bridge({type: "ownership", value: !!value}); }
+     request(channel, body, extra = {}) {
+       if (this.channels.has(channel) || !ROUTES[channel]) return false;
++      if (["release", "close"].includes(channel) && (!["operator", "exit", "fault"].includes(extra.releaseKind) || !extra.releaseTrigger)) {
++        this.trace("RELEASE_SUPPRESSED", {caller: "request", trigger: "MISSING_RELEASE_INTENT"}); return false;
++      }
+       const id = ++this.nextId, url = this.base + ROUTES[channel] + "?v34=" + this.netEpoch + "-" + id;
+       const request = {type: "request", channel, url, base: this.base,
+         method: body === undefined ? "GET" : "POST", token: channel === "stop" ? "" : this.token,
+         body: JSON.stringify(body === undefined ? {} : body), nativeTrip: this.nativeTrip,
+-        inputGeneration: this.inputGeneration, issuedAt: Date.now(), nonce: this.netEpoch + "-" + id};
++        inputGeneration: this.inputGeneration, issuedAt: Date.now(), nonce: this.netEpoch + "-" + id,
++        ...(["release", "close"].includes(channel) ? {releaseKind: extra.releaseKind, releaseTrigger: extra.releaseTrigger,
++          releaseCaller: extra.releaseCaller, connectionId: body?.connection_id, phase: this.state?.web_authority?.phase || "UNKNOWN"} : {})};
+       const timeout = ["motion", "link"].includes(channel) ? 280 : ["status", "state"].includes(channel) ? 1100 : 4200;
+       const p = {channel, url, inputGeneration: this.inputGeneration, at: this.now(), timeout, net: this.netEpoch, action: this.actionEpoch,
+         token: this.token, body, ...extra};
+       this.pending.set(url, p); this.channels.set(channel, url);
++      if (channel === "release") this.trace("RELEASE_DISPATCH", {caller: extra.releaseCaller, trigger: extra.releaseTrigger, kind: extra.releaseKind});
+       this.bridge(request); return true;
+     }
+     restore(raw) {
+@@ -114,7 +136,7 @@
+       this.notify("Đang kiểm tra API…");
+     }
+     disconnect() {
+-      this.releaseAuthority("Đã ngắt kết nối; chờ backend STOP/thu hồi quyền nếu có.");
++      this.releaseAuthority("Đã ngắt kết nối; chờ backend STOP/thu hồi quyền nếu có.", {caller: "disconnect", trigger: "OPERATOR_DISCONNECT", kind: "exit"});
+       if (this.token) this.request("logout", {});
+       this.connected = this.online = false; this.token = ""; this.connection = "";
+       this.commandEpoch = null;
+@@ -129,7 +151,7 @@
+       this.request("auth", {pin: String(pin)}, {actionBound: true}); this.notify(); return true;
+     }
+     logout() {
+-      this.releaseAuthority("Đã yêu cầu dừng và đăng xuất.");
++      this.releaseAuthority("Đã yêu cầu dừng và đăng xuất.", {caller: "logout", trigger: "OPERATOR_LOGOUT", kind: "exit"});
+       if (this.token) this.request("logout", {});
+       this.token = ""; this.state = null; this.actionEpoch++; this.physicalChecked = false;
+       this.pinMessage = "Đã đăng xuất. PIN không được lưu."; this.notify();
+@@ -143,7 +165,7 @@
+     }
+     canDrive() {
+       const s = this.status, c = this.state, w = c?.web_authority, m = s?.control?.command_mux, l = this.limits();
+-      return !!(this.tab === "drive" && this.fresh() && this.now() - this.lastTick <= 230 && this.token && this.connection
++      return !!(this.tab === "drive" && this.inputFocused && this.fresh() && this.now() - this.lastTick <= 230 && this.token && this.connection
+         && !this.blocked && !this.startProofRequired && this.now() <= this.leaseUntil && !this.releasing && !this.acquiring && this.physicalChecked
+         && c?.session_valid === true && c.arm_owned === true && c.armed === true
+         && c.connection_id === this.connection && Number.isInteger(this.commandEpoch)
+@@ -167,7 +189,7 @@
+       }
+       this.actionEpoch++; this.blocked = true; this.acquiring = true; this.acquiredAt = this.now(); this.permissionError = "";
+       this.nativeRisk(true);
+-      this.request("link", {action: "open", client_id: "TOTET_MIT_V3_4_1"}, {kind: "open", actionBound: true});
++      this.request("link", {action: "open", client_id: "TOTET_MIT_V3_4_2"}, {kind: "open", actionBound: true});
+       this.notify("Đang mở phiên HTTP_APP; chưa ARM."); return true;
+     }
+     prepare() {
+@@ -208,8 +230,12 @@
+       }
+       this.notify();
+     }
+-    releaseAuthority(reason) {
+-      this.trace("AUTHORITY_RELEASE", {reason: reason || "EXPLICIT_RELEASE"});
++    releaseAuthority(reason, cause) {
++      if (!["operator", "exit", "fault"].includes(cause?.kind) || !cause?.caller || !cause?.trigger) {
++        this.trace("RELEASE_SUPPRESSED", {caller: "releaseAuthority", trigger: "UNCLASSIFIED_INTERRUPT"});
++        this.pauseInput(reason); return false;
++      }
++      this.trace("RELEASE_INTENT", {caller: cause.caller, trigger: cause.trigger, kind: cause.kind});
+       const shouldRelease = this.risk(), connection = this.connection;
+       this.manageHeartbeat(false); this.leaseUntil = -Infinity;
+       this.releaseTouch(); this.blocked = true; this.acquiring = false; this.actionEpoch++;
+@@ -217,26 +243,35 @@
+       if (connection) {
+         // Distinct priority channels: a pending ping/acquire cannot postpone ZERO/release/close.
+         this.motion("zero", 0, 0);
+-        if (shouldRelease) this.request("release", {action: "release", connection_id: connection, command_epoch: this.commandEpoch || 0});
+-        this.request("close", {action: "close", connection_id: connection, sequence: ++this.pingSeq});
++        if (shouldRelease) this.request("release", {action: "release", connection_id: connection, command_epoch: this.commandEpoch || 0},
++          {releaseKind: cause.kind, releaseTrigger: cause.trigger, releaseCaller: cause.caller});
++        this.request("close", {action: "close", connection_id: connection, sequence: ++this.pingSeq},
++          {releaseKind: cause.kind, releaseTrigger: cause.trigger, releaseCaller: cause.caller});
+       }
+       this.releasing = shouldRelease; this.connection = ""; this.nativeRisk(false);
+       this.notify(reason || "Đã yêu cầu trả quyền; chờ server xác nhận.");
+     }
+     emergency(nativeOnly = false) {
+-      this.releaseAuthority("STOP đã yêu cầu; chờ ACK/thu hồi quyền từ server.");
++      this.releaseAuthority("STOP đã yêu cầu; chờ ACK/thu hồi quyền từ server.", {caller: "emergency", trigger: "OPERATOR_STOP", kind: "operator"});
+       // An explicit emergency is allowed before PIN. Native button has its own Web component.
+       if (!nativeOnly) this.request("stop", {});
+       this.notify();
+     }
+-    interrupt(reason) { this.releaseAuthority(reason || "Gián đoạn: đã xóa thao tác giữ, không tự chạy lại."); }
++    interrupt(reason, cause) {
++      if (cause) this.releaseAuthority(reason, cause);
++      else this.pauseInput(reason || "Gián đoạn input: ZERO, không tự chạy lại; quyền theo server.");
++    }
++    setInputFocus(value) {
++      this.inputFocused = !!value;
++      if (!value) this.pauseInput("Input mất focus: ZERO, chờ thao tác mới; phiên theo server.");
++    }
+     setForeground(value) {
+-      if (!value) this.interrupt("App mất focus/vào nền: dừng và trả quyền; cần thao tác mới.");
++      if (!value) this.interrupt("App vào nền: dừng và trả quyền; cần thao tác mới.", {caller: "setForeground", trigger: "APP_HIDDEN", kind: "exit"});
+       this.foreground = !!value; this.lastTick = -Infinity; this.notify();
+     }
+     setTab(tab) {
+       if (!["robot", "drive", "map", "nav", "settings"].includes(tab) || tab === this.tab) return;
+-      if (this.tab === "drive" || this.risk()) this.interrupt("Đổi tab: dừng và trả quyền.");
++      if (this.tab === "drive" || this.risk()) this.interrupt("Đổi tab: dừng và trả quyền.", {caller: "setTab", trigger: "OPERATOR_TAB_EXIT", kind: "exit"});
+       this.tab = tab; if (tab === "map" && this.connected) this.loadMap(); this.notify();
+     }
+     changeSpeed(step) { this.releaseTouch(); this.speed = Math.round(Math.max(.02, Math.min(.10, this.speed + step)) * 100) / 100; this.notify(); }
+@@ -250,12 +285,16 @@
+       }
+       this.trace("HTTP_FAILURE", {channel: p.channel, code, reason: errorCode});
+       if (["motion", "zero"].includes(p.channel) && p.body?.sequence < this.lastZeroSequence) return;
++      if (["motion", "zero"].includes(p.channel) && errorCode === "STALE_MOTION_SEQUENCE") {
++        this.permissionError = errorCode;
++        this.pauseInput("Sequence cũ đã bị chặn; ZERO, chờ dữ liệu mới và nhấn lại. Quyền theo server."); return;
++      }
+       if (p.channel === "motion" && errorCode === "START_PROOF_REQUIRED") {
+         this.startProofRequired = true; this.permissionError = errorCode + " · " + message;
+         this.pauseInput("Cần STOP ACK mới; quyền/ARM theo server. Bấm Làm mới STOP ACK rồi nhấn lại."); return;
+       }
+-      if (p.channel === "motion" && code === 0) {
+-        this.pauseInput("Phản hồi vận tốc chậm/lỗi: đã ZERO, không phát lại input. Chờ lease/server."); return;
++      if (["motion", "zero"].includes(p.channel) && (code === 0 || code >= 500)) {
++        this.pauseInput("Phản hồi motion/ZERO chưa xác nhận; ngừng input, chờ server. Không suy thành mất quyền."); return;
+       }
+       if (["status", "state", "caps"].includes(p.channel) && (code === 0 || code >= 500)) {
+         this.apiError = "Telemetry chưa mới: " + message;
+@@ -263,13 +302,21 @@
+         if (this.now() - this.transportAt > 1400) this.online = false;
+         this.notify(); return;
+       }
++      // A generic HTTP error is not proof that the owner/ARM was revoked.
++      // Keep its reason visible, clear input, and read actual authority again.
++      if (this.isOwned() && code !== 401 && code !== 403 && !REVOKE_ERRORS.has(errorCode)) {
++        this.permissionError = errorCode + " · " + message;
++        this.pauseInput("Request bị từ chối: " + errorCode + "; ZERO, chờ trạng thái server.");
++        this.stateAt = -Infinity; this.request("state"); return;
++      }
+       if (["status", "caps"].includes(p.channel) || code === 0) {
+         if (p.channel !== "auth") { this.online = false; this.apiError = "API: " + message; }
+       } else {
+         this.permissionError = errorCode + " · " + message;
+       }
+       if (p.channel === "auth") this.pinMessage = "PIN bị từ chối: " + message;
+-      if (this.risk() || this.connection) this.releaseAuthority("Quyền bị khóa: " + message + ". Không gửi lại vận tốc.");
++      if (this.risk() || this.connection) this.releaseAuthority("Quyền bị khóa: " + message + ". Không gửi lại vận tốc.",
++        {caller: "fail." + p.channel, trigger: errorCode, kind: "fault"});
+       this.blocked = true;
+       if (code === 401) { this.token = ""; this.pinMessage = "PIN hết hạn hoặc không hợp lệ; cần đăng nhập lại."; }
+       if ([404,405].includes(code) && ["link", "authority"].includes(p.channel))
+@@ -281,6 +328,9 @@
+       this.pending.delete(url); if (this.channels.get(p.channel) === url) this.channels.delete(p.channel);
+       if (p.net !== this.netEpoch || ((p.actionBound || p.channel === "state") && p.action !== this.actionEpoch)
+         || (["state"].includes(p.channel) && p.token !== this.token)) return;
++      if (["motion", "zero"].includes(p.channel) && (p.body?.connection_id !== this.connection || p.body?.command_epoch !== this.commandEpoch)) {
++        this.trace("OLD_MOTION_REPLY_IGNORED", {code, channel: p.channel, sequence: p.body?.sequence}); return;
++      }
+       // A delayed response for an older nonzero overtaken by ZERO is irrelevant
+       // to owner/ARM, including backend's correct STALE_MOTION_SEQUENCE rejection.
+       if (p.channel === "motion" && (p.body?.sequence < this.lastZeroSequence || p.inputGeneration !== this.inputGeneration)) {
+@@ -300,7 +350,7 @@
+       if (p.channel === "status") {
+         if (!data || typeof data.ros_ready !== "boolean" || !data.control) { this.fail(p, 0, {detail: "Status sai schema"}); return; }
+         if (this.status?.backend_id && this.status.backend_id !== data.backend_id) {
+-          this.releaseAuthority("Backend đã đổi phiên; đăng nhập PIN và nhận quyền lại."); this.token = ""; this.state = null;
++          this.releaseAuthority("Backend đã đổi phiên; đăng nhập PIN và nhận quyền lại.", {caller: "response.status", trigger: "BACKEND_CHANGED", kind: "fault"}); this.token = ""; this.state = null;
+           this.commandEpoch = null; this.stateAt = -Infinity;
+         }
+         this.status = data; this.statusAt = this.now(); this.online = true; this.apiError = "";
+@@ -319,12 +369,13 @@
+           this.leaseUntil = Math.max(this.leaseUntil, p.at + 500 - w.heartbeat_age_sec * 1000);
+         if (this.connection && w?.owned === true && ["RELEASING", "WAIT_REVOKE"].includes(w.phase)) {
+           this.permissionError = w.reason || "BACKEND_REVOKED";
+-          this.releaseAuthority("Backend đã revoke: " + this.permissionError);
+-        }
+-        if (this.token && !data.session_valid) { this.releaseAuthority("Phiên PIN đã hết hạn."); this.token = ""; this.pinMessage = "PIN đã hết hạn."; }
++          this.releaseAuthority("Backend đã revoke: " + this.permissionError, {caller: "response.state", trigger: this.permissionError, kind: "fault"});
++        }
++        if (this.token && !data.session_valid) { this.releaseAuthority("Phiên PIN đã hết hạn.", {caller: "response.state", trigger: "PIN_EXPIRED", kind: "fault"}); this.token = ""; this.pinMessage = "PIN đã hết hạn."; }
+         if (data.web_authority?.phase === "NONE" || data.web_authority?.owned === false) this.releasing = false;
+         if (this.isOwned() && data.web_authority?.phase === "READY") this.acquiring = false;
+-        if (wasOwned && !this.isOwned() && this.connection) this.releaseAuthority("Server đã thu hồi quyền: " + (data.web_authority?.reason || data.reason || "OWNER_LOST") + "; không tự nhận lại.");
++        if (wasOwned && !this.isOwned() && this.connection) this.releaseAuthority("Server đã thu hồi quyền: " + (data.web_authority?.reason || data.reason || "OWNER_LOST") + "; không tự nhận lại.",
++          {caller: "response.state", trigger: data.web_authority?.reason || "OWNER_LOST", kind: "fault"});
+       } else if (p.channel === "caps") {
+         this.caps = data; this.contract = "HTTP_APP: mở/ping/đóng /control/connection; nhận/trả quyền /control/web_authority. Nguồn WEB, không có nguồn MIT riêng.";
+       } else if (p.channel === "auth") {
+@@ -381,10 +432,13 @@
+         p.timedOut = true; this.fail(p, 0, {detail: "Quá hạn " + p.channel});
+       }
+       if (!this.foreground || !this.connected) { this.notify(); return; }
+-      if (this.acquiring && now - this.acquiredAt > 6000) this.releaseAuthority("Nhận quyền quá hạn; không tự thử lại.");
++      if (this.acquiring && now - this.acquiredAt > 6000) this.releaseAuthority("Nhận quyền quá hạn; không tự thử lại.", {caller: "tick", trigger: "ACQUIRE_TIMEOUT", kind: "fault"});
+       if (this.connection && now > this.leaseUntil) {
+         this.permissionError = "HTTP_APP_HEARTBEAT_UNCONFIRMED";
+-        this.releaseAuthority("Không xác nhận được lease HTTP_APP trong 500ms; đã khóa input, cần nhận quyền lại.");
++        // The renderer's cached confirmation is not backend revocation. Native
++        // heartbeat continues; canDrive remains false until a fresh proof. Real
++        // expiry/revoke is enforced by the unchanged backend and state/HTTP reply.
++        if (this.held) this.pauseInput("Xác nhận heartbeat đến JS đã cũ: ZERO, chờ server; không tự trả owner.");
+       }
+       if (this.held && !this.canDrive()) this.pauseInput("Dữ liệu/input không còn mới: ZERO; quyền/ARM theo server.");
+       // HTTP_APP heartbeat is sent by native Blocks, independent of this renderer.
+--- mobile_app/mit_tote_agv_v2/releases/v3_4_1/source/assets/app.js
++++ mobile_app/mit_tote_agv_v2/releases/v3_4_2/source/assets/app.js
+@@ -183,8 +183,8 @@
+   $("login").addEventListener("click", () => { const pin = $("pin").value; $("pin").value = ""; c.login(pin); });
+   $("pin").addEventListener("keydown", e => { if (e.key === "Enter") $("login").click(); });
+   $("logout").addEventListener("click", () => { clearPointer(); c.logout(); });
+-  $("acquire").addEventListener("click", () => c.acquire()); $("release").addEventListener("click", () => { clearPointer(); c.releaseAuthority(); });
+-  $("physicalCheck").addEventListener("change", () => { const checked = $("physicalCheck").checked; c.releaseTouch(); c.physicalChecked = checked; if (!checked && c.isOwned()) c.releaseAuthority("Đã bỏ xác nhận vật lý: trả quyền."); c.notify(); });
++  $("acquire").addEventListener("click", () => c.acquire()); $("release").addEventListener("click", () => { clearPointer(); c.releaseAuthority(undefined, {caller: "ui.release", trigger: "OPERATOR_RELEASE", kind: "operator"}); });
++  $("physicalCheck").addEventListener("change", () => { const checked = $("physicalCheck").checked; c.releaseTouch(); c.physicalChecked = checked; if (!checked && c.isOwned()) c.releaseAuthority("Đã bỏ xác nhận vật lý: trả quyền.", {caller: "ui.physicalCheck", trigger: "OPERATOR_UNCHECK_PHYSICAL", kind: "operator"}); c.notify(); });
+   $("prepare").addEventListener("click", () => c.prepare()); $("arm").addEventListener("click", () => c.arm());
+   $("slower").addEventListener("click", () => { clearPointer(); c.changeSpeed(-.02); }); $("faster").addEventListener("click", () => { clearPointer(); c.changeSpeed(.02); });
+   $("padStop").addEventListener("pointerdown", e => { e.preventDefault(); stop(); });
+@@ -193,6 +193,7 @@
+   for (const button of document.querySelectorAll("[data-dir]")) {
+     button.addEventListener("pointerdown", e => {
+       e.preventDefault();
++      if (e.isTrusted && !document.hidden) c.setInputFocus(true);
+       if (pointerId !== null || !e.isPrimary || (e.pointerType === "mouse" && e.button !== 0)) { releasePointer(); return; }
+       if (c.press(button.dataset.dir, e.pointerId)) { pointerId = e.pointerId; pointerButton = button; button.setPointerCapture(e.pointerId); }
+     });
+@@ -208,12 +209,18 @@
+   window.addEventListener("pointerup", e => { if (e.pointerId === pointerId) releasePointer(false); });
+   window.addEventListener("pointercancel", () => releasePointer(true));
+   document.addEventListener("pointerdown", e => { if (pointerId !== null && e.pointerId !== pointerId) releasePointer(); }, true);
+-  window.addEventListener("blur", () => { clearPointer(); c.setForeground(false); });
+-  window.addEventListener("focus", () => { c.setForeground(!document.hidden); });
++  // WebViewer focus can move to a native control without Activity background.
++  // Blur stops input; only hidden/pagehide/Back proves a lifecycle exit.
++  window.addEventListener("blur", () => { clearPointer(); c.setInputFocus(false); });
++  window.addEventListener("focus", () => { c.setInputFocus(true); c.setForeground(!document.hidden); });
+   document.addEventListener("visibilitychange", () => { clearPointer(); c.setForeground(!document.hidden); });
+   window.addEventListener("pagehide", () => { clearPointer(); c.setForeground(false); });
+-  window.addEventListener("offline", () => { clearPointer(); c.online = false; c.interrupt("Mất mạng: ngừng lệnh, gửi ZERO/trả quyền nếu còn đường truyền."); });
+-  window.addEventListener("error", () => { clearPointer(); c.interrupt("Lỗi giao diện: điều khiển đã khóa."); });
++  window.addEventListener("offline", () => { clearPointer(); c.online = false; c.interrupt("Mất mạng: ngừng lệnh, gửi ZERO/trả quyền nếu còn đường truyền.", {caller: "window.offline", trigger: "NETWORK_OFFLINE", kind: "fault"}); });
++  window.addEventListener("error", e => {
++    clearPointer();
++    if (e instanceof ErrorEvent) c.interrupt("Lỗi thực thi giao diện: điều khiển đã khóa.", {caller: "window.error", trigger: "JS_RUNTIME_ERROR", kind: "fault"});
++    else c.pauseInput("Tài nguyên giao diện lỗi: ZERO, chờ dữ liệu mới.");
++  });
+   window.TotetNative = {
+     restore(raw) { c.restore(raw); $("apiUrl").value = c.base; },
+     tick(trip, issuedAt) { c.tick(trip, issuedAt); },
+@@ -222,11 +229,20 @@
+       c.pauseInput("Native watchdog dừng input cũ; quyền/ARM theo server. Chờ dữ liệu mới và nhấn lại.");
+     },
+     heartbeat(connection, code, raw, sentWall) { c.heartbeat(connection, code, raw, sentWall); }, response(url, code, raw) { c.response(url, code, raw); }, failure(url, reason) { c.failure(url, reason); },
+-    interrupt() { clearPointer(); c.interrupt(); },
++    heartbeatExpired(connection, trip, at) { clearPointer(); c.heartbeatExpired(connection, trip, at); },
++    interrupt(trigger, trip) {
++      clearPointer();
++      if (Number.isInteger(trip)) c.nativeTrip = trip;
++      c.interrupt("Native interruption: " + trigger, trigger === "BACK_PRESSED" ? {caller: "native.Trip", trigger, kind: "exit"}
++        : trigger === "NATIVE_RUNTIME_ERROR" ? {caller: "native.Trip", trigger, kind: "fault"} : undefined);
++    },
++    releaseTrace(data) { c.trace("RELEASE_NATIVE_DISPATCH", {caller: data.caller, trigger: data.trigger, kind: data.kind,
++      native_at_ms: data.at_ms, native_trip_at_dispatch: data.nativeTrip, connection_at_dispatch: data.connection_id,
++      generation_at_dispatch: data.generation, phase_at_dispatch: data.phase}); },
+     emergency() { clearPointer(); c.emergency(true); },
+     nativeStopReply(code) { toast("STOP native HTTP " + code + "; chờ trạng thái ACK từ backend."); },
+-    back() { clearPointer(); c.interrupt("Phím Back: dừng và trả quyền."); c.setTab("robot"); window.scrollTo(0, 0); },
+-    nativeError() { clearPointer(); c.interrupt("Lỗi native: điều khiển khóa, chờ backend hết lease."); }
++    back() { clearPointer(); c.interrupt("Phím Back: dừng và trả quyền.", {caller: "native.back", trigger: "BACK_PRESSED", kind: "exit"}); c.setTab("robot"); window.scrollTo(0, 0); },
++    nativeError() { clearPointer(); c.interrupt("Lỗi native: điều khiển khóa, chờ backend hết lease.", {caller: "native.error", trigger: "NATIVE_RUNTIME_ERROR", kind: "fault"}); }
+   };
+   // Read-only debug handle helps execute the actual controller in isolated browser fixtures.
+   window.TotetApp = {controller: c, render, get nativeReady() { return nativeReady; }};
+--- mobile_app/mit_tote_agv_v2/releases/v3_4_1/source/assets/index.html
++++ mobile_app/mit_tote_agv_v2/releases/v3_4_2/source/assets/index.html
+@@ -36,7 +36,7 @@
+ 
+   <main id="content">
+     <section id="page-robot" class="page active" aria-labelledby="title-robot">
+-      <div class="page-heading"><div><p class="eyebrow">TRUNG TÂM ĐIỀU KHIỂN</p><h1 id="title-robot">Xin chào, totet<span class="blue">.</span></h1></div><span class="version">V3.4.1</span></div>
++      <div class="page-heading"><div><p class="eyebrow">TRUNG TÂM ĐIỀU KHIỂN</p><h1 id="title-robot">Xin chào, totet<span class="blue">.</span></h1></div><span class="version">V3.4.2</span></div>
+       <article class="hero">
+         <div class="hero-copy"><span class="hero-kicker"><i></i>TOTET MOBILE</span><h2>Robot của bạn.<br>Trong tầm tay.</h2><p id="heroStatus">Kết nối để xem trạng thái thật.</p><button id="heroConnect" class="hero-button">Kết nối robot <span>↗</span></button></div>
+         <svg class="robot-art" viewBox="0 0 150 175" aria-hidden="true"><defs><linearGradient id="chassis" x2=".8" y2="1"><stop stop-color="#e7f0ff"/><stop offset="1" stop-color="#9ab7dc"/></linearGradient></defs><ellipse cx="77" cy="147" rx="55" ry="16" fill="#081b4a" opacity=".4"/><path d="M20 75 77 44l56 31-56 33Z" fill="#3a86f5" opacity=".14"/><g fill="none" stroke="#75b4ff" opacity=".35"><ellipse cx="77" cy="113" rx="65" ry="29"/><ellipse cx="77" cy="113" rx="47" ry="20"/></g><g transform="translate(0 -5)"><rect x="30" y="73" width="18" height="56" rx="7" fill="#0a1e41"/><rect x="105" y="73" width="18" height="56" rx="7" fill="#0a1e41"/><path d="m42 63 35-19 34 19v65l-34 19-35-19Z" fill="url(#chassis)"/><path d="m42 63 35 20 34-20-34-19Z" fill="#f3f7ff"/><path d="M77 83v64l34-19V63Z" fill="#82a8d6"/><path d="m53 67 24 13 23-13-23-13Z" fill="#194c9c"/><ellipse cx="77" cy="58" rx="14" ry="8" fill="#0a2146"/><path d="M63 53v6c0 10 28 10 28 0v-6" fill="#13386a"/><ellipse cx="77" cy="52" rx="14" ry="8" fill="#2676dc"/><ellipse cx="77" cy="51" rx="7" ry="3" fill="#83d7ff"/><path d="m50 105 18 10v7l-18-10Z" fill="#eff6ff"/><path d="m86 109 15-8v5l-15 8Z" fill="#a5edee"/><path d="m73 134 4 2 4-2" fill="none" stroke="#497aa9" stroke-width="2"/></g></svg>
+@@ -87,7 +87,7 @@
+       <article class="card settings-card"><div class="card-title"><svg><use href="#i-link"/></svg><h2>Kết nối robot</h2></div><label class="input-label" for="apiUrl">Địa chỉ API</label><input id="apiUrl" type="url" value="http://100.109.41.107:8765" autocomplete="off" spellcheck="false" inputmode="url"><p id="apiDetail" class="field-hint">HTTP chưa kết nối</p><div class="button-row"><button id="saveApi" class="secondary">Lưu địa chỉ</button><button id="connect" class="primary">Kết nối</button></div><button id="disconnect" class="text-button" disabled>Ngắt kết nối</button></article>
+       <article class="card settings-card"><div class="card-title"><svg><use href="#i-shield"/></svg><h2>Phiên điều khiển</h2><span id="pinBadge" class="mini-badge">CHƯA ĐĂNG NHẬP</span></div><label class="input-label" for="pin">PIN robot</label><div class="pin-row"><input id="pin" type="password" autocomplete="off" placeholder="Nhập PIN của robot" maxlength="128"><button id="login" class="primary" disabled>Đăng nhập</button></div><p id="pinDetail" class="field-hint">PIN không được lưu. Đăng nhập chưa cấp quyền lái.</p><button id="logout" class="text-button" disabled>Đăng xuất phiên PIN</button></article>
+       <article class="card settings-card"><div class="card-title"><svg><use href="#i-sun"/></svg><h2>Giao diện</h2></div><div class="theme-options" role="group" aria-label="Giao diện"><button id="lightTheme" data-theme-choice="light"><svg><use href="#i-sun"/></svg>Sáng<span>LIGHT</span></button><button id="darkTheme" data-theme-choice="dark" class="selected"><svg><use href="#i-moon"/></svg>Tối<span>DARK</span></button></div><p class="field-hint">Địa chỉ API và theme được lưu bằng TinyDB trên thiết bị.</p></article>
+-      <article class="card about-card"><span class="brand-mark"><svg><use href="#i-robot"/></svg></span><div><b>TOTET AGV</b><p>MIT V3.4.1 · Manual first</p><small>HTTP_APP · WEB_MANUAL_SESSION</small></div></article>
++      <article class="card about-card"><span class="brand-mark"><svg><use href="#i-robot"/></svg></span><div><b>TOTET AGV</b><p>MIT V3.4.2 · Manual first</p><small>HTTP_APP · WEB_MANUAL_SESSION</small></div></article>
+       <details class="card diagnostics"><summary>Thông tin kết nối</summary><p id="contractDetail">Chưa kiểm tra API contract.</p><p>Không lưu PIN/token. Không chiếm quyền Web/Pi. Mất mạng: STOP có thể không đến được robot; watchdog/lease backend vẫn bắt buộc.</p></details>
+     </section>
+   </main>
